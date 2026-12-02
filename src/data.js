@@ -1,3 +1,5 @@
+import {ingredientProfiles} from './ingredients.js';
+
 const items = [
   ['pasta','Rigatoni',500,17], ['tomat','Cherrytomater',250,18,'køl'],
   ['linser','Røde linser, tørre',500,22], ['kikaert','Kikærter, drænet',240,10],
@@ -12,7 +14,7 @@ const items = [
   ['sesam','Sesamfrø',100,18], ['salt','Fint salt',500,8]
 ];
 export const catalog = Object.fromEntries(items.map(([id,name,pack,price,zone='skab',unit='g']) => [
-  id,{id,name,pack,price,zone,unit,source:'Illustrativ pakning og pris'}
+  id,{id,name,pack,price,zone,unit,...ingredientProfiles[id],source:'Illustrativ pakning og pris'}
 ]));
 const base = {olie:15,salt:2};
 export const recipes = [
@@ -20,7 +22,7 @@ export const recipes = [
     'Vend tomater og hvidløg i olie og salt. Bag ved 210 °C i ca. 25 minutter, til tomaterne er bløde.',
     'Kog rigatoni efter pakken. Gem lidt kogevand, og vend pastaen i tomaterne med parmesan og et skvæt kogevand.',
     'Riv basilikum over lige inden servering.'
-  ],swap:{tomat:{id:'passata',ratio:0.8,name:'Rigatoni med tomatsauce',step:'Sautér hvidløget kort i olie. Tilsæt passata og salt, og lad saucen simre i ca. 15 minutter.'}}},
+  ],swap:{tomat:{id:'passata',role:'tomatbase',sourceForm:'rå',targetForm:'siet',rule:'passata',technique:'simmer',ratio:0.8,name:'Rigatoni med tomatsauce',step:'Sautér hvidløget kort i olie. Tilsæt passata og salt, og lad saucen simre i ca. 15 minutter.'}}},
   {id:'linser',name:'Citronlinser med spinat',region:'Levant',label:'Levantinsk inspireret',time:30,description:'Bløde røde linser med varm spidskommen, citron og en skefuld kølig yoghurt.',need:{...base,linser:150,loeg:100,citron:40,spinat:75,spidskommen:3,yoghurt:80},steps:[
     'Hak løget, og sautér det i olien med spidskommen. Skyl linserne.',
     'Tilsæt linser, salt og ca. 450 ml vand til to portioner. Simr, til linserne er møre, og spæd med vand efter behov.',
@@ -30,7 +32,7 @@ export const recipes = [
     'Dup de afdryppede kikærter tørre, og steg dem i olie med spidskommen og salt, til de er gyldne.',
     'Rør yoghurten med citronsaft. Lun pitabrødene efter anvisningen.',
     'Fyld pitabrødene med spinat, kikærter og citronyoghurt.'
-  ],swap:{kikaert:{id:'boenne',ratio:1,name:'Pita med krydrede hvide bønner',step:'Vend afdryppede hvide bønner forsigtigt i olie, spidskommen og salt på panden, til de er gennemvarme.'}}},
+  ],swap:{kikaert:{id:'boenne',role:'bælgfrugtfyld',sourceForm:'drænet',targetForm:'drænet',rule:'whiteBeans',ratio:1,name:'Pita med krydrede hvide bønner',step:'Vend afdryppede hvide bønner forsigtigt i olie, spidskommen og salt på panden, til de er gennemvarme.'}}},
   {id:'misoris',name:'Misoris med gyldne svampe',region:'Japan',label:'Japansk inspireret',time:30,description:'Saftige svampe, blød miso og ristede sesamfrø på varme ris.',need:{...base,ris:150,svamp:250,miso:24,sesam:10,spinat:75},steps:[
     'Kog risene efter pakken.',
     'Brun skiveskårne svampe i olie, og vend spinaten i. Rør miso ud i lidt varmt vand og vend den i svampene væk fra varmen.',

@@ -1,6 +1,8 @@
 import {catalog,recipes,cuisines} from './data.js';
 import {today,dateOffset,dish,zones,take,plan,cash,basketLots,validatePlan} from './domain.js';
 import {load,save,parseBackup} from './storage.js';
+import {sources,evidence,rules,techniques,datasets} from './research.js';
+import {estimateNutrition,nutritionIndex} from './nutrition.js';
 
 const main = document.querySelector('main');
 let state = load();
@@ -53,6 +55,13 @@ function library() {
       return '<details class="panel"><summary>'+region+' · '+title+'</summary><p>'+description+'</p><p>'+ready.length+' af '+dishes.length+' retter kan laves med dit registrerede lager i dag.</p><ul>'+dishes.map(recipe=>'<li><a href="'+href(recipe.id)+'">'+recipe.name+'</a></li>').join('')+'</ul></details>';
     }).join('')}</div></section>`);
 }
+function explainRule(id) {
+  const rule = rules[id];
+  const label = {documented:'Dokumenteret viden',hypothesis:'Kulinarisk hypotese',editorial:'Kulinarisk praksis',model:'Idealiseret model'}[rule.kind];
+  return '<p>'+label+(evidence[rule.evidence]!==label?' · '+evidence[rule.evidence]:'')+'</p><p>'+rule.scope+'. '+rule.limits+'</p>'
+    +(rule.rationale?'<p>'+rule.rationale+'</p>':'')
+    +rule.sources.map(id=>'<p><a href="'+sources[id].url+'">'+sources[id].title+'</a><br><small>'+sources[id].access+'</small></p>').join('');
+}
 function recipePage(id,givenSwap,givenPortions) {
   const template = recipes.find(entry => entry.id === id);
   if (!template) return page('Opskriften findes ikke','',link('#opskrifter','Til kogebogen'));
@@ -64,6 +73,7 @@ function recipePage(id,givenSwap,givenPortions) {
   }
   const meal = dish(id,portions,swap);
   const favorite = state.favorites.includes(id);
+  const nutrition = estimateNutrition(meal,nutritionIndex);
   const reserve = take(take(state.lots,state.staples,dateOffset(today(),6)).lots,meal.need,today());
   return page(esc(meal.name),meal.description,`
     <p class="meta">${meal.label} · ${meal.time} min. · Original Madlab-opskrift${swap?' · Tilpasset variant':''}</p>
@@ -73,7 +83,8 @@ function recipePage(id,givenSwap,givenPortions) {
     <button>Tilpas opskrift</button>${action('favorite',favorite?'Fjern favorit':'Gem favorit',id,'secondary')}</form>
     <section class="recipe-grid"><div><h2>Ingredienser</h2><ul>${Object.entries(meal.need).map(([ingredient,q])=>'<li>'+amount(ingredient,q)+' '+product(ingredient).name.toLowerCase()+'</li>').join('')}</ul></div>
     <div><h2>Sådan gør du</h2><ol>${meal.steps.map(step=>'<li>'+step+'</li>').join('')}</ol></div></section>
-    <details class="panel"><summary>Lager og næring</summary><p>${Object.keys(reserve.missing).length ? 'Mangler på lageret: '+Object.entries(reserve.missing).map(([item,q])=>amount(item,q)+' '+product(item).name.toLowerCase()).join(', ') : 'Der er registreret nok til retten efter reservation af faste varer.'}</p><p>Der mangler verificerede næringsdata til en beregning.</p></details>
+    <details class="panel"><summary>Lager og næring</summary><p>${Object.keys(reserve.missing).length ? 'Mangler på lageret: '+Object.entries(reserve.missing).map(([item,q])=>amount(item,q)+' '+product(item).name.toLowerCase()).join(', ') : 'Der er registreret nok til retten efter reservation af faste varer.'}</p><p>${nutrition.perServing.kcal==null?'Der mangler verificerede næringsdata til en beregning.':fmt.format(nutrition.perServing.kcal)+' kcal pr. portion (estimat).'}</p></details>
+    ${meal.researchRule?'<details class="panel"><summary>Hvorfor passer udskiftningen her?</summary>'+explainRule(meal.researchRule)+'</details>':''}
     <section>${action('cook','Bekræft tilberedning',id)}</section>`);
 }
 function week() {
@@ -148,7 +159,14 @@ function gastro() {
   return page('Gastro Lab','Et køkkenværksted til at smage, sammenligne og skrive ned.',
     '<section class="panel"><h2>Forsøg med syre og fedme</h2><p>Fordel en smule yoghurt i tre skåle. Tilsæt forskellige mængder citron, og smag i samme rækkefølge med den samme skeportion. Notér syre, fylde og hvilken blanding du vil bruge i næste ret.</p></section>'+
     '<form id="journal" class="panel stack"><label>Køkkennoter<textarea name="notes" rows="5">'+esc(state.journal)+'</textarea></label><div><button>Gem køkkennoter</button></div></form>'+
-    '<section class="panel"><h2>Diffusion i en idealiseret model</h2><p>I en enkel endimensionel model er en karakteristisk diffusionsafstand √(2Dt), hvor D er i m²/s og t i sekunder. Modellen forudsætter konstant D og siger intet om fødevaresikkerhed eller holdbarhed.</p></section>');
+    '<section class="panel"><h2>Diffusion i en idealiseret model</h2><p>I en enkel endimensionel model er en karakteristisk diffusionsafstand √(2Dt), hvor D er i m²/s og t i sekunder.</p>'+explainRule('diffusion')+'</section>'+
+    '<section class="stack"><h2>Teknikker og kilder</h2>'+Object.values(techniques).filter(technique=>technique.name!=='Diffusion').map(technique=>
+      '<details class="panel"><summary>'+technique.name+'</summary><p>'+technique.mechanism+'</p>'+
+      (technique.rule?explainRule(technique.rule):'<p>Madlab · kulinarisk praksis.</p>')+
+      (technique.mode==='undervisning'?'<p>Undervisningsopslag uden handlingsanvisning.</p>':'')+'</details>').join('')+
+    '<details class="panel"><summary>Forskningsdatasæt</summary>'+Object.values(datasets).map(dataset=>
+      '<p><a href="'+sources[dataset.source].url+'">'+sources[dataset.source].title+'</a><br>'+dataset.scope+
+      (dataset.status==='pending-download'?' Import afventer kortlægning af råvarer.':' Import afventer licensgennemgang.')+'</p>').join('')+'</details></section>');
 }
 function model() {
   return page('Model Lab','Sammenlign to portionsstørrelser med samme lager, dato og retter.',

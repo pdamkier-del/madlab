@@ -19,3 +19,7 @@ Kandidater er kombinationer af forskellige retter og kendte varianter. Planlægg
 For to forskellige kandidatmenuer bygges en fælles kurv med maksimum af hver vares pakkebehov. Vi viser den billigste gennemførlige kurv blandt de undersøgte par. Datoordninger og øvrige pakkevalg udforskes kun begrænset, så søgningen kan overse løsninger. Tid indgår kun i opskriftens oplysninger.
 
 Cash er hele pakkekøbet. Råvareforbrug beregnes ud fra de forbrugte mængder med kendt pris. Lagerrester er beholdning. Resterende partier med en udløbsdato i perioden er en risikoindikator. De lægges aldrig oven i cash som en ekstra udgift.
+
+## 005 · Proveniens og afgrænsede forskningsdata
+
+Teknik, forskningsregel og kilde har hver sit id. En regel angiver art, evidensniveau, anvendelsesområde og begrænsninger. Kulinariske hypoteser får redaktionel begrundelse, og kildeopslag viser registreret adgangsniveau. Opskriftsmotoren kræver en eksplicit opskriftsregel og kompatibel råvareform. Forskning kan åbne en idé, mens Madlabs gennemgang er nødvendig før automatisk brug. Se [indlæsning af forskningsdata](research/INGESTION.md).

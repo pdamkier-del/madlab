@@ -1,4 +1,5 @@
 import {catalog,recipes} from './data.js';
+import {rules,techniques} from './research.js';
 
 export const zones = {køl:'Køleskab',frys:'Fryser',skab:'Køkkenskab'};
 export function dateOffset(date, days) {
@@ -16,15 +17,23 @@ export function dish(id, portions = 2, swap = '') {
   const need = {...template.need};
   const steps = [...template.steps];
   let name = template.name;
+  let researchRule = null;
   if (swap) {
     const rule = template.swap?.[swap];
-    if (!rule) throw Error('Den udskiftning passer ikke til retten.');
+    const from = catalog[swap];
+    const to = rule && catalog[rule.id];
+    if (!rule || !Object.hasOwn(need,swap) || !from?.roles.includes(rule.role) || !to?.roles.includes(rule.role)
+        || from.form!==rule.sourceForm || to.form!==rule.targetForm || from.unit!==to.unit
+        || !Object.hasOwn(rules,rule.rule) || (rule.technique && techniques[rule.technique]?.mode!=='opskrift')) {
+      throw Error('Den udskiftning passer ikke til retten.');
+    }
+    researchRule = rule.rule;
     need[rule.id] = need[swap] * rule.ratio;
     delete need[swap];
     name = rule.name;
     steps[0] = rule.step;
   }
-  return {...template,name,portions,variant:swap,steps,need:Object.fromEntries(
+  return {...template,name,portions,variant:swap,researchRule,steps,need:Object.fromEntries(
     Object.entries(need).map(([item,amount]) => [item,Math.ceil(amount * portions / 2)])
   )};
 }
