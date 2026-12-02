@@ -22,13 +22,17 @@ jobs:
           node-version: '24'
       - run: npm test
       - run: npm install --prefix /tmp/madlab-browser --no-audit --no-fund playwright@1.58.2
-      - run: /tmp/madlab-browser/node_modules/.bin/playwright install --with-deps chromium
       - run: |
           npm start &
           for attempt in 1 2 3 4 5; do
             if curl -fsS http://localhost:3000/ > /dev/null; then break; fi
             sleep 1
           done
+          if command -v google-chrome > /dev/null; then
+            export CHROMIUM="$(command -v google-chrome)"
+          else
+            /tmp/madlab-browser/node_modules/.bin/playwright install chromium
+          fi
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/browser.cjs
   build:
     if: github.ref == 'refs/heads/main'
