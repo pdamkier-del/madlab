@@ -1,0 +1,21 @@
+# Arkitekturbeslutninger
+
+## 001 · Statisk kogebog og private lokale data
+
+Vanilla ES-moduler med relative stier kører både fra roden og under en GitHub Pages-projektsti. Domænefunktioner er uafhængige af DOM og storage. Ingen eksterne runtime-afhængigheder. Lokal dataindlæsning og backup validerer version og kernedata. Import gendanner lager, indstillinger og historik og nulstiller arbejdsmadplanen. Der var ingen tidligere prototype at migrere.
+
+## 002 · Råvarer, lager og hændelser
+
+Katalogposter har stabile id'er, én eksplicit enhed og valgfri illustrativ pakning. Lagerpartier har eget id, råvare, mængde, lokation, anskaffelsesdato, oplyst sidste anvendelsesdato og valgfri enhedspris og volumen. Lager og hændelseslog gemmes sammen. Ændringer ved køb, tilberedning, rettelse, flytning og kassation logges efter handlingen. Varer fra kurven får ingen estimeret holdbarhed. Ukendte volumener markeres ved begrænset kapacitet.
+
+## 003 · Kulinariske erstatninger
+
+Opskrifter skaleres fra to portioner. Udskiftninger er retningsbestemte, bundet til opskriften og ændrer mængde, navn og relevante trin. Varianter dannes ved forespørgsel. Hver version af en ret deler id med udgangspunktet, så en udskiftning alene ikke tæller som en ny middag i diversitetsberegningen.
+
+## 004 · Plan og fælles indkøbskurv
+
+Kandidater er kombinationer af forskellige retter og kendte varianter. Planlæggeren tildeler ledige datoer i katalogrækkefølge og bevarer låste datoer. Pakker rundes op efter et konservativt lagerestimat på den seneste brugsdag. En separat simulator genberegner reservation, kapacitet ved køb og FEFO-forbrug pr. maddag. Faste varer reserveres som én ugentlig mængde ved periodens afslutning.
+
+For to forskellige kandidatmenuer bygges en fælles kurv med maksimum af hver vares pakkebehov. Vi viser den billigste gennemførlige kurv blandt de undersøgte par. Datoordninger og øvrige pakkevalg udforskes kun begrænset, så søgningen kan overse løsninger. Tid indgår kun i opskriftens oplysninger.
+
+Cash er hele pakkekøbet. Råvareforbrug beregnes ud fra de forbrugte mængder med kendt pris. Lagerrester er beholdning. Resterende partier med en udløbsdato i perioden er en risikoindikator. De lægges aldrig oven i cash som en ekstra udgift.

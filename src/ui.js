@@ -1,0 +1,357 @@
+import {catalog,recipes,cuisines} from './data.js';
+import {today,dateOffset,dish,zones,take,plan,cash,basketLots,validatePlan} from './domain.js';
+import {load,save,parseBackup} from './storage.js';
+
+const main = document.querySelector('main');
+let state = load();
+let alternatives = [];
+let message = '';
+let error = false;
+let recipeKey = '';
+let portions = state?.portions ?? 2;
+let swap = '';
+let filter = '';
+const equipment = ['Airfryer','Vakuumpakker','Stavblender','Fermenteringsglas','Køkkenbrænder','Sous vide','Blender','Foodprocessor','Stegetermometer','pH-meter','Pastamaskine','Espressomaskine'];
+const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const fmt = new Intl.NumberFormat('da-DK',{maximumFractionDigits:2});
+const money = value => fmt.format(value) + ' kr.';
+const day = date => new Intl.DateTimeFormat('da-DK',{weekday:'long',day:'numeric',month:'short'}).format(new Date(date+'T12:00:00'));
+const products = () => ({...catalog,...state.custom});
+const product = id => products()[id];
+const amount = (id,q) => fmt.format(q) + ' ' + product(id).unit;
+const href = (id,variant='',servings='') => '#opskrift/' + id + (variant || servings ? '/' + variant + '/' + servings : '');
+const option = (value,label,selected=false) => '<option value="' + esc(value) + '"' + (selected ? ' selected' : '') + '>' + esc(label) + '</option>';
+const items = (selected='') => Object.entries(products()).sort(([,a],[,b])=>a.name.localeCompare(b.name,'da'))
+  .map(([id,item])=>option(id,item.name+' ('+item.unit+')',selected===id)).join('');
+const action = (name,label,data='',style='') => '<button type="button" class="'+style+'" data-action="'+name+'" data-id="'+esc(data)+'">'+esc(label)+'</button>';
+const link = (url,label,style='') => '<a class="button '+style+'" href="'+url+'">'+esc(label)+'</a>';
+const page = (title,intro,body) => '<div class="page"><h1>'+title+'</h1><p>'+intro+'</p>'+body+'</div>';
+const status = () => '<div id="status" role="status">'+(message ? '<p class="notice '+(error?'error':'')+'">'+esc(message)+'</p>' : '')+'</div>';
+const card = recipe => '<article class="card"><p class="eyebrow">'+recipe.label+'</p><h3><a href="'+href(recipe.id)+'">'+recipe.name+'</a></h3><p>'+recipe.description+'</p><small>'+recipe.time+' min.</small></article>';
+
+function home() {
+  const meal = state.plan?.meals.find(entry => entry.date === today() && !state.cooked.includes(entry.id));
+  const hero = meal ? dish(meal.id,meal.portions,meal.variant) : recipes[0];
+  return `<section class="hero">
+    <div><p class="eyebrow">${meal?'På menuen i dag':'Fra køkkenbogen'}</p><h1>Hvad skal vi <em>spise?</em></h1>
+    <p>${meal ? esc(hero.name)+' står på menuen. Find råvarerne frem og åbn opskriften.' : 'Find en ret, du har lyst til. Brug det, du allerede har i køkkenet, og saml ugens måltider på én indkøbsliste.'}</p>
+    <div class="actions">${meal ? link(href(hero.id,hero.variant,hero.portions),'Åbn dagens opskrift') : link('#madplan','Lav en madplan')}${link('#opskrifter','Se opskrifter','secondary')}</div></div>
+    <figure><a href="${href('rigatoni')}"><img src="./assets/rigatoni.webp" width="1260" height="840" alt="Rigatoni med bagte tomater, parmesan og frisk basilikum"></a>
+    <figcaption><a href="${href('rigatoni')}">Rigatoni med bagte tomater</a><span>35 min.</span></figcaption></figure>
+  </section><section class="band"><div class="row spread"><h2>Til dit middagsbord</h2><a href="#opskrifter">Se hele kogebogen →</a></div>
+  <div class="cards">${recipes.slice(1,4).map(card).join('')}</div></section>`;
+}
+function library() {
+  const list = recipes.filter(recipe => (recipe.name+' '+recipe.region).toLocaleLowerCase('da').includes(filter.toLocaleLowerCase('da')));
+  return page('Opskrifter &amp; køkkener','Vælg en ret, eller gå på opdagelse i et køkken.',
+    `<form id="search" class="row"><label>Søg i kogebogen<input name="query" type="search" value="${esc(filter)}"></label><button>Søg</button></form>
+    <div class="cards">${list.map(card).join('') || '<p>Ingen opskrifter matcher din søgning.</p>'}</div>
+    <section class="band"><h2>Verdens køkkener</h2><div class="stack">${cuisines.map(([region,title,description]) => {
+      const dishes = recipes.filter(recipe=>recipe.region===region);
+      const ready = dishes.filter(recipe => ['',...Object.keys(recipe.swap ?? {})].some(alternative =>
+        !Object.keys(take(state.lots,dish(recipe.id,state.portions,alternative).need,today()).missing).length));
+      return '<details class="panel"><summary>'+region+' · '+title+'</summary><p>'+description+'</p><p>'+ready.length+' af '+dishes.length+' retter kan laves med dit registrerede lager i dag.</p><ul>'+dishes.map(recipe=>'<li><a href="'+href(recipe.id)+'">'+recipe.name+'</a></li>').join('')+'</ul></details>';
+    }).join('')}</div></section>`);
+}
+function recipePage(id,givenSwap,givenPortions) {
+  const template = recipes.find(entry => entry.id === id);
+  if (!template) return page('Opskriften findes ikke','',link('#opskrifter','Til kogebogen'));
+  if (recipeKey !== location.hash) {
+    recipeKey = location.hash;
+    portions = Number(givenPortions) || state.portions;
+    if (!Number.isInteger(portions) || portions < 1 || portions > 20) portions = state.portions;
+    swap = Object.hasOwn(template.swap ?? {},givenSwap) ? givenSwap : '';
+  }
+  const meal = dish(id,portions,swap);
+  const favorite = state.favorites.includes(id);
+  const reserve = take(take(state.lots,state.staples,dateOffset(today(),6)).lots,meal.need,today());
+  return page(esc(meal.name),meal.description,`
+    <p class="meta">${meal.label} · ${meal.time} min. · Original Madlab-opskrift${swap?' · Tilpasset variant':''}</p>
+    ${id === 'rigatoni' && !swap ? '<img class="recipe-photo" src="./assets/rigatoni.webp" alt="Rigatoni med tomater, parmesan og basilikum">' : ''}
+    <form id="recipe" class="row"><label>Portioner<input name="portions" type="number" min="1" max="20" required value="${portions}"></label>
+    ${template.swap ? '<label>Ingrediensvalg<select name="swap">'+option('','Som i opskriften',!swap)+Object.entries(template.swap).map(([key,rule])=>option(key,product(rule.id).name+' i stedet for '+product(key).name.toLowerCase(),swap===key)).join('')+'</select></label>' : ''}
+    <button>Tilpas opskrift</button>${action('favorite',favorite?'Fjern favorit':'Gem favorit',id,'secondary')}</form>
+    <section class="recipe-grid"><div><h2>Ingredienser</h2><ul>${Object.entries(meal.need).map(([ingredient,q])=>'<li>'+amount(ingredient,q)+' '+product(ingredient).name.toLowerCase()+'</li>').join('')}</ul></div>
+    <div><h2>Sådan gør du</h2><ol>${meal.steps.map(step=>'<li>'+step+'</li>').join('')}</ol></div></section>
+    <details class="panel"><summary>Lager og næring</summary><p>${Object.keys(reserve.missing).length ? 'Mangler på lageret: '+Object.entries(reserve.missing).map(([item,q])=>amount(item,q)+' '+product(item).name.toLowerCase()).join(', ') : 'Der er registreret nok til retten efter reservation af faste varer.'}</p><p>Der mangler verificerede næringsdata til en beregning.</p></details>
+    <section>${action('cook','Bekræft tilberedning',id)}</section>`);
+}
+function week() {
+  const active = state.plan;
+  return page('Ugens madplan','Find forskellige middage, og vælg den menu, der passer til ugen.',
+    `${active ? '<section class="panel"><h2>Din valgte menu</h2>'+active.meals.map(meal=>'<div class="item row spread"><span>'+esc(day(meal.date))+' · <a href="'+href(meal.id,meal.variant,meal.portions)+'">'+meal.name+'</a></span>'+ (state.cooked.includes(meal.id) ? '<span>Tilberedt</span>' : '<label class="check"><input type="checkbox" data-lock="'+meal.id+'"'+(active.locked.includes(meal.id)?' checked':'')+'> Behold retten</label>')+'</div>').join('')+'<p><a href="#indkoeb">Åbn indkøbslisten →</a></p></section>' : ''}
+    <form id="planner" class="panel stack">
+    <div class="row"><label>Middage<input name="count" type="number" required min="1" max="${recipes.length}" value="${active?.meals.length ?? 3}"></label>
+    <label>Portioner pr. ret<input name="portions" type="number" required min="1" max="20" value="${state.portions}"></label>
+    <label>Startdato<input name="start" type="date" required value="${active?.start ?? today()}"></label>
+    <label>Budget (kr.)<input type="number" name="budget" min="0" step=".01"></label></div>
+    <details><summary>Dage ude</summary><div class="row">${Array.from({length:7},(_,i)=>'<label class="check"><input type="checkbox" name="away" value="'+i+'"> Dag '+(i+1)+'</label>').join('')}</div></details>
+    <label class="check"><input type="checkbox" name="same"> Find to menuer til samme kurv</label>
+    <div><button>Find madplaner</button></div></form>
+    ${alternatives.length ? '<section><h2>'+ (alternatives[0].basket === alternatives[1]?.basket ? 'To menuer, én indkøbskurv' : 'Vælg en menu')+'</h2><div class="cards">'+alternatives.map((entry,i)=>`<article class="card"><h3>Menu ${i+1}</h3>
+      <ol>${entry.meals.map(meal=>'<li><a href="'+href(meal.id,meal.variant,meal.portions)+'">'+meal.name+'</a> · '+meal.portions+' port.</li>').join('')}</ol>
+      <p>${money(cash(entry.basket))} i indkøb</p><details><summary>Kurv og beregning</summary><ul>${entry.basket.map(line=>'<li>'+line.count+' × '+esc(product(line.item).name)+' ('+esc(line.source)+')</li>').join('')}</ul>
+      <p>Råvareforbrug: ${money(entry.check.value)}${entry.check.unknownValue?' for varer med kendt pris':''} · ${money(entry.check.value / entry.meals.reduce((sum,meal)=>sum+meal.portions,0))} pr. portion${entry.check.unknownValue?' med kendte priser':''}.</p>
+      <p>${entry.check.expiring.length} resterende lagerpartier med sidste anvendelsesdato i perioden. Kcal og makroer afventer verificerede data.</p>
+      ${entry.check.capacityUnknown?'<p>Kapacitet delvist beregnet. Nogle volumener mangler.</p>':''}</details>
+      <p>${action('choose','Vælg menu',i)}</p></article>`).join('')+'</div></section>' : ''}`);
+}
+function kitchen() {
+  return page('Mit køkken','Se, hvad du har, og registrér pakker hver for sig, hvis de har forskellige datoer.',
+    `<form id="lot" class="panel stack"><input type="hidden" name="lotId"><h2 id="lot-heading">Tilføj råvare</h2>
+    <div class="row"><label>Råvare<select name="item">${items()}</select></label>
+    <label>Mængde<input name="quantity" type="number" min=".01" step="any" required></label>
+    <label>Opbevaring<select name="zone">${Object.entries(zones).map(([id,name])=>option(id,name)).join('')}</select></label>
+    <label>Sidste anvendelsesdato<input type="date" name="useBy"></label></div>
+    <details><summary>Pakke og datoer</summary><div class="row"><label>Købsdato<input type="date" name="acquired" value="${today()}"></label>
+    <label>Samlet pris (kr.)<input name="price" type="number" min="0" step=".01"></label>
+    <label>Samlet volumen (liter)<input name="litres" type="number" min="0" step="any"></label></div></details>
+    <div><button id="lot-submit">Tilføj til lager</button></div></form>
+    <section class="stack">${Object.entries(zones).map(([zone,label])=>{
+      const lots = state.lots.filter(lot=>lot.zone===zone);
+      return '<div class="panel"><h3>'+label+'</h3>'+ (lots.length ? lots.map(lot => '<div class="item row spread"><span>'+esc(product(lot.item).name)+' · '+amount(lot.item,lot.quantity)+(lot.useBy?' · Brug senest '+lot.useBy:'')+'</span><div class="actions">'+action('edit','Ret parti',lot.id,'secondary')+action('transfer',zone==='frys'?'Registrér optøning':'Registrér frysning',lot.id,'secondary')+action('discard','Kassér parti',lot.id,'secondary')+'</div></div>').join('') : '<p>Her er endnu ingen registrerede varer.</p>')+'</div>';
+    }).join('')}</section>
+    <details class="panel"><summary>Opret egen råvare</summary><form id="custom" class="row"><label>Navn<input name="name" maxlength="80" required></label><label>Enhed<select name="unit"><option>g</option><option>ml</option><option>stk</option></select></label><button>Opret</button></form></details>`);
+}
+function shopping() {
+  const active = state.plan;
+  if (!active) return page('Indkøb','Vælg en madplan for at få en indkøbsliste.',link('#madplan','Gå til madplan'));
+  const stores = Map.groupBy(active.basket,line=>line.store);
+  return page('Indkøb',state.purchased?'Indkøbet er lagt på lager. Tjek datoerne på pakkerne.':'Sæt kryds ved det, du faktisk køber.',
+    `<section class="stack">${[...stores].map(([store,lines])=>'<div class="panel"><h2>'+esc(store)+'</h2>'+lines.map(line=>'<div class="item"><label class="check"><input type="checkbox" data-purchase="'+esc(line.item)+'"'+(state.checked.includes(line.item)?' checked':'')+(state.purchased?' disabled':'')+'> '+esc(product(line.item).name)+' · '+line.count+' × '+amount(line.item,line.pack)+' · '+money(line.count*line.price)+'</label><br><small>'+esc(line.source)+'</small></div>').join('')+'</div>').join('') || '<p>Dit lager dækker indkøbslisten.</p>'}</section>
+    ${active.basket.length?'<p>Hele kurven: '+money(cash(active.basket))+'</p>'+(!state.purchased?action('purchase','Bekræft valgte køb'):''):''}`);
+}
+function household() {
+  return page('Husstand','Dine varer og indstillinger gemmes i denne browser.',
+    `<form id="settings" class="panel stack"><h2>Portioner og plads</h2><div class="row">
+    <label>Portioner som standard<input type="number" name="portions" min="1" max="20" required value="${state.portions}"></label>
+    ${Object.entries(zones).map(([zone,name])=>'<label>'+name+' (liter)<input name="'+zone+'" type="number" min=".01" step="any" value="'+(state.capacity[zone]??'')+'"></label>').join('')}</div>
+    <label class="check"><input type="checkbox" name="member"${state.member?' checked':''}> Medtag manuelt registrerede medlemspriser</label>
+    <label>Præferencer og private kildenoter<textarea name="notes" rows="3">${esc(state.notes)}</textarea></label>
+    <details><summary>Køkkenudstyr</summary><div class="row">${equipment.map(name=>'<label class="check"><input name="equipment" type="checkbox" value="'+name+'"'+(state.equipment.includes(name)?' checked':'')+'> '+name+'</label>').join('')}</div></details><div><button>Gem indstillinger</button></div></form>
+    <section class="panel"><h2>Faste varer</h2><p>Angiv den mængde, der skal reserveres til husstanden pr. uge. Sæt mængden til 0 for at fjerne reservationen.</p>
+    <form id="staple" class="row"><label>Vare<select name="item">${items()}</select></label><label>Mængde pr. uge<input name="quantity" type="number" min="0" step="any" required></label><button>Gem fast vare</button></form>
+    <ul>${Object.entries(state.staples).map(([id,q])=>'<li>'+esc(product(id).name)+' · '+amount(id,q)+'</li>').join('')}</ul></section>
+    <section class="panel"><h2>Sikkerhedskopi</h2><p>Eksportér husholdningsdata som JSON. En import erstatter dine lokale data.</p>
+    ${action('export','Hent sikkerhedskopi','','secondary')}<form id="import" class="row"><label>JSON-fil<input name="file" type="file" accept=".json,application/json" required></label><button>Indlæs sikkerhedskopi</button></form></section>`);
+}
+function economy() {
+  return page('Økonomi','Brug en pris, du selv har set i butikken. Kogebogens standardpriser er illustrative.',
+    `<form id="offer" class="panel stack"><h2>Registrér tilbud</h2>
+    <div class="row"><label>Vare<select name="item">${items()}</select></label><label>Butik<select name="store"><option>Netto</option><option>365discount</option><option>Anden butik</option></select></label>
+    <label>Mængde pr. pakke<input type="number" name="pack" min=".01" step="any" required></label><label>Pakkepris (kr.)<input type="number" name="price" min="0" step=".01" required></label></div>
+    <div class="row"><label>Fra<input type="date" name="from" required value="${today()}"></label><label>Til og med<input type="date" name="to" required value="${today()}"></label><label>Kilde eller note<input name="reference" maxlength="200" required></label></div>
+    <label class="check"><input type="checkbox" name="member"> Kræver medlemskab</label><div><button>Gem tilbud</button></div></form>
+    <section class="stack"><h2>Dine prisobservationer</h2>${state.offers.map(offer=>'<div class="panel"><h3>'+esc(product(offer.item).name)+'</h3><p>'+esc(offer.store)+' · '+money(offer.price)+' for '+amount(offer.item,offer.pack)+' · '+offer.from+' til '+offer.to+(offer.member?' · medlemspris':'')+'</p><small>'+esc(offer.reference)+'</small></div>').join('')||'<p>Du har endnu ikke gemt priser.</p>'}</section>`);
+}
+function gastro() {
+  return page('Gastro Lab','Et køkkenværksted til at smage, sammenligne og skrive ned.',
+    '<section class="panel"><h2>Forsøg med syre og fedme</h2><p>Fordel en smule yoghurt i tre skåle. Tilsæt forskellige mængder citron, og smag i samme rækkefølge med den samme skeportion. Notér syre, fylde og hvilken blanding du vil bruge i næste ret.</p></section>'+
+    '<form id="journal" class="panel stack"><label>Køkkennoter<textarea name="notes" rows="5">'+esc(state.journal)+'</textarea></label><div><button>Gem køkkennoter</button></div></form>'+
+    '<section class="panel"><h2>Diffusion i en idealiseret model</h2><p>I en enkel endimensionel model er en karakteristisk diffusionsafstand √(2Dt), hvor D er i m²/s og t i sekunder. Modellen forudsætter konstant D og siger intet om fødevaresikkerhed eller holdbarhed.</p></section>');
+}
+function model() {
+  return page('Model Lab','Sammenlign to portionsstørrelser med samme lager, dato og retter.',
+    '<form id="model" class="panel row"><label>Portioner A<input name="a" type="number" min="1" max="20" required value="2"></label><label>Portioner B<input name="b" type="number" min="1" max="20" required value="4"></label><button>Sammenlign</button></form><div id="comparison"></div>');
+}
+function render() {
+  const [route='i-dag',id,variant,servings] = (location.hash.slice(1) || 'i-dag').split('/');
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === '#'+(route==='opskrift'?'opskrifter':route)) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  const routes = {'i-dag':home,opskrifter:library,opskrift:()=>recipePage(id,variant,servings),madplan:week,
+    koekken:kitchen,indkoeb:shopping,husstand:household,oekonomi:economy,gastro,model};
+  main.innerHTML = status() + (state ? (Object.hasOwn(routes,route)?routes[route]():home())
+    : page('Lageret kan ikke åbnes','Hent de eksisterende data, før du prøver at gendanne en gyldig sikkerhedskopi.',
+      action('recover','Hent eksisterende data')+'<form id="import"><label>JSON-fil<input type="file" name="file" accept=".json" required></label> <button>Indlæs sikkerhedskopi</button></form>'));
+}
+function commit(next) {
+  save(next);
+  state = next;
+  alternatives = [];
+}
+function notify(text,failed=false) {message=text;error=failed;}
+function event(type,detail) {return {type,date:today(),id:crypto.randomUUID(),...detail};}
+function update(fields,entry) {commit({...state,...fields,events:entry?[...state.events,entry]:state.events});}
+function download(text) {
+  const url = URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  const anchor = Object.assign(document.createElement('a'),{href:url,download:'madlab-backup.json'});
+  anchor.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+main.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data = new FormData(e.target);
+  const str = name => data.get(name)?.toString() ?? '';
+  const num = name => Number(str(name));
+  notify('');
+  try {
+    switch (e.target.id) {
+      case 'search': filter=str('query'); break;
+      case 'recipe': portions=num('portions'); swap=str('swap'); break;
+      case 'lot': {
+        const previous = state.lots.find(entry=>entry.id===str('lotId'));
+        const lot = {id:previous?.id ?? crypto.randomUUID(),item:str('item'),quantity:num('quantity'),zone:str('zone'),
+          acquired:str('acquired'),useBy:str('useBy'),unitPrice:str('price')?num('price')/num('quantity'):null,
+          litresPerUnit:str('litres')?num('litres')/num('quantity'):null};
+        if (lot.acquired && lot.useBy && lot.useBy < lot.acquired) throw Error('Sidste anvendelsesdato ligger før købsdatoen.');
+        const lots = previous ? state.lots.map(entry=>entry.id===lot.id?lot:entry) : [...state.lots,lot];
+        update({lots},event(previous?'correct':'add',{lot,previous}));
+        notify(previous?'Partiet er rettet.':'Råvaren er lagt på lager.');
+        break;
+      }
+      case 'custom': {
+        const name = str('name').trim();
+        if (!name) throw Error('Skriv et navn på varen.');
+        const id = 'custom-'+crypto.randomUUID();
+        update({custom:{...state.custom,[id]:{id,name,unit:str('unit')}}});
+        notify('Varen er oprettet og kan tilføjes til lageret.');
+        break;
+      }
+      case 'settings':
+        update({portions:num('portions'),notes:str('notes'),member:data.has('member'),equipment:data.getAll('equipment'),
+          capacity:Object.fromEntries(Object.keys(zones).filter(zone=>str(zone)).map(zone=>[zone,num(zone)]))});
+        notify('Indstillinger gemt.');
+        break;
+      case 'staple': {
+        const staples = {...state.staples};
+        if (num('quantity')) staples[str('item')]=num('quantity');
+        else delete staples[str('item')];
+        update({staples});
+        notify('Reserverede varer opdateret.');
+        break;
+      }
+      case 'planner': {
+        const previous = state.plan;
+        const locked = previous?.meals.filter(meal=>previous.locked.includes(meal.id) && !state.cooked.includes(meal.id)) ?? [];
+        alternatives = plan(state,{count:num('count'),portions:num('portions'),start:str('start'),
+          budget:str('budget')?num('budget'):Infinity,locked,same:data.has('same'),
+          away:data.getAll('away').map(i=>dateOffset(str('start'),Number(i)))});
+        if (!alternatives.length) notify('Ingen menu passer til dine valg. Prøv færre middage, et andet budget eller at frigive en låst ret.',true);
+        break;
+      }
+      case 'offer': {
+        if (str('from')>str('to')) throw Error('Slutdatoen skal ligge på eller efter startdatoen.');
+        const offer = {item:str('item'),store:str('store'),pack:num('pack'),price:num('price'),
+          from:str('from'),to:str('to'),reference:str('reference'),member:data.has('member')};
+        update({offers:[offer,...state.offers]});
+        notify('Prisobservationen er gemt.');
+        break;
+      }
+      case 'journal':
+        update({journal:str('notes')});
+        notify('Køkkennoterne er gemt.');
+        break;
+      case 'import': {
+        const restored = parseBackup(await data.get('file').text());
+        if (!confirm('Erstat dine lokale husholdningsdata med denne sikkerhedskopi?')) return;
+        commit(restored);
+        notify('Husholdningsdata er gendannet.');
+        break;
+      }
+      case 'model': {
+        const fixed = recipes.slice(0,2).map((recipe,i)=>({id:recipe.id,date:dateOffset(today(),i)}));
+        document.querySelector('#comparison').innerHTML = [num('a'),num('b')].map(n=>{
+          const [result] = plan(state,{count:2,portions:n,locked:fixed.map(entry=>({...entry,portions:n,variant:''}))});
+          return '<p>'+n+' portioner pr. ret · '+(result ? money(cash(result.basket))+' i indkøb' : 'Ingen gennemførlig plan')+'</p>';
+        }).join('');
+        return;
+      }
+    }
+  } catch (issue) {notify(issue.message,true);}
+  render();
+});
+main.addEventListener('change',e=>{
+  const {lock,purchase} = e.target.dataset;
+  if (!lock && !purchase) return;
+  try {
+    const field = lock ? state.plan.locked : state.checked;
+    const value = lock || purchase;
+    const values = e.target.checked ? [...new Set([...field,value])] : field.filter(id=>id!==value);
+    if (lock) update({plan:{...state.plan,locked:values}});
+    else update({checked:values});
+  } catch (issue) {notify(issue.message,true);render();}
+});
+main.addEventListener('click',e=>{
+  const button = e.target.closest('[data-action]');
+  if (!button) return;
+  const {action:name,id} = button.dataset;
+  notify('');
+  try {
+    if (name==='export') return download(JSON.stringify(state,null,2));
+    if (name==='recover') return download(localStorage.getItem('madlab.household') ?? '');
+    if (name==='edit') {
+      const lot = state.lots.find(entry=>entry.id===id);
+      if (!lot) throw Error('Partiet findes ikke længere.');
+      const form = document.querySelector('#lot');
+      const fields = {lotId:lot.id,item:lot.item,quantity:lot.quantity,zone:lot.zone,acquired:lot.acquired,useBy:lot.useBy,
+        price:lot.unitPrice==null?'':(lot.unitPrice*lot.quantity).toFixed(2),litres:lot.litresPerUnit==null?'':lot.litresPerUnit*lot.quantity};
+      for (const [field,value] of Object.entries(fields)) form.elements.namedItem(field).value=value;
+      document.querySelector('#lot-heading').textContent='Ret lagerparti';
+      document.querySelector('#lot-submit').textContent='Gem lagerparti';
+      form.elements.namedItem('quantity').focus();
+      return;
+    }
+    if (name==='favorite') update({favorites:state.favorites.includes(id)?state.favorites.filter(item=>item!==id):[...state.favorites,id]});
+    if (name==='choose') {
+      const selected = alternatives[Number(id)];
+      if (!selected || !validatePlan(state,selected.meals,selected.basket,selected.start).ok) throw Error('Lageret har ændret sig. Find nye madplaner.');
+      const locked = (state.plan?.locked ?? []).filter(lockedId=>selected.meals.some(meal=>meal.id===lockedId));
+      update({plan:{...selected,locked},checked:[],cooked:[],purchased:false});
+      location.hash = 'indkoeb';
+      notify('Menuen er valgt. Her er din indkøbsliste.');
+    }
+    if (name==='purchase') {
+      if (state.purchased) return;
+      const picked = state.plan.basket.filter(line=>state.checked.includes(line.item));
+      if (!picked.length) throw Error('Sæt kryds ved de varer, du har købt.');
+      const lots = basketLots(picked,today()).map(lot=>({...lot,id:crypto.randomUUID()}));
+      if (!confirm('Læg de afkrydsede varer på lager?')) return;
+      const remaining = state.plan.basket.filter(line=>!state.checked.includes(line.item));
+      update({lots:[...state.lots,...lots],plan:{...state.plan,basket:remaining},checked:[],purchased:!remaining.length},event('purchase',{lots,cash:cash(picked)}));
+      notify(remaining.length?'De valgte varer er lagt på lager. Resten står på listen.':'Varerne er lagt på lager.');
+    }
+    if (name==='cook') {
+      const meal = dish(id,portions,swap);
+      const planned = state.plan?.meals.find(entry=>entry.id===id && entry.portions===portions && entry.variant===swap);
+      if (planned && state.cooked.includes(id)) throw Error('Retten er allerede registreret som tilberedt i madplanen.');
+      const reserved = take(state.lots,state.staples,dateOffset(today(),6));
+      const usable = take(reserved.lots,meal.need,today());
+      if (Object.keys(usable.missing).length) throw Error('Der mangler registrerede råvarer efter reservation til faste varer.');
+      if (!confirm('Registrér '+meal.name.toLowerCase()+' og træk råvarerne fra lageret?')) return;
+      const used = new Map(usable.allocations.map(line=>[line.lot,line.quantity]));
+      const lots = state.lots.map(lot=>({...lot,quantity:lot.quantity-(used.get(lot.id)??0)})).filter(lot=>lot.quantity>0);
+      update({lots,cooked:planned?[...state.cooked,id]:state.cooked},event('cook',{recipe:id,portions,used:usable.allocations}));
+      notify('Måltidet er registreret, og lageret er opdateret.');
+    }
+    if (name==='discard' || name==='transfer') {
+      const lot = state.lots.find(entry=>entry.id===id);
+      if (!lot) throw Error('Partiet findes ikke længere.');
+      if (name==='discard') {
+        if (!confirm('Kassér hele partiet fra lageret?')) return;
+        update({lots:state.lots.filter(entry=>entry.id!==id)},event('discard',{lot}));
+      } else {
+        const thaw = lot.zone==='frys';
+        if (!confirm(thaw?'Registrér at partiet er flyttet til køleskab? Kontrollér selv datoen på pakken.':'Registrér at partiet er flyttet til fryseren?')) return;
+        const zone = thaw?'køl':'frys';
+        update({lots:state.lots.map(entry=>entry.id===id?{...lot,zone}:entry)},event('transfer',{lot:id,from:lot.zone,to:zone}));
+      }
+      notify('Lageret er opdateret.');
+    }
+  } catch (issue) {notify(issue.message,true);}
+  render();
+});
+window.addEventListener('hashchange',()=>{
+  document.querySelector('.more').open=false;
+  render();
+  main.focus({preventScroll:true});
+  window.scrollTo(0,0);
+});
+render();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {
+    // The local cookbook remains usable if this browser disables offline storage.
+  });
+}
