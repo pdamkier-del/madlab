@@ -13,3 +13,6 @@ Use documented official food safety procedures for vacuum, fermentation, sous vi
 
 ## Work
 Start with architecture, schemas, fixtures and tests; then implement end-to-end catalog → stock → recipes → plan → shopping → actual cooking. Use deterministic tests and small commits. Validate package sizing, stock conservation, capacity, reserved demand, expiry, substitutions, nutrition, common basket, locks, backup/migration and mobile flows. Compare optimizer with brute force on tiny instances. Set up CI and GitHub Pages; verify live deployment before claiming it. Document blockers. Keep public defaults synthetic or generic. User will enter recurring staples, preferences and capacity later. Existing standalone HTML prototype is optional migration reference; do not block development on obtaining it. 
+
+## Required shared household release
+Read docs/SHARED_HOUSEHOLD.md as a binding product addendum; it supersedes earlier optional/later sync wording in MASTERPLAN.md. Prioritize installable PWA, quick stock statuses, shared shopping list and genuine authenticated household sync. Keep local mode clearly labelled until backend configuration; do not claim cross-device sync until verified in two independent sessions. Read research/SOURCES.md for the scientific source registry.
