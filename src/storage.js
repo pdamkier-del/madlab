@@ -1,9 +1,10 @@
 import {catalog,recipes} from './data.js';
 import {zones} from './domain.js';
+import {emptyShopping,validateShopping} from './shopping.js';
 
 const key = 'madlab.household';
 export const blank = () => ({version:1,lots:[],events:[],staples:{},capacity:{},portions:2,offers:[],member:false,
-  plan:null,cooked:[],custom:{},equipment:[],favorites:[],notes:'',checked:[],purchased:false});
+  plan:null,cooked:[],custom:{},equipment:[],favorites:[],notes:'',checked:[],purchased:false,shopping:emptyShopping()});
 const date = value => value === '' || (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value);
 const positive = value => Number.isFinite(value) && value > 0;
@@ -30,6 +31,7 @@ export function parseBackup(text) {
   if (!Array.isArray(state.events) || !Array.isArray(state.equipment) || !Array.isArray(state.favorites)
     || !state.favorites.every(id => recipes.some(recipe => recipe.id === id)) || typeof state.notes !== 'string'
     || typeof state.member !== 'boolean') throw Error('Ugyldige husstandsdata.');
+  validateShopping(state);
   return state;
 }
 export function load() {

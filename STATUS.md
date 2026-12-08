@@ -1,5 +1,30 @@
 # Status
 
+## 2026-12-08 · MADLAB-015 lokal lagerstatus og liste til review
+
+- Fire statusser, automatisk genkøbsbehov ved Løbet tør og ét-trins fortrydelse.
+  Status opfinder ingen mængder; tomme/fraværende varer udelukkes fra planlægning
+  uden at slette historiske partier. Kun bekræftede køb tilfører faktisk lager.
+- Manuel liste uden madplan; egne varer inklusive non-food, mængdeoverride, noter,
+  butik, deduplikering, checkoff og delkøb. Samme købs-ID kan ikke tilføre lager to gange.
+  Manuelle poster og noter overlever replan. Gamle v1-backups får tomme standardfelter;
+  nye shopping-felter valideres og bevares i backup. Arbejdsplaner nulstilles ved import.
+- 16/16 Node-tests bestod. Eksisterende browserflow og nye status-/listeflow bestod
+  begge ved 1440×1000 og 390×844 uden JS-fejl/horisontalt overløb. Offline regression,
+  køb, tilberedning og JSON-import indgår i det eksisterende browserflow.
+- Shell-cache er v3 og indeholder det nye domænemodul. Ingen backend, login,
+  tværenhedssynkronisering eller deployment påstås; dette er en lokal forbedring.
+- Faktisk implementation/test: 16:17:38–16:27:39 UTC = 601 sekunders sessionstid.
+  Research/reservation/ADR og publicering måles særskilt; ikke CPU-timer.
+- Revideret foreløbigt M01-restskøn: 4–10 timers agentarbejde til implementation,
+  integration og teknisk test plus review, adgangsopsætning og fysisk test. Lav
+  sikkerhed: kun én dokument- og én lokal UI-opgave er målt, og sessions er ikke
+  timer. Auth/RLS, konflikt- og restoretest kan udvide skønnet. 18/12 er fortsat
+  betinget af 010/013 og uafhængig QA/fysisk accept, ikke en leveringsgaranti.
+- Næste tekniske gren: 014 PWA/mobil. 016 afhænger af accepteret 012 og 015.
+  Opgaven er til review, ikke markeret done eller frigivet til fælles brug.
+
+
 ## 2026-12-08 · MADLAB-012 til review
 
 - [ADR 006](docs/BACKEND_THREAT_MODEL.md): Supabase og Firebase sammenlignet med
@@ -50,3 +75,4 @@ Domænet testes deterministisk for substitutioner, FEFO og lagerbevarelse, kapac
 Kilde-, regel- og teknikregistre dækker udvalgte emner fra `research/SOURCES.md`. Katalogvarer har form, roller, smags- og teksturbeskrivelser og tilberedningsmetoder. Motoren kontrollerer form, rolle, enhed, teknik og regel-id ved udskiftning. Regelmærkning vises i opskriften. Frida har normaliseringskontrol, beregning med eksplicit manglende dækning og en licenseret importprocedure. Ingen forskningsdata er importeret. FlavorGraph og GISMo afventer licens- og upstreamkontrol.
 
 Ni lokale tests bestod, inklusive syntetiske testdata for næringsberegning og dækning. Chromium bestod ved 1440 × 1000 og 390 × 844, inklusive udskiftningens faglige mærkning, indkøb, tilberedning, lagerrettelse, eksport/import og offline genindlæsning.
+

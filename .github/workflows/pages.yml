@@ -34,6 +34,7 @@ jobs:
             /tmp/madlab-browser/node_modules/.bin/playwright install chromium
           fi
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/browser.cjs
+          NODE_PATH=/tmp/madlab-browser/node_modules node tests/shopping-browser.cjs
   build:
     if: github.ref == 'refs/heads/main'
     needs: test

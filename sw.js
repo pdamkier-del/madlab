@@ -1,5 +1,5 @@
-const cacheName = 'madlab-shell-v2';
-const shell = ['./','./index.html','./style.css','./assets/rigatoni.webp','./src/ui.js','./src/domain.js','./src/data.js','./src/storage.js','./src/research.js','./src/ingredients.js','./src/nutrition.js'];
+const cacheName = 'madlab-shell-v3';
+const shell = ['./','./index.html','./style.css','./assets/rigatoni.webp','./src/ui.js','./src/domain.js','./src/data.js','./src/storage.js','./src/shopping.js','./src/research.js','./src/ingredients.js','./src/nutrition.js'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell)));
