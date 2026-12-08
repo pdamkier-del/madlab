@@ -1,0 +1,1798 @@
+{
+  "version": "0.1",
+  "task": "MADLAB-080",
+  "date": "2026-12-08",
+  "status": "research-only",
+  "notes": "Every technique is education-only; no validated procedures, safety parameter ranges, durations or yields yet. Sources are reviewed at the access level stated, not claimed to be full text. Equipment listed as capability classes only, no personal inventory or model defaults. Alternatives are suggestions for separate ordinary recipes, not validated instructions.",
+  "sources": {
+    "V1": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18029814/",
+      "title": "Marination pressure and phosphate effects on broiler breast fillet yield, tenderness, and color (2007)",
+      "locator": "Abstract, pressure treatment results",
+      "kind": "primary",
+      "access": "abstract",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "V2": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36505261/",
+      "title": "Comparative study of vacuum tumbling and immersion marination on Xueshan chicken",
+      "locator": "Abstract, comparison and measured outcomes",
+      "kind": "primary",
+      "access": "abstract",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "V3": {
+      "url": "https://ask.fsis.usda.gov/article/Can-I-keep-meat-in-vacuum-packages-at-room-temperature",
+      "title": "USDA FSIS: meat in vacuum packages",
+      "locator": "Answer, removal of oxygen and microbial growth",
+      "kind": "official",
+      "access": "answer",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "V4": {
+      "url": "https://ask.fsis.usda.gov/article/What-is-vacuum-packaging",
+      "title": "USDA FSIS: definition of vacuum packaging",
+      "locator": "Answer, vacuum versus modified atmosphere",
+      "kind": "official",
+      "access": "answer",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "M1": {
+      "url": "https://ask.fsis.usda.gov/article/How-long-can-meat-and-poultry-be-marinated",
+      "title": "USDA FSIS: marinating meat and poultry",
+      "locator": "Answer, refrigeration and used marinade",
+      "kind": "official",
+      "access": "answer",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "M2": {
+      "url": "https://doi.org/10.1016/j.meafoo.2024.100153",
+      "title": "Review of the influence of hot air frying on food quality (2024)",
+      "locator": "Indexed paragraph on forced convection and moisture loss",
+      "kind": "review",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "E1": {
+      "url": "https://doi.org/10.1146/annurev-food-032818-121501",
+      "title": "Emulsion Formation by Homogenization (2019)",
+      "locator": "Indexed discussion of droplet size and separation kinetics, Eq. 2 discussion",
+      "kind": "review",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "E2": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29248154/",
+      "title": "Improving emulsion formation, stability and performance using mixed emulsifiers",
+      "locator": "Abstract, interactions at interfaces",
+      "kind": "review",
+      "access": "abstract",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "F1": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38720585/",
+      "title": "A review on fermented vegetables (2024)",
+      "locator": "Abstract, lactic acid bacteria and yeasts",
+      "kind": "review",
+      "access": "abstract",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "F2": {
+      "url": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/god-koekkenhygiejne/saadan-goer-du/fermentering",
+      "title": "Danish authority: Fermentering",
+      "locator": "3 generelle råd til fermentering; links to specific process guidance",
+      "kind": "official",
+      "access": "page read",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "H1": {
+      "url": "https://doi.org/10.1016/j.ijgfs.2011.11.002",
+      "title": "Baldwin, Sous vide cooking: A review (2012)",
+      "locator": "Indexed heat-transfer discussion and review summary",
+      "kind": "review",
+      "access": "indexed passages",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "H2": {
+      "url": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/god-koekkenhygiejne/saadan-goer-du/sous-vide",
+      "title": "Danish authority: Sous vide",
+      "locator": "Main text on low-temperature heating and cooling",
+      "kind": "official",
+      "access": "page read",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "H3": {
+      "url": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/god-koekkenhygiejne/fem-raad-til-god-koekkenhygiejne/varm-mad-ordentligt-op",
+      "title": "Danish authority: Varm mad ordentligt op",
+      "locator": "Indexed guidance on thoroughly heating food",
+      "kind": "official",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "H4": {
+      "url": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/god-koekkenhygiejne/fem-raad-til-god-koekkenhygiejne/koel-mad-hurtigt-ned",
+      "title": "Danish authority: Køl mad hurtigt ned",
+      "locator": "Indexed refrigeration guidance",
+      "kind": "official",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "H5": {
+      "url": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/god-koekkenhygiejne/undgaa-bakterier-og-virus/clostridium-botulinum-botulisme",
+      "title": "Danish authority: Botulisme",
+      "locator": "Hjemmelavet mad; hjemmekonserveret mad; indkøbte fødevarer",
+      "kind": "official",
+      "access": "page read",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "B1": {
+      "url": "https://www.mdpi.com/2304-8158/14/11/1881",
+      "title": "Maillard Reaction: Mechanism, Influencing Parameters (2025)",
+      "locator": "Indexed mechanism and temperature/time/water activity discussion",
+      "kind": "review",
+      "access": "indexed passages",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "B2": {
+      "url": "https://www.foedevarestyrelsen.dk/publikationer/2023/kemi-i-maden-akrylamid-i-kartofler",
+      "title": "Danish authority: Akrylamid i kartofler",
+      "locator": "Recommendation on golden rather than brown potatoes",
+      "kind": "official",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "B3": {
+      "url": "https://www.sciencedirect.com/science/article/pii/0308814694901880",
+      "title": "Caramelisation in food and beverages",
+      "locator": "Indexed discussion of sugar decomposition and volatile/color compounds",
+      "kind": "review",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "L1": {
+      "url": "https://pure.psu.edu/en/publications/decoupling-the-effects-of-heating-and-flaming-on-chemical-and-sen/",
+      "title": "Hansen et al., Decoupling the effects of heating and flaming on chemical and sensory changes during flambé cooking (2012)",
+      "locator": "University abstract, temperature observations and sensory discrimination",
+      "kind": "primary",
+      "access": "abstract",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "L2": {
+      "url": "https://www.brs.dk/da/borger/forebyg-brand/brandsikker-bolig/brandsikkerjul/",
+      "title": "Beredskabsstyrelsen: Brandsikker jul",
+      "locator": "Kitchen fire prevention and remaining in kitchen",
+      "kind": "official",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "L3": {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0308814617303989",
+      "title": "Fate of ethanol during cooking of liquid foods prepared with alcoholic beverages",
+      "locator": "Indexed introduction, heating and evaporation variables",
+      "kind": "primary",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "D1": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8834582/",
+      "title": "Pasta-Making Process: A Narrative Review (2022)",
+      "locator": "Indexed hydration, shaping and gluten-network discussion",
+      "kind": "review",
+      "access": "indexed passages",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "D2": {
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know",
+      "title": "FDA: Handling Flour Safely",
+      "locator": "Raw flour and dough warning",
+      "kind": "official",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "I1": {
+      "url": "https://academic.oup.com/ijfst/article/38/1/37/7911341",
+      "title": "Effect of extraction temperature on cream and extractability of black tea",
+      "locator": "Indexed methods, extraction duration and temperature",
+      "kind": "primary",
+      "access": "indexed passages",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "C1": {
+      "url": "https://doi.org/10.1016/j.matt.2019.12.019",
+      "title": "Cameron et al., Systematically Improving Espresso (2020)",
+      "locator": "Indexed model summary, granular bed and non-uniform flow",
+      "kind": "primary",
+      "access": "indexed passages",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "Y1": {
+      "url": "https://cdr.wisc.edu/yogurt-monograph-concentrating-yogurt",
+      "title": "University of Wisconsin Center for Dairy Research: Concentrating Yogurt",
+      "locator": "Indexed description of cloth straining, Greek yogurt, labneh and skyr",
+      "kind": "specialist",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "Y2": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9778196/",
+      "title": "Effect of Modified Manufacturing Conditions on Greek Strained Yogurt (2022)",
+      "locator": "Indexed discussion of syneresis and water holding capacity",
+      "kind": "primary",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "P1": {
+      "url": "https://extension.okstate.edu/fact-sheets/choosing-and-using-a-ph-meter-for-food-products",
+      "title": "Oklahoma State Extension: Choosing and using a pH meter",
+      "locator": "Indexed calibration/accuracy and electrode matrix interference",
+      "kind": "specialist",
+      "access": "indexed passages",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "P2": {
+      "url": "https://extension.psu.edu/food-thermometers-essential-for-food-safety-and-quality",
+      "title": "Penn State Extension: Food Thermometers",
+      "locator": "Indexed internal temperature and Thermometer Calibration heading",
+      "kind": "specialist",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    },
+    "K1": {
+      "url": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/kemi-i-maden/koekkengrej",
+      "title": "Danish authority: Køkkenredskaber og emballage",
+      "locator": "Indexed appropriate use of food contact materials",
+      "kind": "official",
+      "access": "indexed passage",
+      "checked": "2026-12-08",
+      "reuse": "Original paraphrase only; no imported tables, figures or protocols."
+    }
+  },
+  "equipment": [
+    {
+      "id": "vacuum-sealer",
+      "name": "Vakuummaskine",
+      "capabilities": [
+        "type: external-edge/chamber/other/unknown",
+        "manufacturer model",
+        "wet-food compatibility",
+        "bag material and temperature rating",
+        "pressure capability only if documented"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "airfryer",
+      "name": "Airfryer",
+      "capabilities": [
+        "model",
+        "basket volume",
+        "manufacturer loading and cleaning constraints"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "immersion-blender",
+      "name": "Stavblender",
+      "capabilities": [
+        "model",
+        "hot-liquid permission",
+        "speed settings"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "fermentation-jars",
+      "name": "Fermenteringsglas",
+      "capabilities": [
+        "volume",
+        "closure/venting type",
+        "food-contact suitability"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "kitchen-torch",
+      "name": "Køkkenbrænder",
+      "capabilities": [
+        "model",
+        "fuel",
+        "manufacturer safety manual"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "sous-vide",
+      "name": "Sous vide",
+      "capabilities": [
+        "model",
+        "bath volume",
+        "temperature stability/accuracy",
+        "bag compatibility"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "capabilities": [
+        "model",
+        "hot-liquid permission",
+        "capacity"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "food-processor",
+      "name": "Foodprocessor",
+      "capabilities": [
+        "model",
+        "blade and capacity",
+        "manufacturer restrictions"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "probe-thermometer",
+      "name": "Stegetermometer",
+      "capabilities": [
+        "model",
+        "accuracy",
+        "calibration/verification",
+        "probe placement"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "ph-meter",
+      "name": "pH-meter",
+      "capabilities": [
+        "model",
+        "electrode type",
+        "calibration and sample method",
+        "accuracy"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "pasta-machine",
+      "name": "Pastamaskine",
+      "capabilities": [
+        "model",
+        "roller/extruder",
+        "setting scale",
+        "cleaning"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "espresso-machine",
+      "name": "Espressomaskine",
+      "capabilities": [
+        "model",
+        "basket",
+        "grinder",
+        "pressure and temperature settings actually available"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "pan",
+      "name": "Pande",
+      "capabilities": [
+        "material",
+        "usable area",
+        "heat source"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "oven",
+      "name": "Ovn",
+      "capabilities": [
+        "mode",
+        "usable capacity"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "pot",
+      "name": "Gryde",
+      "capabilities": [
+        "volume",
+        "heat source"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "strainer",
+      "name": "Si/klæde",
+      "capabilities": [
+        "food-contact suitability"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "scale",
+      "name": "Vægt",
+      "capabilities": [
+        "resolution",
+        "accuracy"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    },
+    {
+      "id": "kettle",
+      "name": "Kedel",
+      "capabilities": [
+        "manufacturer instructions"
+      ],
+      "householdAvailability": "unconfirmed",
+      "configuredValues": null
+    }
+  ],
+  "techniques": [
+    {
+      "id": "vacuum-pack",
+      "name": "Vakuumpakning",
+      "equipment": [
+        "vacuum-sealer"
+      ],
+      "inputs": [
+        "food in documented state",
+        "compatible packaging"
+      ],
+      "outputs": [
+        "sealed low-oxygen package"
+      ],
+      "mechanism": "Fjernelse af luft ændrer gasmiljøet; det er ikke sterilisering.",
+      "evidence": [
+        {
+          "sourceId": "V4",
+          "locator": "Answer, vacuum versus modified atmosphere"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "V3",
+          "locator": "Answer, removal of oxygen and microbial growth"
+        },
+        {
+          "sourceId": "H5",
+          "locator": "Hjemmelavet mad; hjemmekonserveret mad; indkøbte fødevarer"
+        },
+        {
+          "sourceId": "K1",
+          "locator": "Indexed appropriate use of food contact materials"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "absolute pressure",
+          "unit": "kPa",
+          "validatedRange": null
+        },
+        {
+          "name": "storage temperature",
+          "unit": "°C",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Maskintype, tryk, materiale og råvare er ukendt. Ingen fordobling af holdbarhed eller opbevaring ved stuetemperatur.",
+      "risks": "Iltfattigt miljø kan stadig tillade mikrobiel vækst; emballage kan være uegnet.",
+      "alternative": {
+        "description": "Almindelig fødevaregodkendt beholder under normal køle-/fryseopbevaring.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "documented food-specific storage procedure",
+        "machine type and compatible bag",
+        "cold chain and original date restrictions"
+      ],
+      "measurements": [
+        "seal integrity",
+        "actual storage temperature"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "vacuum-marinate",
+      "name": "Vakuummarinering",
+      "equipment": [
+        "vacuum-sealer",
+        "scale"
+      ],
+      "inputs": [
+        "raw ingredient",
+        "marinade"
+      ],
+      "outputs": [
+        "marinated raw ingredient",
+        "unused/contaminated marinade separate"
+      ],
+      "mechanism": "Indtrængning og væskeoptag afhænger af råvare og proces. Forsøg med vakuumtromling kombinerer mekanisk behandling og tryk; et studie fandt ingen vedvarende trykfordel efter hvile og tilberedning.",
+      "evidence": [
+        {
+          "sourceId": "V1",
+          "locator": "Abstract, pressure treatment results"
+        },
+        {
+          "sourceId": "V2",
+          "locator": "Abstract, comparison and measured outcomes"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "M1",
+          "locator": "Answer, refrigeration and used marinade"
+        },
+        {
+          "sourceId": "V3",
+          "locator": "Answer, removal of oxygen and microbial growth"
+        },
+        {
+          "sourceId": "H5",
+          "locator": "Hjemmelavet mad; hjemmekonserveret mad; indkøbte fødevarer"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "pressure",
+          "unit": "kPa",
+          "validatedRange": null
+        },
+        {
+          "name": "mass uptake",
+          "unit": "g",
+          "validatedRange": null
+        },
+        {
+          "name": "temperature",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "duration",
+          "unit": "min",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Vakuumtromling er ikke almindelig poseforsegling. Ingen generel hastighedsfaktor, trykprofil eller holdbarhedsforlængelse.",
+      "risks": "Rå kontaktmarinade, krydskontamination og ukontrolleret opbevaring.",
+      "alternative": {
+        "description": "Almindelig køleskabsmarinering efter særskilt gennemgået opskrift.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "identify machine type",
+        "validated ingredient-specific process and time-temperature conditions",
+        "raw-contact separation",
+        "no storage extension"
+      ],
+      "measurements": [
+        "mass before/after",
+        "blind preference",
+        "drip loss"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "immersion-marinate",
+      "name": "Almindelig marinering",
+      "equipment": [
+        "scale"
+      ],
+      "inputs": [
+        "raw food",
+        "marinade"
+      ],
+      "outputs": [
+        "marinated raw food"
+      ],
+      "mechanism": "Kontakt mellem væske og råvare giver mulighed for transport af opløste stoffer; væskeoptag er ikke lig med homogen fordeling.",
+      "evidence": [
+        {
+          "sourceId": "V2",
+          "locator": "Abstract, comparison and measured outcomes"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "M1",
+          "locator": "Answer, refrigeration and used marinade"
+        },
+        {
+          "sourceId": "H3",
+          "locator": "Indexed guidance on thoroughly heating food"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "duration",
+          "unit": "min",
+          "validatedRange": null
+        },
+        {
+          "name": "temperature",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "marinade/input mass ratio",
+          "unit": "g/g",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Ingen generisk diffusionskoefficient eller fælles opskrift til kød, fisk og grøntsager.",
+      "risks": "Marinade gør ikke råt kød sikkert; rester og redskaber håndteres separat.",
+      "alternative": {
+        "description": "Frisklavet separat sauce til gennemtilberedt råvare.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "recipe-specific ingredient and cold-chain validation",
+        "handling of used marinade",
+        "cooking endpoint"
+      ],
+      "measurements": [
+        "mass uptake",
+        "sensory score"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "air-fry",
+      "name": "Airfryer og konvektionsstegning",
+      "equipment": [
+        "airfryer"
+      ],
+      "inputs": [
+        "compatible ingredient in known state"
+      ],
+      "outputs": [
+        "hot cooked ingredient",
+        "evaporated water"
+      ],
+      "mechanism": "Tvungen luftstrøm overfører varme og fremmer fordampning, hvilket påvirker skorpe og tekstur.",
+      "evidence": [
+        {
+          "sourceId": "M2",
+          "locator": "Indexed paragraph on forced convection and moisture loss"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "B2",
+          "locator": "Recommendation on golden rather than brown potatoes"
+        },
+        {
+          "sourceId": "H3",
+          "locator": "Indexed guidance on thoroughly heating food"
+        },
+        {
+          "sourceId": "L2",
+          "locator": "Kitchen fire prevention and remaining in kitchen"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "air setting",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "time",
+          "unit": "min",
+          "validatedRange": null
+        },
+        {
+          "name": "load mass",
+          "unit": "g",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Resultater fra bestemte fødevarer og apparater er ikke universelle; varmeindstilling er ikke kernetemperatur.",
+      "risks": "Utilstrækkelig gennemvarmning, brand og overdreven bruning.",
+      "alternative": {
+        "description": "Almindelig ovn efter separat opskrift og korrekt gennemtilberedning.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "food-specific tested recipe",
+        "device loading and manual",
+        "endpoint and browning limit"
+      ],
+      "measurements": [
+        "mass loss",
+        "core temperature",
+        "texture"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "emulsify",
+      "name": "Emulgering",
+      "equipment": [
+        "immersion-blender",
+        "blender",
+        "food-processor"
+      ],
+      "inputs": [
+        "food-grade oil phase",
+        "aqueous phase",
+        "compatible emulsifier"
+      ],
+      "outputs": [
+        "emulsion"
+      ],
+      "mechanism": "Grænseflader og dråbestørrelse påvirker fysisk stabilitet og viskositet; emulgatorer kan stabilisere grænsefladen.",
+      "evidence": [
+        {
+          "sourceId": "E1",
+          "locator": "Indexed discussion of droplet size and separation kinetics, Eq. 2 discussion"
+        },
+        {
+          "sourceId": "E2",
+          "locator": "Abstract, interactions at interfaces"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "H4",
+          "locator": "Indexed refrigeration guidance"
+        },
+        {
+          "sourceId": "K1",
+          "locator": "Indexed appropriate use of food contact materials"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "oil fraction",
+          "unit": "g/g",
+          "validatedRange": null
+        },
+        {
+          "name": "mixing time",
+          "unit": "s",
+          "validatedRange": null
+        },
+        {
+          "name": "temperature",
+          "unit": "°C",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Stabilitet er fysisk, ikke mikrobiologisk; blenderne er alternative enheder, ikke ens shear.",
+      "risks": "Rå æg, allergener, varme væsker og opbevaring; modelafhængig skoldningsrisiko.",
+      "alternative": {
+        "description": "Rystet olie-eddikedressing uden rå æg til umiddelbar servering.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "specific validated formulation",
+        "compatible blender and temperature",
+        "allergen and ingredient safety",
+        "storage/serve conditions"
+      ],
+      "measurements": [
+        "separated layer fraction",
+        "texture"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "vegetable-ferment",
+      "name": "Mælkesyrefermentering af grøntsager",
+      "equipment": [
+        "fermentation-jars",
+        "ph-meter",
+        "scale",
+        "probe-thermometer"
+      ],
+      "inputs": [
+        "clean appropriate vegetables",
+        "recipe-defined salt/liquid"
+      ],
+      "outputs": [
+        "fermented vegetable batch, only after approved process"
+      ],
+      "mechanism": "Mikrobielle samfund omsætter substrater, og forskellige mikroorganismer bidrager til syredannelse og aroma.",
+      "evidence": [
+        {
+          "sourceId": "F1",
+          "locator": "Abstract, lactic acid bacteria and yeasts"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "F2",
+          "locator": "3 generelle råd til fermentering; links to specific process guidance"
+        },
+        {
+          "sourceId": "H5",
+          "locator": "Hjemmelavet mad; hjemmekonserveret mad; indkøbte fødevarer"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "salt basis",
+          "unit": "g/g",
+          "validatedRange": null
+        },
+        {
+          "name": "pH",
+          "unit": "1",
+          "validatedRange": null
+        },
+        {
+          "name": "temperature",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "duration",
+          "unit": "h",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Ingen generisk saltprocent eller pH-grænse aktiveret. En enkelt pH-måling er ikke sikkerhedsbevis; ikke overfør til kød, fisk, olie eller andre substrater.",
+      "risks": "Forkert proces, ukontrollerede mikrober, gas/tryk, mug og manglende kølekæde.",
+      "alternative": {
+        "description": "Købt færdig fermenteret produkt eller almindeligt tilberedt frisk kål.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "specific validated vegetable recipe and official process applicability",
+        "salt basis, time, temperature and endpoint trajectory",
+        "calibrated pH meter and representative sample",
+        "closure/pressure handling, deviation and discard rules, storage"
+      ],
+      "measurements": [
+        "pH with method and calibration",
+        "temperature history",
+        "batch observations"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "sous-vide",
+      "name": "Sous vide",
+      "equipment": [
+        "sous-vide",
+        "vacuum-sealer",
+        "probe-thermometer"
+      ],
+      "inputs": [
+        "specific raw ingredient, known thickness and state",
+        "heat-compatible food bag"
+      ],
+      "outputs": [
+        "cooked batch after approved process"
+      ],
+      "mechanism": "Kontrolleret vandbad overfører varme; kernens temperaturforløb afhænger af geometri og varmeoverførsel.",
+      "evidence": [
+        {
+          "sourceId": "H1",
+          "locator": "Indexed heat-transfer discussion and review summary"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "H2",
+          "locator": "Main text on low-temperature heating and cooling"
+        },
+        {
+          "sourceId": "H3",
+          "locator": "Indexed guidance on thoroughly heating food"
+        },
+        {
+          "sourceId": "H4",
+          "locator": "Indexed refrigeration guidance"
+        },
+        {
+          "sourceId": "H5",
+          "locator": "Hjemmelavet mad; hjemmekonserveret mad; indkøbte fødevarer"
+        },
+        {
+          "sourceId": "K1",
+          "locator": "Indexed appropriate use of food contact materials"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "bath temperature",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "core temperature",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "thickness",
+          "unit": "mm",
+          "validatedRange": null
+        },
+        {
+          "name": "hold time",
+          "unit": "min",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Fourier-model eller badeindstilling dokumenterer ikke i sig selv reduktion af patogener; ingen lavtemperaturplaner i registret.",
+      "risks": "Utilstrækkelig pasteurisering, langsom nedkøling, køle-/genopvarmningsrisiko og uegnet pose.",
+      "alternative": {
+        "description": "Konventionel gennemtilberedning med kontrolleret kerne efter relevant officiel vejledning.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "specific ingredient/thickness/initial state and verified process",
+        "bath and probe accuracy",
+        "validated heating/holding/cooling and storage",
+        "deviation response",
+        "compatible packaging"
+      ],
+      "measurements": [
+        "bath/core temperature logs",
+        "actual thickness"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "maillard",
+      "name": "Bruning og Maillardreaktion",
+      "equipment": [
+        "pan",
+        "oven"
+      ],
+      "inputs": [
+        "food with reactive amino compounds and reducing sugars"
+      ],
+      "outputs": [
+        "browned food"
+      ],
+      "mechanism": "Reaktioner mellem carbonyl- og aminogrupper kan skabe farve og aromastoffer; hastighed afhænger af proces og matrix.",
+      "evidence": [
+        {
+          "sourceId": "B1",
+          "locator": "Indexed mechanism and temperature/time/water activity discussion"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "H3",
+          "locator": "Indexed guidance on thoroughly heating food"
+        },
+        {
+          "sourceId": "B2",
+          "locator": "Recommendation on golden rather than brown potatoes"
+        },
+        {
+          "sourceId": "L2",
+          "locator": "Kitchen fire prevention and remaining in kitchen"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "surface temperature",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "time",
+          "unit": "s",
+          "validatedRange": null
+        },
+        {
+          "name": "water activity",
+          "unit": "1",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Ingen enkelt tærskeltemperatur gælder alle råvarer; brun overflade beviser ikke sikker kerne.",
+      "risks": "Forbrænding, procesforurening og rå kerne.",
+      "alternative": {
+        "description": "Almindelig tilberedning uden krav om kraftig bruning.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "food-specific method and endpoint",
+        "avoid overbrowning",
+        "appliance safety"
+      ],
+      "measurements": [
+        "color",
+        "core temperature",
+        "mass loss"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "caramelize",
+      "name": "Karamellisering",
+      "equipment": [
+        "pan",
+        "probe-thermometer"
+      ],
+      "inputs": [
+        "sugar-containing food"
+      ],
+      "outputs": [
+        "thermally transformed sugars"
+      ],
+      "mechanism": "Termisk nedbrydning af sukker kan danne flygtige stoffer og farve; mekanismen er ikke identisk med Maillard.",
+      "evidence": [
+        {
+          "sourceId": "B3",
+          "locator": "Indexed discussion of sugar decomposition and volatile/color compounds"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "L2",
+          "locator": "Kitchen fire prevention and remaining in kitchen"
+        },
+        {
+          "sourceId": "B2",
+          "locator": "Recommendation on golden rather than brown potatoes"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "temperature",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "time",
+          "unit": "s",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Ingen universel temperatur eller farve som sikkert endpoint; ingen varm sukker-procedure.",
+      "risks": "Meget varmt sukker kan give alvorlige forbrændinger og brand.",
+      "alternative": {
+        "description": "Anvend færdig karamelsauce eller almindelig separat godkendt tilberedning.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "specific tested procedure",
+        "heat-safe cookware and handling",
+        "fire and burn precautions"
+      ],
+      "measurements": [
+        "color",
+        "texture after cooling"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "flambe",
+      "name": "Flambering",
+      "equipment": [
+        "pan"
+      ],
+      "inputs": [
+        "alcohol-containing food"
+      ],
+      "outputs": [
+        "heated food with unknown residual alcohol"
+      ],
+      "mechanism": "Varme og antændelse er forskellige påvirkninger. I et afgrænset forsøg var flammens temperatur ikke repræsentativ for fødevarens overflade; ingen generel bruningseffekt eller alkohol-frihed følger.",
+      "evidence": [
+        {
+          "sourceId": "L1",
+          "locator": "University abstract, temperature observations and sensory discrimination"
+        },
+        {
+          "sourceId": "L3",
+          "locator": "Indexed introduction, heating and evaporation variables"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "L2",
+          "locator": "Kitchen fire prevention and remaining in kitchen"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "residual ethanol",
+          "unit": "g",
+          "validatedRange": null
+        },
+        {
+          "name": "food temperature",
+          "unit": "°C",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Ingen antændelsesinstruktion, brændselsmængde eller flammeparameter. Flammen er ikke et måleinstrument for fødevarens temperatur.",
+      "risks": "Åben ild, brand og forbrænding; alkohol kan blive tilbage.",
+      "alternative": {
+        "description": "Flammefri, alkoholfri sauce med fx syre og bouillon; ikke en påstand om identisk aroma.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "specific approved fire-safe procedure and applicable official guidance",
+        "verified equipment/setting",
+        "residual alcohol disclosure"
+      ],
+      "measurements": [
+        "sensory comparison without open flame"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "torch",
+      "name": "Overfladebruning med køkkenbrænder",
+      "equipment": [
+        "kitchen-torch"
+      ],
+      "inputs": [
+        "fully prepared food surface"
+      ],
+      "outputs": [
+        "locally heated surface"
+      ],
+      "mechanism": "Lokal varme kan påvirke overfladereaktioner såsom Maillard og sukkeromdannelse; kilden er generel reaktionskemi, ikke en målt brænderproces.",
+      "evidence": [
+        {
+          "sourceId": "B1",
+          "locator": "Indexed mechanism and temperature/time/water activity discussion"
+        },
+        {
+          "sourceId": "B3",
+          "locator": "Indexed discussion of sugar decomposition and volatile/color compounds"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "L2",
+          "locator": "Kitchen fire prevention and remaining in kitchen"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "surface temperature",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "color observation",
+          "unit": "categorical",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Ingen specifikke brænderparametre eller antændelsesvejledning; overfladevarme er ikke kernetilberedning.",
+      "risks": "Gas, åben ild, brændbare omgivelser og forbrændinger.",
+      "alternative": {
+        "description": "Flammefri ovnfunktion, kun hvis separat valideret og apparatet egnet, eller udelad bruning.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "manufacturer manual and model",
+        "applicable specific fire-safety procedure",
+        "food already safe before finishing"
+      ],
+      "measurements": [
+        "surface appearance"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "fresh-pasta",
+      "name": "Dej, hydrering og frisk pasta",
+      "equipment": [
+        "pasta-machine",
+        "scale"
+      ],
+      "inputs": [
+        "flour",
+        "recipe-defined liquid"
+      ],
+      "outputs": [
+        "fresh dough/pasta to be cooked"
+      ],
+      "mechanism": "Hydrering og mekanisk bearbejdning påvirker proteinnetværk og stivelsens opførsel; pastaens kvalitet afhænger af formulering og proces.",
+      "evidence": [
+        {
+          "sourceId": "D1",
+          "locator": "Indexed hydration, shaping and gluten-network discussion"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "D2",
+          "locator": "Raw flour and dough warning"
+        },
+        {
+          "sourceId": "K1",
+          "locator": "Indexed appropriate use of food contact materials"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "hydration on flour basis",
+          "unit": "g/g",
+          "validatedRange": null
+        },
+        {
+          "name": "roller setting",
+          "unit": "device-specific",
+          "validatedRange": null
+        },
+        {
+          "name": "rest time",
+          "unit": "min",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Industriel semuljepasta er ikke identisk med frisk æggepasta. Ingen fælles hydreringstal eller opbevaringstid.",
+      "risks": "Råt mel/æg, allergener og rengøring af maskine.",
+      "alternative": {
+        "description": "Køb tør pasta og tilbered efter pakning.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "specific dough formulation",
+        "machine capability and cleaning",
+        "validated cooking and storage"
+      ],
+      "measurements": [
+        "input/output mass",
+        "cooking loss",
+        "texture"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "water-infusion",
+      "name": "Vandbaseret infusion",
+      "equipment": [
+        "kettle",
+        "scale",
+        "strainer"
+      ],
+      "inputs": [
+        "food-grade tea/herbs",
+        "water"
+      ],
+      "outputs": [
+        "aqueous extract",
+        "spent solids"
+      ],
+      "mechanism": "Opløselige stoffer overføres fra fast materiale til vand; ekstraktionsforløb afhænger af temperatur, tid og matrix.",
+      "evidence": [
+        {
+          "sourceId": "I1",
+          "locator": "Indexed methods, extraction duration and temperature"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "H4",
+          "locator": "Indexed refrigeration guidance"
+        },
+        {
+          "sourceId": "K1",
+          "locator": "Indexed appropriate use of food contact materials"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "water temperature",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "time",
+          "unit": "min",
+          "validatedRange": null
+        },
+        {
+          "name": "solid/liquid ratio",
+          "unit": "g/g",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Teundersøgelse kan ikke overføres til olieinfusion, alkohol, vilde planter eller medicinske doser; ingen holdbarhed.",
+      "risks": "Skoldning, ukendte planter eller uegnet opbevaring.",
+      "alternative": {
+        "description": "Almindelig kommerciel te tilberedt efter emballagens anvisning.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "food-grade identified plant",
+        "specific package/recipe and serving conditions",
+        "no shelf-life or oil-infusion extrapolation"
+      ],
+      "measurements": [
+        "beverage mass",
+        "sensory intensity"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "espresso",
+      "name": "Espressoekstraktion",
+      "equipment": [
+        "espresso-machine",
+        "scale"
+      ],
+      "inputs": [
+        "ground coffee",
+        "water"
+      ],
+      "outputs": [
+        "espresso beverage",
+        "spent puck"
+      ],
+      "mechanism": "Strømning gennem et porøst kaffeleje og transport af opløselige stoffer er koblede; uensartet strømning begrænser idealmodeller.",
+      "evidence": [
+        {
+          "sourceId": "C1",
+          "locator": "Indexed model summary, granular bed and non-uniform flow"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "K1",
+          "locator": "Indexed appropriate use of food contact materials"
+        },
+        {
+          "sourceId": "L2",
+          "locator": "Kitchen fire prevention and remaining in kitchen"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "dry dose",
+          "unit": "g",
+          "validatedRange": null
+        },
+        {
+          "name": "beverage mass",
+          "unit": "g",
+          "validatedRange": null
+        },
+        {
+          "name": "grind",
+          "unit": "device-specific",
+          "validatedRange": null
+        },
+        {
+          "name": "extraction time",
+          "unit": "s",
+          "validatedRange": null
+        },
+        {
+          "name": "TDS",
+          "unit": "mass fraction",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "TDS kræver egnet måling; samme ekstraktionsudbytte kan give forskellig smag; maskinens faktiske kontrolmuligheder ukendte.",
+      "risks": "Varmt vand, damp og tryksat udstyr; ingen ændring af tryksystem.",
+      "alternative": {
+        "description": "Almindelig kaffe efter apparatets anvisning.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "manufacturer manual",
+        "verified equipment capability",
+        "no pressure modification",
+        "specific beverage procedure"
+      ],
+      "measurements": [
+        "dose",
+        "beverage mass",
+        "TDS if measured",
+        "taste"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "reduce",
+      "name": "Reduktion af sauce",
+      "equipment": [
+        "pot",
+        "scale"
+      ],
+      "inputs": [
+        "liquid sauce with known ingredients"
+      ],
+      "outputs": [
+        "concentrated sauce",
+        "evaporated liquid"
+      ],
+      "mechanism": "Fordampning ændrer væskens masse og koncentrationen af tilbageholdte stoffer; ethanol kan også fordampe, men ikke nødvendigvis fuldstændigt.",
+      "evidence": [
+        {
+          "sourceId": "L3",
+          "locator": "Indexed introduction, heating and evaporation variables"
+        },
+        {
+          "sourceId": "M2",
+          "locator": "Indexed paragraph on forced convection and moisture loss"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "H3",
+          "locator": "Indexed guidance on thoroughly heating food"
+        },
+        {
+          "sourceId": "H4",
+          "locator": "Indexed refrigeration guidance"
+        },
+        {
+          "sourceId": "L2",
+          "locator": "Kitchen fire prevention and remaining in kitchen"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "initial mass",
+          "unit": "g",
+          "validatedRange": null
+        },
+        {
+          "name": "final mass",
+          "unit": "g",
+          "validatedRange": null
+        },
+        {
+          "name": "time",
+          "unit": "min",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Ideel massebalance for ikke-flygtige stoffer er en hypotese med kendt tab; ikke bevis for konservering eller alkoholfrihed.",
+      "risks": "Brand, skoldning, koncentreret salt og ukendt alkoholrest.",
+      "alternative": {
+        "description": "Brug færdig sauce eller separat godkendt simreopskrift uden alkohol.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "specific formulation and endpoint",
+        "safe heating/cooling",
+        "no shelf-life extrapolation"
+      ],
+      "measurements": [
+        "mass before/after",
+        "consistency"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "strain-yogurt",
+      "name": "Dræning af yoghurt til labneh-inspireret komponent",
+      "equipment": [
+        "strainer",
+        "scale"
+      ],
+      "inputs": [
+        "commercial ready-to-eat yogurt"
+      ],
+      "outputs": [
+        "concentrated yogurt",
+        "acid whey"
+      ],
+      "mechanism": "Dræning adskiller en del af serumfasen fra gelstrukturen, så den tilbageholdte komponent koncentreres.",
+      "evidence": [
+        {
+          "sourceId": "Y1",
+          "locator": "Indexed description of cloth straining, Greek yogurt, labneh and skyr"
+        },
+        {
+          "sourceId": "Y2",
+          "locator": "Indexed discussion of syneresis and water holding capacity"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "H4",
+          "locator": "Indexed refrigeration guidance"
+        },
+        {
+          "sourceId": "K1",
+          "locator": "Indexed appropriate use of food contact materials"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "input mass",
+          "unit": "g",
+          "validatedRange": null
+        },
+        {
+          "name": "retained mass",
+          "unit": "g",
+          "validatedRange": null
+        },
+        {
+          "name": "whey mass",
+          "unit": "g",
+          "validatedRange": null
+        },
+        {
+          "name": "temperature",
+          "unit": "°C",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Ingen standardudbytte; ingen antagelse om at alle næringsstoffer bliver tilbage; ikke en valideret fermenterings- eller holdbarhedsproces.",
+      "risks": "Krydskontamination og ukontrolleret køling; valle er separat letfordærvelig strøm.",
+      "alternative": {
+        "description": "Køb færdig labneh eller græsk yoghurt.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "food-specific chilled straining procedure",
+        "clean materials",
+        "validated storage and waste/byproduct handling"
+      ],
+      "measurements": [
+        "input",
+        "retained",
+        "whey mass"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "ph-measure",
+      "name": "pH-måling",
+      "equipment": [
+        "ph-meter"
+      ],
+      "inputs": [
+        "representative sample of known matrix"
+      ],
+      "outputs": [
+        "measurement with uncertainty, not safety decision"
+      ],
+      "mechanism": "Elektrodens respons og kalibrering påvirker aflæsningen; matrixinterferens kan give fejl.",
+      "evidence": [
+        {
+          "sourceId": "P1",
+          "locator": "Indexed calibration/accuracy and electrode matrix interference"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "F2",
+          "locator": "3 generelle råd til fermentering; links to specific process guidance"
+        },
+        {
+          "sourceId": "H5",
+          "locator": "Hjemmelavet mad; hjemmekonserveret mad; indkøbte fødevarer"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "pH",
+          "unit": "1",
+          "validatedRange": null
+        },
+        {
+          "name": "sample temperature",
+          "unit": "°C",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "pH alene afgør ikke sikkerhed; intet standardendpoint på tværs af processer.",
+      "risks": "Fejlkalibrering, ikke-repræsentativ prøve, fejlagtig batchfrigivelse.",
+      "alternative": {
+        "description": "Anvend kun et allerede valideret procesforløb eller køb færdigt produkt.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "meter manual and verified calibration",
+        "sample method and traceability",
+        "specific process acceptance criteria"
+      ],
+      "measurements": [
+        "calibration record",
+        "replicate reading"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    },
+    {
+      "id": "core-measure",
+      "name": "Kernetemperaturmåling",
+      "equipment": [
+        "probe-thermometer"
+      ],
+      "inputs": [
+        "food and suitable calibrated probe"
+      ],
+      "outputs": [
+        "temperature observation"
+      ],
+      "mechanism": "En intern måling informerer om lokal temperatur; korrekt målepunkt og instrumentnøjagtighed er nødvendige.",
+      "evidence": [
+        {
+          "sourceId": "P2",
+          "locator": "Indexed internal temperature and Thermometer Calibration heading"
+        }
+      ],
+      "safetyEvidence": [
+        {
+          "sourceId": "H3",
+          "locator": "Indexed guidance on thoroughly heating food"
+        },
+        {
+          "sourceId": "H2",
+          "locator": "Main text on low-temperature heating and cooling"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "core temperature",
+          "unit": "°C",
+          "validatedRange": null
+        },
+        {
+          "name": "uncertainty",
+          "unit": "°C",
+          "validatedRange": null
+        }
+      ],
+      "activeTime": null,
+      "passiveTime": null,
+      "yield": null,
+      "limitations": "Én måling er ikke automatisk bevis for hele batchens sikkerhed eller lavtemperatur-holdetid.",
+      "risks": "Forkert placering, kalibreringsfejl og krydskontamination.",
+      "alternative": {
+        "description": "Konventionel tilberedning efter verificeret procedure; ingen automatisk frigivelse ved ukendt måling.",
+        "approval": "separate ordinary recipe review required; no procedure implied"
+      },
+      "requiredProcedureChecks": [
+        "probe manual and calibration",
+        "specific food endpoint and measurement placement",
+        "cleaning"
+      ],
+      "measurements": [
+        "measured temperature",
+        "placement",
+        "calibration"
+      ],
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false
+    }
+  ]
+}
