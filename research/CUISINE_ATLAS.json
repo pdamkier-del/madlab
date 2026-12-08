@@ -1,0 +1,1947 @@
+{
+  "version": "0.1",
+  "task": "MADLAB-070",
+  "status": "editorial-research-only",
+  "reviewedOn": "2026-12-08",
+  "sources": {
+    "KR1": {
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=903&vcontsId=229195",
+      "title": "VisitKorea: About Korean Food",
+      "locator": "Han Sang, regional specialties, ssam",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "KR2": {
+      "url": "https://english1.visitkorea.or.kr/enu/AKR/AK_ENG_2_3.jsp",
+      "title": "Korea Tourism: Hansik",
+      "locator": "fermented condiments; popular dishes",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "KR3": {
+      "url": "https://ich.unesco.org/en/decisions/19.COM/7.B.3",
+      "title": "UNESCO: jang making",
+      "locator": "Decision 19.COM 7.B.3; transmission and fermentation",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "KR4": {
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=221301",
+      "title": "VisitKorea: Jeonju Bibimbap",
+      "locator": "spread since 1970s; festival",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "KR5": {
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=251692",
+      "title": "VisitKorea: K-Local Food Trip",
+      "locator": "Jeonju bean sprouts and Busan pork rice soup",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "JP1": {
+      "url": "https://www.maff.go.jp/e/policies/market/divers.html",
+      "title": "MAFF: Diversity of WASHOKU",
+      "locator": "regional climate, zoni and regional preservation",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "JP2": {
+      "url": "https://www.maff.go.jp/e/policies/market/k_ryouri/areastory/40/index.html",
+      "title": "MAFF: Hokkaido",
+      "locator": "Ainu and migration, regional food culture",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "JP3": {
+      "url": "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/pref/hokkaido/index.html",
+      "title": "MAFF: Hokkaido dishes",
+      "locator": "Ishikari nabe, salmon chanchan yaki, imomochi",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "JP4": {
+      "url": "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/2473/index.html",
+      "title": "MAFF: Nishin soba",
+      "locator": "Kyoto and Hokkaido differences",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "JP5": {
+      "url": "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/pref/kyoto/index.html",
+      "title": "MAFF: Kyoto dishes",
+      "locator": "white miso zoni, simmered daikon, local vegetables",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "CN1": {
+      "url": "https://www.nia.gov.cn/2022en/files/basic-html/page30.html",
+      "title": "China National Immigration Administration: Welcome to China",
+      "locator": "page 30, regional cuisines, Shandong, Sichuan, Cantonese",
+      "access": "HTML page read",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "CN2": {
+      "url": "https://www.tandfonline.com/doi/full/10.1080/20549547.2020.1770490",
+      "title": "Global Food History: Special Issue on Chinese Culinary Regionalism (2020)",
+      "locator": "four major regional cuisines and hybrid Chuan-Yang",
+      "access": "indexed passage; direct page unavailable",
+      "type": "academic introduction",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "CN3": {
+      "url": "https://www.travelchinaguide.com/shandong-cuisine.htm",
+      "title": "Travel China Guide: Shandong cuisine",
+      "locator": "sweet-and-sour carp, braised sea cucumber with scallions",
+      "access": "indexed passage",
+      "type": "secondary travel source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "CN4": {
+      "url": "https://kuaiyouji.com/pages/cuisine?lang=en",
+      "title": "Discover China: Food Guide",
+      "locator": "Jiangsu/Huaiyang dishes and knife work",
+      "access": "indexed passage",
+      "type": "secondary travel source; dish associations provisional",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "GR1": {
+      "url": "https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/savouring-crete-on-a-platter",
+      "title": "VisitGreece: Savouring Crete",
+      "locator": "local crops, dairy, dakos, pies",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "GR2": {
+      "url": "https://www.visitgreece.gr/en/experiences/architecture/local-architecture/the-epirus-cuisine",
+      "title": "VisitGreece: Epirus Cuisine",
+      "locator": "quality products, pastoral food and dairy",
+      "access": "HTML page read",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "GR3": {
+      "url": "https://www.visitgreece.gr/en/experiences/gastronomy/beverages/the-epirus-cuisine",
+      "title": "VisitGreece: Epirus Cuisine",
+      "locator": "pie-making section",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "LV1": {
+      "url": "https://ich.unesco.org/en/Decisions/18.COM/8.b.40",
+      "title": "UNESCO: Al-Man’ouché",
+      "locator": "Decision 18.COM 8.b.40, breakfast bread and topping",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "LV2": {
+      "url": "https://ich.unesco.org/en/RL/al-mansaf-in-jordan-a-festive-banquet-and-its-cultural-meanings-01849",
+      "title": "UNESCO: Al-Mansaf",
+      "locator": "festive and social significance",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "LV3": {
+      "url": "https://ich.unesco.org/en/examples-of-regional-living-heritage-00379",
+      "title": "UNESCO: regional living heritage",
+      "locator": "mansaf ingredients",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "LV4": {
+      "url": "https://imeu.org/resources/resources/palestinian-cuisine/328",
+      "title": "IMEU: Palestinian Cuisine",
+      "locator": "musakhan, rural and regional foodways",
+      "access": "indexed passage",
+      "type": "cultural advocacy source; cross-check with municipal source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "LV5": {
+      "url": "https://www.bethlehem.ps/en/Article/82/Musakhan",
+      "title": "Bethlehem municipality: Musakhan",
+      "locator": "dish ingredients, bread and sumac",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "LV6": {
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1878450X25000204",
+      "title": "Ottoman inspirations in Palestinian Cuisine",
+      "locator": "historical exchange in Ottoman period",
+      "access": "indexed abstract/passage",
+      "type": "academic article",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "IN1": {
+      "url": "https://www.incredibleindia.gov.in/en/punjab/amritsar/sadda-pind",
+      "title": "Incredible India: Sadda Pind",
+      "locator": "Punjabi dishes at traditional dhaba",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "IN2": {
+      "url": "https://www.keralatourism.org/faq/kerala-gustatory-experience",
+      "title": "Kerala Tourism: Gustatory Experience",
+      "locator": "appam and fish curry",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "IN3": {
+      "url": "https://www.keralatourism.org/muziris/muziris-project/spice-route",
+      "title": "Kerala Tourism: Spice Route",
+      "locator": "historical spice trade",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "IN4": {
+      "url": "https://www.keralatourism.org/kerala-article/2012/malabar-cuisine/174",
+      "title": "Kerala Tourism: Malabar Cuisine",
+      "locator": "historical influences and regional identity",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "IN5": {
+      "url": "https://www.wbpolice.gov.in/wbp/Common/Cuisine.aspx",
+      "title": "West Bengal Police: Cuisine",
+      "locator": "rice, fish, mustard and migration-associated variation",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "TH1": {
+      "url": "https://lima.thaiembassy.org/en/content/culture-compass-thai-cuisine-explained-part-ii?cate=5d8467b415e39c31dc005b32",
+      "title": "Royal Thai Embassy: Culture Compass part II",
+      "locator": "North, Isan, Central, South sections",
+      "access": "HTML page read",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "MX1": {
+      "url": "https://ich.unesco.org/en/RL/traditional-mexican-cuisine-ancestral-ongoing-community-culture-the-michoacan-paradigm-00400?RL=00400",
+      "title": "UNESCO: Traditional Mexican cuisine",
+      "locator": "Michoacán, agriculture, staples and maize processing",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "MX2": {
+      "url": "https://yucatan.travel/gastronomy/la-cocina-tradicional-yucateca-y-sus-sabores-regionales/",
+      "title": "Yucatán.Travel: traditional cuisine",
+      "locator": "regional and weekly dish variation",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "MX3": {
+      "url": "https://yucatan.travel/sabores/163-domingo-de-cochinita/",
+      "title": "Yucatán.Travel: Domingo de cochinita",
+      "locator": "Maya pib terminology and contemporary Sunday custom",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "IT1": {
+      "url": "https://www.italia.it/en/liguria/things-to-do/11-food-of-liguria",
+      "title": "Italia.it: Ligurian food",
+      "locator": "Genoese pesto, border regions and pastoral food",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "IT2": {
+      "url": "https://www.italia.it/en/emilia-romagna/things-to-do/typical-food-and-dishes-in-emilia-italy",
+      "title": "Italia.it: Emilia",
+      "locator": "cheese, pork products, filled pasta",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "IT3": {
+      "url": "https://www.italia.it/it/sicilia/cosa-fare/prodotti-piatti-tipici-siciliani",
+      "title": "Italia.it: Sicilian dishes",
+      "locator": "pasta alla Norma, caponata, panelle",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "IT4": {
+      "url": "https://www.italia.it/en/sicily/guide-history-facts",
+      "title": "Italia.it: Sicily history and facts",
+      "locator": "historical cultural layers; sweet-sour caponata",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "FR1": {
+      "url": "https://www.france.fr/en/article/discover-cuisine-french-riviera/",
+      "title": "France.fr: Riviera cuisine",
+      "locator": "Provençal specialties including ratatouille, panisse, soupe au pistou",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "FR2": {
+      "url": "https://www.france.fr/en/article/seafood-the-staple-of-provencal-cuisine/",
+      "title": "France.fr: Provençal seafood",
+      "locator": "Marseille bouillabaisse and local variations",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "FR3": {
+      "url": "https://www.destinationdijon.com/en/destination-dijon-metropole/gastronomy-wine-tourism/culinary-speciality-in-dijon-gastronomic-capital/",
+      "title": "Dijon tourism: culinary specialties",
+      "locator": "regional beef, wine and mustard",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "FR4": {
+      "url": "https://www.burgundy-tourism.com/discover-burgundy/gastronomy-and-regional-products/local-products-of-burgundy/",
+      "title": "Burgundy tourism: local products",
+      "locator": "mustard, snails and regional dishes",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "NO1": {
+      "url": "https://www.norden.org/da/information/nordisk-koekkenmanifest",
+      "title": "Nordisk samarbejde: Nordisk Køkkenmanifest",
+      "locator": "2004 symposium, seasonality and tradition with outside influence",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "NO2": {
+      "url": "https://www.visitdenmark.com/denmark/things-to-do/eat-drink/traditional-danish-food",
+      "title": "VisitDenmark: Traditional Danish foods",
+      "locator": "smørrebrød and stegt flæsk",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "NO3": {
+      "url": "https://visitsweden.com/what-to-do/food-drink/swedish-food-culture/",
+      "title": "Visit Sweden: Swedish food culture",
+      "locator": "husmanskost, seasonal feasts, traded spices",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "NO4": {
+      "url": "https://visitsweden.com/what-to-do/culture-history-and-art/swedish-traditions/midsummer-tradition/smoked-salmon-and-aquavit-how-do-midsummer-swede/?what_to_do=8270",
+      "title": "Visit Sweden: Midsummer food",
+      "locator": "herring preservation, new potatoes and strawberries",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "ET1": {
+      "url": "https://doi.org/10.1186/s42779-020-00069-x",
+      "title": "Injera: review on traditional practice and scientific developments (2020)",
+      "locator": "abstract, history and cultural aspects, food pairings",
+      "access": "article sections read; procedure not imported",
+      "type": "peer-reviewed review",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "ET2": {
+      "url": "https://www.enjoyethiopia.com/food/traditional",
+      "title": "Enjoy Ethiopia: traditional food",
+      "locator": "wat, misir, shiro, berbere",
+      "access": "indexed passage",
+      "type": "secondary tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "PE1": {
+      "url": "https://www.peru.travel/gastronomy/en/",
+      "title": "Peru Travel: Peruvian Gastronomy",
+      "locator": "regions and cultural exchange",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "PE2": {
+      "url": "https://www.peru.travel/gastronomy/en/peruvian-cuisine/andean-cuisine.html",
+      "title": "Peru Travel: Andean cuisine",
+      "locator": "Andean ingredients, patasca, puka picante",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "PE3": {
+      "url": "https://ich.unesco.org/en/RL/practices-and-meanings-associated-with-the-preparation-and-consumption-of-ceviche-an-expression-of-peruvian-traditional-cuisine-01952?RL=01952",
+      "title": "UNESCO: Ceviche",
+      "locator": "living practice, local variation",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    },
+    "PE4": {
+      "url": "https://www.peru.travel/news/a-culinary-journey-through-peru-coast-highlands-and-amazon",
+      "title": "Peru Travel: coast, highlands and Amazon",
+      "locator": "Lima Creole cuisine, Amazon juane",
+      "access": "indexed passage",
+      "type": "official cultural/tourism source",
+      "checked": "2026-12-08",
+      "reuse": "Independent factual summary; no source recipes, images, tables or text reproduced."
+    }
+  },
+  "cuisines": [
+    {
+      "id": "korean",
+      "name": "Koreansk",
+      "history": "Jang og kimchi er levende konserverings- og måltidstraditioner; ris med flere samtidige komponenter er et nyttigt udgangspunkt, ikke en regel for alle måltider.",
+      "sources": [
+        "KR1",
+        "KR2",
+        "KR3"
+      ],
+      "regions": [
+        {
+          "id": "kr-jeonju",
+          "name": "Jeonju",
+          "history": "Den lokale bibimbap blev kendt i resten af landet, især fra 1970'erne; i dag fejres den også på festival.",
+          "ingredients": [
+            "ris",
+            "bønnespirer",
+            "grønt"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Jeonju bibimbap",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "separat tilberedning af komponenter",
+            "samling"
+          ],
+          "sources": [
+            "KR4",
+            "KR5"
+          ],
+          "adaptation": "Ris med lokalt sæsongrønt og gennemtilberedt protein, mærket Jeonju-inspireret.",
+          "limits": "En gochujang-bowl er ikke automatisk Jeonju bibimbap.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "kr-busan",
+          "name": "Busan",
+          "history": "Lokale retter lever i byens restauranter og hverdagsmåltider.",
+          "ingredients": [
+            "svinekød",
+            "ris",
+            "hvedenudler"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Dwaejigukbap",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Milmyeon",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "suppe",
+            "nudeltilberedning"
+          ],
+          "sources": [
+            "KR5"
+          ],
+          "adaptation": "Gennemtilberedt svinekøds-rissuppe med dokumenteret fond.",
+          "limits": "Ingen oprindelsesmyte eller råt kød antaget.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "draft-gochujang-bowl",
+          "classification": "fusion",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-korean-tofu",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "japanese",
+      "name": "Japansk",
+      "history": "Washoku omfatter lokale traditioner præget af klima, råvarer og måltidsanledning; nytårssuppen zoni varierer mellem egne.",
+      "sources": [
+        "JP1"
+      ],
+      "regions": [
+        {
+          "id": "jp-hokkaido",
+          "name": "Hokkaido",
+          "history": "Ainu-traditioner og tilflytning fra Honshu har bidraget til nutidens madkultur.",
+          "ingredients": [
+            "laks",
+            "kartofler",
+            "sæsongrøntsager"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Ishikari nabe",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Salmon chanchan yaki",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Imomochi",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "gryderetter",
+            "dampning",
+            "formning"
+          ],
+          "sources": [
+            "JP2",
+            "JP3"
+          ],
+          "adaptation": "Gennemtilberedt laks med grøntsager i gryde, Hokkaido-inspireret.",
+          "limits": "Ingen standardvariant eller sikkerhedsprocedure udledt.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "jp-kyoto",
+          "name": "Kyoto",
+          "history": "Lokale grøntsager og regionalt tilpassede supper er en del af byens madtradition.",
+          "ingredients": [
+            "kombu",
+            "lys soja",
+            "daikon",
+            "hvid miso",
+            "sild",
+            "soba"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Nishin soba",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Furofuki daikon",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Zoni med hvid miso",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "suppe",
+            "simring",
+            "dashi som kulinarisk base"
+          ],
+          "sources": [
+            "JP4",
+            "JP5"
+          ],
+          "adaptation": "Simret lokal rodfrugt i misobaseret sauce, tydeligt tilpasset.",
+          "limits": "Almindelig dansk radise er ikke samme variant som daikon; dashi kræver særskilt opskriftsreview.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "misoris",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-soba-tofu",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "chinese",
+      "name": "Regional kinesisk",
+      "history": "Regionalisme afspejler geografi, handels- og madtraditioner. De fire klassiske grupper er et nyttigt, ikke udtømmende udvalg; de har også påvirket hinanden.",
+      "sources": [
+        "CN1",
+        "CN2"
+      ],
+      "regions": [
+        {
+          "id": "cn-sichuan",
+          "name": "Sichuan",
+          "history": "Mála er et fremtrædende krydderiudtryk i nogle retter; regionen rummer mange andre smage.",
+          "ingredients": [
+            "sichuanpeber",
+            "chili",
+            "tofu"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Mapo tofu",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Gongbao chicken",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "krydderibaseret sauce",
+            "tilberedning i wok"
+          ],
+          "sources": [
+            "CN1",
+            "CN4"
+          ],
+          "adaptation": "Tofu i chilistærk sauce med lokale grøntsager, Sichuan-inspiration.",
+          "limits": "Sort peber erstatter ikke den særlige prikkende effekt; ikke alle retter stærke.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "cn-cantonese",
+          "name": "Guangdong / kantonesisk",
+          "history": "Kilde fremhæver råvarevalg, temperaturkontrol og også påvirkninger udefra.",
+          "ingredients": [
+            "and",
+            "duer",
+            "friske råvarer"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Kantonesisk stegt and",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Braised pigeon",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "wokstegning",
+            "stegning",
+            "braisering"
+          ],
+          "sources": [
+            "CN1"
+          ],
+          "adaptation": "Mild grøntsagswok med gennemtilberedt fisk som original tilpasning.",
+          "limits": "Ikke en traditionel kantonesisk opskrift alene på grund af soja eller wok.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "cn-shandong",
+          "name": "Shandong",
+          "history": "Fond og råvarens egen smag er vigtige i den dokumenterede tradition.",
+          "ingredients": [
+            "karpe",
+            "forårsløg",
+            "fond",
+            "fisk og skaldyr"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Sød-sur karpe",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Braiseret søpølse med forårsløg",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "fond",
+            "braisering"
+          ],
+          "sources": [
+            "CN1",
+            "CN3"
+          ],
+          "adaptation": "Gennemtilberedt fisk med sur-sød sauce, Shandong-inspiration.",
+          "limits": "Ingen automatisk ækvivalens mellem karpe og danske fisk; ingen rangordning af køkkener.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "cn-huaiyang",
+          "name": "Jiangsu / Huaiyang",
+          "history": "En regional tradition i det østlige Kina; historiske hybrider viser at grænserne ikke er faste.",
+          "ingredients": [
+            "fisk",
+            "svinekød",
+            "lokale grøntsager"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Lion's head-kødboller",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Squirrel-shaped mandarin fish",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "fin snitning",
+            "formning",
+            "tilberedning af fisk"
+          ],
+          "sources": [
+            "CN2",
+            "CN4"
+          ],
+          "adaptation": "Gennemtilberedte svinekødboller med kål, Huaiyang-inspireret.",
+          "limits": "Reteksempler understøttes af sekundær guide; kræver stærkere ret-specifik kilde før traditionel opskriftslabel.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "ml-pork-noodles",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-beef-broccoli",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "greek",
+      "name": "Græsk",
+      "history": "Kyst-, ø- og bjergområder har forskellige råvaregrundlag; olivenolie er vigtig mange steder, men ikke universel som eneste fedtstof.",
+      "sources": [
+        "GR1",
+        "GR2"
+      ],
+      "regions": [
+        {
+          "id": "gr-crete",
+          "name": "Kreta",
+          "history": "Lokale grøntsager, urter og husdyrprodukter indgår i mange egnsretter.",
+          "ingredients": [
+            "olivenolie",
+            "bygskorpe",
+            "tomat",
+            "xinomyzithra",
+            "urter"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Dakos",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Kalitsounia",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "samling af brødsalat",
+            "bagning af tærter"
+          ],
+          "sources": [
+            "GR1"
+          ],
+          "adaptation": "Rugbrødsbaseret salat med tomat og ost, Kreta-inspireret.",
+          "limits": "Rugbrød og feta er ikke automatisk traditionelle dakos-ingredienser.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "gr-epirus",
+          "name": "Epirus",
+          "history": "Bjergområdets husdyrhold har understøttet mejeriprodukter; tærtehåndværk er en lokal tradition.",
+          "ingredients": [
+            "feta",
+            "smør",
+            "grønne blade",
+            "porre",
+            "fåre- og gedemælk"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Grøntsagstærte",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Ostetærte",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Porretærte",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "tærtebagning",
+            "ostefremstilling som kulturhistorie"
+          ],
+          "sources": [
+            "GR2",
+            "GR3"
+          ],
+          "adaptation": "Porre- og ostetærte med almindelig købt dej.",
+          "limits": "Ingen hjemmelavet ostefremstilling godkendt.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "draft-chickpea-salad",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-halloumi-pita",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "levantine",
+      "name": "Levantinsk",
+      "history": "Fælles råvarer og måltidsformer krydser moderne grænser. Historiske udvekslinger, bl.a. i osmannisk tid, har påvirket flere lokale køkkener.",
+      "sources": [
+        "LV1",
+        "LV2",
+        "LV6"
+      ],
+      "regions": [
+        {
+          "id": "lv-lebanon",
+          "name": "Libanon",
+          "history": "Man'ouché videreføres i hjem og bagerier og er en almindelig morgenmad.",
+          "ingredients": [
+            "fladbrød",
+            "timian",
+            "sumak",
+            "sesam",
+            "olivenolie"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Al-man'ouché",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "dejformning",
+            "bagning"
+          ],
+          "sources": [
+            "LV1"
+          ],
+          "adaptation": "Købt fladbrød med za'atar-inspireret topping.",
+          "limits": "Ikke identisk med traditionelt friskbagt man'ouché; sesamallergen.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "lv-palestine",
+          "name": "Palæstinensiske madtraditioner",
+          "history": "Musakhan forbindes med landsbykøkkenet og lokale oliven- og brødtraditioner.",
+          "ingredients": [
+            "kylling",
+            "løg",
+            "sumak",
+            "olivenolie",
+            "taboonbrød",
+            "pinjekerner"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Musakhan",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "bagning",
+            "stegning af løg",
+            "samling på brød"
+          ],
+          "sources": [
+            "LV4",
+            "LV5",
+            "LV6"
+          ],
+          "adaptation": "Gennemstegt sumakkylling med løg på pita, Palæstina-inspireret.",
+          "limits": "Pita er ikke taboon; oprindelse og ejerskab på tværs af regionen skal ikke overgeneraliseres.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "lv-jordan",
+          "name": "Jordan",
+          "history": "Mansaf har en vigtig social funktion ved sammenkomster og fester.",
+          "ingredients": [
+            "lam",
+            "jameed",
+            "ris",
+            "bulgur"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Mansaf",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "simring",
+            "fælles servering"
+          ],
+          "sources": [
+            "LV2",
+            "LV3"
+          ],
+          "adaptation": "Lam med separat yoghurtsauce og ris, mansaf-inspireret.",
+          "limits": "Frisk yoghurt er ikke jameed; ændret sauce ændrer traditionel identitet.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "linser",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "pita",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ris",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-lemon-chicken-bulgur",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-halloumi-pita",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-aubergine-chickpea",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-chickpea-patties",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "indian",
+      "name": "Regional indisk",
+      "history": "Regionerne har forskellige kornbaser, råvarer og lokale traditioner. Krydderihandel og migration har bidraget til forskellene; ét generisk karrykøkken er misvisende.",
+      "sources": [
+        "IN1",
+        "IN3",
+        "IN5"
+      ],
+      "regions": [
+        {
+          "id": "in-punjab",
+          "name": "Punjab",
+          "history": "Lokale dhaba-traditioner serverer blandt andet majsbrød, grønt og kikærter.",
+          "ingredients": [
+            "majsmel",
+            "sennepsblade",
+            "kikærter",
+            "yoghurt"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Makki di roti",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Sarson da saag",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Amritsari chole",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "fladbrød",
+            "grøntsags- og bælgfrugtretter"
+          ],
+          "sources": [
+            "IN1"
+          ],
+          "adaptation": "Kikærtegryde med lokalt grønt og brød, Punjab-inspireret.",
+          "limits": "Grønkål er ikke sennepsblade; ingen vegetarclaim uden produktdata.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "in-kerala",
+          "name": "Kerala / Malabar",
+          "history": "Langvarig krydderihandel og flere kulturelle madtraditioner har præget Malabarkysten.",
+          "ingredients": [
+            "kokos",
+            "ris",
+            "fisk",
+            "peber",
+            "krydderier"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Appam med stew",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Kerala fish curry",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "saucebaseret simring",
+            "pandekagebagning"
+          ],
+          "sources": [
+            "IN2",
+            "IN3",
+            "IN4"
+          ],
+          "adaptation": "Gennemtilberedt torsk i kokosbaseret kryddersauce, Kerala-inspireret.",
+          "limits": "Appam-fermentering er kun kulturstof indtil separat validering.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "in-bengal",
+          "name": "Bengal / Vestbengalen",
+          "history": "Kilden beskriver forskelle mellem familier med rødder i Øst- og Vestbengalen; ris og fisk spiller en central rolle.",
+          "ingredients": [
+            "ris",
+            "fisk",
+            "sennep",
+            "koriander",
+            "tamarind"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Machh-bhat (fisk og ris som måltidsform)",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "fisketilberedning",
+            "ris som base"
+          ],
+          "sources": [
+            "IN5"
+          ],
+          "adaptation": "Gennemtilberedt fisk med sennepsaroma og ris, bengalsk inspiration.",
+          "limits": "Ikke alle bengalske familier spiser fisk; fødevaregodkendt sennepsprodukt og deklaration kræves.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "ml-dal-carrot",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-chana-spinach",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-paneer-pepper",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "thai",
+      "name": "Thai",
+      "history": "Regional madkultur er påvirket af geografi, handelsruter og nabokøkkener. Fire brede regioner her, ikke et udtømmende geografisk system.",
+      "sources": [
+        "TH1"
+      ],
+      "regions": [
+        {
+          "id": "th-north",
+          "name": "Nord / Lanna",
+          "history": "Nordlige højlandsområder har forbindelser til Shan- og kinesiske traditioner.",
+          "ingredients": [
+            "klæberis",
+            "grøn chili",
+            "urter",
+            "nudler"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Khao soi",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Nam prik noom",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "suppe",
+            "dip",
+            "braisering"
+          ],
+          "sources": [
+            "TH1"
+          ],
+          "adaptation": "Karrynudelsuppe med separat sprød topping, nordthai-inspireret.",
+          "limits": "Generisk rød karry er ikke khao soi.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "th-isan",
+          "name": "Nordøst / Isan",
+          "history": "Konservering og fælles måltider er vigtige i kildens fremstilling.",
+          "ingredients": [
+            "klæberis",
+            "grøn papaya",
+            "pla ra",
+            "urter"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Som tam",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Grillet kylling med klæberis",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "morterbaseret salat",
+            "grillning som kulturteknik"
+          ],
+          "sources": [
+            "TH1"
+          ],
+          "adaptation": "Sprød kålsalat med syre og gennemtilberedt kylling.",
+          "limits": "Kål er ikke papaya; fermenteret fisk kun verificeret købt produkt.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "th-central",
+          "name": "Centrale Thailand",
+          "history": "Bangkok og flodlandet har historiske handelsforbindelser og hofkøkkentraditioner.",
+          "ingredients": [
+            "ris",
+            "svinekød",
+            "æg",
+            "krydderier"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Massaman curry",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Moo palo",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Khao chae",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "simring",
+            "krydret sauce",
+            "komponentservering"
+          ],
+          "sources": [
+            "TH1"
+          ],
+          "adaptation": "Gennemtilberedt kød i kryddersauce med ris, central-thai-inspireret.",
+          "limits": "Ikke alle retter indeholder kokos eller samme smagsbalance.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "th-south",
+          "name": "Sydlige Thailand",
+          "history": "Kystområder og forbindelser til Malaysia, Indien og andre handelsområder har præget råvarer og retter.",
+          "ingredients": [
+            "gurkemeje",
+            "chili",
+            "kokos",
+            "fisk og skaldyr"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Gaeng leung",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Moo hong",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "syrlig karry",
+            "braisering"
+          ],
+          "sources": [
+            "TH1"
+          ],
+          "adaptation": "Gennemtilberedt fisk i gurkemejepræget sauce, sydthai-inspireret.",
+          "limits": "Ingen generel antagelse om styrke eller råt seafood.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "draft-tofu-curry",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-green-chicken-curry",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-peanut-rice",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "mexican",
+      "name": "Mexicansk",
+      "history": "Majs, bønner og chili står centralt i mange traditioner; UNESCOs Michoacán-eksempel fremhæver dyrkning, social overlevering og forarbejdning af majs.",
+      "sources": [
+        "MX1"
+      ],
+      "regions": [
+        {
+          "id": "mx-michoacan",
+          "name": "Michoacán",
+          "history": "UNESCO beskriver en levende sammenhæng mellem landbrug, madlavning og lokalsamfund.",
+          "ingredients": [
+            "majs",
+            "bønner",
+            "chili"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Majsbaserede tortillas (traditionel madform)",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "nixtamalisering som kulturteknik",
+            "formning"
+          ],
+          "sources": [
+            "MX1"
+          ],
+          "adaptation": "Købte majstortillas med krydrede færdigkogte bønner.",
+          "limits": "Ingen hjemmenixtamalisering; ikke én bestemt traditionel lokal taco.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "mx-yucatan",
+          "name": "Yucatán",
+          "history": "Pib er en maya-forbundet tilberedningstradition; cochinita lever også i nutidige søndagsmåltider.",
+          "ingredients": [
+            "svinekød",
+            "rødløg",
+            "habanero",
+            "bønner"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Cochinita pibil",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Frijol con puerco",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Papadzules",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "jordovn som kulturhistorie",
+            "braisering som tilpasning"
+          ],
+          "sources": [
+            "MX2",
+            "MX3"
+          ],
+          "adaptation": "Ovntilberedt svinekød med syrligt løg, Yucatán-inspiration.",
+          "limits": "Ingen jordovn eller flammeprocedure; Tex-Mex er særskilt fusion.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "ml-black-bean-tacos",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-beef-chili",
+          "classification": "fusion",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-cod-tacos",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "italian",
+      "name": "Italiensk",
+      "history": "Regioner og historiske grænseområder har hver deres lokale specialiteter, fra kystkøkken til husdyrhold og pastatraditioner.",
+      "sources": [
+        "IT1",
+        "IT2",
+        "IT4"
+      ],
+      "regions": [
+        {
+          "id": "it-liguria",
+          "name": "Ligurien",
+          "history": "Genoa er kendt for pesto; alpine og grænsenære madtraditioner viser intern variation.",
+          "ingredients": [
+            "basilikum",
+            "olivenolie",
+            "ost",
+            "pinjekerner"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Pesto Genovese",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "knusning",
+            "blanding af kold sauce"
+          ],
+          "sources": [
+            "IT1"
+          ],
+          "adaptation": "Persillebaseret urtesauce med kerner, pesto-inspireret.",
+          "limits": "Ikke Pesto Genovese efter ændring af basilikum eller centrale ingredienser.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "it-emilia",
+          "name": "Emilia / Emilia-Romagna",
+          "history": "Lokal ost, forarbejdet svinekød og fyldt pasta forbindes i egnens gastronomi.",
+          "ingredients": [
+            "Parmigiano Reggiano",
+            "svinekød",
+            "pasta"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Tortellini",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Tagliatelle",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "dejformning",
+            "fyldning"
+          ],
+          "sources": [
+            "IT2"
+          ],
+          "adaptation": "Pasta med svampe og parmesan, Emilia-inspiration.",
+          "limits": "Ikke traditionel tortellini uden gennemgået fyld og form.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "it-sicily",
+          "name": "Sicilien",
+          "history": "Øens historie rummer flere kulturelle lag; sød-sure retter og lokale grøntsager er dokumenteret.",
+          "ingredients": [
+            "aubergine",
+            "tomat",
+            "kapers",
+            "oliven",
+            "eddike",
+            "ricotta"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Caponata",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Pasta alla Norma",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Panelle",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "stegning",
+            "sød-syrig sauce",
+            "dejtilberedning"
+          ],
+          "sources": [
+            "IT3",
+            "IT4"
+          ],
+          "adaptation": "Bagt aubergine med tomatsauce og ost, siciliansk-inspireret.",
+          "limits": "Bagt aubergine og ændret ost er ikke automatisk pasta alla Norma.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "rigatoni",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "boenner",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-ricotta-pasta",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-lentil-spaghetti",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-mushroom-barley",
+          "classification": "fusion",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "french",
+      "name": "Fransk",
+      "history": "Regionale råvarer og lokale retter adskiller Provence fra eksempelvis Bourgogne. Fransk mad er ikke kun restaurantteknik.",
+      "sources": [
+        "FR1",
+        "FR2",
+        "FR3"
+      ],
+      "regions": [
+        {
+          "id": "fr-provence",
+          "name": "Provence / Nice og Marseille",
+          "history": "Kysten har fiskeretstraditioner, mens grøntsagsretter og urter også er fremtrædende.",
+          "ingredients": [
+            "fisk",
+            "hvidløg",
+            "basilikum",
+            "grøntsager",
+            "kikærtemel"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Bouillabaisse",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Ratatouille",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Soupe au pistou",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Panisse",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "suppe",
+            "simring",
+            "grøntsagsberedning"
+          ],
+          "sources": [
+            "FR1",
+            "FR2"
+          ],
+          "adaptation": "Bagt grøntsagsgryde med hvide bønner, Provence-inspiration.",
+          "limits": "Ikke klassisk bouillabaisse eller ratatouille ved væsentlig ændring.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "fr-burgundy",
+          "name": "Bourgogne",
+          "history": "Egnens husdyrprodukter, sennep og vin indgår i kendte regionale retter.",
+          "ingredients": [
+            "oksekød",
+            "sennep",
+            "smør",
+            "hvidløg",
+            "persille"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Boeuf bourguignon",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Escargots de Bourgogne",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "braisering",
+            "bagning"
+          ],
+          "sources": [
+            "FR3",
+            "FR4"
+          ],
+          "adaptation": "Alkoholfri oksegryde med fond og sennep, Bourgogne-inspireret.",
+          "limits": "Alkoholfri variant mærkes tilpasning; ingen snigbrug af vin eller flamme.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "ml-ratatouille-beans",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-mustard-chicken",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "nordic",
+      "name": "Nordisk",
+      "history": "Nyt Nordisk Køkken er en bevægelse formuleret i 2004, ikke en synonymbetegnelse for al historisk mad i Norden. Manifestet fremhæver sæson og fornyelse.",
+      "sources": [
+        "NO1"
+      ],
+      "regions": [
+        {
+          "id": "no-denmark",
+          "name": "Danmark",
+          "history": "Rugbrød med pålæg og varme hverdagsretter er fortsat genkendelige traditioner.",
+          "ingredients": [
+            "rugbrød",
+            "sild",
+            "kartofler",
+            "svinekød",
+            "æg"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Smørrebrød",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Stegt flæsk",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "samling af åbent brød",
+            "stegning"
+          ],
+          "sources": [
+            "NO2"
+          ],
+          "adaptation": "Rugbrød med makrel og sæsonkål eller rodfrugter.",
+          "limits": "Ikke automatisk stegt flæsk blot fordi kartofler og svinekød indgår.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "no-sweden",
+          "name": "Sverige",
+          "history": "Husmanskost og sæsonfester har deres egne retter; konservering af sild og historisk krydderihandel er eksempler.",
+          "ingredients": [
+            "kartofler",
+            "sild",
+            "kød",
+            "dild",
+            "jordbær"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Köttbullar",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Sill med nye kartofler",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "formning",
+            "tilberedning af kartofler",
+            "konservering som kulturhistorie"
+          ],
+          "sources": [
+            "NO3",
+            "NO4"
+          ],
+          "adaptation": "Gennemtilberedte kødboller med kartofler og grønt.",
+          "limits": "Ingen hjemmefermentering eller gravning uden særskilt gate.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "no-new-nordic",
+          "name": "Ny nordisk inspiration",
+          "history": "Manifestets 2004-principper forbinder lokal sæson, tradition og åbenhed mod andre madkulturer.",
+          "ingredients": [
+            "sæsongrønt",
+            "lokalt korn",
+            "lokale råvarer"
+          ],
+          "traditionalDishExamples": [],
+          "techniques": [
+            "sæsonvalg",
+            "kulinarisk fornyelse"
+          ],
+          "sources": [
+            "NO1"
+          ],
+          "adaptation": "Perlebyg med bagte rodfrugter og urter, moderne nordisk tilpasning.",
+          "limits": "Ingen garanti om lokal oprindelse eller bæredygtighed alene fra sæsonprofil.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "draft-salmon-potato",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-potato-leek",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-root-chicken",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-cod-mash",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-cabbage-hash",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-beet-barley",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-mackerel-rye",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-beef-patties",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        },
+        {
+          "recipeId": "ml-mushroom-barley",
+          "classification": "fusion",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "ethiopian",
+      "name": "Etiopisk",
+      "history": "Injera er en udbredt måltidsform med fermenteret brød; teff har lang dyrkningshistorie i højlandet. Ortodokse fastetraditioner har betydning for mange plantebaserede måltider, men ikke for alle familier.",
+      "sources": [
+        "ET1"
+      ],
+      "regions": [
+        {
+          "id": "et-highlands",
+          "name": "Højlandet / injera og wat",
+          "history": "Injera har social og rituel betydning, blandt andet i dokumenterede Amhara-sammenhænge.",
+          "ingredients": [
+            "teff",
+            "bælgfrugter",
+            "løg",
+            "berbere",
+            "kål"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Injera",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Doro wat",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Misir wat",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Shiro",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "fermenteret brød som kulturstof",
+            "simrede gryderetter"
+          ],
+          "sources": [
+            "ET1",
+            "ET2"
+          ],
+          "adaptation": "Berberekrydrede linser med købt brød og kål.",
+          "limits": "Lavash er ikke injera; shiro og misir er ikke synonymer; ingen råt kød eller fermenteringsprocedure.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "ml-berbere-lentils",
+          "classification": "adaptation",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    },
+    {
+      "id": "peruvian",
+      "name": "Peruviansk",
+      "history": "Kyst, Andes og Amazonas har forskellige råvaregrundlag. Migration og historiske kulturelle møder er væsentlige i den dokumenterede madkultur.",
+      "sources": [
+        "PE1",
+        "PE4"
+      ],
+      "regions": [
+        {
+          "id": "pe-coast",
+          "name": "Kyst / Lima",
+          "history": "Ceviche er levende kulturarv med regionale varianter; Lima har desuden en kreolsk madtradition.",
+          "ingredients": [
+            "fisk",
+            "lime/citron",
+            "chili",
+            "lokalt grønt"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Ceviche",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "syrlig marinering som kulturstof"
+          ],
+          "sources": [
+            "PE3",
+            "PE4"
+          ],
+          "adaptation": "Gennemtilberedt fisk med frisk citrusdressing.",
+          "limits": "Ikke traditionel rå ceviche; syre er ikke sikkerhedsgodkendelse.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "pe-andes",
+          "name": "Andes",
+          "history": "Lokale afgrøder og højlandets gamle madtraditioner ligger til grund for forskellige gryderetter.",
+          "ingredients": [
+            "majs",
+            "kartofler",
+            "rødbede",
+            "svinekød",
+            "chili"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Patasca",
+              "classification": "documented traditional dish association; not a recipe"
+            },
+            {
+              "name": "Puka picante",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "suppe",
+            "simring"
+          ],
+          "sources": [
+            "PE2"
+          ],
+          "adaptation": "Kartoffelgryde med majs og chili, Andes-inspiration.",
+          "limits": "Ikke påstand om nøjagtig lokal variant eller samme majsform.",
+          "scope": "selected non-exhaustive regional lens"
+        },
+        {
+          "id": "pe-amazon",
+          "name": "Amazonas",
+          "history": "Juane knytter ingredienser og bladindpakning til lokal madtradition.",
+          "ingredients": [
+            "ris",
+            "kylling",
+            "krydderier",
+            "bijao-blade"
+          ],
+          "traditionalDishExamples": [
+            {
+              "name": "Juane",
+              "classification": "documented traditional dish association; not a recipe"
+            }
+          ],
+          "techniques": [
+            "indpakning som kulturteknik",
+            "risret"
+          ],
+          "sources": [
+            "PE4"
+          ],
+          "adaptation": "Gennemtilberedt kylling og ris som separat servering.",
+          "limits": "Uden bijao og dokumenteret metode ikke traditionel juane; ingen eksotiske blade substitueres automatisk.",
+          "scope": "selected non-exhaustive regional lens"
+        }
+      ],
+      "recipeLinks": [
+        {
+          "recipeId": "ml-peru-chicken",
+          "classification": "fusion",
+          "reason": "Original Madlab recipe with stated inspiration; no claim of regional authenticity."
+        }
+      ],
+      "limitations": "Selective introduction, not a complete ethnographic history. Ingredient names describe food culture; not inventory IDs or availability claims."
+    }
+  ],
+  "classification": {
+    "traditional": "Named dish or food tradition documented in a source; descriptive only. No traditional recipe approved.",
+    "adaptation": "Original Madlab recipe using related roles/techniques with transparent local changes.",
+    "fusion": "Intentional mixing of different culinary contexts; no authenticity claim."
+  },
+  "notes": "Regional descriptions are original paraphrases. Access levels stated per source; source pages and tourism summaries are not full ethnographic literature. No recipe instructions or media copied. Ingredient labels are descriptive, not catalog mappings. No safety approval or price/availability inference."
+}
