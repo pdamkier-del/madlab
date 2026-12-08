@@ -92,3 +92,12 @@ Ni lokale tests bestod, inklusive syntetiske testdata for næringsberegning og d
 - Restskøn 4–10 timers agentarbejde fastholdes foreløbigt, eksklusive ejer-/reviewventetid
   og fysisk telefonprøve; mål 18/12 er fortsat betinget. Kalibrér igen efter 014/016
   og første faktiske RLS-/synkroniseringstest. Næste afgrænsede M01-opgave er 014.
+
+Afsluttende målepunkt 16:55:15 UTC: samlet 2.795 s (46 min. 35 sek.) siden
+16:08:40; inklusive planvalidering, reservation-formatrettelse og remote readback.
+Begge PR'ers CI-test er nu success; build/deploy er korrekt skipped på PR-grene.
+Planens 232 opgaver validerer med seneste engine.validate efter ændringen.
+Metadataopdateringer efter dette målepunkt er ikke medregnet. 0 opgaver er formelt
+accepteret/merged; 012 og 015 leveret til review. Ingen ændring af øvrige projekters
+reservationer eller automatiseringer. Resterende M01-skøn fastholdes på 4–10 timers
+agentarbejde med lav sikkerhed, plus godkendelser og fysisk test.
