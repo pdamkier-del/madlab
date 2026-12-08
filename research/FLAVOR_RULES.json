@@ -1,0 +1,186 @@
+{
+  "version": "0.1",
+  "task": "MADLAB-041",
+  "reviewedOn": "2026-12-08",
+  "status": "research-only",
+  "sources": {
+    "U01": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2606899/",
+      "title": "Zhang et al., Molecular mechanism for the umami taste synergism (2008)",
+      "access": "full text: abstract, Results and Discussion, Critical Residues for IMP Activity, Fig. 5"
+    },
+    "U02": {
+      "url": "https://doi.org/10.1038/s41598-020-77107-w",
+      "title": "Umami synergy as the scientific principle behind taste-pairing champagne and oysters (2020)",
+      "access": "publisher/PMC abstract and indexed introduction and discussion passages; not full review"
+    },
+    "A01": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22355711/",
+      "title": "Ahn et al., Flavor network and the principles of food pairing (2011)",
+      "access": "abstract and figure 3 caption"
+    },
+    "T01": {
+      "url": "https://researchprofiles.ku.dk/en/publications/gastrophysics-of-the-oral-cavity/",
+      "title": "Mouritsen, Gastrophysics of the Oral Cavity (2016)",
+      "access": "university abstract, Background and Methods"
+    },
+    "G01": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7806805/",
+      "title": "Park et al., FlavorGraph (2021)",
+      "access": "Results and discussion; preliminary analysis; Methods, Table 7, Food-food relations"
+    },
+    "G02": {
+      "url": "https://arxiv.org/abs/2302.07960",
+      "title": "Fatemi et al., Learning to Substitute Ingredients in Recipes (2023)",
+      "access": "sections on dataset, ingredient relations and 5.2 evaluation"
+    },
+    "G03": {
+      "url": "https://doi.org/10.1093/nar/gkx957",
+      "title": "Garg et al., FlavorDB (2018)",
+      "access": "indexed article passages on sources and flavor profiles"
+    }
+  },
+  "rules": [
+    {
+      "id": "FL-001",
+      "dimension": "umami",
+      "source": "U01",
+      "locator": "Abstract; Results and Discussion, Critical Residues for IMP Activity, Fig. 5",
+      "claim": "Certain purine 5′-ribonucleotides potentiate glutamate receptor activation.",
+      "scope": "Glutamate and free IMP/GMP; receptor and molecular model.",
+      "limit": "No dish-level magnitude, preference or optimum ratio follows.",
+      "application": "Suggest investigating complementary free glutamate and nucleotide sources when food composition is established.",
+      "negative": "Do not infer synergy solely from total protein or total glutamic acid.",
+      "classification": "evidence-backed design rule, not production substitution",
+      "safety": "not safety evidence",
+      "score": null
+    },
+    {
+      "id": "FL-002",
+      "dimension": "umami",
+      "source": "U02",
+      "locator": "Indexed introduction: dashi example; abstract on measured compounds",
+      "claim": "Kombu and katsuobushi provide a documented example of complementary umami compounds in dashi.",
+      "scope": "Aqueous extracts of particular ingredients, not all seaweed/fish.",
+      "limit": "No transferable extraction procedure, quantity, or safety result established here.",
+      "application": "Candidate: kombu + bonitoflager in a reviewed Japanese-inspired stock; separate allergen and technique checks.",
+      "negative": "Do not replace bonito with arbitrary fish or seaweed based on family.",
+      "classification": "evidence-backed design rule, not production substitution",
+      "safety": "not safety evidence",
+      "score": null
+    },
+    {
+      "id": "FL-003",
+      "dimension": "umami",
+      "source": "U02",
+      "locator": "Indexed discussion: Western food pairing examples; tomato-beef",
+      "claim": "Tomato and beef are discussed as a plausible glutamate–nucleotide pairing.",
+      "scope": "Candidate combination, not controlled taste comparison.",
+      "limit": "Food composition, cooking and concentration vary.",
+      "application": "Allow tomato-beef as an editorial candidate in reviewed sauces.",
+      "negative": "No automatic addition of meat to vegetarian dishes.",
+      "classification": "evidence-backed design rule, not production substitution",
+      "safety": "not safety evidence",
+      "score": null
+    },
+    {
+      "id": "FL-004",
+      "dimension": "aroma",
+      "source": "A01",
+      "locator": "Abstract; Fig. 3 C–H and K–L",
+      "claim": "Shared compound patterns differ among the recipe groups studied and are sensitive to influential ingredients.",
+      "scope": "Observed recipe corpora, North American and East Asian groups in study.",
+      "limit": "Observational; does not establish individual preference or characterize every regional cuisine.",
+      "application": "Keep shared-aroma evidence separate from context and personal feedback.",
+      "negative": "Reject rule 'more shared compounds always tastes better'.",
+      "classification": "evidence-backed design rule, not production substitution",
+      "safety": "not safety evidence",
+      "score": null
+    },
+    {
+      "id": "FL-005",
+      "dimension": "aroma",
+      "source": "G01",
+      "locator": "Results and discussion, Preliminary analysis; Methods, Food-food relations",
+      "claim": "Chemical overlap and recipe co-occurrence are different relation types.",
+      "scope": "Presence/absence chemical vectors and corpus-derived associations.",
+      "limit": "Neither measures sensory concentration, odor activity, recipe execution or liking.",
+      "application": "Store relation type and provenance separately, only if later licensed.",
+      "negative": "Reject treating NPMI as chemical similarity or taste probability.",
+      "classification": "evidence-backed design rule, not production substitution",
+      "safety": "not safety evidence",
+      "score": null
+    },
+    {
+      "id": "FL-006",
+      "dimension": "texture",
+      "source": "T01",
+      "locator": "Abstract, Background and Methods",
+      "claim": "Mouthfeel depends on material properties and oral transformation and interacts with other sensory dimensions.",
+      "scope": "Conceptual topical review; abstract only.",
+      "limit": "No specific texture thresholds or substitution ratios established.",
+      "application": "Track desired texture and preparation state as separate constraints.",
+      "negative": "Do not substitute raw cabbage for wilted spinach using chemical similarity alone.",
+      "classification": "evidence-backed design rule, not production substitution",
+      "safety": "not safety evidence",
+      "score": null
+    },
+    {
+      "id": "FL-007",
+      "dimension": "texture",
+      "source": "T01",
+      "locator": "Abstract, Methods",
+      "claim": "Chemesthetic sensations and basic taste are distinct dimensions interacting with mouthfeel.",
+      "scope": "General sensory framework.",
+      "limit": "No numerical weighting or universal preference.",
+      "application": "Record pungency, astringency and texture independently from salt/sour/sweet/umami/bitter.",
+      "negative": "Do not treat chili heat as a basic taste or enforce an arbitrary scalar.",
+      "classification": "evidence-backed design rule, not production substitution",
+      "safety": "not safety evidence",
+      "score": null
+    },
+    {
+      "id": "FL-008",
+      "dimension": "context",
+      "source": "G02",
+      "locator": "Section on ingredient relations; 5.2 evaluation, comparison to graph embeddings",
+      "claim": "Substitution ranking benefits from recipe context; co-occurrence graphs do not directly encode substitutions.",
+      "scope": "Benchmark using recipe-specific observations.",
+      "limit": "Benchmark rank is not a food safety, cooking feasibility or sensory trial.",
+      "application": "Use directional whole-recipe rules, validate role/form/unit/technique.",
+      "negative": "Reject global substitutions inferred solely from co-occurrence.",
+      "classification": "evidence-backed design rule, not production substitution",
+      "safety": "not safety evidence",
+      "score": null
+    },
+    {
+      "id": "FL-009",
+      "dimension": "context",
+      "source": "A01",
+      "locator": "Fig. 3 caption, randomized recipe comparison",
+      "claim": "Pairing associations are measured relative to a corpus/null model.",
+      "scope": "Group-level statistical result.",
+      "limit": "Not a prescription for traditional identity or preference.",
+      "application": "Preserve regional labels and avoid stereotyping; actual dish context governs review.",
+      "negative": "Reject automatically classifying cuisines by one graph statistic.",
+      "classification": "evidence-backed design rule, not production substitution",
+      "safety": "not safety evidence",
+      "score": null
+    },
+    {
+      "id": "FL-010",
+      "dimension": "aroma",
+      "source": "G03",
+      "locator": "Indexed article passages on flavor profile and chemical source compilation",
+      "claim": "FlavorDB combines chemical annotations from multiple resources.",
+      "scope": "Database descriptors, not dish sensory trials.",
+      "limit": "Presence is not concentration; upstream coverage and rights vary.",
+      "application": "Unknown compound abundance remains unknown; do not quantify aroma without evidence.",
+      "negative": "Reject missing compound data interpreted as absence.",
+      "classification": "evidence-backed design rule, not production substitution",
+      "safety": "not safety evidence",
+      "score": null
+    }
+  ],
+  "notes": "Original paraphrased rules; no third-party graph records, scores, training data or quantitative food composition reproduced. All culinary applications are design hypotheses requiring recipe and safety review."
+}
