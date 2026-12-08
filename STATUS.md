@@ -76,3 +76,19 @@ Kilde-, regel- og teknikregistre dækker udvalgte emner fra `research/SOURCES.md
 
 Ni lokale tests bestod, inklusive syntetiske testdata for næringsberegning og dækning. Chromium bestod ved 1440 × 1000 og 390 × 844, inklusive udskiftningens faglige mærkning, indkøb, tilberedning, lagerrettelse, eksport/import og offline genindlæsning.
 
+
+## Sessionsmåling ved 2026-12-08 16:48:25 UTC
+
+- Samlet observeret forløb siden 16:08:40 UTC: 2.385 sekunder = 39 min. 45 sek.
+  Inkluderer research, opsætning, fejlretning, lokal test, koordinering og publicering.
+  Afsluttende status-/planopdatering ligger efter dette checkpoint.
+- 012/koordinering: 16:08:40–16:17:38 (538 s). 015 inklusive publiceringsarbejde:
+  16:17:38–16:48:25 (1.847 s). De tidligere korte checkpoints er delmålinger,
+  ikke den samlede opgavetid. Ventetid er inkluderet; CPU-tid er ikke målt.
+- Leverancer: ADR-review PR #3 og lokal lager/liste PR #4 (oven på #3).
+  Formelt accepterede/merged opgaver i sessionen: 0. Begge afventer accept.
+- PR #3 CI test success. PR #4 CI kørte ved sidste aflæsning; lokal validering
+  består af 16 Node-tests og fire viewport-flowkørsler (to flows × to størrelser).
+- Restskøn 4–10 timers agentarbejde fastholdes foreløbigt, eksklusive ejer-/reviewventetid
+  og fysisk telefonprøve; mål 18/12 er fortsat betinget. Kalibrér igen efter 014/016
+  og første faktiske RLS-/synkroniseringstest. Næste afgrænsede M01-opgave er 014.
