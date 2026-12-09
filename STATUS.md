@@ -1,3 +1,13 @@
+# MADLAB-090 · Model Lab forsøgs- og benchmarkprotokol · 2026-12-09
+
+Præregistreret protokol research/MODEL_LAB_PROTOCOL.md (bc34db7c; seed-amendment 6fb5575c), otte interventionsfamilier, baselines, faste parametre, 28-dages rolling horizon, 30 kalibrerings-/100 holdout-seeds, parrede mål og bootstrap, feasibility/exclusions, informationsgrænser, versions-/hash-eksport og uafhængig validator. Tid aldrig objektiv/monetariseret. Ingen personlige defaults eller virkelige priser.
+
+67/67 syntetiske referenceassertions kørt i JS-værktøjet, kode research/model_lab_reference.mjs og resultater MODEL_LAB_REFERENCE_RESULTS.json (b459d6a0). 14 scenarier med køb/kapacitet/udløbsgrænser/portioner, 9 udtømmende fælleskurve, egenproduktion med kendt/ukendt udbytte, sæson- og prisgates, fire-dages seed-panel. Fuld enumeration i erklærede små søgedomæner; ikke produktionssolver. Genhentet kontrol af assertion-unikhed, enumeration, peak, værdibalance og panelpartition bestod.
+
+Seed-svaghed fundet: alle 100 rå adjacent-xorshift traces havde nul behov dag0, 8 unikke traces. Bevaret uændret, amendment før diagnostic rerun; seed mixing v1 gav 13 unikke traces og marginale behovstællinger 79/77/77/73. 200/200 analytiske blokformelchecks mod særskilt enumeration (100 rå + 100 mixed); originalt panelaggregering reproduceret. Se research/model_lab_seed_diagnostic.mjs og MODEL_LAB_SEED_DIAGNOSTIC.json (680bb639). Kun 6/100 henholdsvis 3/100 fælles feasible par; ingen generel spareeffekt eller populationsinferens. Degenereret cash-interval ikke informativt. Diagnostik har perfekt fremtidsviden; 091 skal bruge låste generatorer og faktisk observerbar information.
+
+090's forskningsleverance er gennemført og fagligt vurderet mod de to acceptkrav; ikke accept af runtime, CI, brugerflade, sikkerhed, prisfeed eller faktisk 28-dages panel. JS-funktionerne blev kørt direkte før lagring, ikke Node/app-CI. 091 afventer øvrige afhængigheder; 092 forbliver uafhængig QA. 044 på pause efter ejerønske, stadig ikke accepteret; ingen ændring i dens claim/dependencies. Ingen produktionskode, cloud, husholdningsdata eller udgifter ændret.
+
 # Teknisk accept051 og næste052 · 2026-12-09 19:18:51 UTC
 
 PR16 merged somaa9ef5e040a682154f214a659d7965349883ec2b efter eksakt grøn CI på356c885aa4c94b35f10899d90434023ecbd824d3 (run48384083949).051 teknisk accepteret mod lager-/kapacitetskravene:46 Node-tests, nye inventory-formularflows ved mobil/desktop og fuld M01/shopping/PWA,54 faktiske syntetiske HTTPS-backend-/to-profils kontroller med12 nye lager-API-prøver. Fødevaresikkerhed er ikke certificeret; virkelige procedurer og procesgrafer er særskilt afgrænset i INVENTORY_EVENTS.md. Ingen private data eller betalt drift.
