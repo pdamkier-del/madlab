@@ -1,3 +1,11 @@
+# Verificeret setup og reviewrettelse · 2026-12-09 12:19:51 UTC
+
+MADLAB-013 er afsluttet for den godkendte syntetiske0kr Supabase-test; Frankfurt/eu-central-1, ACTIVE_HEALTHY og organisationens free-plan blev verificeret efter oprettelsen. PR11 merged som13177954857b8d2751c2fc0006d5b9f262e4086f. London er bevaret, ingen private husholdningsdata eller betalt drift godkendt. Konkrete credentials/projektreferencer forbliver lokale og DPAPI-krypterede.
+
+Supplerende016-backuprettelse:29/29 Node-tests og fuldt M01-browserflow med tekst-only HTML-payload og gendannelse består ved1440×1000/390×844; fuld remoteCI success på eksakt kodeheadc029d1045f445a7db5a5337fd99592ea4b8ed904. Denne efterfølgende logopdatering ændrer kun dokumentation.017 startes ikke før faglig accept af016; accept er efterspurgt og ikke udledt af ventetid. Fysisk telefonprøve og faktisk autentificeret to-enhedssync er fortsat uprøvet.
+
+Målt periode fra første tidscheckpoint12:04:33UTC til2026-12-09 12:19:51 UTC=918s inklusive loginventetid, setup, kryptering, API-kontroller, dokumentation, reviewrettelse og CI. Dette erstatter dagens tidligere565/821s-checkpoints, ikke et nyt tillæg. Tidligere9185s + nu918s =10103s registreret. Indledende læsninger før første tidscheckpoint og afsluttende metadata efter dette checkpoint er udenfor målingen. RestM014–10h teknisk agentarbejde med lav sikkerhed plus faglig accept/fysiske prøver;18/12 betinget.
+
 # MADLAB-016 · Backupvisning kontrolleret før faglig accept
 
 Importerede måltidsnavne escapes nu også i den underordnede avancerede menu. Regression med syntetisk HTML/onerror-navn viser teksten og udfører ingen kode. Backup-validering afviser desuden cooked/locked-felter af forkert type samt ugyldige valgfrie maddatoer, så ældre underordnede visninger ikke kan crashe efter import.29/29 Node-tests og fuldt M01-browserflow inkl. payload/recovery består ved1440×1000/390×844. Ny remote-CI afventes. Ingen ændring af faktiske private data eller backendadgang.
