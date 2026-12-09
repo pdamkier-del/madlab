@@ -26,7 +26,7 @@ const server=http.createServer(async(req,res)=>{
   try {
     const context=await browser.newContext({viewport:{width:390,height:844}});
     const page=await context.newPage();
-    await page.goto(url);await page.getByRole('heading',{name:'Hvad skal vi spise?'}).waitFor();
+    await page.goto(url);await page.getByRole('heading',{name:'Ugeplan',exact:true}).waitFor();
     const manifest=await page.evaluate(async()=>{
       const link=document.querySelector('link[rel=manifest]');return {href:link.href,data:await (await fetch(link.href)).json()};
     });
@@ -53,7 +53,7 @@ const server=http.createServer(async(req,res)=>{
         if (request.url.includes('/api/')) return true;return false;
     }),false);
     await context.setOffline(true);await page.reload();
-    await page.getByRole('heading',{name:'Hvad skal vi spise?'}).waitFor();
+    await page.getByRole('heading',{name:'Ugeplan',exact:true}).waitFor();
     assert.equal(await page.evaluate(()=>fetch('./api/private').then(()=>true,()=>false)),false);
     assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),original);
     await page.goto(url+'#husstand');await page.reload();
@@ -70,7 +70,7 @@ const server=http.createServer(async(req,res)=>{
       }),new Promise((_,reject)=>setTimeout(()=>reject(Error('Failed install did not reject')),15000))]);
     });
     assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),original);
-    await context.setOffline(true);await page.reload();await page.getByRole('heading',{name:'Hvad skal vi spise?'}).waitFor();await context.setOffline(false);
+    await context.setOffline(true);await page.reload();await page.getByRole('heading',{name:'Ugeplan',exact:true}).waitFor();await context.setOffline(false);
     const second=await context.newPage();await second.goto(url+'#husstand');
     await second.locator('#settings [name=notes]').fill('unsaved-form');
     revision='v4-next';broken=false;
@@ -79,7 +79,7 @@ const server=http.createServer(async(req,res)=>{
     await page.getByRole('button',{name:'Opdatér appen'}).waitFor();
     await page.getByRole('button',{name:'Opdatér appen'}).click();
     await page.waitForFunction(async()=>!(await navigator.serviceWorker.getRegistration()).waiting);
-    await page.getByRole('heading',{name:'Hvad skal vi spise?'}).waitFor();
+    await page.getByRole('heading',{name:'Ugeplan',exact:true}).waitFor();
     assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),original);
     assert.equal(await second.locator('#settings [name=notes]').inputValue(),'unsaved-form');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

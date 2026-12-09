@@ -1,3 +1,17 @@
+# M01 · Tre-siders lokal cyklus og persistens v2 · 2026-12-09
+
+Implementeret under MADLAB-014/016 efter accepteret012 og merged015/Masterplanv0.2:
+- Præcis Indkøb · Mit køkken · Ugeplan; Ugeplan er standard. Mobil bundnavigation; kogebog, historik, atlas og tidligere menu-/fælleskurvberegning er underordnede.
+- Stabile måltidsinstanser, individuelle 2/3/4/2 portioner (=11), manuel valg/preview/bekræftelse og én aggregeret indkøbsberegning inkl. faste varer. Ingen lagerændring ved planvalg. Manuel restmængde/noter bevares. Søgbart lager med zone/statusfiltre.
+- Ren versionsstyret command-model med receipts, indholdsfingerprint, revisioner og idempotente køb/tilberedninger. Atomisk faktisk lot-fradrag, færdigmarkering og historik; skip uden forbrug. Modposterende undo afvises ved berørte lagerændringer/ny plan. Rester registreres særskilt og kræver afstemning før brug.
+- Web Locks + revisionskontrol serialiserer lokal check/write mellem faner. Konflikt er synlig, usendt formular bevares. JSONv1 migreres med plan/historik bevaret; v2 roundtrip samt gendannelse efter korrupt lokalt lager afprøvet. Privat backend/sync er ikke implementeret eller påstået.
+
+Validering: 28/28 Node-tests. M01-browserflow ved1440×1000 og390×844: tre faner, individuelle portioner, lager-shortage uden mutation, køb, redigeret faktisk forbrug, undo, skip, fuld færdiggørelse/tom plan/eksplicit ny plan, backup/import, to faners konflikt og samtidig save-race (én vinder), offline reload samt bevarede opskrifts-/fælleskurvfunktioner. Shopping-regressioner består ved begge størrelser. PWA-test består (projektsti, manifest/ikoner, offline, privat-cache-eksklusion, fejlet installation, sikker to-fane-opdatering). Mobil/desktop-layout visuelt inspiceret med syntetiske data. Ingen fysisk iOS/Android-test, autentificeret to-enhedstest eller backendtest udført. CI/publiceret release registreres særskilt efter remote-verifikation.
+
+Tid: aktiv session start11:13:24UTC; målecheckpoint11:35:09UTC =1305s (21m45s), samlet arbejde inkl. reviewrettelse, merges, planreservation, implementering og tests. Må ikke summeres på hver opgave. Tidligere6244s + dette checkpoint =7549s (2t05m49s). Publicering/afsluttende kontrol efter checkpoint opgøres ved sessionsslut. Reestimat for M01:4–10 timers teknisk agentarbejde med lav sikkerhed, plus013 ejeradgang/beslutning, uafhængig sikkerhedsaccept og fysisk telefonaccept.18/12 er fortsat betinget, ikke en frigivelsesgaranti.
+
+Næste gate: MADLAB-013 skal godkende konkret provider/konto, EU-region, login/invitation, backupdestination/retention og samlet loft. Ingen konto, betalt tjeneste eller private husstandsdata er oprettet/offentliggjort.017 kan først reserveres, når013 er afsluttet.014 platformaccept og M01-release er fortsat åbne; denne lokale cyklus er ikke en færdig fælles husholdningsrelease.
+
 # M01 checkpoint · 2026-12-09
 
 - MADLAB-012 fagligt accepteret og PR #3 merged (4a599906). Provider-/adgangsgate MADLAB-013 er fortsat separat og ikke godkendt.
