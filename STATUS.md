@@ -1,3 +1,9 @@
+# CI-stabilisering · 2026-12-09 11:59:37 UTC
+
+Efter statusreconciliation fejlede PR10-run48296494351 i PWA-testens afsluttende evaluate: forventet opdaterings-reload ødelagde den gamle execution context. Appkode uændret. Testen venter nu eksplicit på load-navigation samtidig med klik på Opdatér appen; assert af data, formular og layout foretages først i den nye document-context. Lokal PWA-pakke består for både den aktuelle main-UI og v2-tre-siders UI. Identisk testkorrektion er afstemt på PR8/9/10; ny remote-CI afventes, tidligere grønne code-runs ophæver ikke den observerede flake.
+
+Fortsat måling: samlet aktiv session11:13:24–11:59:37UTC=2773s (46m13s), inklusive CI-diagnose og rettelse. Tidligere6244s + nu2773s =9017s (2t30m17s) registreret, ikke dobbeltregnet med de tidligere delmålinger. Efterfølgende CI/metadata er udenfor dette checkpoint.
+
 # Samlet handoff · 2026-12-09 11:55:29 UTC
 
 ## M01 og reviewintegration

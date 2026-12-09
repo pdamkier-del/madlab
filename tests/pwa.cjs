@@ -77,7 +77,7 @@ const server=http.createServer(async(req,res)=>{
     await page.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update();});
     await page.waitForFunction(async()=>(await navigator.serviceWorker.getRegistration()).waiting!==null);
     await page.getByRole('button',{name:'Opdatér appen'}).waitFor();
-    await page.getByRole('button',{name:'Opdatér appen'}).click();
+    await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.getByRole('button',{name:'Opdatér appen'}).click()]);
     await page.waitForFunction(async()=>!(await navigator.serviceWorker.getRegistration()).waiting);
     await page.getByRole('heading',{name:'Hvad skal vi spise?'}).waitFor();
     assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),original);
