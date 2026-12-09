@@ -2,7 +2,11 @@
 
 [Researchregisteret](SOURCES.md) underbygger arbejdets retning. Henvisningerne siger, hvad der er identificeret. Kun gennemgåede resultater med kendt locator må bruges til nye konkrete faglige påstande. Madlabs praktiske opskriftsvalg står som egne kulinariske hypoteser. En idé bliver først en retningsbestemt substitutionsregel efter redaktionel gennemgang af hele retten.
 
-## Frida 5.5
+## Versionslåst FCDB6.1-kilde (MADLAB-034)
+
+[Frida-releasekontrol](FRIDA_RELEASE.md) beskriver officiel6.1/v1-workbook, SHA-256, metadata, komplet schema og gentagelig hentning. Dette er kildeingestion;5.5-låsen i produktionen, katalogmatch og næringsvisning ændres ikke. Dokumentations-PDF er ikke redistribueret. Basis/missingness og godkendte fødevarematch afventer035; ukendt schema stopper.
+
+## Frida5.5 (eksisterende produktionskontrakt, ingen aktive datarækker)
 
 1. Hent det licenserede XLSX- eller ODS-dataark fra [DTU's dataudgivelse](https://doi.org/10.11583/DTU.29500682). Registrér filens SHA-256 og den anvendte udgave. Dokumentations-PDF'en har særskilte vilkår.
 2. Kontrollér enhed, råvareform, spiselig basis og næringskolonner mod udgivelsens dokumentation. Map kun de fødevare-id'er, der matcher Madlabs katalog. Fortynding, dræn, fordampning og volumen kræver særskilte kildebelagte konverteringer.

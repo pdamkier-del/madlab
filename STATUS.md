@@ -1,3 +1,11 @@
+# MADLAB-034 · DTU FCDB6.1 hentet og versionslåst · 2026-12-09 11:48:17 UTC
+
+Officiel artikel32312844/v1, fil65016537 FCDB_6.1_Dataset.xlsx (12591387 bytes) hentet. SHA-256 aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09 matcher to uafhængige downloads; officiel MD5 matcher. Ren stdlib Python-CLI kan hente/verificere lock, bytes og komplet syv-arks schema. Ukendte headers/enheder/rækkeformer eller formler afvises. Manifest, parameter-id'er/enheder, DOI, kilde-URL, CC BY4.0-attribution og adskilte PDF-vilkår dokumenteret i research/FRIDA_RELEASE.md. Kildedata eller PDF redistribueres ikke. Ingen ændring af src/nutrition.js'5.5-lås, katalogmatch eller aktive næringsværdier. Basis-/missingness-/fødevarematch skal accepteres separat i035.
+
+Test: to rådownloads og fuld ZIP/XML-verifikation lykkedes; 3/3 Python-negative/release-tests og21/21 eksisterende Node-tests bestået. Ingen produktions-UI ændret. Ny Python-test indgår i CI; remote-CI registreres efter publicering. Leverancen afventer faglig accept, ikke done.
+
+Faktisk separat034-session 2026-12-09 11:40:28 UTC–2026-12-09 11:48:17 UTC: 469s. Inkluderer kildeverifikation, to downloads, parser/schema, tests og dokumentation. M01-sessionens1507s er ikke medregnet igen; foregående samlet7751s + dette checkpoint =8220s. Afsluttende publicering/metadata ligger efter checkpoint. M01-rest stadig4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgang, faglig/sikkerhedsaccept og fysisk telefonprøve. Intet backend-/produktionsdatabevis påstået.
+
 # Ejerafklaring og næste tilgængelige opgave · 2026-12-09
 
 Ejer har godkendt syntetisk Supabase-test i EU med budgetloft0kr og sørger selv for konto/adgang. Konto/projektadgang foreligger endnu ikke;013 er ikke fuldt afsluttet. Ingen produktionsdata, betalt drift eller andre ydelser er godkendt. M01-PR8 afventer faglig accept; backendopgaver reserveres først efter gældende afhængigheder.
