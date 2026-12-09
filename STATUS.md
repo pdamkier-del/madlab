@@ -48,3 +48,19 @@ Ni lokale tests bestod, inklusive syntetiske testdata for næringsberegning og d
   afsluttende test/publicering. Opgaver må ikke tælles dobbelt ved tidskalibrering.
 - Næste: 014 PWA/mobil kan udføres uafhængigt. 012/015 afventer reviewaccept;
   backend/adgang/omkostningsramme i 013 er fortsat ejerbeslutning.
+
+## 2026-12-09 · MADLAB-014 PWA-kandidat
+
+- Relativ manifest/scope/startsti til Pages-projektet; 192/512 PNG-ikoner med maskable
+  variant samt Apple-touch-ikon. Eksisterende Madlab-farver og wordmark, ingen ekstern font.
+- Versionsstyret offentlig app-cache v4; kun allowlistede appfiler, ikke API/auth/exports.
+  Offline hash-ruter, fejl under installation og eksplicit brugerinitieret update testes.
+  To åbne faner: opdatering bevarer lagret syntetisk lager og genindlæser ikke en anden
+  fanes ufærdige formular. Ingen brugerdatasletning ved cacheoprydning.
+- Manifest-parser, projektsti og billedstørrelser kontrolleret. PWA-testserver under
+  /madlab/ dækker offline, private-cache-eksklusion, fejlet installation og update.
+  Den eksisterende browserregression består ved 1440×1000 og 390×844; 9 Node-tests består.
+- Fysisk iOS/Android-installation er ikke udført. Appens installationsvejledning
+  beskriver Safari/Chrome og at data ikke flyttes mellem enheder ved installation.
+- Kandidaten afventer CI og HTTPS-verifikation. Det er stadig lokal tilstand, ikke
+  den fælles husholdningsrelease. PR #4's indkøbsændring afventer separat re-review.
