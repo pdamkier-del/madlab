@@ -1,3 +1,11 @@
+# Teknisk accept051 og næste052 · 2026-12-09 19:18:51 UTC
+
+PR16 merged somaa9ef5e040a682154f214a659d7965349883ec2b efter eksakt grøn CI på356c885aa4c94b35f10899d90434023ecbd824d3 (run48384083949).051 teknisk accepteret mod lager-/kapacitetskravene:46 Node-tests, nye inventory-formularflows ved mobil/desktop og fuld M01/shopping/PWA,54 faktiske syntetiske HTTPS-backend-/to-profils kontroller med12 nye lager-API-prøver. Fødevaresikkerhed er ikke certificeret; virkelige procedurer og procesgrafer er særskilt afgrænset i INVENTORY_EVENTS.md. Ingen private data eller betalt drift.
+
+052 er næste klar Codex-opgave efter051: individuelle vaner, daglige reservationer, undtagelser og minimum/target uden personlige defaults.020uafhængig M01-review og056senere matematisk QA bevares; ingen overtagelse af deres ejer eller fysisk accept.
+
+Kumulativ målt wall-clock16:57:50–19:18:51UTC=8461s inkl. værktøjs-/CI-ventetid/koordination, med tidligere10103s samlet18564s. Erstatter8223s-checkpoint, ikke tillæg;051-delen18:50–19:18:51=1731s indgår allerede. Pausen12:19–16:57udeladt. M01-rest1–4h lav sikkerhed plus review/fund/fysisk prøve.
+
 # MADLAB-051 · Lagerhændelser og peak-plads · 2026-12-09 19:14:53 UTC
 
 Accepteret050-spec@d8d6b08a er implementeret i en særskilt lager-/kapacitetskerne. Hele mikroenheder (seks decimaler) forhindrer negative støvrester/dobbeltudtag; enhed/basis/datomærkning/metadata valideres. Købstoppe kontrolleres før senere forbrug. Delte fysiske beholdere tælles én gang og optager fortsat plads, når tomme; flyttes samlet. Ukendt volumen og manglende grænser kan ikke give kapacitetsgodkendelse. Simulatorfejl returnerer uændret startstate og afvist peak.
