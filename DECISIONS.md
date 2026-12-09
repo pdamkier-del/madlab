@@ -33,6 +33,19 @@ Cash er hele pakkekøbet. Råvareforbrug beregnes ud fra de forbrugte mængder m
 
 Teknik, forskningsregel og kilde har hver sit id. En regel angiver art, evidensniveau, anvendelsesområde og begrænsninger. Kulinariske hypoteser får redaktionel begrundelse, og kildeopslag viser registreret adgangsniveau. Opskriftsmotoren kræver en eksplicit opskriftsregel og kompatibel råvareform. Forskning kan åbne en idé, mens Madlabs gennemgang er nødvendig før automatisk brug. Se [indlæsning af forskningsdata](research/INGESTION.md).
 
+## 007 · Lokal kontrakt v2 og tre-siders hverdagscyklus
+
+2026-12-09 · MADLAB-014/016. Erstatter nulstilling af arbejdsplanen ved import i001.
+
+`household.js` er en ren command/migrationsmodel. Hver plan og måltidsinstans har stabilt ID; portionsantal gemmes individuelt. Kun bekræftet plan materialiserer ét samlet indkøbsbehov inklusive faste varer. Uden maddato tælles konservativt kun lager, som kan bruges gennem syv dage. Manuel restmængde/noter bevares, og lager tæller én gang. Den tidligere menu-/fælleskurvberegning er en sekundær visning.
+
+Command-kontrakten er `{id, kind, date, expectedRevision, payload}`. En receipt gemmer en kanonisk indholdsfingerprint; samme ID/indhold returnerer eksisterende resultat, andet indhold afvises. Nye command-events har schemaVersion1 og revision. Køb og faktisk tilberedning ændrer ét samlet valideret snapshot. Tilberedning gemmer faktiske mængder, FEFO-allokering, før/efter-partier og færdigmarkering/historik atomisk. Skip forbruger intet. Undo er en modpostering og afvises ved ændrede berørte partier, brugte/ændrede rester eller en erstattet plan. Rester kræver eksplicit lagerafstemning, før de kan bruges; ingen holdbarhed tildeles.
+
+`storage.js` bruger Web Locks til revisionskontrol og én localStorage-skrivning under samme lås på denne origin. Samtidige faner får en synlig konflikt; en usendt formular bevares. Uden Web Locks afvises skrivning frem for en usikker fallback. Dette er **ikke** fælles cloudlagring eller to-enhedssync;017 skal implementere autorisation, serverlås, private receipts og revocation før tilbagelevering af retry-resultat. Hele snapshot valideres før lagring. v1 migreres tilv2 med eksisterende plan, cooked-markører, hændelser og historik bevaret. Import er eksplicit erstatning; ugyldige eksisterende data kan først eksporteres og derefter erstattes med en gyldig backup. Gamle tilberedninger får ikke opdigtede undo-allokeringer.
+
+Rollback: eksportér først v2. En ældre frontend må ikke skrive i v2-lageret; v1-læseren afviser det. Gendan den eksporterede oprindelige v1-backup ved behov for egentlig nedgradering. Versionscache for publicerede assets ændres fortsat med release-SHA; private data caches ikke af service worker.
+
+
 ## 008 · Supabase Frankfurt – syntetisk0kr-test godkendt og oprettet
 
 2026-12-09. Ejer har valgt Supabase,0DKK loft, præcis eu-central-1 og kun syntetiske data. Supabase CLIv3.5.0 oprettede et separat Frankfurt-testprojekt; Management API bekræftede ACTIVE_HEALTHY og organisationens free-plan. London-testen er bevaret. Provider/adgang er godkendt til test, ikke privat produktionsdrift.013 kan afsluttes i dette scope;017 kræver fortsat accepteret016. Se [opsætning og grænser](docs/SUPABASE_TEST_SETUP.md). Ingen kontoid, projektref, adgangstoken, databasekodeord eller privilegeret nøgle i repo. Lokale credentials er Windows-DPAPI-krypterede uden for Git-checkouts. Ingen betalt tjeneste eller private husstandsdata godkendt.

@@ -1,9 +1,10 @@
+import {migrate,validateContract} from './household.js';
 import {catalog,recipes} from './data.js';
 import {zones} from './domain.js';
 import {emptyShopping,validateShopping} from './shopping.js';
 
 const key = 'madlab.household';
-export const blank = () => ({version:1,lots:[],events:[],staples:{},capacity:{},portions:2,offers:[],member:false,
+export const blank = () => ({version:2,revision:0,receipts:[],history:[],lots:[],events:[],staples:{},capacity:{},portions:2,offers:[],member:false,
   plan:null,cooked:[],custom:{},equipment:[],favorites:[],notes:'',checked:[],purchased:false,shopping:emptyShopping()});
 const date = value => value === '' || (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value);
@@ -12,8 +13,9 @@ const record = value => value && typeof value === 'object' && !Array.isArray(val
 const money = value => Number.isFinite(value) && value >= 0;
 export function parseBackup(text) {
   const data = JSON.parse(text);
-  if (!record(data) || data.version !== 1) throw Error('Backupformatet understøttes ikke.');
-  const state = {...blank(),...data,plan:null,checked:[],cooked:[],purchased:false};
+  if (!record(data) || ![1,2].includes(data.version)) throw Error('Backupformatet understøttes ikke.');
+  if (data.version===2 && (!Object.hasOwn(data,'revision') || !Object.hasOwn(data,'receipts') || !Object.hasOwn(data,'history'))) throw Error('Ufuldstændig version 2.');
+  const state = migrate({...blank(),...data});
   if (!record(state.custom) || !Object.values(state.custom).every(item => record(item)
     && typeof item.name === 'string' && ['g','ml','stk'].includes(item.unit))) throw Error('Ugyldige egne råvarer.');
   const known = id => Object.hasOwn(catalog,id) || Object.hasOwn(state.custom,id);
@@ -37,6 +39,7 @@ export function parseBackup(text) {
       ['Løbet tør','Ikke på lager'].includes(state.shopping.statuses?.[lot.item])).map(lot=>lot.id)};
   }
   validateShopping(state);
+  validateContract(state);
   return state;
 }
 export function load() {
@@ -44,12 +47,23 @@ export function load() {
     const text = localStorage.getItem(key);
     if (!text) return blank();
     const validated = parseBackup(text);
-    const saved = JSON.parse(text);
-    return {...validated,plan:saved.plan ?? null,checked:saved.checked ?? [],cooked:saved.cooked ?? [],purchased:saved.purchased ?? false};
+    return validated;
   } catch {
     return null;
   }
 }
-export function save(state) {
-  localStorage.setItem(key,JSON.stringify(state));
+// Web Locks serializes check-and-write across tabs. No unsafe fallback pretending
+// localStorage alone is transactional. The server must implement the same contract.
+export async function save(state,expectedRevision) {
+  if (!globalThis.navigator?.locks) throw Error('Sikker lagring kræver en browser med Web Locks. Eksportér dine data før browserskift.');
+  return navigator.locks.request(key,()=>{
+    const current=localStorage.getItem(key);
+    let revision=0;
+    try {revision=current?parseBackup(current).revision:0;} catch(issue) {if(expectedRevision!==null)throw issue;revision=null;}
+    if (revision!==expectedRevision) throw Error('Data er ændret i en anden fane. Genindlæs og kontrollér handlingen.');
+    const next={...state,revision:(expectedRevision??0)+1};
+    parseBackup(JSON.stringify(next));
+    localStorage.setItem(key,JSON.stringify(next));
+    return next;
+  });
 }
