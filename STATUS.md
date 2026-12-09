@@ -1,3 +1,9 @@
+# Teknisk accept018 · 2026-12-09 18:30:51 UTC
+
+PR13 merged som8cbb80f8af4fbb3ad29951c380aebdea951a8650 efter eksakt grøn CI på52cef3129f80878c180207ba7f07a3596c36859d (run48374451027).36 Node-tests, lokale M01/shopping/PWA-pakker og41 faktiske syntetiske HTTPS-backend-/to-browserkontroller er teknisk accepteret mod018's konkrete krav. Ingen privat release eller uafhængig020accept påstås.019 er næste afhængige opgave: krypteret backup/restore i isoleret miljø, migration/rollback og medlems-/sletningsprøve.
+
+Målt samlet wall-clock-periode16:57:50–18:30:51UTC=5581s inklusive implementering, værktøjs-/review-/CI-ventetid og koordinering; tidligere10103s giver15684s registreret. Dette erstatter2758s-checkpoint, ikke tillæg.018-delen17:27–18:30:51=3831s er del af totalen. Dette er sessionsvarighed, ikke dokumenterede CPU-/tastaturtimer. Pausen12:19–16:57udeladt. RestM012–6h teknisk agentarbejde med lav sikkerhed plus uafhængig review/fysisk prøve.
+
 # MADLAB-018 · Fælles syntetisk synkronisering implementeret · 2026-12-09 17:43:48 UTC
 
 Login alene skifter ikke mode eller uploader lokaldata. Eksplicit valg i Husstand åbner serverens særskilte syntetiske state; lokale data bevares. Køkken, indkøb, indstillinger og aktive måltidsinstanser bruger afgrænsede serverberegnede commands. IndexedDB-outbox med identity/project/household-scope og Web Locks gemmes før request. Genforbindelse/polling genoptager stabile command-id'er. Afventer/Offline/Konflikt er synligt; ingen tavs overskrivning/rebase. Afventende handlinger kan eksporteres og først kasseres efter udtrykkeligt valg. Formularer bevares ved remoteændringer. En fundet UI-race under egen gemning er rettet med mutationslås; fejlstatus indsætter ikke længere dubleret status-id. Se docs/HOUSEHOLD_SYNC.md og ADR010.
