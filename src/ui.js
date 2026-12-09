@@ -154,7 +154,8 @@ function shopping() {
 }
 function household() {
   return page('Husstand','Dine varer og indstillinger gemmes i denne browser.',
-    `<form id="settings" class="panel stack"><h2>Portioner og plads</h2><div class="row">
+    `<details class="panel"><summary>Installér på telefonen</summary><p>iPhone: åbn siden i Safari, vælg Del og Føj til hjemmeskærm. Android: åbn i Chrome og vælg Installér appen eller Føj til startskærm i menuen. Muligheden afhænger af browseren.</p><p>Data bliver på denne enhed. Tag en sikkerhedskopi før flytning til en anden browser eller telefon. Installation giver endnu ikke fælles synkronisering.</p></details>
+    <form id="settings" class="panel stack"><h2>Portioner og plads</h2><div class="row">
     <label>Portioner som standard<input type="number" name="portions" min="1" max="20" required value="${state.portions}"></label>
     ${Object.entries(zones).map(([zone,name])=>'<label>'+name+' (liter)<input name="'+zone+'" type="number" min=".01" step="any" value="'+(state.capacity[zone]??'')+'"></label>').join('')}</div>
     <label class="check"><input type="checkbox" name="member"${state.member?' checked':''}> Medtag manuelt registrerede medlemspriser</label>
@@ -419,8 +420,4 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {
-    // The local cookbook remains usable if this browser disables offline storage.
-  });
-}
+import './pwa.js';
