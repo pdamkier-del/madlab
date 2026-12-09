@@ -148,3 +148,12 @@ Ni lokale tests bestod, inklusive syntetiske testdata for næringsberegning og d
   har endnu ingen målt baseline. 18/12 er fortsat betinget, ikke en leveringsgaranti.
 - Næste: accept af 012/015 frigiver 016. 013 er ejerens provider-/adgangs-/budgetvalg.
   Smertelab/FPL-automatiseringer, deres holds og øvrige reservationer er uændrede.
+
+## 2026-12-09 · Masterplan v0.2 integreret som godkendt kontrakt
+
+Ejergodkendt PR #5: præcis Indkøb, Mit køkken, Ugeplan (standard), individuelle
+portioner og basal M01-cyklus. Dette dokumentationsmerge ændrer ikke UI endnu;
+implementeringen og migrationerne følger under 014/016. Eksisterende release-,
+review- og tidsbeviser er bevaret. MADLAB-012 er fagligt accepteret og merged i
+PR #3, commit 4a5999062d5443f203ece637180dd236c629361d. 013 er fortsat en separat
+ejerbeslutning om provider, konto/region og budget; ingen ressourcer er oprettet.
