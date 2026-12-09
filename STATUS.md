@@ -1,3 +1,10 @@
+# M01 checkpoint · 2026-12-09
+
+- MADLAB-012 fagligt accepteret og PR #3 merged (4a599906). Provider-/adgangsgate MADLAB-013 er fortsat separat og ikke godkendt.
+- MADLAB-015: sidste reviewfund rettet med separat manuel rest-baseline og plankøbskredit. 21/21 Node-tests; shopping-, cookbook- og PWA-browserflows består, mobil/desktop. CI test success på 8b327348. PR #4 merged (7db3bd88).
+- Masterplan v0.2 / PR #5 merged (1ba1945a): bindende tre primære sider og individuelt portionsantal. Dokumentation integreret; UI-implementering følger i014/016.
+- Aktiv session start 11:13:24 UTC; endelig faktisk varighed registreres ved checkpoint uden dobbelttælling. Ingen ny backend, udgifter eller private husholdningsdata offentliggjort.
+
 # Status
 
 ## 2026-12-09 · Sidste reviewfund PR #4 lukket
