@@ -108,11 +108,16 @@ Command v1: event_id (UUID), household_id, kind, schema_version, expected_revisi
 payload og klienttid som information. Server sætter aktør, committed_at og monotont
 husstandscursor; klienturet afgør hverken rækkefølge eller adgang.
 
-I én transaktion: kontrollér medlemskab og størrelse/skema → lås husstand/revision →
-slå receipt op → samme event_id og canonical payload giver samme receipt (også efter
+I én transaktion: valider token samt request-størrelse/skema → lås husstand/revision →
+kontrollér aktivt medlemskab **under låsen**, også på retry og før et eksisterende
+receipt må returneres → slå receipt op → samme event_id og canonical payload giver samme receipt (også efter
 timeout); ændret payload på samme ID afvises → kontrollér expected_revision → valider
 enheder, referencer og domæneregler → skriv event og projektioner → increment revision
 → receipt. Fejl ruller alt tilbage. Unik (household_id,event_id) gælder også på retry.
+Revocation bruger samme husstandslås. En tidlig medlemskontrol kan kun være en
+hurtig afvisning; den må ikke erstatte kontrollen efter lock. Obligatoriske tests i
+017: revoke mellem tidlig kontrol og lock, samt receipt-retry efter revocation;
+begge afvises uden privat receipt og uden write. Ingen backendtest er kørt her.
 Eksempelvis forårsager et genindsendt køb ikke ekstra lager. Delkøb angiver faktisk
 mængde og reducerer restbehov; checkoff alene ændrer aldrig lager.
 
