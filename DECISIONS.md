@@ -1,5 +1,14 @@
 # Arkitekturbeslutninger
 
+## 006 · Privat fælles backend (forslag, afventer ejerbeslutning)
+
+[Backendvalg og trusselsmodel](docs/BACKEND_THREAT_MODEL.md) sammenligner Supabase
+og Firebase. Anbefalingen er Supabase Auth/Postgres med RLS-læsninger og atomiske,
+husstandsautoriserede command-RPC'er; egen outbox og eksplicit revisionskonflikt.
+MADLAB-013 skal godkende provider, adgang, region og samlet omkostningsloft før
+ressourcer oprettes. Lokal fallback bevares. Ingen cloudressource eller live-data
+er aktiveret ved denne dokumentbeslutning. Se dokumentets release- og restoregates.
+
 ## 001 · Statisk kogebog og private lokale data
 
 Vanilla ES-moduler med relative stier kører både fra roden og under en GitHub Pages-projektsti. Domænefunktioner er uafhængige af DOM og storage. Ingen eksterne runtime-afhængigheder. Lokal dataindlæsning og backup validerer version og kernedata. Import gendanner lager, indstillinger og historik og nulstiller arbejdsmadplanen. Der var ingen tidligere prototype at migrere.
