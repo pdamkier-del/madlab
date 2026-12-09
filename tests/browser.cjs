@@ -14,6 +14,7 @@ const {chromium} = require('playwright');
       page.on('dialog',dialog=>dialog.accept());
       await page.goto(process.env.MADLAB_URL ?? 'http://localhost:3000/');
       await page.getByRole('heading',{name:'Hvad skal vi spise?'}).waitFor();
+      await page.getByRole('note').filter({hasText:'Lokal tilstand'}).waitFor();
       const image = page.getByRole('img',{name:/Rigatoni/});
       await image.evaluate(img=>img.decode());
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true);
