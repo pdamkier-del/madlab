@@ -1,5 +1,9 @@
 # Arkitekturbeslutninger
 
+## 011 · Ejerbeskyttet krypteret backup og isoleret operator-restore
+
+2026-12-09 · MADLAB-019. Servereksport under shared husstandslås omfatter schema/state/receipts/medlemsbindinger uden Auth-secrets, emails eller invitationer. Browser krypterer med AES-256-GCM og PBKDF2-SHA256600.000; ingen gemt nøgle. Sletning kræver ejerrolle, præcist navn og brugerbekræftelse. Operatorrestore er kun til en tom isoleret SQL-database med præcis migrationsversion og ny verificeret ejer; én transaktion, ingen genåbning af gamle sessions/invites eller øvrige medlemskaber. PGlite0.6.3 er en separat PostgreSQL-testinstans, ikke frontendafhængighed; Auth-harness erstatter ikke Supabase Auth-restore. Ingen produktions-RPO/RTO eller automatisk retention påstås. Se [procedure, evidens og begrænsninger](docs/PRIVATE_RECOVERY.md).
+
 ## 010 · Eksplicit cloudmode og durable command-outbox
 
 2026-12-09 · MADLAB-018. Lokale data uploades aldrig af login. Fælles syntetisk mode er et særskilt valg, og eksisterende lokal storage bevares. Alle delte mutationer er afgrænsede serverberegnede commands; ingen generisk snapshot-write. IndexedDB-record pr. verificeret identitet/projekt/husstand gemmes før request under Web Locks. Mistede svar genoptages med samme ID. Revisionskonflikter bevarer køen; ingen automatisk rebase/last-write-wins. Bruger kan eksportere og udtrykkeligt kassere afventende handlinger. Polling bevarer usendte formularer; eget commit kan ikke gentegne formularen midt i gemning. Revokeret adgang skjuler fælles state. Genindlæsning starter lokalt og kræver nyt login/modevalg. Se [synkronisering, test og grænser](docs/HOUSEHOLD_SYNC.md).019/023/020 og fysisk ejeraccept er særskilte gates.

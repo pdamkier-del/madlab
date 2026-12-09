@@ -1,3 +1,13 @@
+# MADLAB-019 · Krypteret backup og separat SQL-restore · 2026-12-09 18:40:16 UTC
+
+Ejerbeskyttet konsistent fuld eksport, browserkryptering AES-256-GCM/PBKDF2-SHA256600.000 og navnebekræftet husstandssletning implementeret. Ingen emails/invites/passwords/sessions/tokens i eksport. Klartekstnøgle gemmes ikke. Lokale backups er fortsat særskilte. Femte SQL-migration er anvendt kun på godkendt syntetisk Frankfurt/Free efter ny miljøkontrol.
+
+19 faktiske recoverykontroller består: ægte HTTPS-kilde, krypteret roundtrip, owner/member/anonym isolation, fem uændrede produktmigrationer på separat in-process PostgreSQL/PGlite0.6.3, fuld state/receipt-bevarelse, idempotent replay, fremmed SQL-rolle afvist, ingen reaktivering af revoked medlem, inkonsistent restore og mislykket migration ruller hele transaktionen tilbage, tidligere kompatibel read-kontrakt virker. Mobilbrowser downloader en dekryptérbar fil og kræver navn+bekræftelse før sletning; faktisk database-cascade kontrolleret.37 Node-tests og komplette lokale M01/shopping/PWA-pakker består. Se tests/backend/recovery-report.json og docs/PRIVATE_RECOVERY.md.
+
+Restore-målet bruger auth.users/auth.uid-kompatibilitetsharness og ny verificeret ejer, ikke gendannet Supabase Auth-service. Det er en separat reel SQL-database, men ikke en fuld provider-disaster-recoveryøvelse. Gamle sessioner/invites/medlemskaber genåbnes ikke. Ingen automatisk backup, ekstern retention eller produktions-RPO/RTO påstås; rapportens få sekunder gælder kun den syntetiske lokale prøve. Privat drift kræver fortsat020/ejerbeslutninger.019 tekniskaccept/publicering afventer eksakt remoteCI;023 HTTPS-to-sessioners slutprøve er næste afhængige opgave.
+
+Kumulativ målt wall-clock16:57:50–18:40:16UTC=6146s inklusive test/rework/ventetid/koordination, med tidligere10103s samlet16249s. Erstatter5581s-checkpoint, ikke tillæg.019-delen18:31–18:40:16=556s er del af totalen; pausen12:19–16:57udeladt. RestM011–4h teknisk agentarbejde med lav sikkerhed plus uafhængig review, eventuelle fund og fysisk prøve;18/12betinget.
+
 # Teknisk accept018 · 2026-12-09 18:30:51 UTC
 
 PR13 merged som8cbb80f8af4fbb3ad29951c380aebdea951a8650 efter eksakt grøn CI på52cef3129f80878c180207ba7f07a3596c36859d (run48374451027).36 Node-tests, lokale M01/shopping/PWA-pakker og41 faktiske syntetiske HTTPS-backend-/to-browserkontroller er teknisk accepteret mod018's konkrete krav. Ingen privat release eller uafhængig020accept påstås.019 er næste afhængige opgave: krypteret backup/restore i isoleret miljø, migration/rollback og medlems-/sletningsprøve.
