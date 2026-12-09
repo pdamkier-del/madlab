@@ -1,10 +1,25 @@
-# Seneste checkpoint · 2026-12-09 11:38:31 UTC
+# Samlet handoff · 2026-12-09 11:55:29 UTC
 
-MADLAB-014/016 implementering leveret i PR #8, head 18de5d2d4cabe5847e3ef2d7be6b545a0aeec04e. GitHub Actions [48293184676](https://github.com/pdamkier-del/madlab/actions/runs/48293184676) har test success på eksakt head (build/deploy skipped for PR). PR er åben til faglig accept, ikke merged/done. 28 Node-tests samt M01-, shopping- og PWA-browserpakker består. Mobil/desktop 1440×1000/390×844, individuel2/3/4/2-plan, purchase/cook/undo/skip, tom plan/ny plan, JSONv1/v2/recovery og samtidig lokal revisionsrace afprøvet. Der er fortsat ingen autentificeret fælles backend eller fysisk telefonaccept. Den offentlige side har de merged review-/kontraktrettelser; tre-siders v2-cyklus er endnu kun PR-kode.
+## M01 og reviewintegration
 
-Faktisk samlet aktiv sessionsvarighed11:13:24UTC–2026-12-09 11:38:31 UTC: 1507s. Inkluderer reviewrettelse, integration, koordinering, implementering, tests, CI og publiceringsarbejde; ikke CPU-tid og ikke separat summerbar pr. opgave. Registreret samlet med tidligere6244s: 7751s. Dette slutcheckpoint erstatter denne sessions foreløbige1305s; efterfølgende afsluttende metadata udenfor målingen. Rest-M01 fortsat4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgang, faglig/sikkerhedsaccept og fysisk telefonprøve. Mål18/12 betinget.
+- Accepteret MADLAB-012/PR3 merged. Sidste reviewfund i015/PR4 rettet og merged; manuel restmængde nulstiller ikke plankøbskredit. Godkendt Masterplanv0.2/PR5 integreret.
+- [PR8](https://github.com/pdamkier-del/madlab/pull/8): lokal tre-siders v0.2-cyklus, uafhængige portioner, atomisk faktisk tilberedning/historik, receipts/revisioner, modposterende undo/skip, v1/v2-migration og sikker lokal lagring.28 Node-tests og M01/shopping/PWA-browserpakker består; CI success påa523a9a8. Afventer faglig accept; ikke merged/done. Fysisk telefonaccept og autentificeret to-enhedstest mangler.
+- Offentlig HTTPS200 og version.json=da7d3bc0b0e1cb07f232f083b23a40af8e65c20d verificeret. Shopping-/quick-stock-browserregression består mod den virkelige offentlige side ved1440×1000/390×844, inkl. sidste reviewfund. Alle testdata er syntetiske i isolerede lokale browserprofiler. PR8's tre-siders v2-kode er ikke publiceret endnu.
+- Ejer har godkendt syntetisk Supabase EU-test med0kr loft og sørger for konto/adgang. Konto/projektadgang foreligger endnu ikke;013 er ikke fuldt afsluttet. Ingen betalt drift/private produktionsdata godkendt.017 er fortsat afhængig af013+016.
 
-MADLAB-012 og015 afsluttet/merged, godkendt v0.2 integreret fraPR5.014/016 forbliver in_progress indtil relevante acceptgates.017 er afhængig af013+016. Ejerbeslutning013 er efterspurgt som separat0kr syntetisk EU-test/provider- og kontoadgang; ingen beslutning udledt af ventetid. Ingen ressourcer, udgifter eller private data oprettet. Smertelab/FPL-holds, automations og andres reservationer er bevaret. Implementeringsdetaljer, rollback og de øvrige testbeviser findes i PR8/DECISIONS007.
+## Næste tilgængelige opgaver leveret til accept
+
+- [PR9](https://github.com/pdamkier-del/madlab/pull/9),034: officiel FCDB6.1/v1-XLSX versionslåst, to downloads med samme SHA-256/officiel MD5, komplette schema-/parametermetadata og reproducerbar stdlibCLI.3 Python-tests,21 Node-tests og CI success påe21815be. Ingen aktiverede næringsværdier eller redistribuerede PDF'er.
+- [PR10](https://github.com/pdamkier-del/madlab/pull/10),029: låst teknisk handoff af PR2@99297b90,9/10 strukturkontroller og88 beståede separate Node-referenceprøver. Fund: spidskommen-form tør kontra stødt skal afstemmes før katalogimport.21 eksisterende Node-tests og CI success på4e069b5a. Forskningsbranch uændret, kildepåstande ikke genvalideret, ingen kandidater aktiveret.
+- 014/016/029/034 forbliver in_progress til relevante acceptgates. Ingen anden klar planned Codex-opgave uden hold/afhængighed er tilbage ved dette checkpoint. Senere prioritering følger altid frisk portfolio. Ingen automatisk overtagelse af andres reservationer eller Smertelab/FPL-holds/automatiseringer.
+
+## Faktisk tid og restestimat
+
+Samlet aktiv målt session11:13:24UTC–2026-12-09 11:55:29 UTC=2525s (42m05s), inklusive al koordinering, CI/HTTPS-kontrol og publicering frem til checkpointet. Delmålinger M01/review1507s,034469s,029286s; yderligere263s er fælles overdragelses-/verifikations-/metadataarbejde. Summér ikke delmålinger og session igen. Tidligere6244s + denne session =8769s (2t26m09s) registreret, ikke CPU-tid. Afsluttende metadata efter dette checkpoint ligger udenfor målingen.
+
+Revideret M01-rest:4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgang, faglig/sikkerhedsaccept og fysisk telefonprøve. Frida/handoff reducerer senere datakilderisiko, men beviser ikke backendens tidsbehov.18. december2026 er fortsat betinget af adgang, isolation/synkronisering/restore og releaseaccept.
+
+Efterfølgende statusreconciliation af PR8/9/10 mod denne main er dokumentation-only; code-headenes grønne CI ovenfor er faktisk verificeret. Nye automatiske CI-kørsler efter statusmerge må ikke fejlagtigt omtales som afsluttet før kontrol.
 
 # M01 · Tre-siders lokal cyklus og persistens v2 · 2026-12-09
 
@@ -18,7 +33,19 @@ Validering: 28/28 Node-tests. M01-browserflow ved1440×1000 og390×844: tre fane
 
 Tid: aktiv session start11:13:24UTC; målecheckpoint11:35:09UTC =1305s (21m45s), samlet arbejde inkl. reviewrettelse, merges, planreservation, implementering og tests. Må ikke summeres på hver opgave. Tidligere6244s + dette checkpoint =7549s (2t05m49s). Publicering/afsluttende kontrol efter checkpoint opgøres ved sessionsslut. Reestimat for M01:4–10 timers teknisk agentarbejde med lav sikkerhed, plus013 ejeradgang/beslutning, uafhængig sikkerhedsaccept og fysisk telefonaccept.18/12 er fortsat betinget, ikke en frigivelsesgaranti.
 
-Næste gate: MADLAB-013 skal godkende konkret provider/konto, EU-region, login/invitation, backupdestination/retention og samlet loft. Ingen konto, betalt tjeneste eller private husstandsdata er oprettet/offentliggjort.017 kan først reserveres, når013 er afsluttet.014 platformaccept og M01-release er fortsat åbne; denne lokale cyklus er ikke en færdig fælles husholdningsrelease.
+Næste gate: MADLAB-013 skal godkende konkret provider/konto, EU-region, login/invitation, backupdestination/retention og samlet loft. Ingen konto, betalt tjeneste eller private husstandsdata er oprettet/offentliggjort.017 kan først reserveres, når013 er afsluttet.014 platformaccept og M01-release er fortsat åbne; denne lokale cyklus er ikke en færdig fælles husholdningsrelease# Ejerafklaring og næste tilgængelige opgave · 2026-12-09
+
+Ejer har godkendt syntetisk Supabase-test i EU med budgetloft0kr og sørger selv for konto/adgang. Konto/projektadgang foreligger endnu ikke;013 er ikke fuldt afsluttet. Ingen produktionsdata, betalt drift eller andre ydelser er godkendt. M01-PR8 afventer faglig accept; backendopgaver reserveres først efter gældende afhængigheder.
+
+Mens disse gates afventer, fortsættes med næste klare Codex-opgave MADLAB-034 (officiel Frida-release, licens, checksum og schema, ingen aktivering af næringsdata). Ny separat måling/reservation starter ved dette handoff; foregående M01-session har slutcheckpoint11:38:31UTC og1507s, ikke dobbeltregnet.
+
+# Seneste checkpoint · 2026-12-09 11:38:31 UTC
+
+MADLAB-014/016 implementering leveret i PR #8, head 18de5d2d4cabe5847e3ef2d7be6b545a0aeec04e. GitHub Actions [48293184676](https://github.com/pdamkier-del/madlab/actions/runs/48293184676) har test success på eksakt head (build/deploy skipped for PR). PR er åben til faglig accept, ikke merged/done. 28 Node-tests samt M01-, shopping- og PWA-browserpakker består. Mobil/desktop 1440×1000/390×844, individuel2/3/4/2-plan, purchase/cook/undo/skip, tom plan/ny plan, JSONv1/v2/recovery og samtidig lokal revisionsrace afprøvet. Der er fortsat ingen autentificeret fælles backend eller fysisk telefonaccept. Den offentlige side har de merged review-/kontraktrettelser; tre-siders v2-cyklus er endnu kun PR-kode.
+
+Faktisk samlet aktiv sessionsvarighed11:13:24UTC–2026-12-09 11:38:31 UTC: 1507s. Inkluderer reviewrettelse, integration, koordinering, implementering, tests, CI og publiceringsarbejde; ikke CPU-tid og ikke separat summerbar pr. opgave. Registreret samlet med tidligere6244s: 7751s. Dette slutcheckpoint erstatter denne sessions foreløbige1305s; efterfølgende afsluttende metadata udenfor målingen. Rest-M01 fortsat4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgang, faglig/sikkerhedsaccept og fysisk telefonprøve. Mål18/12 betinget.
+
+MADLAB-012 og015 afsluttet/merged, godkendt v0.2 integreret fraPR5.014/016 forbliver in_progress indtil relevante acceptgates.017 er afhængig af013+016. Ejerbeslutning013 er efterspurgt som separat0kr syntetisk EU-test/provider- og kontoadgang; ingen beslutning udledt af ventetid. Ingen ressourcer, udgifter eller private data oprettet. Smertelab/FPL-holds, automations og andres reservationer er bevaret. Implementeringsdetaljer, rollback og de øvrige testbeviser findes i PR8/DECISIONS007.
 
 # M01 checkpoint · 2026-12-09
 
