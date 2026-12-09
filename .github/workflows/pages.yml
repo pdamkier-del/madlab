@@ -44,6 +44,7 @@ jobs:
           mkdir public
           cp index.html style.css sw.js public/
           cp -r src assets public/
+          printf '{"commit":"%s"}\n' "$GITHUB_SHA" > public/version.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
