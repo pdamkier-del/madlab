@@ -1,3 +1,11 @@
+# Teknisk accept019 og HTTPS-slutprøve023 · 2026-12-09 18:43:02 UTC
+
+PR14 merged somc37dd6a7edfcc9ff90d1df96f4df4f18b988766c efter eksakt grøn CI på8df3c5a6f5912ee3a1ff734e815cbf8823e5577a (run48376980282).019 teknisk accepteret i det godkendte syntetiske scope:37 Node-tests,19 faktiske recovery-/mobilbrowserkontroller og fuld lokal M01/shopping/PWA-regression. Restore på separat PostgreSQL/PGlite med fem uændrede produktmigrationer er bevist; fuld Supabase Auth-/provider-restore og produktions-RPO/RTO er udtrykkeligt ikke påstået.020/ejergates bevares.
+
+023 kan nu reserveres efter011+014+018+019: genkør to-sessioners fælles cyklus mod den faktiske offentlige HTTPS-frontend med privat autentificeret syntetisk backend og dokumentér præcist release-SHA.
+
+Samlet wall-clock16:57:50–18:43:02UTC=6312s inkl. al værktøjs-/CI-ventetid, med tidligere10103s samlet16415s. Erstatter6146s-checkpoint, ikke tillæg;019-delen18:31–18:43:02=722s indgår allerede. Pausen12:19–16:57udeladt. RestM011–4h lav sikkerhed plus uafhængig review/fund/fysisk prøve.
+
 # MADLAB-019 · Krypteret backup og separat SQL-restore · 2026-12-09 18:40:16 UTC
 
 Ejerbeskyttet konsistent fuld eksport, browserkryptering AES-256-GCM/PBKDF2-SHA256600.000 og navnebekræftet husstandssletning implementeret. Ingen emails/invites/passwords/sessions/tokens i eksport. Klartekstnøgle gemmes ikke. Lokale backups er fortsat særskilte. Femte SQL-migration er anvendt kun på godkendt syntetisk Frankfurt/Free efter ny miljøkontrol.
