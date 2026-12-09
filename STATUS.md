@@ -1,3 +1,15 @@
+# MADLAB-051 · Lagerhændelser og peak-plads · 2026-12-09 19:14:53 UTC
+
+Accepteret050-spec@d8d6b08a er implementeret i en særskilt lager-/kapacitetskerne. Hele mikroenheder (seks decimaler) forhindrer negative støvrester/dobbeltudtag; enhed/basis/datomærkning/metadata valideres. Købstoppe kontrolleres før senere forbrug. Delte fysiske beholdere tælles én gang og optager fortsat plads, når tomme; flyttes samlet. Ukendt volumen og manglende grænser kan ikke give kapacitetsgodkendelse. Simulatorfejl returnerer uændret startstate og afvist peak.
+
+Faktisk åbning/frys/optø, korrektion, kassation, delkøb og cook/undo beholder command-id/revision/serverautorisation og atomisk state/historik. Rettelser bevarer metadata og planlåse (tidligere nulstillingsfejl rettet). Bedst-før og use-by er adskilt. Åbning/flytning og fjernet datomærke giver uafklaret eligibility; ingen automatisk holdbarhedsforlængelse eller klientpromovering via mængderettelse. Ingen virkelig procedure er opfundet: ren simulator-assessment kræver betroet serverregistry, og kun syntetisk testprocedure findes. Ingen browser-API/knap godkender sådanne partier. Procesoutput er uafklaret/ukendt værdi; fulde procesgrafer/yield/allokering er senere opgaver. Se docs/INVENTORY_EVENTS.md.
+
+46/46 Node-tests består (ni nye grupper). Nye inventory-browserflows ved1440/390px består inkl. afvist transient overskridelse, delt beholder/bulkfrys, tom emballage og åbning; tilføjet CI. Fuld lokal M01/shopping/PWA-regression består.54 faktiske syntetiske HTTPS-backend-/to-profils kontroller består inklusive12 nye API-kontroller; serverdeploymentversion7 efterkontrolleret. inventory-report dokumenterer lokal3022-frontend med rigtig privat HTTPS-backend;023's tidligere offentlige HTTPS42rapport er bevaret særskilt. Testkonti slettet. Ingen nye SQL-tabeller/migrationer, ingen private data eller betalt drift.
+
+Publicering/tekniskaccept af051 afventer eksakt remoteCI. M01's020uafhængige review og021fysiske prøve er ikke udført.051 ændrer ikke deres ejer/gates.052 er næste afhængige Codex-opgave, hvis051 accepteres; fulde daglige individuelle faste behov påstås ikke allerede leveret.
+
+Kumulativ målt wall-clock16:57:50–19:14:53UTC=8223s inkl. al implementering/rework/test/CI-/værktøjsventetid/koordination, med tidligere10103s samlet18326s. Erstatter6710s-checkpoint, ikke tillæg.051-delen18:50–19:14:53=1493s indgår allerede. Pausen12:19–16:57udeladt. M01-rest1–4h lav sikkerhed plus uafhængig review/fund/fysisk prøve; videre M04 afhænger af datakilder og særskilt QA.
+
 # Teknisk accept023 · Overdraget til020 · 2026-12-09 18:49:40 UTC
 
 PR15 merged som276eebc1e77dd216bc823e4dea28bb448820dbd7 efter eksakt grøn CI påbe409d6c22c7d79801107416fdf18861d9b651b9 (run48378392294).023 teknisk accepteret mod sine konkrete krav:42 faktiske kontroller på HTTPS-frontendfffea8fa/Edgev5, fulde M01/shopping mobil/desktop og normal Chrome PWA/offline123g. Testkonti slettet. Handoff: docs/M01_RELEASE_REVIEW.md.020 kan nu udføres af sin eksisterende ChatGPT-ejer; den er ikke selvaccepteret eller overtaget.024/021/025 er fortsat afhængige gates. Ingen privat release.

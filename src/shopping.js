@@ -1,3 +1,4 @@
+import {micros} from './inventory.js';
 import {catalog} from './data.js';
 import {zones} from './domain.js';
 
@@ -14,7 +15,7 @@ export function confirmLotQuantity(state,id) {
   if (!state.lots.some(l=>l.id===id && positive(l.quantity))) throw Error('Partiet skal have en bekræftet mængde.');
   const lot=state.lots.find(l=>l.id===id);
   return {...state,shopping:{...state.shopping,
-    unconfirmedLots:state.shopping.unconfirmedLots.filter(x=>x!==id),
+    unconfirmedLots:['unverified','excluded'].includes(lot.safetyStatus)?[...new Set([...state.shopping.unconfirmedLots,id])]:state.shopping.unconfirmedLots.filter(x=>x!==id),
     statuses:{...state.shopping.statuses,[lot.item]:'På lager'}}};
 }
 const date = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)
@@ -119,7 +120,7 @@ export function confirmPurchases(state,command) {
       || (row.quantity!==null && line.quantity-row.quantity>1e-8)) throw Error('Kontrollér den faktisk købte mængde og opbevaring.');
     lots.push({id:command.id+':'+line.item,item:line.item,quantity:line.quantity,zone:line.zone,
       acquired:command.date,useBy:'',unitPrice:line.price===null?null:line.price/line.quantity,litresPerUnit:null});
-    fulfilled[line.item]=(fulfilled[line.item]??0)+line.quantity;
+    fulfilled[line.item]=(micros(fulfilled[line.item]??0)+micros(line.quantity))/1e6;
     statuses[line.item]='På lager';
   }
   const bought=new Set(command.lines.map(l=>l.item));

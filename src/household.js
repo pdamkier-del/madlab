@@ -1,3 +1,4 @@
+import {applyInventoryEvent,capacityAfter,subtractQuantity} from './inventory.js';
 import {dish,take,today,dateOffset,packFor} from './domain.js';
 import {catalog} from './data.js';
 import {availableLots,replanShopping,confirmPurchases,setStockStatus,setManual,removeShopping,checkShopping,confirmLotQuantity} from './shopping.js';
@@ -31,7 +32,7 @@ export function materializePlan(state,slots,id,start=today()) {
 }
 export function refreshPlan(state) {
   if (!state.plan) return state;
-  return replanShopping({...state,plan:materializePlan(state,state.plan.meals,state.plan.id,state.plan.start)});
+  const plan=materializePlan(state,state.plan.meals,state.plan.id,state.plan.start);return replanShopping({...state,plan:{...plan,locked:state.plan.locked.filter(id=>plan.meals.some(m=>m.id===id))}});
 }
 function cooking(state,c) {
   const m=activeMeals(state).find(m=>m.instanceId===c.payload.instanceId);
@@ -46,13 +47,13 @@ function cooking(state,c) {
   if (Object.keys(use.missing).length) throw Error('Der mangler registrerede råvarer efter reservation til faste varer. Ret lager eller faktisk mængde.');
   const used=new Map(use.allocations.map(a=>[a.lot,a.quantity]));
   const before=state.lots.filter(l=>used.has(l.id)).map(clone);
-  const lots=state.lots.map(l=>({...l,quantity:l.quantity-(used.get(l.id)??0)})).filter(l=>l.quantity>1e-8);
+  const lots=state.lots.map(l=>({...l,quantity:subtractQuantity(l.quantity,used.get(l.id)??0)})).filter(l=>l.quantity>1e-8);
   let leftoverLot=null;
   if (leftover) {
     if (!positive(leftover.quantity) || leftover.quantity>portions || !['køl','frys'].includes(leftover.zone)) throw Error('Kontrollér antallet af restportioner og opbevaring.');
     const item='leftover-'+c.id;
     state.custom[item]={id:item,name:m.name+' (rest)',unit:'stk'};
-    leftoverLot={id:item,item,quantity:leftover.quantity,zone:leftover.zone,acquired:c.date,useBy:'',unitPrice:null,litresPerUnit:null};
+    leftoverLot={id:item,item,quantity:leftover.quantity,zone:leftover.zone,acquired:c.date,useBy:'',unitPrice:null,litresPerUnit:null,safetyStatus:'unverified'};
     lots.push(leftoverLot);
     // No invented safety/expiry: leftovers await explicit inventory reconciliation.
     state.shopping.unconfirmedLots.push(item);
@@ -86,7 +87,7 @@ function undoCooking(state,c) {
   state.events.push({id:c.id,type:'meal-cooking-undone',date:c.date,compensates:entry.id});
   return refreshPlan(state);
 }
-export const commandKinds=['plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','custom-add','settings-set','staple-set','favorite-set','offer-add','journal-set','plan-lock'];
+export const commandKinds=['plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','lot-open','container-set','custom-add','settings-set','staple-set','favorite-set','offer-add','journal-set','plan-lock'];
 export function applyCommand(state,command) {
   const c=clone(command);
   if (typeof c.id!=='string' || !c.id || c.id.length>160 || !validDate(c.date) || !c.payload) throw Error('Ugyldig hændelse.');
@@ -122,17 +123,12 @@ export function applyCommand(state,command) {
     if(!entry?.beforeShopping||entry.revision!==state.revision)throw Error('Listen er ændret siden handlingen. Afstem før fortrydelse.');
     next=refreshPlan({...next,shopping:clone(entry.beforeShopping)});
     next.events.push({id:c.id,date:c.date,type:c.kind,compensates:entry.id});
-  } else if(c.kind==='lot-set') {
-    const lot=clone(c.payload.lot),previous=next.lots.find(l=>l.id===lot.id);
-    if(lot.acquired&&lot.useBy&&lot.useBy<lot.acquired)throw Error('Kontrollér partiets datoer.');
-    next.lots=previous?next.lots.map(l=>l.id===lot.id?lot:l):[...next.lots,lot];
-    next=refreshPlan(confirmLotQuantity(next,lot.id));
-    next.events.push({id:c.id,date:c.date,type:previous?'correct':'add',lot,previous});
-  } else if(['lot-discard','lot-transfer'].includes(c.kind)) {
-    const lot=next.lots.find(l=>l.id===c.payload.id);if(!lot)throw Error('Partiet findes ikke længere.');
-    if(c.kind==='lot-discard')next.lots=next.lots.filter(l=>l.id!==lot.id);
-    else {if(!['køl','frys','skab'].includes(c.payload.zone))throw Error('Ugyldig opbevaring.');next.lots=next.lots.map(l=>l.id===lot.id?{...l,zone:c.payload.zone}:l);}
-    next.events.push({id:c.id,date:c.date,type:c.kind,lot:clone(lot),to:c.payload.zone});next=refreshPlan(next);
+  } else if(['lot-set','lot-discard','lot-transfer','lot-open','container-set'].includes(c.kind)) {
+    const kind=c.kind==='lot-set'?(next.lots.some(l=>l.id===c.payload.lot?.id)?'correct':'add'):c.kind==='lot-discard'?'discard':c.kind==='lot-transfer'?'transfer':c.kind==='lot-open'?'open':'container-set';
+    next=applyInventoryEvent(next,{id:c.id,date:c.date,kind,payload:c.payload});
+    if(c.kind==='lot-set')next=confirmLotQuantity(next,c.payload.lot.id);
+    if(['lot-transfer','lot-open','container-set'].includes(c.kind))next.shopping.unconfirmedLots=[...new Set([...next.shopping.unconfirmedLots,...next.lots.filter(l=>['unverified','excluded'].includes(l.safetyStatus)).map(l=>l.id)])];
+    next=refreshPlan(next);
   } else if(c.kind==='custom-add') {
     const {id,name,unit}=c.payload;if(typeof id!=='string'||!/^custom-[a-zA-Z0-9-]+$/.test(id)||Object.hasOwn(catalog,id)||Object.hasOwn(next.custom,id)||typeof name!=='string'||!name.trim()||name.length>200||!['g','ml','stk'].includes(unit))throw Error('Ugyldig egen vare.');
     next.custom[id]={id,name:name.trim(),unit};
@@ -151,6 +147,8 @@ export function applyCommand(state,command) {
     if(!next.plan||!Array.isArray(c.payload.ids)||!c.payload.ids.every(id=>next.plan.meals.some(m=>m.id===id)))throw Error('Ugyldig planlås.');next.plan.locked=[...new Set(c.payload.ids)];
   } else throw Error('Ukendt hændelsestype.');
   if(!next.events.some(e=>e.id===c.id))next.events.push({id:c.id,type:c.kind,date:c.date});
+  const capacity=capacityAfter(state,next);
+  next.events=next.events.map(e=>state.events.some(old=>old.id===e.id)?e:{...e,capacity});
   next.revision=state.revision+1;
   const oldIds=new Set(state.events.map(e=>e.id));
   next.events=next.events.map(e=>oldIds.has(e.id)?e:{...e,schemaVersion:1,revision:next.revision});
