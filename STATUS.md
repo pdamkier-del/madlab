@@ -33,7 +33,9 @@ Validering: 28/28 Node-tests. M01-browserflow ved1440×1000 og390×844: tre fane
 
 Tid: aktiv session start11:13:24UTC; målecheckpoint11:35:09UTC =1305s (21m45s), samlet arbejde inkl. reviewrettelse, merges, planreservation, implementering og tests. Må ikke summeres på hver opgave. Tidligere6244s + dette checkpoint =7549s (2t05m49s). Publicering/afsluttende kontrol efter checkpoint opgøres ved sessionsslut. Reestimat for M01:4–10 timers teknisk agentarbejde med lav sikkerhed, plus013 ejeradgang/beslutning, uafhængig sikkerhedsaccept og fysisk telefonaccept.18/12 er fortsat betinget, ikke en frigivelsesgaranti.
 
-Næste gate: MADLAB-013 skal godkende konkret provider/konto, EU-region, login/invitation, backupdestination/retention og samlet loft. Ingen konto, betalt tjeneste eller private husstandsdata er oprettet/offentliggjort.017 kan først reserveres, når013 er afsluttet.014 platformaccept og M01-release er fortsat åbne; denne lokale cyklus er ikke en færdig fælles husholdningsrelease# Ejerafklaring og næste tilgængelige opgave · 2026-12-09
+Næste gate: MADLAB-013 skal godkende konkret provider/konto, EU-region, login/invitation, backupdestination/retention og samlet loft. Ingen konto, betalt tjeneste eller private husstandsdata er oprettet/offentliggjort.017 kan først reserveres, når013 er afsluttet.014 platformaccept og M01-release er fortsat åbne; denne lokale cyklus er ikke en færdig fælles husholdningsrelease.
+
+# Ejerafklaring og næste tilgængelige opgave · 2026-12-09
 
 Ejer har godkendt syntetisk Supabase-test i EU med budgetloft0kr og sørger selv for konto/adgang. Konto/projektadgang foreligger endnu ikke;013 er ikke fuldt afsluttet. Ingen produktionsdata, betalt drift eller andre ydelser er godkendt. M01-PR8 afventer faglig accept; backendopgaver reserveres først efter gældende afhængigheder.
 
