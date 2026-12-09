@@ -64,3 +64,33 @@ Ni lokale tests bestod, inklusive syntetiske testdata for næringsberegning og d
   beskriver Safari/Chrome og at data ikke flyttes mellem enheder ved installation.
 - Kandidaten afventer CI og HTTPS-verifikation. Det er stadig lokal tilstand, ikke
   den fælles husholdningsrelease. PR #4's indkøbsændring afventer separat re-review.
+
+## 2026-12-09 · PWA livebevis og afsluttende måling
+
+- PR #7 merged efter grøn CI. Main release 7e4a68899e55ece28d868278a02f26e1d3e53022:
+  https://github.com/pdamkier-del/madlab/actions/runs/48281967121 — test/build/deploy success.
+- Faktisk HTTPS-kontrol 10:36:35 UTC: 200; version.json og aktiv shell-cache matcher
+  release-SHA. Manifest-parser: 0 fejl; Chrome Page.getInstallabilityErrors: tom liste
+  i isoleret normal profil. Incognito-profil gav kun den forventede in-incognito-gate
+  og blev derfor ikke brugt som bevis for installérbarhed.
+- Live Chrome-regression ved 1440×1000 og 390×844 bestod; separat offline #koekken-
+  genindlæsning bevarede et syntetisk 123g-parti og noter. Ingen private data uploadet.
+- Fysisk installation på Safari/iPhone og Chrome/Android er fortsat uprøvet.
+  014 forbliver in_progress indtil denne platformaccept er afklaret; der er intet
+  bevis for fælles synkronisering, backend eller en fuld M01-release.
+- PR #3 head 51c2d7c194d417223561bd0824f0b2b114628fae og PR #4 head
+  cbad604c9a6ef6df12e6425f53e1ef6d17f4d76e har begge grøn test-CI efter reviewrettelser
+  og integration med Pages/PWA. De er ikke merged; 012/015 afventer re-review/accept.
+  Review4: 19 Node-tests, begge browserflows ved to størrelser samt PWA-regression.
+- Faktisk samlet session: 09:39:07–10:36:36 UTC = 3.449 sekunder (57m29s), inklusive
+  research, deployment, reviewrettelser, regressioner, koordinering og publicering.
+  Afsluttende metadataopdateringer ligger efter checkpointet. Ingen separat CPU-måling.
+  Sammen med 8/12's målte 2.795 s er der registreret 6.244 s (1t44m04s), uden dobbelttælling.
+- Afsluttet i denne session: MADLAB-011. 014 er implementeret/deployed men mangler
+  fysisk platformaccept; 012/015 er rettet til re-review. Intet ejerskab er overtaget.
+- Revideret M01-restskøn: 5–12 timers agentarbejde til kontrakter, auth/isolation,
+  synkronisering, restore og teknisk releasekontrol, plus ejeradgang, review og fysiske
+  prøver. Lav sikkerhed: integritetsregressionerne krævede ekstra rework; RLS/backend
+  har endnu ingen målt baseline. 18/12 er fortsat betinget, ikke en leveringsgaranti.
+- Næste: accept af 012/015 frigiver 016. 013 er ejerens provider-/adgangs-/budgetvalg.
+  Smertelab/FPL-automatiseringer, deres holds og øvrige reservationer er uændrede.
