@@ -336,7 +336,7 @@
     },
     {
       "id": "ml044b-cod-tomato-stew",
-      "name": "Torsk i tomatgryde med olivenolie og hvide bønner",
+      "name": "Torsk i tomatgryde med hvide bønner og brød",
       "origin": "Madlab original 044 batch B",
       "identity": "Middelhavsinspireret",
       "basePortions": 2,
@@ -3758,7 +3758,8 @@
           "equipment": [
             "pot",
             "stove",
-            "pan"
+            "pan",
+            "mortar"
           ],
           "needs": [
             {
@@ -3793,7 +3794,7 @@
             }
           ],
           "steps": [
-            "Kog størstedelen af risen efter pakningen; rist en lille separat del af den tørre ris gylden og knus fint. Skyl kålblade."
+            "Del de 150 g tørre ris i 135 g til kogning og 15 g til ristedrys. Kog 135 g efter pakningen; rist de 15 g tørre ris gyldne og knus til fint pulver med egnet kværn eller morter. Skyl kålblade."
           ],
           "dependsOn": [],
           "output": {
@@ -4017,7 +4018,8 @@
             "Hold rå og spiseklare ingredienser adskilt; rengør redskaber og skyl grønt. Køl rester hurtigt og opbevar dem ved højst 5 °C; ingen holdbarhedsforlængelse.",
             "Drænede konserves skal være færdigkogte; tørre linser koges særskilt efter pakning. Kontrollér deklaration og allergener for samtlige produkter.",
             "Kontrollér udstyrets egnethed, især ved varm blending og opskalering; ingen risikoteknik eller sikkerhedsprocedure godkendt.",
-            "Rå kylling, fars og kødstrimler tilberedes helt igennem; genbrug ikke råkødsmarinade i spiseklar sauce. Ingen valideret tid/temperatur."
+            "Rå kylling, fars og kødstrimler tilberedes helt igennem; genbrug ikke råkødsmarinade i spiseklar sauce. Ingen valideret tid/temperatur.",
+            "Ristedrys kræver egnet kværn eller morter; hvis ikke tilgængelig, skal varianten afvises, ikke servere hele hårde tørre ris."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -4068,7 +4070,8 @@
         "Hold rå og spiseklare ingredienser adskilt; rengør redskaber og skyl grønt. Køl rester hurtigt og opbevar dem ved højst 5 °C; ingen holdbarhedsforlængelse.",
         "Drænede konserves skal være færdigkogte; tørre linser koges særskilt efter pakning. Kontrollér deklaration og allergener for samtlige produkter.",
         "Kontrollér udstyrets egnethed, især ved varm blending og opskalering; ingen risikoteknik eller sikkerhedsprocedure godkendt.",
-        "Rå kylling, fars og kødstrimler tilberedes helt igennem; genbrug ikke råkødsmarinade i spiseklar sauce. Ingen valideret tid/temperatur."
+        "Rå kylling, fars og kødstrimler tilberedes helt igennem; genbrug ikke råkødsmarinade i spiseklar sauce. Ingen valideret tid/temperatur.",
+        "Ristedrys kræver egnet kværn eller morter; hvis ikke tilgængelig, skal retten afvises, ikke servere hele hårde tørre ris."
       ]
     },
     {
