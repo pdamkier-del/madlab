@@ -1,3 +1,4 @@
+import {renderAccountPanel} from './auth-ui.js';
 import {activeMeals,materializePlan,applyCommand,refreshPlan} from './household.js';
 import {catalog,recipes,cuisines} from './data.js';
 import {today,dateOffset,dish,zones,take,plan,cash,basketLots,validatePlan} from './domain.js';
@@ -184,7 +185,7 @@ function shopping() {
 }
 function household() {
   return page('Husstand','Dine varer og indstillinger gemmes i denne browser.',
-    `<details class="panel"><summary>Installér på telefonen</summary><p>iPhone: åbn siden i Safari, vælg Del og Føj til hjemmeskærm. Android: åbn i Chrome og vælg Installér appen eller Føj til startskærm i menuen. Muligheden afhænger af browseren.</p><p>Data bliver på denne enhed. Tag en sikkerhedskopi før flytning til en anden browser eller telefon. Installation giver endnu ikke fælles synkronisering.</p></details>
+    `<section id="account-panel" class="panel stack"></section><details class="panel"><summary>Installér på telefonen</summary><p>iPhone: åbn siden i Safari, vælg Del og Føj til hjemmeskærm. Android: åbn i Chrome og vælg Installér appen eller Føj til startskærm i menuen. Muligheden afhænger af browseren.</p><p>Data bliver på denne enhed. Tag en sikkerhedskopi før flytning til en anden browser eller telefon. Installation giver endnu ikke fælles synkronisering.</p></details>
     <form id="settings" class="panel stack"><h2>Portioner og plads</h2><div class="row">
     <label>Portioner som standard<input type="number" name="portions" min="1" max="20" required value="${state.portions}"></label>
     ${Object.entries(zones).map(([zone,name])=>'<label>'+name+' (liter)<input name="'+zone+'" type="number" min=".01" step="any" value="'+(state.capacity[zone]??'')+'"></label>').join('')}</div>
@@ -234,7 +235,9 @@ function render() {
   main.innerHTML = status() + (state ? (Object.hasOwn(routes,route)?routes[route]():week())
     : page('Lageret kan ikke åbnes','Hent de eksisterende data, før du prøver at gendanne en gyldig sikkerhedskopi.',
       action('recover','Hent eksisterende data')+'<form id="import"><label>JSON-fil<input type="file" name="file" accept=".json" required></label> <button>Indlæs sikkerhedskopi</button></form>'));
+  renderAccountPanel();
 }
+
 async function commit(next) {
   const controls=[...main.querySelectorAll('input,select,textarea,button')].map(e=>[e,e.disabled]);
   for(const [e] of controls)e.disabled=true;
