@@ -1,3 +1,26 @@
+# Samlet handoff · 2026-12-09 11:55:29 UTC
+
+## M01 og reviewintegration
+
+- Accepteret MADLAB-012/PR3 merged. Sidste reviewfund i015/PR4 rettet og merged; manuel restmængde nulstiller ikke plankøbskredit. Godkendt Masterplanv0.2/PR5 integreret.
+- [PR8](https://github.com/pdamkier-del/madlab/pull/8): lokal tre-siders v0.2-cyklus, uafhængige portioner, atomisk faktisk tilberedning/historik, receipts/revisioner, modposterende undo/skip, v1/v2-migration og sikker lokal lagring.28 Node-tests og M01/shopping/PWA-browserpakker består; CI success påa523a9a8. Afventer faglig accept; ikke merged/done. Fysisk telefonaccept og autentificeret to-enhedstest mangler.
+- Offentlig HTTPS200 og version.json=da7d3bc0b0e1cb07f232f083b23a40af8e65c20d verificeret. Shopping-/quick-stock-browserregression består mod den virkelige offentlige side ved1440×1000/390×844, inkl. sidste reviewfund. Alle testdata er syntetiske i isolerede lokale browserprofiler. PR8's tre-siders v2-kode er ikke publiceret endnu.
+- Ejer har godkendt syntetisk Supabase EU-test med0kr loft og sørger for konto/adgang. Konto/projektadgang foreligger endnu ikke;013 er ikke fuldt afsluttet. Ingen betalt drift/private produktionsdata godkendt.017 er fortsat afhængig af013+016.
+
+## Næste tilgængelige opgaver leveret til accept
+
+- [PR9](https://github.com/pdamkier-del/madlab/pull/9),034: officiel FCDB6.1/v1-XLSX versionslåst, to downloads med samme SHA-256/officiel MD5, komplette schema-/parametermetadata og reproducerbar stdlibCLI.3 Python-tests,21 Node-tests og CI success påe21815be. Ingen aktiverede næringsværdier eller redistribuerede PDF'er.
+- [PR10](https://github.com/pdamkier-del/madlab/pull/10),029: låst teknisk handoff af PR2@99297b90,9/10 strukturkontroller og88 beståede separate Node-referenceprøver. Fund: spidskommen-form tør kontra stødt skal afstemmes før katalogimport.21 eksisterende Node-tests og CI success på4e069b5a. Forskningsbranch uændret, kildepåstande ikke genvalideret, ingen kandidater aktiveret.
+- 014/016/029/034 forbliver in_progress til relevante acceptgates. Ingen anden klar planned Codex-opgave uden hold/afhængighed er tilbage ved dette checkpoint. Senere prioritering følger altid frisk portfolio. Ingen automatisk overtagelse af andres reservationer eller Smertelab/FPL-holds/automatiseringer.
+
+## Faktisk tid og restestimat
+
+Samlet aktiv målt session11:13:24UTC–2026-12-09 11:55:29 UTC=2525s (42m05s), inklusive al koordinering, CI/HTTPS-kontrol og publicering frem til checkpointet. Delmålinger M01/review1507s,034469s,029286s; yderligere263s er fælles overdragelses-/verifikations-/metadataarbejde. Summér ikke delmålinger og session igen. Tidligere6244s + denne session =8769s (2t26m09s) registreret, ikke CPU-tid. Afsluttende metadata efter dette checkpoint ligger udenfor målingen.
+
+Revideret M01-rest:4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgang, faglig/sikkerhedsaccept og fysisk telefonprøve. Frida/handoff reducerer senere datakilderisiko, men beviser ikke backendens tidsbehov.18. december2026 er fortsat betinget af adgang, isolation/synkronisering/restore og releaseaccept.
+
+Efterfølgende statusreconciliation af PR8/9/10 mod denne main er dokumentation-only; code-headenes grønne CI ovenfor er faktisk verificeret. Nye automatiske CI-kørsler efter statusmerge må ikke fejlagtigt omtales som afsluttet før kontrol.
+
 # MADLAB-034 · DTU FCDB6.1 hentet og versionslåst · 2026-12-09 11:48:17 UTC
 
 Officiel artikel32312844/v1, fil65016537 FCDB_6.1_Dataset.xlsx (12591387 bytes) hentet. SHA-256 aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09 matcher to uafhængige downloads; officiel MD5 matcher. Ren stdlib Python-CLI kan hente/verificere lock, bytes og komplet syv-arks schema. Ukendte headers/enheder/rækkeformer eller formler afvises. Manifest, parameter-id'er/enheder, DOI, kilde-URL, CC BY4.0-attribution og adskilte PDF-vilkår dokumenteret i research/FRIDA_RELEASE.md. Kildedata eller PDF redistribueres ikke. Ingen ændring af src/nutrition.js'5.5-lås, katalogmatch eller aktive næringsværdier. Basis-/missingness-/fødevarematch skal accepteres separat i035.
