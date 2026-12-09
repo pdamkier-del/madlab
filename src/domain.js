@@ -1,3 +1,4 @@
+import {allocationEligible,micros,subtractQuantity,volumeAt} from './inventory.js';
 import {catalog,recipes} from './data.js';
 import {rules,techniques} from './research.js';
 
@@ -38,8 +39,7 @@ export function dish(id, portions = 2, swap = '') {
   )};
 }
 export function eligible(lot, date) {
-  return lot.zone !== 'frys' && (!lot.acquired || lot.acquired <= date)
-    && (!lot.useBy || lot.useBy >= date);
+  return allocationEligible(lot,date);
 }
 export function take(lots, need, date) {
   const next = lots.map(lot => ({...lot}));
@@ -48,20 +48,20 @@ export function take(lots, need, date) {
   let unknownValue = false;
   const allocations = [];
   for (const [item,quantity] of Object.entries(need)) {
-    let remaining = quantity;
+    let remaining = micros(quantity);
     const candidates = next.filter(lot => lot.item === item && eligible(lot,date))
-      .sort((a,b) => (a.useBy || '9999').localeCompare(b.useBy || '9999')
+      .sort((a,b) => (a.useBy || a.bestBefore || '9999').localeCompare(b.useBy || b.bestBefore || '9999')
         || (a.acquired || '').localeCompare(b.acquired || '') || a.id.localeCompare(b.id));
     for (const lot of candidates) {
-      const used = Math.min(remaining,lot.quantity);
+      const usedMicros=Math.min(remaining,micros(lot.quantity));const used=usedMicros/1e6;
       if (!used) continue;
       allocations.push({lot:lot.id,item,quantity:used});
-      lot.quantity -= used;
-      remaining -= used;
+      lot.quantity=subtractQuantity(lot.quantity,used);
+      remaining-=usedMicros;
       if (lot.unitPrice == null) unknownValue = true;
       else value += used * lot.unitPrice;
     }
-    if (remaining > 0) missing[item] = remaining;
+    if (remaining > 0) missing[item] = remaining/1e6;
   }
   return {lots:next.filter(lot => lot.quantity > 0),missing,value,unknownValue,allocations};
 }
@@ -79,20 +79,14 @@ export function basketLots(basket, date) {
     litresPerUnit:entry.litresPerUnit ?? null,useBy:entry.useBy ?? ''
   }));
 }
-function capacity(lots, limits) {
-  let estimated = false;
-  for (const [zone,limit] of Object.entries(limits)) {
-    const stored = lots.filter(lot => lot.zone === zone);
-    if (stored.some(lot => lot.litresPerUnit == null)) estimated = true;
-    const litres = stored.reduce((sum,lot) => sum + lot.quantity * (lot.litresPerUnit ?? 0),0);
-    if (litres > limit + 1e-9) return {ok:false,reason:'Kapaciteten i ' + zones[zone] + ' overskrides.'};
-  }
-  return {ok:true,estimated};
+function capacity(lots,limits,containers) {
+ const result=volumeAt(lots,limits,containers);
+ return result.exceeded.length?{ok:false,reason:'Kapaciteten i '+result.exceeded.map(z=>zones[z]).join(', ')+' overskrides.'}:{ok:true,estimated:!result.certified};
 }
 export function validatePlan(state, meals, basket, start) {
   if (new Set(meals.map(meal => meal.id)).size !== meals.length) return {ok:false,reason:'Retterne skal være forskellige.'};
   let lots = [...state.lots,...basketLots(basket,start)];
-  const peak = capacity(lots,state.capacity);
+  const peak = capacity(lots,state.capacity,state.containers);
   if (!peak.ok) return peak;
   const reserved = take(lots,state.staples,dateOffset(start,6));
   if (Object.keys(reserved.missing).length) return {ok:false,reason:'De faste varer kan ikke reserveres.'};

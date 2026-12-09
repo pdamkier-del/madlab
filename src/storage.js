@@ -1,3 +1,4 @@
+import {validateInventory} from './inventory.js';
 import {migrate,validateContract} from './household.js';
 import {catalog,recipes} from './data.js';
 import {zones} from './domain.js';
@@ -38,6 +39,7 @@ export function parseBackup(text) {
     state.shopping={...state.shopping,unconfirmedLots:state.lots.filter(lot=>
       ['Løbet tør','Ikke på lager'].includes(state.shopping.statuses?.[lot.item])).map(lot=>lot.id)};
   }
+  validateInventory(state);
   validateShopping(state);
   validateContract(state);
   return state;

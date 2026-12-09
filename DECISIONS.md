@@ -1,5 +1,9 @@
 # Arkitekturbeslutninger
 
+## 012 · Lagerhændelser med mikroenheder og eksplicit peak-plads
+
+2026-12-09 · MADLAB-051 efter accepteret050@d8d6b08a. Fysiske mængder bruger hele milliontedele af katalogets enhed; ingen implicit basis-/enhedskonvertering. Private commands og rene simuleringer bruger samme metadata-/kapacitetskerne. Persistent delt beholder tælles én gang også tom; events gemmer før/efter-plads, og transient kendt overskridelse kan ikke gemmes som et gennemførligt forløb. Ukendt volumen/profil er ikke godkendelse. Best-before og use-by adskilles; åbning/transition/datomærke fjernet giver uafklaret allokering, ingen ny sikker holdbarhed. Kun en betroet kodeleveret procedure må godkende i simulatoren; ingen virkelig procedure eller offentlig assessment-API er indført. Metadata bevares som valgfrie v2-felter uden SQL-ændring.051 viderefører atomisk cook/undo, receipt/revocation og planlåse;052 har daglige individuelle reservationer. Se docs/INVENTORY_EVENTS.md.
+
 ## 011 · Ejerbeskyttet krypteret backup og isoleret operator-restore
 
 2026-12-09 · MADLAB-019. Servereksport under shared husstandslås omfatter schema/state/receipts/medlemsbindinger uden Auth-secrets, emails eller invitationer. Browser krypterer med AES-256-GCM og PBKDF2-SHA256600.000; ingen gemt nøgle. Sletning kræver ejerrolle, præcist navn og brugerbekræftelse. Operatorrestore er kun til en tom isoleret SQL-database med præcis migrationsversion og ny verificeret ejer; én transaktion, ingen genåbning af gamle sessions/invites eller øvrige medlemskaber. PGlite0.6.3 er en separat PostgreSQL-testinstans, ikke frontendafhængighed; Auth-harness erstatter ikke Supabase Auth-restore. Ingen produktions-RPO/RTO eller automatisk retention påstås. Se [procedure, evidens og begrænsninger](docs/PRIVATE_RECOVERY.md).

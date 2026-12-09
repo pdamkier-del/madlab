@@ -47,6 +47,7 @@ try{
  const invitation2=await edge(a,{action:'invite',householdId:hid,email:c.email});assert.equal(invitation2.status,200);
  assert.equal((await edge(a,{action:'revoke-invite',householdId:hid,inviteId:invitation2.data.id})).status,200);
  const revokedInvite=await edge(c,{action:'join',token:invitation2.data.token});check('revoked invite rejected',()=>assert.equal(revokedInvite.status,403));
+ if(process.env.MADLAB_TEST_INVENTORY){const {inventoryApi}=await import('./inventory-api.mjs');await inventoryApi({edge,a,b,c,check});}
  const slots=recipes.slice(0,2).map((r,i)=>({id:r.id,portions:i+2,instanceId:randomUUID()}));
  const planCommand=command(read.data.state,'plan-confirm',{slots});let result=await edge(a,{action:'command',householdId:hid,command:planCommand});assert.equal(result.status,200,'server plan command failed');let state=result.data.state;
  const lines=shoppingRows(state).map(row=>({item:row.item,quantity:row.quantity,zone:'køl',price:null}));const buy={...command(state,'purchase',{lines}),actor:c.id};
