@@ -1,0 +1,271 @@
+{
+  "version": "0.1",
+  "region": "DK",
+  "status": "editorial-pilot-not-production",
+  "reviewedOn": "2026-12-08",
+  "notes": "Conservative overlap of two calendars. Empty arrays are not evidence of absence. No actual origin, price, nutrition or shelf-life claims. Only explicit catalogIds may be joined, at group level.",
+  "profiles": [
+    {
+      "id": "asparges",
+      "name": "Asparges",
+      "catalogIds": [],
+      "form": "raw",
+      "freshMonths": [
+        5,
+        6
+      ],
+      "storageMonths": [],
+      "cultivation": "unknown",
+      "sourceIds": [
+        "SZN02",
+        "SZN03"
+      ],
+      "locators": [
+        "SZN02: Sæsonliste, relevant monthly sections",
+        "SZN03: Måned for måned; Hvad betyder sæson?"
+      ],
+      "confidence": "indicative"
+    },
+    {
+      "id": "gulerod",
+      "name": "Gulerod",
+      "catalogIds": [],
+      "form": "raw",
+      "freshMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "storageMonths": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "cultivation": "unknown",
+      "sourceIds": [
+        "SZN02",
+        "SZN03"
+      ],
+      "locators": [
+        "SZN02: Sæsonliste, relevant monthly sections",
+        "SZN03: Måned for måned; Hvad betyder sæson?"
+      ],
+      "confidence": "indicative"
+    },
+    {
+      "id": "groenkaal",
+      "name": "Grønkål",
+      "catalogIds": [],
+      "form": "raw",
+      "freshMonths": [
+        1,
+        2,
+        10,
+        11,
+        12
+      ],
+      "storageMonths": [],
+      "cultivation": "unknown",
+      "sourceIds": [
+        "SZN02",
+        "SZN03"
+      ],
+      "locators": [
+        "SZN02: Sæsonliste, relevant monthly sections",
+        "SZN03: Måned for måned; Hvad betyder sæson?"
+      ],
+      "confidence": "indicative"
+    },
+    {
+      "id": "porre",
+      "name": "Porre",
+      "catalogIds": [],
+      "form": "raw",
+      "freshMonths": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "storageMonths": [],
+      "cultivation": "unknown",
+      "sourceIds": [
+        "SZN02",
+        "SZN03"
+      ],
+      "locators": [
+        "SZN02: Sæsonliste, relevant monthly sections",
+        "SZN03: Måned for måned; Hvad betyder sæson?"
+      ],
+      "confidence": "indicative"
+    },
+    {
+      "id": "tomat",
+      "name": "Tomat",
+      "catalogIds": [
+        "tomat"
+      ],
+      "form": "raw",
+      "freshMonths": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "storageMonths": [],
+      "cultivation": "greenhouse",
+      "sourceIds": [
+        "SZN02",
+        "SZN03"
+      ],
+      "locators": [
+        "SZN02: Sæsonliste, relevant monthly sections",
+        "SZN03: Måned for måned; Hvad betyder sæson?"
+      ],
+      "confidence": "indicative"
+    },
+    {
+      "id": "squash",
+      "name": "Squash",
+      "catalogIds": [
+        "squash"
+      ],
+      "form": "raw",
+      "freshMonths": [
+        7,
+        8,
+        9
+      ],
+      "storageMonths": [],
+      "cultivation": "unknown",
+      "sourceIds": [
+        "SZN02",
+        "SZN03"
+      ],
+      "locators": [
+        "SZN02: Sæsonliste, relevant monthly sections",
+        "SZN03: Måned for måned; Hvad betyder sæson?"
+      ],
+      "confidence": "indicative"
+    },
+    {
+      "id": "spinat",
+      "name": "Spinat",
+      "catalogIds": [
+        "spinat"
+      ],
+      "form": "raw",
+      "freshMonths": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "storageMonths": [],
+      "cultivation": "unknown",
+      "sourceIds": [
+        "SZN02",
+        "SZN03"
+      ],
+      "locators": [
+        "SZN02: Sæsonliste, relevant monthly sections",
+        "SZN03: Måned for måned; Hvad betyder sæson?"
+      ],
+      "confidence": "indicative"
+    },
+    {
+      "id": "loeg",
+      "name": "Løg",
+      "catalogIds": [
+        "loeg"
+      ],
+      "form": "raw",
+      "freshMonths": [
+        8,
+        9
+      ],
+      "storageMonths": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12
+      ],
+      "cultivation": "unknown",
+      "sourceIds": [
+        "SZN02",
+        "SZN03"
+      ],
+      "locators": [
+        "SZN02: Sæsonliste, relevant monthly sections",
+        "SZN03: Måned for måned; Hvad betyder sæson?"
+      ],
+      "confidence": "indicative"
+    },
+    {
+      "id": "hvidkaal",
+      "name": "Hvidkål",
+      "catalogIds": [],
+      "form": "raw",
+      "freshMonths": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "storageMonths": [
+        1,
+        2,
+        3,
+        4,
+        12
+      ],
+      "cultivation": "unknown",
+      "sourceIds": [
+        "SZN02",
+        "SZN03"
+      ],
+      "locators": [
+        "SZN02: Sæsonliste, relevant monthly sections",
+        "SZN03: Måned for måned; Hvad betyder sæson?"
+      ],
+      "confidence": "indicative"
+    },
+    {
+      "id": "rosenkaal",
+      "name": "Rosenkål",
+      "catalogIds": [],
+      "form": "raw",
+      "freshMonths": [
+        1,
+        2,
+        10,
+        11,
+        12
+      ],
+      "storageMonths": [],
+      "cultivation": "unknown",
+      "sourceIds": [
+        "SZN02",
+        "SZN03"
+      ],
+      "locators": [
+        "SZN02: Sæsonliste, relevant monthly sections",
+        "SZN03: Måned for måned; Hvad betyder sæson?"
+      ],
+      "confidence": "indicative"
+    }
+  ]
+}

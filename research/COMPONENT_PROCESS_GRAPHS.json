@@ -1,0 +1,942 @@
+{
+  "version": "0.1",
+  "task": "MADLAB-082",
+  "status": "research-only",
+  "date": "2026-12-08",
+  "notes": "DAGs describe conceptual process/accounting structure, not instructions. Quantities, lead times, yields and storage are null pending specific validated procedures and actual measurements. External-raw-food is a typed unresolved input, not a catalog item. Process-water is a measured external input. All graphs education-only. No private information.",
+  "externalInputs": {
+    "process-water": {
+      "unit": "g",
+      "basis": "measured mass"
+    },
+    "external-raw-food": {
+      "unit": null,
+      "basis": "must resolve to approved catalog variant and measured basis"
+    }
+  },
+  "graphs": [
+    {
+      "id": "tomato-sauce",
+      "name": "Tomatsauce",
+      "version": 1,
+      "inputs": [
+        {
+          "id": "passata",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "tomatbase",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "loeg",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "aroma",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "hvidloeg",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "aroma",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "olie",
+          "unit": "ml",
+          "basis": "volume",
+          "role": "fedme",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "salt",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "salt",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        }
+      ],
+      "steps": [
+        {
+          "id": "prep",
+          "dependsOn": [],
+          "technique": null,
+          "inputs": [
+            "passata",
+            "loeg",
+            "hvidloeg",
+            "olie",
+            "salt"
+          ],
+          "outputs": [
+            "prepared-inputs",
+            "trim"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Adskil rengjort input og afskær; oliemasse kræver målt eller dokumenteret konvertering."
+        },
+        {
+          "id": "reduce",
+          "dependsOn": [
+            "prep"
+          ],
+          "technique": "reduce",
+          "inputs": [
+            "prepared-inputs"
+          ],
+          "outputs": [
+            "hot-sauce",
+            "evaporation",
+            "process-waste"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Masseændring og eventuel ændring i næring er separate målinger."
+        },
+        {
+          "id": "release",
+          "dependsOn": [
+            "reduce"
+          ],
+          "technique": null,
+          "inputs": [
+            "hot-sauce"
+          ],
+          "outputs": [
+            "sauce-batch"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Kun godkendt procedure og faktisk bekræftelse; nedkøling/opbevaring må ikke antages."
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sauce-batch",
+          "role": "brugbar sauce",
+          "kind": "component",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "trim",
+          "role": "afskær",
+          "kind": "waste",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "evaporation",
+          "role": "vand/andre flygtige tab",
+          "kind": "loss",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "process-waste",
+          "role": "øvrigt tab",
+          "kind": "waste",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        }
+      ],
+      "sources": [
+        "TECHNIQUE_REGISTER.json:reduce",
+        "PLANNING_FOUNDATION.md"
+      ],
+      "risks": [
+        "varme",
+        "køling",
+        "ukendt holdbarhed"
+      ],
+      "alternative": "Købt sauce med produktmærkning.",
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false,
+      "storageExtension": null,
+      "leadTimeMinutes": null,
+      "estimatedYield": null
+    },
+    {
+      "id": "labneh",
+      "name": "Labneh-inspireret drænet yoghurt",
+      "version": 1,
+      "inputs": [
+        {
+          "id": "yoghurt",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "færdig yoghurt",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        }
+      ],
+      "steps": [
+        {
+          "id": "strain",
+          "dependsOn": [],
+          "technique": "strain-yogurt",
+          "inputs": [
+            "yoghurt"
+          ],
+          "outputs": [
+            "curd",
+            "whey",
+            "process-waste"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Mål tilbageholdt masse og separat valle; ikke alle næringsstoffer forbliver i den faste fase."
+        },
+        {
+          "id": "release",
+          "dependsOn": [
+            "strain"
+          ],
+          "technique": null,
+          "inputs": [
+            "curd"
+          ],
+          "outputs": [
+            "labneh-batch"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Dokumenteret kølekæde og fødevarekontaktmaterialer kræves; ingen standard holdbarhed."
+        }
+      ],
+      "outputs": [
+        {
+          "id": "labneh-batch",
+          "role": "drænet yoghurt",
+          "kind": "component",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "whey",
+          "role": "separat valle",
+          "kind": "byproduct",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "process-waste",
+          "role": "ukendt resterende tab",
+          "kind": "waste",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        }
+      ],
+      "sources": [
+        "TECHNIQUE_REGISTER.json:strain-yogurt",
+        "TECHNIQUE_REGISTER.json:ph-measure"
+      ],
+      "risks": [
+        "kølekæde",
+        "krydskontamination",
+        "ukendt sammensætning af valle"
+      ],
+      "alternative": "Købt labneh eller græsk yoghurt.",
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false,
+      "storageExtension": null,
+      "leadTimeMinutes": null,
+      "estimatedYield": null
+    },
+    {
+      "id": "marinade",
+      "name": "Marinade som separat frisk komponent",
+      "version": 1,
+      "inputs": [
+        {
+          "id": "olie",
+          "unit": "ml",
+          "basis": "volume",
+          "role": "fedme",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "citron",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "syre",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "hvidloeg",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "aroma",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "ing-sojasauce-lys",
+          "unit": "ml",
+          "basis": "volume",
+          "role": "salt/umami",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        }
+      ],
+      "steps": [
+        {
+          "id": "mix",
+          "dependsOn": [],
+          "technique": null,
+          "inputs": [
+            "olie",
+            "citron",
+            "hvidloeg",
+            "ing-sojasauce-lys"
+          ],
+          "outputs": [
+            "fresh-marinade",
+            "trim"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Mål faktisk spiselig citronsaft separat fra skal og kerner; ingen automatisk omregning."
+        },
+        {
+          "id": "separate",
+          "dependsOn": [
+            "mix"
+          ],
+          "technique": null,
+          "inputs": [
+            "fresh-marinade"
+          ],
+          "outputs": [
+            "marinade-batch",
+            "reserved-clean-sauce"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "En ren sauceandel skal være fysisk separat før kontakt med råt input; portionsfordeling registreres."
+        },
+        {
+          "id": "contact",
+          "dependsOn": [
+            "separate"
+          ],
+          "technique": "immersion-marinate",
+          "inputs": [
+            "marinade-batch",
+            "external-raw-food"
+          ],
+          "outputs": [
+            "marinated-raw",
+            "contact-waste"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Separat godkendt råvareproces kræves; marineret råvare er ikke spiseklar. Kontaktstrøm må ikke returneres som ren sauce."
+        }
+      ],
+      "outputs": [
+        {
+          "id": "reserved-clean-sauce",
+          "role": "ren, separat sauce",
+          "kind": "component",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "marinated-raw",
+          "role": "marineret råvare",
+          "kind": "raw-state",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "trim",
+          "role": "afskær",
+          "kind": "waste",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "contact-waste",
+          "role": "råkontaktmarinade",
+          "kind": "waste",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        }
+      ],
+      "sources": [
+        "TECHNIQUE_REGISTER.json:immersion-marinate",
+        "TECHNIQUE_REGISTER.json:vacuum-marinate"
+      ],
+      "risks": [
+        "råkontakt",
+        "allergener",
+        "ukendt væskeoptag"
+      ],
+      "alternative": "Tilbered separat frisk sauce uden råkontakt.",
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false,
+      "storageExtension": null,
+      "leadTimeMinutes": null,
+      "estimatedYield": null
+    },
+    {
+      "id": "vegetable-stock",
+      "name": "Grøntsagsfond",
+      "version": 1,
+      "inputs": [
+        {
+          "id": "ing-gulerod",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "grønt",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "ing-porre",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "aroma",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "ing-bladselleri",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "aroma",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "loeg",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "aroma",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "process-water",
+          "unit": "g",
+          "basis": "measured mass",
+          "role": "vand",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        }
+      ],
+      "steps": [
+        {
+          "id": "prep",
+          "dependsOn": [],
+          "technique": null,
+          "inputs": [
+            "ing-gulerod",
+            "ing-porre",
+            "ing-bladselleri",
+            "loeg"
+          ],
+          "outputs": [
+            "prepared-vegetables",
+            "trim"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Afskær registreres; ikke automatisk spiseligt."
+        },
+        {
+          "id": "extract",
+          "dependsOn": [
+            "prep"
+          ],
+          "technique": null,
+          "inputs": [
+            "prepared-vegetables",
+            "process-water"
+          ],
+          "outputs": [
+            "hot-stock",
+            "spent-solids",
+            "evaporation"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Kvalitativ ekstraktions-/separationsgraf, ingen tids- eller temperaturprocedure."
+        },
+        {
+          "id": "release",
+          "dependsOn": [
+            "extract"
+          ],
+          "technique": null,
+          "inputs": [
+            "hot-stock"
+          ],
+          "outputs": [
+            "stock-batch"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Dokumenteret tilberedning, køling og opbevaring før praktisk brug."
+        }
+      ],
+      "outputs": [
+        {
+          "id": "stock-batch",
+          "role": "fond",
+          "kind": "component",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "spent-solids",
+          "role": "udkogte grøntsager",
+          "kind": "byproduct",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "trim",
+          "role": "afskær",
+          "kind": "waste",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "evaporation",
+          "role": "fordampning",
+          "kind": "loss",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        }
+      ],
+      "sources": [
+        "TECHNIQUE_REGISTER.json:reduce",
+        "TECHNIQUE_REGISTER.json:water-infusion",
+        "PLANNING_FOUNDATION.md"
+      ],
+      "risks": [
+        "køling",
+        "selleriallergen",
+        "ukendt næringsretention"
+      ],
+      "alternative": "Købt fond eller bouillon efter deklaration.",
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false,
+      "storageExtension": null,
+      "leadTimeMinutes": null,
+      "estimatedYield": null
+    },
+    {
+      "id": "fresh-pasta",
+      "name": "Frisk pasta",
+      "version": 1,
+      "inputs": [
+        {
+          "id": "ing-hvedemel",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "mel",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "ing-hoenseaeg",
+          "unit": "stk",
+          "basis": "count",
+          "role": "æg",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        }
+      ],
+      "steps": [
+        {
+          "id": "mix",
+          "dependsOn": [],
+          "technique": "fresh-pasta",
+          "inputs": [
+            "ing-hvedemel",
+            "ing-hoenseaeg"
+          ],
+          "outputs": [
+            "dough",
+            "shells",
+            "process-waste"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Æg i stk kræver faktisk spiselig masse; skaller er ikke spiselige."
+        },
+        {
+          "id": "shape",
+          "dependsOn": [
+            "mix"
+          ],
+          "technique": "fresh-pasta",
+          "inputs": [
+            "dough"
+          ],
+          "outputs": [
+            "fresh-pasta-raw",
+            "offcuts"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Rå mel/æg-dej er ikke spiseklar. Genbrug af afskær kræver særskilt lot/eligibility."
+        },
+        {
+          "id": "release",
+          "dependsOn": [
+            "shape"
+          ],
+          "technique": null,
+          "inputs": [
+            "fresh-pasta-raw"
+          ],
+          "outputs": [
+            "pasta-batch-raw"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Godkendt procedure og faktisk bekræftelse; output kræver separat tilberedning før spisning."
+        }
+      ],
+      "outputs": [
+        {
+          "id": "pasta-batch-raw",
+          "role": "frisk rå pasta",
+          "kind": "raw-state",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "shells",
+          "role": "æggeskaller",
+          "kind": "waste",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "offcuts",
+          "role": "dejafskær",
+          "kind": "byproduct",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "process-waste",
+          "role": "tab",
+          "kind": "waste",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        }
+      ],
+      "sources": [
+        "TECHNIQUE_REGISTER.json:fresh-pasta"
+      ],
+      "risks": [
+        "råt mel/æg",
+        "allergener",
+        "ukendt holdbarhed"
+      ],
+      "alternative": "Købt pasta tilberedt efter emballagens anvisning.",
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false,
+      "storageExtension": null,
+      "leadTimeMinutes": null,
+      "estimatedYield": null
+    },
+    {
+      "id": "vegetable-fermentation-gated",
+      "name": "Fermenteret kål – kun processtruktur",
+      "version": 1,
+      "inputs": [
+        {
+          "id": "ing-hvidkaal",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "grønt",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "salt",
+          "unit": "g",
+          "basis": "catalog-mass",
+          "role": "salt",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        },
+        {
+          "id": "process-water",
+          "unit": "g",
+          "basis": "measured mass",
+          "role": "kun hvis godkendt konkret procedure",
+          "amount": null,
+          "quantityStatus": "requires-approved-procedure"
+        }
+      ],
+      "steps": [
+        {
+          "id": "prepare",
+          "dependsOn": [],
+          "technique": null,
+          "inputs": [
+            "ing-hvidkaal",
+            "salt",
+            "process-water"
+          ],
+          "outputs": [
+            "prepared-inputs",
+            "trim"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Ingen saltmængder, temperaturer eller fremgangsmåde i forskningsgrafen."
+        },
+        {
+          "id": "process",
+          "dependsOn": [
+            "prepare"
+          ],
+          "technique": "vegetable-ferment",
+          "inputs": [
+            "prepared-inputs"
+          ],
+          "outputs": [
+            "unreleased-batch",
+            "other-streams"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Kun med specifik valideret procedure; pH er ikke tilstrækkelig. Alle mængder og lead times er ukendte."
+        },
+        {
+          "id": "release",
+          "dependsOn": [
+            "process"
+          ],
+          "technique": null,
+          "inputs": [
+            "unreleased-batch"
+          ],
+          "outputs": [
+            "fermented-batch"
+          ],
+          "activeMinutes": null,
+          "passiveMinutes": null,
+          "leadTimeMinutes": null,
+          "waterGainGrams": null,
+          "waterLossGrams": null,
+          "otherLossGrams": null,
+          "notes": "Kun faktisk godkendt batch efter kritiske målinger og afvigelseskontrol."
+        }
+      ],
+      "outputs": [
+        {
+          "id": "fermented-batch",
+          "role": "potentielt godkendt batch",
+          "kind": "component",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "trim",
+          "role": "afskær",
+          "kind": "waste",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        },
+        {
+          "id": "other-streams",
+          "role": "procesudstrømme og tab",
+          "kind": "unclassified",
+          "unit": "g",
+          "basis": "measured mass; edible fraction separately documented",
+          "quantity": null,
+          "edibleYield": null,
+          "storage": null,
+          "expiry": null
+        }
+      ],
+      "sources": [
+        "TECHNIQUE_REGISTER.json:vegetable-ferment",
+        "TECHNIQUE_SAFETY_CONTRACT.md"
+      ],
+      "risks": [
+        "ukontrolleret mikrobiologi",
+        "tryk",
+        "uvalideret procedure"
+      ],
+      "alternative": "Købt færdig fermenteret kål.",
+      "mode": "education-only",
+      "validatedProcedure": null,
+      "approved": false,
+      "storageExtension": null,
+      "leadTimeMinutes": null,
+      "estimatedYield": null
+    }
+  ]
+}

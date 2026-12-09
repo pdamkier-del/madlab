@@ -1,0 +1,101 @@
+{
+  "status": "manual-source-observations-not-production",
+  "source": "DTU Danish Food Composition Database, public web interface",
+  "publishedDatasetReference": "https://doi.org/10.11583/DTU.32312844",
+  "datasetReleaseOfObservations": null,
+  "licenseNote": "The separately published 6.1 XLSX/ODS are CC BY 4.0. These are small factual web observations, not a verified workbook extract.",
+  "carbsDefinition": "available carbohydrate",
+  "observations": [
+    {
+      "foodId": "1852",
+      "foodName": "Blomme, rå",
+      "candidates": [
+        "ing-blomme"
+      ],
+      "matchStatus": "candidate-exact",
+      "sourceUrl": "https://fcdb.fooddata.dk/food/11/1852",
+      "observedOn": "2026-12-08",
+      "basis": "per-100g-as-displayed",
+      "per100g": {
+        "kcal": 46,
+        "protein": 0.3,
+        "fat": 0,
+        "carbs": 10.2,
+        "fiber": 2
+      }
+    },
+    {
+      "foodId": "600",
+      "foodName": "Salat, Romaine, romersk, rå",
+      "candidates": [
+        "ing-romainesalat"
+      ],
+      "matchStatus": "candidate-exact",
+      "sourceUrl": "https://fcdb.fooddata.dk/food/11/600",
+      "observedOn": "2026-12-08",
+      "basis": "per-100g-as-displayed",
+      "per100g": {
+        "kcal": 17,
+        "protein": 1.2,
+        "fat": 0,
+        "carbs": 2.3,
+        "fiber": 1.6
+      }
+    },
+    {
+      "foodId": "479",
+      "foodName": "Salat, Iceberg, rå",
+      "candidates": [
+        "ing-icebergsalat"
+      ],
+      "matchStatus": "candidate-exact",
+      "sourceUrl": "https://fcdb.fooddata.dk/food/11/479",
+      "observedOn": "2026-12-08",
+      "basis": "per-100g-as-displayed",
+      "per100g": {
+        "kcal": 16,
+        "protein": 0.8,
+        "fat": 0.1,
+        "carbs": 2.4,
+        "fiber": 1.1
+      }
+    },
+    {
+      "foodId": "305",
+      "foodName": "Pasta, rå",
+      "candidates": [
+        "pasta"
+      ],
+      "matchStatus": "candidate-proxy",
+      "sourceUrl": "https://fcdb.fooddata.dk/food/11/305",
+      "observedOn": "2026-12-08",
+      "basis": "per-100g-as-displayed",
+      "per100g": {
+        "kcal": 361,
+        "protein": 12.3,
+        "fat": 1.8,
+        "carbs": 72.4,
+        "fiber": 3.2
+      }
+    },
+    {
+      "foodId": "54",
+      "foodName": "Vindrue, rå",
+      "candidates": [
+        "ing-vindrue-groen",
+        "ing-vindrue-blaa"
+      ],
+      "matchStatus": "candidate-proxy",
+      "sourceUrl": "https://fcdb.fooddata.dk/food/11/54",
+      "observedOn": "2026-12-08",
+      "basis": "per-100g-as-displayed",
+      "per100g": {
+        "kcal": 67,
+        "protein": 0.6,
+        "fat": 0,
+        "carbs": 15.7,
+        "fiber": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,650 @@
+id	name	category	form	unit	aliases	existing
+pasta	Rigatoni	korn	tør	g		true
+tomat	Cherrytomater	groent	rå	g		true
+linser	Røde linser, tørre	baelgfrugt	tør	g		true
+kikaert	Kikærter, drænet	baelgfrugt	drænet	g		true
+boenne	Hvide bønner, drænet	baelgfrugt	drænet	g		true
+ris	Ris, tørre	korn	tør	g		true
+citron	Citron	frugt	rå	g		true
+spinat	Spinat	groent	rå	g		true
+loeg	Løg	groent	rå	g		true
+hvidloeg	Hvidløg	groent	rå	g		true
+olie	Olivenolie	olie	flydende	ml		true
+parmesan	Parmesan	mejeri	lagret	g		true
+basilikum	Basilikum	urter	frisk	g		true
+squash	Squash	groent	rå	g		true
+pita	Pitabrød	korn	bagt	g		true
+spidskommen	Stødt spidskommen	krydderi	tør	g		true
+passata	Passata	sauce	siet	g		true
+yoghurt	Græsk yoghurt	mejeri	fermenteret	g		true
+svamp	Champignon	svampe	rå	g		true
+miso	Lys miso	sauce	pasta	g		true
+sesam	Sesamfrø	noedder	tør	g		true
+salt	Fint salt	krydderi	tør	g		true
+ing-gulerod	Gulerod	groent	rå	g		false
+ing-pastinak	Pastinak	groent	rå	g		false
+ing-persillerod	Persillerod	groent	rå	g		false
+ing-knoldselleri	Knoldselleri	groent	rå	g		false
+ing-bladselleri	Bladselleri	groent	rå	g		false
+ing-roedbede	Rødbede	groent	rå	g		false
+ing-gul-bede	Gul bede	groent	rå	g		false
+ing-stribet-bede	Stribet bede	groent	rå	g		false
+ing-jordskok	Jordskok	groent	rå	g		false
+ing-kaalroe	Kålroe	groent	rå	g		false
+ing-majroe	Majroe	groent	rå	g		false
+ing-radise	Radise	groent	rå	g		false
+ing-kinaradise	Kinaradise	groent	rå	g	Daikon	false
+ing-kartoffel	Kartoffel	groent	rå	g		false
+ing-soed-kartoffel	Sød kartoffel	groent	rå	g	Batat	false
+ing-hvidkaal	Hvidkål	groent	rå	g		false
+ing-roedkaal	Rødkål	groent	rå	g		false
+ing-spidskaal	Spidskål	groent	rå	g		false
+ing-savoykaal	Savoykål	groent	rå	g		false
+ing-groenkaal	Grønkål	groent	rå	g		false
+ing-palmekaal	Palmekål	groent	rå	g	Cavolo nero	false
+ing-rosenkaal	Rosenkål	groent	rå	g		false
+ing-blomkaal	Blomkål	groent	rå	g		false
+ing-broccoli	Broccoli	groent	rå	g		false
+ing-romanesco	Romanesco	groent	rå	g		false
+ing-kaalrabi	Kålrabi	groent	rå	g	Glaskål	false
+ing-pak-choi	Pak choi	groent	rå	g	Bok choy	false
+ing-kinakaal	Kinakål	groent	rå	g		false
+ing-porre	Porre	groent	rå	g		false
+ing-roedloeg	Rødløg	groent	rå	g		false
+ing-skalotteloeg	Skalotteløg	groent	rå	g		false
+ing-foraarsloeg	Forårsløg	groent	rå	g		false
+ing-purloeg	Purløg	groent	rå	g		false
+ing-fennikel	Fennikel	groent	rå	g		false
+ing-asparges-groen	Asparges, grøn	groent	rå	g		false
+ing-asparges-hvid	Asparges, hvid	groent	rå	g		false
+ing-artiskok	Artiskok	groent	rå	g		false
+ing-agurk	Agurk	groent	rå	g		false
+ing-aubergine	Aubergine	groent	rå	g		false
+ing-peberfrugt-roed	Peberfrugt, rød	groent	rå	g		false
+ing-peberfrugt-groen	Peberfrugt, grøn	groent	rå	g		false
+ing-peberfrugt-gul	Peberfrugt, gul	groent	rå	g		false
+ing-chili-roed	Chili, rød	groent	rå	g		false
+ing-jalapeno	Jalapeño	groent	rå	g		false
+ing-habanero	Habanero	groent	rå	g		false
+ing-tomat-almindelig	Tomat, almindelig	groent	rå	g		false
+ing-tomatillo	Tomatillo	groent	rå	g		false
+ing-hokkaido	Hokkaido	groent	rå	g		false
+ing-butternutgraeskar	Butternutgræskar	groent	rå	g		false
+ing-spaghettisquash	Spaghettisquash	groent	rå	g		false
+ing-muskatgraeskar	Muskatgræskar	groent	rå	g		false
+ing-majs-kolbe	Majs, kolbe	groent	rå	g		false
+ing-aerter-friske	Ærter, friske	groent	rå	g		false
+ing-sukkeraerter	Sukkerærter	groent	rå	g		false
+ing-boenner-groenne	Bønner, grønne	groent	rå	g		false
+ing-voksboenner	Voksbønner	groent	rå	g		false
+ing-hesteboenner-friske	Hestebønner, friske	groent	rå	g		false
+ing-okra	Okra	groent	rå	g		false
+ing-romainesalat	Romainesalat	groent	rå	g		false
+ing-icebergsalat	Icebergsalat	groent	rå	g		false
+ing-hjertesalat	Hjertesalat	groent	rå	g		false
+ing-rucola	Rucola	groent	rå	g		false
+ing-feldsalat	Feldsalat	groent	rå	g		false
+ing-endivie	Endivie	groent	rå	g		false
+ing-radicchio	Radicchio	groent	rå	g		false
+ing-broendkarse	Brøndkarse	groent	rå	g		false
+ing-mizuna	Mizuna	groent	rå	g		false
+ing-mangold	Mangold	groent	rå	g		false
+ing-boennespirer	Bønnespirer	groent	rå	g		false
+ing-bambusskud-friske	Bambusskud, friske	groent	rå	g		false
+ing-ingefaer	Ingefær	groent	rå	g		false
+ing-gurkemejerod	Gurkemejerod	groent	rå	g		false
+ing-galanga	Galanga	groent	rå	g		false
+ing-citrongraes	Citrongræs	groent	rå	g		false
+ing-peberrod	Peberrod	groent	rå	g		false
+ing-aerter-frosne	Ærter, frosne	groent	frossen	g		false
+ing-spinat-frossen	Spinat, frossen	groent	frossen	g		false
+ing-broccoli-frossen	Broccoli, frossen	groent	frossen	g		false
+ing-blomkaal-frossen	Blomkål, frossen	groent	frossen	g		false
+ing-groenne-boenner-frosne	Grønne bønner, frosne	groent	frossen	g		false
+ing-majs-frossen	Majs, frossen	groent	frossen	g		false
+ing-edamame-baelgede-og-frosne	Edamame, bælgede og frosne	groent	frossen	g		false
+ing-groenkaal-frossen	Grønkål, frossen	groent	frossen	g		false
+ing-oestershat	Østershat	svampe	rå	g		false
+ing-kejserhat	Kejserhat	svampe	rå	g		false
+ing-shiitake	Shiitake	svampe	rå	g		false
+ing-portobello	Portobello	svampe	rå	g		false
+ing-kantarel	Kantarel	svampe	rå	g		false
+ing-karl-johan	Karl Johan	svampe	rå	g		false
+ing-enoki	Enoki	svampe	rå	g		false
+ing-shimeji	Shimeji	svampe	rå	g		false
+ing-shiitake-toerret	Shiitake, tørret	svampe	tør	g		false
+ing-karl-johan-toerret	Karl Johan, tørret	svampe	tør	g		false
+ing-mu-err-toerret	Mu-err, tørret	svampe	tør	g		false
+ing-aeble	Æble	frugt	rå	g		false
+ing-paere	Pære	frugt	rå	g		false
+ing-blomme	Blomme	frugt	rå	g		false
+ing-kirsebaer	Kirsebær	frugt	rå	g		false
+ing-jordbaer	Jordbær	frugt	rå	g		false
+ing-hindbaer	Hindbær	frugt	rå	g		false
+ing-blaabaer	Blåbær	frugt	rå	g		false
+ing-brombaer	Brombær	frugt	rå	g		false
+ing-solbaer	Solbær	frugt	rå	g		false
+ing-ribs	Ribs	frugt	rå	g		false
+ing-stikkelsbaer	Stikkelsbær	frugt	rå	g		false
+ing-rabarber	Rabarber	frugt	rå	g		false
+ing-hyldebaer	Hyldebær	frugt	rå	g		false
+ing-havtorn	Havtorn	frugt	rå	g		false
+ing-appelsin	Appelsin	frugt	rå	g		false
+ing-mandarin	Mandarin	frugt	rå	g		false
+ing-clementin	Clementin	frugt	rå	g		false
+ing-grapefrugt	Grapefrugt	frugt	rå	g		false
+ing-lime	Lime	frugt	rå	g		false
+ing-pomelo	Pomelo	frugt	rå	g		false
+ing-blodappelsin	Blodappelsin	frugt	rå	g		false
+ing-banan	Banan	frugt	rå	g		false
+ing-mango	Mango	frugt	rå	g		false
+ing-ananas	Ananas	frugt	rå	g		false
+ing-papaya	Papaya	frugt	rå	g		false
+ing-passionsfrugt	Passionsfrugt	frugt	rå	g		false
+ing-kiwi	Kiwi	frugt	rå	g		false
+ing-granataeble	Granatæble	frugt	rå	g		false
+ing-vandmelon	Vandmelon	frugt	rå	g		false
+ing-honningmelon	Honningmelon	frugt	rå	g		false
+ing-cantaloupe	Cantaloupe	frugt	rå	g		false
+ing-fersken	Fersken	frugt	rå	g		false
+ing-nektarin	Nektarin	frugt	rå	g		false
+ing-abrikos	Abrikos	frugt	rå	g		false
+ing-vindrue-groen	Vindrue, grøn	frugt	rå	g		false
+ing-vindrue-blaa	Vindrue, blå	frugt	rå	g		false
+ing-avocado	Avocado	frugt	rå	g		false
+ing-figen-frisk	Figen, frisk	frugt	rå	g		false
+ing-kokosnoed	Kokosnød	frugt	rå	g		false
+ing-kaki	Kaki	frugt	rå	g	Persimmon	false
+ing-kvaede	Kvæde	frugt	rå	g		false
+ing-jordbaer-frosne	Jordbær, frosne	frugt	frossen	g		false
+ing-hindbaer-frosne	Hindbær, frosne	frugt	frossen	g		false
+ing-blaabaer-frosne	Blåbær, frosne	frugt	frossen	g		false
+ing-mango-frossen	Mango, frossen	frugt	frossen	g		false
+ing-skovbaerblanding-frossen	Skovbærblanding, frossen	frugt	frossen	g		false
+ing-rosiner	Rosiner	frugt	tør	g		false
+ing-dadler-toerrede	Dadler, tørrede	frugt	tør	g		false
+ing-figner-toerrede	Figner, tørrede	frugt	tør	g		false
+ing-abrikoser-toerrede	Abrikoser, tørrede	frugt	tør	g		false
+ing-svesker	Svesker	frugt	tør	g		false
+ing-tranebaer-toerrede	Tranebær, tørrede	frugt	tør	g		false
+ing-persille-bredbladet	Persille, bredbladet	urter	frisk	g		false
+ing-persille-kruset	Persille, kruset	urter	frisk	g		false
+ing-koriander-frisk	Koriander, frisk	urter	frisk	g		false
+ing-dild	Dild	urter	frisk	g		false
+ing-mynte	Mynte	urter	frisk	g		false
+ing-timian-frisk	Timian, frisk	urter	frisk	g		false
+ing-rosmarin-frisk	Rosmarin, frisk	urter	frisk	g		false
+ing-oregano-frisk	Oregano, frisk	urter	frisk	g		false
+ing-salvie	Salvie	urter	frisk	g		false
+ing-estragon-frisk	Estragon, frisk	urter	frisk	g		false
+ing-koervel	Kørvel	urter	frisk	g		false
+ing-citronmelisse	Citronmelisse	urter	frisk	g		false
+ing-thai-basilikum	Thai-basilikum	urter	frisk	g		false
+ing-kaffirlimeloev	Kaffirlimeløv	urter	frisk	g	Makrutlimeløv	false
+ing-karryblade	Karryblade	urter	frisk	g		false
+ing-merian-frisk	Merian, frisk	urter	frisk	g		false
+ing-loevstikke	Løvstikke	urter	frisk	g		false
+ing-shiso	Shiso	urter	frisk	g		false
+ing-kikaerter-toerrede	Kikærter, tørrede	baelgfrugt	tør	g		false
+ing-groenne-linser-toerre	Grønne linser, tørre	baelgfrugt	tør	g		false
+ing-brune-linser-toerre	Brune linser, tørre	baelgfrugt	tør	g		false
+ing-belugalinser	Belugalinser	baelgfrugt	tør	g		false
+ing-puy-linser	Puy-linser	baelgfrugt	tør	g		false
+ing-gule-linser	Gule linser	baelgfrugt	tør	g		false
+ing-mungboenner-toerre	Mungbønner, tørre	baelgfrugt	tør	g		false
+ing-adzukiboenner-toerre	Adzukibønner, tørre	baelgfrugt	tør	g		false
+ing-sorte-boenner-toerre	Sorte bønner, tørre	baelgfrugt	tør	g		false
+ing-kidneyboenner-toerre	Kidneybønner, tørre	baelgfrugt	tør	g		false
+ing-hvide-boenner-toerre	Hvide bønner, tørre	baelgfrugt	tør	g		false
+ing-butterbeans-toerre	Butterbeans, tørre	baelgfrugt	tør	g		false
+ing-pintoboenner-toerre	Pintobønner, tørre	baelgfrugt	tør	g		false
+ing-sojaboenner-toerre	Sojabønner, tørre	baelgfrugt	tør	g		false
+ing-flaekaerter-toerre	Flækærter, tørre	baelgfrugt	tør	g		false
+ing-sorte-boenner-draenet	Sorte bønner, drænet	baelgfrugt	drænet	g		false
+ing-kidneyboenner-draenet	Kidneybønner, drænet	baelgfrugt	drænet	g		false
+ing-butterbeans-draenet	Butterbeans, drænet	baelgfrugt	drænet	g		false
+ing-pintoboenner-draenet	Pintobønner, drænet	baelgfrugt	drænet	g		false
+ing-linser-draenet	Linser, drænet	baelgfrugt	drænet	g		false
+ing-groenne-aerter-draenet	Grønne ærter, drænet	baelgfrugt	drænet	g		false
+ing-tofu-fast	Tofu, fast	planteprotein	forarbejdet	g		false
+ing-tofu-silken	Tofu, silken	planteprotein	forarbejdet	g		false
+ing-tofu-roeget	Tofu, røget	planteprotein	forarbejdet	g		false
+ing-tempeh	Tempeh	planteprotein	forarbejdet	g		false
+ing-seitan	Seitan	planteprotein	forarbejdet	g		false
+ing-sojafars-toerret	Sojafars, tørret	planteprotein	tør	g		false
+ing-plantefars-koelet	Plantefars, kølet	planteprotein	forarbejdet	g		false
+ing-kyllingebryst	Kyllingebryst	koed	rå	g		false
+ing-kyllingeoverlaar-med-ben	Kyllingeoverlår, med ben	koed	rå	g		false
+ing-kyllingeoverlaar-uden-ben	Kyllingeoverlår, uden ben	koed	rå	g		false
+ing-kyllingeunderlaar	Kyllingeunderlår	koed	rå	g		false
+ing-kyllingevinger	Kyllingevinger	koed	rå	g		false
+ing-kylling-hel	Kylling, hel	koed	rå	g		false
+ing-kyllingefars	Kyllingefars	koed	rå	g		false
+ing-kyllingelever	Kyllingelever	koed	rå	g		false
+ing-kalkunbryst	Kalkunbryst	koed	rå	g		false
+ing-kalkunfars	Kalkunfars	koed	rå	g		false
+ing-andebryst	Andebryst	koed	rå	g		false
+ing-andelaar	Andelår	koed	rå	g		false
+ing-and-hel	And, hel	koed	rå	g		false
+ing-hakket-oksekoed-4-7	Hakket oksekød, 4–7 %	koed	rå	g		false
+ing-hakket-oksekoed-8-12	Hakket oksekød, 8–12 %	koed	rå	g		false
+ing-hakket-oksekoed-14-18	Hakket oksekød, 14–18 %	koed	rå	g		false
+ing-oksemoerbrad	Oksemørbrad	koed	rå	g		false
+ing-oksefilet	Oksefilet	koed	rå	g		false
+ing-ribeye	Ribeye	koed	rå	g		false
+ing-entrecote	Entrecôte	koed	rå	g		false
+ing-flanksteak	Flanksteak	koed	rå	g		false
+ing-oksebov	Oksebov	koed	rå	g		false
+ing-oksespidsbryst	Oksespidsbryst	koed	rå	g	Brisket	false
+ing-oksehaler	Oksehaler	koed	rå	g		false
+ing-okseklump	Okseklump	koed	rå	g		false
+ing-kalvekoed-hakket	Kalvekød, hakket	koed	rå	g		false
+ing-kalveskank	Kalveskank	koed	rå	g		false
+ing-svinemoerbrad	Svinemørbrad	koed	rå	g		false
+ing-svinekotelet	Svinekotelet	koed	rå	g		false
+ing-nakkefilet	Nakkefilet	koed	rå	g		false
+ing-svinekam	Svinekam	koed	rå	g		false
+ing-flaeskesteg-ribben	Flæskesteg, ribben	koed	rå	g		false
+ing-svinebryst	Svinebryst	koed	rå	g		false
+ing-spareribs	Spareribs	koed	rå	g		false
+ing-svinefars	Svinefars	koed	rå	g		false
+ing-skinkeschnitzel	Skinkeschnitzel	koed	rå	g		false
+ing-svinelever	Svinelever	koed	rå	g		false
+ing-lammekoelle	Lammekølle	koed	rå	g		false
+ing-lammekotelet	Lammekotelet	koed	rå	g		false
+ing-lammeskank	Lammeskank	koed	rå	g		false
+ing-lammebov	Lammebov	koed	rå	g		false
+ing-lammefars	Lammefars	koed	rå	g		false
+ing-vildtkoed-hakket	Vildtkød, hakket	koed	rå	g		false
+ing-hjortefilet	Hjortefilet	koed	rå	g		false
+ing-bacon	Bacon	koed	forarbejdet	g		false
+ing-pancetta	Pancetta	koed	forarbejdet	g		false
+ing-guanciale	Guanciale	koed	forarbejdet	g		false
+ing-chorizo-speget	Chorizo, speget	koed	forarbejdet	g		false
+ing-chorizo-raa-poelse	Chorizo, rå pølse	koed	rå	g		false
+ing-salami	Salami	koed	forarbejdet	g		false
+ing-spegepoelse	Spegepølse	koed	forarbejdet	g		false
+ing-skinke-kogt	Skinke, kogt	koed	forarbejdet	g		false
+ing-parmaskinke	Parmaskinke	koed	forarbejdet	g		false
+ing-serranoskinke	Serranoskinke	koed	forarbejdet	g		false
+ing-mortadella	Mortadella	koed	forarbejdet	g		false
+ing-cocktailpoelser	Cocktailpølser	koed	forarbejdet	g		false
+ing-wienerpoelser	Wienerpølser	koed	forarbejdet	g		false
+ing-medister	Medister	koed	forarbejdet	g		false
+ing-leverpostej	Leverpostej	koed	forarbejdet	g		false
+ing-rullepoelse	Rullepølse	koed	forarbejdet	g		false
+ing-corned-beef	Corned beef	koed	forarbejdet	g		false
+ing-laks-filet	Laks, filet	fisk	rå	g		false
+ing-oerred-filet	Ørred, filet	fisk	rå	g		false
+ing-torsk-filet	Torsk, filet	fisk	rå	g		false
+ing-sej-filet	Sej, filet	fisk	rå	g		false
+ing-kuller-filet	Kuller, filet	fisk	rå	g		false
+ing-roedspaette-filet	Rødspætte, filet	fisk	rå	g		false
+ing-skrubbe-filet	Skrubbe, filet	fisk	rå	g		false
+ing-hellefisk-filet	Hellefisk, filet	fisk	rå	g		false
+ing-helleflynder-filet	Helleflynder, filet	fisk	rå	g		false
+ing-makrel-filet	Makrel, filet	fisk	rå	g		false
+ing-sild-filet	Sild, filet	fisk	rå	g		false
+ing-tun-steak	Tun, steak	fisk	rå	g		false
+ing-havbars-filet	Havbars, filet	fisk	rå	g		false
+ing-dorada-filet	Dorada, filet	fisk	rå	g		false
+ing-sardiner-friske	Sardiner, friske	fisk	rå	g		false
+ing-pighvar-filet	Pighvar, filet	fisk	rå	g		false
+ing-rejer-raa-og-pillede	Rejer, rå og pillede	fisk	rå	g		false
+ing-jomfruhummer	Jomfruhummer	fisk	rå	g		false
+ing-hummer	Hummer	fisk	rå	g		false
+ing-blaamuslinger	Blåmuslinger	fisk	rå	g		false
+ing-kammuslinger	Kammuslinger	fisk	rå	g		false
+ing-oesters	Østers	fisk	rå	g		false
+ing-blaeksprutte-tiarmet	Blæksprutte, tiarmet	fisk	rå	g		false
+ing-blaeksprutte-ottearmet	Blæksprutte, ottearmet	fisk	rå	g		false
+ing-laks-koldroeget	Laks, koldrøget	fisk	forarbejdet	g		false
+ing-laks-varmroeget	Laks, varmrøget	fisk	forarbejdet	g		false
+ing-gravad-laks	Gravad laks	fisk	forarbejdet	g		false
+ing-makrel-i-tomat	Makrel i tomat	fisk	forarbejdet	g		false
+ing-tun-i-vand-draenet	Tun i vand, drænet	fisk	forarbejdet	g		false
+ing-tun-i-olie-draenet	Tun i olie, drænet	fisk	forarbejdet	g		false
+ing-sardiner-i-olie-draenet	Sardiner i olie, drænet	fisk	forarbejdet	g		false
+ing-ansjosfilet-saltet	Ansjosfilet, saltet	fisk	forarbejdet	g		false
+ing-marinerede-sild	Marinerede sild	fisk	forarbejdet	g		false
+ing-fiskefrikadeller	Fiskefrikadeller	fisk	forarbejdet	g		false
+ing-rejer-kogte-og-pillede	Rejer, kogte og pillede	fisk	forarbejdet	g		false
+ing-krabbekoed-konserves	Krabbekød, konserves	fisk	forarbejdet	g		false
+ing-rogn-konserves	Rogn, konserves	fisk	forarbejdet	g		false
+ing-soedmaelk	Sødmælk	mejeri	flydende	ml		false
+ing-letmaelk	Letmælk	mejeri	flydende	ml		false
+ing-minimaelk	Minimælk	mejeri	flydende	ml		false
+ing-skummetmaelk	Skummetmælk	mejeri	flydende	ml		false
+ing-kaernemaelk	Kærnemælk	mejeri	flydende	ml		false
+ing-kefir-naturel	Kefir, naturel	mejeri	flydende	ml		false
+ing-piskefloede	Piskefløde	mejeri	flydende	ml		false
+ing-madlavningsfloede	Madlavningsfløde	mejeri	flydende	ml		false
+ing-havredrik	Havredrik	mejeri	flydende	ml		false
+ing-sojadrik	Sojadrik	mejeri	flydende	ml		false
+ing-mandeldrik	Mandeldrik	mejeri	flydende	ml		false
+ing-risdrik	Risdrik	mejeri	flydende	ml		false
+ing-kokosdrik	Kokosdrik	mejeri	flydende	ml		false
+ing-smoer-saltet	Smør, saltet	mejeri	forarbejdet	g		false
+ing-smoer-usaltet	Smør, usaltet	mejeri	forarbejdet	g		false
+ing-margarine	Margarine	mejeri	forarbejdet	g		false
+ing-ghee	Ghee	mejeri	forarbejdet	g	Klaret smør	false
+ing-yoghurt-naturel	Yoghurt, naturel	mejeri	forarbejdet	g		false
+ing-skyr-naturel	Skyr, naturel	mejeri	forarbejdet	g		false
+ing-a38	A38	mejeri	forarbejdet	g		false
+ing-creme-fraiche-9	Creme fraiche 9 %	mejeri	forarbejdet	g		false
+ing-creme-fraiche-18	Creme fraiche 18 %	mejeri	forarbejdet	g		false
+ing-creme-fraiche-38	Creme fraiche 38 %	mejeri	forarbejdet	g		false
+ing-kvark	Kvark	mejeri	forarbejdet	g		false
+ing-hytteost	Hytteost	mejeri	forarbejdet	g		false
+ing-floedeost	Flødeost	mejeri	forarbejdet	g		false
+ing-mascarpone	Mascarpone	mejeri	forarbejdet	g		false
+ing-ricotta	Ricotta	mejeri	forarbejdet	g		false
+ing-mozzarella-frisk	Mozzarella, frisk	mejeri	forarbejdet	g		false
+ing-burrata	Burrata	mejeri	forarbejdet	g		false
+ing-feta	Feta	mejeri	forarbejdet	g		false
+ing-salatost	Salatost	mejeri	forarbejdet	g		false
+ing-halloumi	Halloumi	mejeri	forarbejdet	g		false
+ing-paneer	Paneer	mejeri	forarbejdet	g		false
+ing-cheddar	Cheddar	mejeri	forarbejdet	g		false
+ing-gouda	Gouda	mejeri	forarbejdet	g		false
+ing-emmentaler	Emmentaler	mejeri	forarbejdet	g		false
+ing-gruyere	Gruyère	mejeri	forarbejdet	g		false
+ing-comte	Comté	mejeri	forarbejdet	g		false
+ing-pecorino	Pecorino	mejeri	forarbejdet	g		false
+ing-grana-padano	Grana Padano	mejeri	forarbejdet	g		false
+ing-danbo	Danbo	mejeri	forarbejdet	g		false
+ing-havarti	Havarti	mejeri	forarbejdet	g		false
+ing-brie	Brie	mejeri	forarbejdet	g		false
+ing-camembert	Camembert	mejeri	forarbejdet	g		false
+ing-gorgonzola	Gorgonzola	mejeri	forarbejdet	g		false
+ing-roquefort	Roquefort	mejeri	forarbejdet	g		false
+ing-blaaskimmelost	Blåskimmelost	mejeri	forarbejdet	g		false
+ing-gedeost-frisk	Gedeost, frisk	mejeri	forarbejdet	g		false
+ing-kondenseret-maelk-soedet	Kondenseret mælk, sødet	mejeri	forarbejdet	g		false
+ing-maelkepulver	Mælkepulver	mejeri	forarbejdet	g		false
+ing-labneh	Labneh	mejeri	forarbejdet	g		false
+ing-ymer	Ymer	mejeri	forarbejdet	g		false
+ing-tykmaelk	Tykmælk	mejeri	forarbejdet	g		false
+ing-hoenseaeg	Hønseæg	aeg	rå	stk		false
+ing-vagtelaeg	Vagtelæg	aeg	rå	stk		false
+ing-andeaeg	Andeæg	aeg	rå	stk		false
+ing-basmatiris	Basmatiris	korn	tør	g		false
+ing-jasminris	Jasminris	korn	tør	g		false
+ing-sushiris	Sushiris	korn	tør	g		false
+ing-arborioris	Arborioris	korn	tør	g		false
+ing-carnaroliris	Carnaroliris	korn	tør	g		false
+ing-brune-ris	Brune ris	korn	tør	g		false
+ing-vilde-ris	Vilde ris	korn	tør	g		false
+ing-risnudler	Risnudler	korn	tør	g		false
+ing-glasnudler	Glasnudler	korn	tør	g		false
+ing-udon-toerre	Udon, tørre	korn	tør	g		false
+ing-soba-toerre	Soba, tørre	korn	tør	g		false
+ing-ramen-toerre	Ramen, tørre	korn	tør	g		false
+ing-aegnudler-toerre	Ægnudler, tørre	korn	tør	g		false
+ing-spaghetti	Spaghetti	korn	tør	g		false
+ing-penne	Penne	korn	tør	g		false
+ing-fusilli	Fusilli	korn	tør	g		false
+ing-tagliatelle-toerret	Tagliatelle, tørret	korn	tør	g		false
+ing-lasagneplader-toerre	Lasagneplader, tørre	korn	tør	g		false
+ing-orzo	Orzo	korn	tør	g	Risoni	false
+ing-makaroni	Makaroni	korn	tør	g		false
+ing-couscous	Couscous	korn	tør	g		false
+ing-perlecouscous	Perlecouscous	korn	tør	g		false
+ing-bulgur	Bulgur	korn	tør	g		false
+ing-quinoa	Quinoa	korn	tør	g		false
+ing-perlebyg	Perlebyg	korn	tør	g		false
+ing-perlespelt	Perlespelt	korn	tør	g		false
+ing-boghvede	Boghvede	korn	tør	g		false
+ing-hirse	Hirse	korn	tør	g		false
+ing-polenta	Polenta	korn	tør	g		false
+ing-havregryn	Havregryn	korn	tør	g		false
+ing-rugflager	Rugflager	korn	tør	g		false
+ing-hvedemel	Hvedemel	korn	tør	g		false
+ing-fuldkornshvedemel	Fuldkornshvedemel	korn	tør	g		false
+ing-rugmel	Rugmel	korn	tør	g		false
+ing-speltmel	Speltmel	korn	tør	g		false
+ing-durumhvedemel	Durumhvedemel	korn	tør	g		false
+ing-tipo-00-mel	Tipo 00 mel	korn	tør	g		false
+ing-majsmel	Majsmel	korn	tør	g		false
+ing-rismel	Rismel	korn	tør	g		false
+ing-kikaertemel	Kikærtemel	korn	tør	g		false
+ing-mandelmel	Mandelmel	korn	tør	g		false
+ing-kokosmel	Kokosmel	korn	tør	g		false
+ing-kartoffelmel	Kartoffelmel	korn	tør	g		false
+ing-majsstivelse	Majsstivelse	korn	tør	g	Maizena	false
+ing-tapiokastivelse	Tapiokastivelse	korn	tør	g		false
+ing-panko	Panko	korn	tør	g		false
+ing-rasp	Rasp	korn	tør	g		false
+ing-gryn-mannagryn	Gryn, mannagryn	korn	tør	g		false
+ing-psyllium	Psyllium	korn	tør	g	Loppefrøskaller	false
+ing-rugbroed	Rugbrød	korn	bagt	g		false
+ing-toastbroed	Toastbrød	korn	bagt	g		false
+ing-surdejsbroed	Surdejsbrød	korn	bagt	g		false
+ing-franskbroed	Franskbrød	korn	bagt	g		false
+ing-ciabatta	Ciabatta	korn	bagt	g		false
+ing-baguette	Baguette	korn	bagt	g		false
+ing-naan	Naan	korn	bagt	g		false
+ing-hvedetortilla	Hvedetortilla	korn	bagt	g		false
+ing-majstortilla	Majstortilla	korn	bagt	g		false
+ing-knaekbroed	Knækbrød	korn	bagt	g		false
+ing-burgerboller	Burgerboller	korn	bagt	g		false
+ing-hotdogbroed	Hotdogbrød	korn	bagt	g		false
+ing-bagel	Bagel	korn	bagt	g		false
+ing-lavash	Lavash	korn	bagt	g		false
+ing-rundstykker	Rundstykker	korn	bagt	g		false
+ing-croissant	Croissant	korn	bagt	g		false
+ing-gnocchi	Gnocchi	korn	frisk	g		false
+ing-tagliatelle-frisk	Tagliatelle, frisk	korn	frisk	g		false
+ing-lasagneplader-friske	Lasagneplader, friske	korn	frisk	g		false
+ing-udon-friske	Udon, friske	korn	frisk	g		false
+ing-pizzadej	Pizzadej	korn	frisk	g		false
+ing-filodej	Filodej	korn	frisk	g		false
+ing-butterdej	Butterdej	korn	frisk	g		false
+ing-wontonplader	Wontonplader	korn	frisk	g		false
+ing-mandler	Mandler	noedder	tør	g		false
+ing-hasselnoedder	Hasselnødder	noedder	tør	g		false
+ing-valnoedder	Valnødder	noedder	tør	g		false
+ing-pekannoedder	Pekannødder	noedder	tør	g		false
+ing-cashewnoedder	Cashewnødder	noedder	tør	g		false
+ing-pistacienoedder	Pistacienødder	noedder	tør	g		false
+ing-paranoedder	Paranødder	noedder	tør	g		false
+ing-macadamianoedder	Macadamianødder	noedder	tør	g		false
+ing-jordnoedder	Jordnødder	noedder	tør	g		false
+ing-pinjekerner	Pinjekerner	noedder	tør	g		false
+ing-solsikkekerner	Solsikkekerner	noedder	tør	g		false
+ing-graeskarkerner	Græskarkerner	noedder	tør	g		false
+ing-chiafroe	Chiafrø	noedder	tør	g		false
+ing-hoerfroe	Hørfrø	noedder	tør	g		false
+ing-hampfroe	Hampfrø	noedder	tør	g		false
+ing-valmuefroe	Valmuefrø	noedder	tør	g		false
+ing-kokosmel-revet	Kokosmel, revet	noedder	tør	g		false
+ing-rapsolie	Rapsolie	olie	flydende	ml		false
+ing-solsikkeolie	Solsikkeolie	olie	flydende	ml		false
+ing-jordnoeddeolie	Jordnøddeolie	olie	flydende	ml		false
+ing-sesamolie-ristet	Sesamolie, ristet	olie	flydende	ml		false
+ing-sesamolie-uristet	Sesamolie, uristet	olie	flydende	ml		false
+ing-avocadoolie	Avocadoolie	olie	flydende	ml		false
+ing-vindruekerneolie	Vindruekerneolie	olie	flydende	ml		false
+ing-chiliolie	Chiliolie	olie	flydende	ml		false
+ing-valnoeddeolie	Valnøddeolie	olie	flydende	ml		false
+ing-sort-peber	Sort peber	krydderi	tør	g		false
+ing-hvid-peber	Hvid peber	krydderi	tør	g		false
+ing-groen-peber-toerret	Grøn peber, tørret	krydderi	tør	g		false
+ing-sichuanpeber	Sichuanpeber	krydderi	tør	g		false
+ing-paprika-soed	Paprika, sød	krydderi	tør	g		false
+ing-paprika-roeget	Paprika, røget	krydderi	tør	g		false
+ing-cayennepeber	Cayennepeber	krydderi	tør	g		false
+ing-chiliflager	Chiliflager	krydderi	tør	g		false
+ing-gochugaru	Gochugaru	krydderi	tør	g		false
+ing-aleppopeber	Aleppopeber	krydderi	tør	g		false
+ing-korianderfroe	Korianderfrø	krydderi	tør	g		false
+ing-spidskommen-hel	Spidskommen, hel	krydderi	tør	g		false
+ing-fennikelfroe	Fennikelfrø	krydderi	tør	g		false
+ing-sennepsfroe-gule	Sennepsfrø, gule	krydderi	tør	g		false
+ing-sennepsfroe-sorte	Sennepsfrø, sorte	krydderi	tør	g		false
+ing-bukkehornsfroe	Bukkehornsfrø	krydderi	tør	g		false
+ing-nigellafroe	Nigellafrø	krydderi	tør	g		false
+ing-kommen	Kommen	krydderi	tør	g		false
+ing-kardemomme-groen	Kardemomme, grøn	krydderi	tør	g		false
+ing-kardemomme-sort	Kardemomme, sort	krydderi	tør	g		false
+ing-kanel-stoedt	Kanel, stødt	krydderi	tør	g		false
+ing-kanelstang	Kanelstang	krydderi	tør	g		false
+ing-nelliker	Nelliker	krydderi	tør	g		false
+ing-allehaande	Allehånde	krydderi	tør	g		false
+ing-muskatnoed	Muskatnød	krydderi	tør	g		false
+ing-stjerneanis	Stjerneanis	krydderi	tør	g		false
+ing-laurbaerblad-toerret	Laurbærblad, tørret	krydderi	tør	g		false
+ing-safran	Safran	krydderi	tør	g		false
+ing-sumak	Sumak	krydderi	tør	g		false
+ing-gurkemeje-stoedt	Gurkemeje, stødt	krydderi	tør	g		false
+ing-ingefaer-stoedt	Ingefær, stødt	krydderi	tør	g		false
+ing-hvidloegspulver	Hvidløgspulver	krydderi	tør	g		false
+ing-loegpulver	Løgpulver	krydderi	tør	g		false
+ing-oregano-toerret	Oregano, tørret	krydderi	tør	g		false
+ing-timian-toerret	Timian, tørret	krydderi	tør	g		false
+ing-rosmarin-toerret	Rosmarin, tørret	krydderi	tør	g		false
+ing-basilikum-toerret	Basilikum, tørret	krydderi	tør	g		false
+ing-estragon-toerret	Estragon, tørret	krydderi	tør	g		false
+ing-dild-toerret	Dild, tørret	krydderi	tør	g		false
+ing-garam-masala	Garam masala	krydderi	tør	g		false
+ing-karrypulver	Karrypulver	krydderi	tør	g		false
+ing-ras-el-hanout	Ras el hanout	krydderi	tør	g		false
+ing-za-atar	Za'atar	krydderi	tør	g		false
+ing-baharat	Baharat	krydderi	tør	g		false
+ing-berbere	Berbere	krydderi	tør	g		false
+ing-femkrydderi	Femkrydderi	krydderi	tør	g		false
+ing-shichimi-togarashi	Shichimi togarashi	krydderi	tør	g		false
+ing-tandoorikrydderi	Tandoorikrydderi	krydderi	tør	g		false
+ing-fleur-de-sel	Fleur de sel	krydderi	tør	g		false
+ing-flagesalt	Flagesalt	krydderi	tør	g		false
+ing-msg	MSG	krydderi	tør	g	Mononatriumglutamat	false
+ing-tomatpure	Tomatpuré	sauce	forarbejdet	g		false
+ing-hakkede-tomater-konserves	Hakkede tomater, konserves	sauce	forarbejdet	g		false
+ing-flaaede-tomater-konserves	Flåede tomater, konserves	sauce	forarbejdet	g		false
+ing-soltoerrede-tomater	Soltørrede tomater	sauce	forarbejdet	g		false
+ing-kokosmaelk-konserves	Kokosmælk, konserves	sauce	forarbejdet	g		false
+ing-kokoscreme	Kokoscreme	sauce	forarbejdet	g		false
+ing-gochujang	Gochujang	sauce	forarbejdet	g		false
+ing-doenjang	Doenjang	sauce	forarbejdet	g		false
+ing-miso-roed	Miso, rød	sauce	forarbejdet	g		false
+ing-sambal-oelek	Sambal oelek	sauce	forarbejdet	g		false
+ing-sriracha	Sriracha	sauce	forarbejdet	g		false
+ing-harissa	Harissa	sauce	forarbejdet	g		false
+ing-tahini	Tahini	sauce	forarbejdet	g		false
+ing-peanutbutter	Peanutbutter	sauce	forarbejdet	g		false
+ing-mandelbutter	Mandelbutter	sauce	forarbejdet	g		false
+ing-dijonsennep	Dijonsennep	sauce	forarbejdet	g		false
+ing-grov-sennep	Grov sennep	sauce	forarbejdet	g		false
+ing-ketchup	Ketchup	sauce	forarbejdet	g		false
+ing-mayonnaise	Mayonnaise	sauce	forarbejdet	g		false
+ing-remoulade	Remoulade	sauce	forarbejdet	g		false
+ing-pesto-groen	Pesto, grøn	sauce	forarbejdet	g		false
+ing-pesto-roed	Pesto, rød	sauce	forarbejdet	g		false
+ing-ajvar	Ajvar	sauce	forarbejdet	g		false
+ing-chutney-mango	Chutney, mango	sauce	forarbejdet	g		false
+ing-karrypasta-roed	Karrypasta, rød	sauce	forarbejdet	g		false
+ing-karrypasta-groen	Karrypasta, grøn	sauce	forarbejdet	g		false
+ing-karrypasta-gul	Karrypasta, gul	sauce	forarbejdet	g		false
+ing-tamarindpasta	Tamarindpasta	sauce	forarbejdet	g		false
+ing-oesterssauce	Østerssauce	sauce	forarbejdet	g		false
+ing-hoisinsauce	Hoisinsauce	sauce	forarbejdet	g		false
+ing-boennesauce-sort	Bønnesauce, sort	sauce	forarbejdet	g		false
+ing-doubanjiang	Doubanjiang	sauce	forarbejdet	g		false
+ing-rejepasta	Rejepasta	sauce	forarbejdet	g		false
+ing-bouillonpasta-groent	Bouillonpasta, grønt	sauce	forarbejdet	g		false
+ing-bouillonterning-kylling	Bouillonterning, kylling	sauce	forarbejdet	g		false
+ing-bouillonterning-okse	Bouillonterning, okse	sauce	forarbejdet	g		false
+ing-bouillonterning-groent	Bouillonterning, grønt	sauce	forarbejdet	g		false
+ing-hummus	Hummus	sauce	forarbejdet	g		false
+ing-oliven-groenne-og-draenet	Oliven, grønne og drænet	sauce	forarbejdet	g		false
+ing-oliven-sorte-og-draenet	Oliven, sorte og drænet	sauce	forarbejdet	g		false
+ing-kapers-draenet	Kapers, drænet	sauce	forarbejdet	g		false
+ing-syltede-agurker	Syltede agurker	sauce	forarbejdet	g		false
+ing-syltede-roedbeder	Syltede rødbeder	sauce	forarbejdet	g		false
+ing-kimchi	Kimchi	sauce	forarbejdet	g		false
+ing-surkaal	Surkål	sauce	forarbejdet	g	Sauerkraut	false
+ing-syltede-jalapenos	Syltede jalapeños	sauce	forarbejdet	g		false
+ing-bambusskud-draenet	Bambusskud, drænet	sauce	forarbejdet	g		false
+ing-vandkastanjer-draenet	Vandkastanjer, drænet	sauce	forarbejdet	g		false
+ing-artiskokhjerter-draenet	Artiskokhjerter, drænet	sauce	forarbejdet	g		false
+ing-nori-toerret	Nori, tørret	sauce	tør	g		false
+ing-kombu-toerret	Kombu, tørret	sauce	tør	g		false
+ing-wakame-toerret	Wakame, tørret	sauce	tør	g		false
+ing-bonitoflager	Bonitoflager	sauce	forarbejdet	g	Katsuobushi	false
+ing-sojasauce-lys	Sojasauce, lys	sauce	flydende	ml		false
+ing-sojasauce-moerk	Sojasauce, mørk	sauce	flydende	ml		false
+ing-tamari	Tamari	sauce	flydende	ml		false
+ing-fiskesauce	Fiskesauce	sauce	flydende	ml		false
+ing-mirin	Mirin	sauce	flydende	ml		false
+ing-riseddike	Riseddike	sauce	flydende	ml		false
+ing-aeblecidereddike	Æblecidereddike	sauce	flydende	ml		false
+ing-hvidvinseddike	Hvidvinseddike	sauce	flydende	ml		false
+ing-roedvinseddike	Rødvinseddike	sauce	flydende	ml		false
+ing-balsamicoeddike	Balsamicoeddike	sauce	flydende	ml		false
+ing-lagereddike	Lagereddike	sauce	flydende	ml		false
+ing-worcestershiresauce	Worcestershiresauce	sauce	flydende	ml		false
+ing-ponzu	Ponzu	sauce	flydende	ml		false
+ing-teriyakisauce	Teriyakisauce	sauce	flydende	ml		false
+ing-ahornsirup	Ahornsirup	sauce	flydende	ml		false
+ing-agavesirup	Agavesirup	sauce	flydende	ml		false
+ing-honning-flydende	Honning, flydende	sauce	flydende	ml		false
+ing-granataeblemelasse	Granatæblemelasse	sauce	flydende	ml		false
+ing-malteddike	Malteddike	sauce	flydende	ml		false
+ing-chinkiangeddike	Chinkiangeddike	sauce	flydende	ml		false
+ing-sukker	Sukker	bagning	tør	g		false
+ing-brun-farin	Brun farin	bagning	tør	g		false
+ing-roersukker	Rørsukker	bagning	tør	g		false
+ing-flormelis	Flormelis	bagning	tør	g		false
+ing-vaniljesukker	Vaniljesukker	bagning	tør	g		false
+ing-bagepulver	Bagepulver	bagning	tør	g		false
+ing-natron	Natron	bagning	tør	g		false
+ing-toergaer	Tørgær	bagning	tør	g		false
+ing-kakao	Kakao	bagning	tør	g		false
+ing-chokolade-moerk	Chokolade, mørk	bagning	tør	g		false
+ing-chokolade-lys	Chokolade, lys	bagning	tør	g		false
+ing-chokolade-hvid	Chokolade, hvid	bagning	tør	g		false
+ing-gelatinepulver	Gelatinepulver	bagning	tør	g		false
+ing-agar-agar	Agar agar	bagning	tør	g		false
+ing-pektin	Pektin	bagning	tør	g		false
+ing-chokoladeovertraek	Chokoladeovertræk	bagning	tør	g		false
+ing-kokosflager	Kokosflager	bagning	tør	g		false
+ing-gaer-frisk	Gær, frisk	bagning	frisk	g		false
+ing-vaniljestang	Vaniljestang	bagning	frisk	g		false
+ing-marcipan	Marcipan	bagning	frisk	g		false
+ing-nougat	Nougat	bagning	frisk	g		false
+ing-surdejsstarter	Surdejsstarter	bagning	frisk	g		false
+ing-kaffe-hele-boenner	Kaffe, hele bønner	drikke	tør	g		false
+ing-kaffe-formalet	Kaffe, formalet	drikke	tør	g		false
+ing-instantkaffe	Instantkaffe	drikke	tør	g		false
+ing-sort-te	Sort te	drikke	tør	g		false
+ing-groen-te	Grøn te	drikke	tør	g		false
+ing-matcha	Matcha	drikke	tør	g		false
+ing-oolongte	Oolongte	drikke	tør	g		false
+ing-rooibos	Rooibos	drikke	tør	g		false
+ing-kamilleblomst-toerret	Kamilleblomst, tørret	drikke	tør	g		false
+ing-appelsinjuice	Appelsinjuice	drikke	flydende	ml		false
+ing-aeblejuice	Æblejuice	drikke	flydende	ml		false
+ing-danskvand	Danskvand	drikke	flydende	ml		false
+ing-cola	Cola	drikke	flydende	ml		false
+ing-tonicvand	Tonicvand	drikke	flydende	ml		false
+ing-iste	Iste	drikke	flydende	ml		false
+ing-kakaomaelk	Kakaomælk	drikke	flydende	ml		false
+ing-koekkenrulle	Køkkenrulle	husholdning	ikke-foedevare	stk		false
+ing-toiletpapir	Toiletpapir	husholdning	ikke-foedevare	stk		false
+ing-opvasketabletter	Opvasketabletter	husholdning	ikke-foedevare	stk		false
+ing-opvaskeboerste	Opvaskebørste	husholdning	ikke-foedevare	stk		false
+ing-karklud	Karklud	husholdning	ikke-foedevare	stk		false
+ing-svamp-til-opvask	Svamp til opvask	husholdning	ikke-foedevare	stk		false
+ing-affaldsposer	Affaldsposer	husholdning	ikke-foedevare	stk		false
+ing-fryseposer	Fryseposer	husholdning	ikke-foedevare	stk		false
+ing-vakuumposer	Vakuumposer	husholdning	ikke-foedevare	stk		false
+ing-bagepapir	Bagepapir	husholdning	ikke-foedevare	stk		false
+ing-alufolie	Alufolie	husholdning	ikke-foedevare	stk		false
+ing-husholdningsfilm	Husholdningsfilm	husholdning	ikke-foedevare	stk		false
+ing-madpakkeposer	Madpakkeposer	husholdning	ikke-foedevare	stk		false
+ing-kaffefiltre	Kaffefiltre	husholdning	ikke-foedevare	stk		false
+ing-vaskepulver-pakke	Vaskepulver, pakke	husholdning	ikke-foedevare	stk		false
+ing-opvaskemiddel	Opvaskemiddel	husholdning	ikke-foedevare	ml		false
+ing-haandsaebe	Håndsæbe	husholdning	ikke-foedevare	ml		false
+ing-universalrengoering	Universalrengøring	husholdning	ikke-foedevare	ml		false
+ing-skyllemiddel	Skyllemiddel	husholdning	ikke-foedevare	ml		false
