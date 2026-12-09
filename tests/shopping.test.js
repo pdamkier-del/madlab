@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {blank,parseBackup} from '../src/storage.js';
-import {availableLots,stockStatuses,setStockStatus,setManual,shoppingRows,checkShopping,confirmPurchases,replanShopping,removeShopping} from '../src/shopping.js';
+import {availableLots,confirmLotQuantity,stockStatuses,setStockStatus,setManual,shoppingRows,checkShopping,confirmPurchases,replanShopping,removeShopping} from '../src/shopping.js';
 const command=(id,item,quantity)=>({id,date:'2026-12-08',lines:[{item,quantity,zone:'skab',price:null}]});
 
 test('all four statuses are explicit; only depleted requests replenishment and status does not invent precise stock',()=>{
@@ -41,7 +41,8 @@ test('planned partial purchase and depleted request resolve together; rejected p
   assert.throws(()=>confirmPurchases(initial,command('bad','pasta',600)));assert.equal(initial.lots.length,0);
   const partial=confirmPurchases(initial,command('part','pasta',100));assert.equal(shoppingRows(partial)[0].quantity,400);
   const done=confirmPurchases(partial,command('done','pasta',400));assert.equal(shoppingRows(done).length,0);
-  assert.equal(shoppingRows(replanShopping(done)).length,0);
+  // A new plan is calculated from actual stock rather than reusing the old basket.
+  assert.equal(shoppingRows(replanShopping({...done,plan:{basket:[]}})).length,0);
 });
 test('unknown amount is resolved only by explicit purchase; custom nonfood works',()=>{
   const state={...blank(),custom:{soap:{name:'Håndsæbe',unit:'stk'}}};
@@ -53,7 +54,38 @@ test('depleted and absent flags exclude stale lots from planning without deletin
   const state={...blank(),lots:[{id:'p',item:'pasta',quantity:500}]};
   const flagged=setStockStatus(state,'pasta','Løbet tør');
   assert.deepEqual(availableLots(flagged),[]);assert.equal(flagged.lots[0].quantity,500);
-  assert.equal(availableLots(setStockStatus(flagged,'pasta','På lager')).length,1);
+  assert.equal(availableLots(setStockStatus(flagged,'pasta','På lager')).length,0);
+  assert.equal(availableLots(confirmLotQuantity(flagged,'p')).length,1);
+});
+test('review R1: buying after depleted stock never reactivates old unconfirmed lots',()=>{
+  const initial={...blank(),lots:[{id:'old',item:'pasta',quantity:500,zone:'skab',acquired:'2026-12-08',useBy:''}]};
+  const depleted=setStockStatus(initial,'pasta','Løbet tør');
+  const manual=setManual(depleted,'pasta',200);
+  const bought=confirmPurchases(manual,command('new-buy','pasta',100));
+  assert.equal(availableLots(bought).reduce((sum,l)=>sum+l.quantity,0),100);
+  assert.equal(bought.lots.find(l=>l.id==='old').quantity,500);
+  assert.equal(availableLots(setStockStatus(bought,'pasta','På lager')).length,1);
+  const corrected=confirmLotQuantity({...bought,lots:bought.lots.map(l=>l.id==='old'?{...l,quantity:50}:l)},'old');
+  assert.equal(availableLots(corrected).reduce((sum,l)=>sum+l.quantity,0),150);
+  assert.equal(shoppingRows(bought)[0].quantity,100);
+  const legacy={...depleted,shopping:{...depleted.shopping}};delete legacy.shopping.unconfirmedLots;
+  assert.deepEqual(parseBackup(JSON.stringify(legacy)).shopping.unconfirmedLots,['old']);
+});
+test('review R2: dismissed replenishment and unknown-amount purchase cannot hide a new plan requirement',()=>{
+  for (const original of [removeShopping(setStockStatus(blank(),'salt','Løbet tør'),'salt'),
+    confirmPurchases(setManual(blank(),'salt',null),command('unknown-salt','salt',10))]) {
+    const planned=replanShopping({...original,plan:{basket:[{item:'salt',pack:20,count:1,price:1,store:'A'}]}});
+    assert.equal(shoppingRows(planned).length,1);assert.equal(shoppingRows(planned)[0].quantity,20);
+    assert.deepEqual(shoppingRows(planned)[0].reasons,['Madplan']);
+  }
+});
+test('review R3: lower manual override leaves unmet calculated demand visible after purchase and replan',()=>{
+  const initial=setManual({...blank(),plan:{basket:[{item:'pasta',pack:500,count:1,price:17,store:'A'}]}},'pasta',200);
+  const bought=confirmPurchases(initial,command('short','pasta',200));
+  assert.equal(bought.plan.basket[0].pack,500);
+  assert.equal(bought.purchased,false);assert.equal(shoppingRows(bought)[0].quantity,300);
+  const planned=replanShopping({...bought,plan:{basket:[{item:'pasta',pack:300,count:1,price:10,store:'A'}]}});
+  assert.equal(shoppingRows(planned)[0].quantity,300);
 });
 test('new shopping data survives backup, old v1 receives empty defaults; malformed values are rejected',()=>{
   const old=blank();delete old.shopping;assert.deepEqual(parseBackup(JSON.stringify(old)).shopping,blank().shopping);

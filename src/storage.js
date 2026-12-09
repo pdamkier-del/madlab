@@ -31,6 +31,11 @@ export function parseBackup(text) {
   if (!Array.isArray(state.events) || !Array.isArray(state.equipment) || !Array.isArray(state.favorites)
     || !state.favorites.every(id => recipes.some(recipe => recipe.id === id)) || typeof state.notes !== 'string'
     || typeof state.member !== 'boolean') throw Error('Ugyldige husstandsdata.');
+  // Migrate the first shopping schema conservatively: old depleted lots need reconciliation.
+  if (record(state.shopping) && !Object.hasOwn(state.shopping,'unconfirmedLots')) {
+    state.shopping={...state.shopping,unconfirmedLots:state.lots.filter(lot=>
+      ['Løbet tør','Ikke på lager'].includes(state.shopping.statuses?.[lot.item])).map(lot=>lot.id)};
+  }
   validateShopping(state);
   return state;
 }

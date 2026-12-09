@@ -2,20 +2,29 @@ import {catalog} from './data.js';
 import {zones} from './domain.js';
 
 export const stockStatuses = ['På lager','Snart tom','Løbet tør','Ikke på lager'];
-export const emptyShopping = () => ({manual:{},statuses:{},suppressed:[],fulfilled:{},checked:[]});
+export const emptyShopping = () => ({manual:{},statuses:{},suppressed:[],fulfilled:{},checked:[],unconfirmedLots:[]});
 const products = state => ({...catalog,...state.custom});
 const positive = q => Number.isFinite(q) && q > 0 && q <= 1e9;
 const safeId = id => typeof id === 'string' && !['__proto__','constructor','prototype'].includes(id);
 const known = (state,id) => safeId(id) && Object.hasOwn(products(state),id);
 const record = x => x && typeof x === 'object' && !Array.isArray(x);
-export const availableLots = state => state.lots.filter(lot=>!['Løbet tør','Ikke på lager'].includes(state.shopping.statuses[lot.item]));
+export const availableLots = state => state.lots.filter(lot=>!state.shopping.unconfirmedLots.includes(lot.id)
+  && !['Løbet tør','Ikke på lager'].includes(state.shopping.statuses[lot.item]));
+export function confirmLotQuantity(state,id) {
+  if (!state.lots.some(l=>l.id===id && positive(l.quantity))) throw Error('Partiet skal have en bekræftet mængde.');
+  const lot=state.lots.find(l=>l.id===id);
+  return {...state,shopping:{...state.shopping,
+    unconfirmedLots:state.shopping.unconfirmedLots.filter(x=>x!==id),
+    statuses:{...state.shopping.statuses,[lot.item]:'På lager'}}};
+}
 const date = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)
   && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().slice(0,10) === x;
 
 export function validateShopping(state) {
   const s = state.shopping;
   if (!record(s) || !record(s.manual) || !record(s.statuses) || !record(s.fulfilled)
-    || !Array.isArray(s.suppressed) || !Array.isArray(s.checked)) throw Error('Ugyldig indkøbsliste.');
+    || !Array.isArray(s.suppressed) || !Array.isArray(s.checked) || !Array.isArray(s.unconfirmedLots)
+    || !s.unconfirmedLots.every(id=>typeof id==='string' && id.length>0)) throw Error('Ugyldig indkøbsliste.');
   for (const [id,row] of Object.entries(s.manual)) {
     if (!known(state,id) || !record(row) || !(row.quantity === null || positive(row.quantity))
       || typeof row.note !== 'string' || row.note.length > 500
@@ -45,10 +54,11 @@ export function shoppingRows(state) {
     const row = rows.get(id) ?? {item:id,calculated:0,cost:null,store:'',reasons:[]};
     row.manual = manual; row.reasons.push('Manuelt'); rows.set(id,row);
   }
-  return [...rows.values()].filter(row=>!s.suppressed.includes(row.item)).map(row=>{
+  // Suppression only dismisses a depleted-stock request; never suppress a plan's calculated need.
+  return [...rows.values()].map(row=>{
     const total = row.manual?.quantity ?? (row.calculated || null);
     const done = s.fulfilled[row.item] ?? 0;
-    return {...row,total,quantity:total===null?null:Math.max(0,total-done),
+    return {...row,total,quantity:total===null?null:Math.max(0,total-done),calculatedRemaining:Math.max(0,row.calculated-done),
       note:row.manual?.note ?? '',store:row.manual?.store || row.store,
       checked:s.checked.includes(row.item),unit:products(state)[row.item].unit};
   }).filter(row=>row.quantity===null || row.quantity>1e-8);
@@ -58,6 +68,9 @@ export function setStockStatus(state,id,status) {
   if (!known(state,id) || !stockStatuses.includes(status)) throw Error('Ukendt vare eller lagerstatus.');
   const s=state.shopping;
   return {...state,shopping:{...s,statuses:{...s.statuses,[id]:status},
+    unconfirmedLots:['Løbet tør','Ikke på lager'].includes(status)
+      ? [...new Set([...s.unconfirmedLots,...state.lots.filter(l=>l.item===id).map(l=>l.id)])]
+      : s.unconfirmedLots,
     suppressed:s.suppressed.filter(x=>x!==id)}};
 }
 export function setManual(state,id,quantity,note='',store='') {
@@ -113,8 +126,9 @@ export function confirmPurchases(state,command) {
   const completed=new Set(command.lines.filter(line=>current.get(line.item).quantity!==null
     && current.get(line.item).quantity-line.quantity<=1e-8).map(line=>line.item));
   const manual={...next.shopping.manual};for (const id of completed) delete manual[id];
-  next={...next,plan:next.plan?{...next.plan,basket:next.plan.basket.filter(l=>!completed.has(l.item))}:null,
-    shopping:{...next.shopping,manual}};
+  // Fulfilment is separate from calculated requirements. A smaller manual override
+  // must reveal the still-unmet plan requirement when that manual request is done.
+  next={...next,shopping:{...next.shopping,manual}};
   // Unknown-quantity requests are resolved by the explicit purchase, not turned into perpetual rows.
   for (const line of command.lines) {
     if (current.get(line.item).total===null) next=removeShopping(next,line.item);

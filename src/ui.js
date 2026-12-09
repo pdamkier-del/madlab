@@ -1,7 +1,7 @@
 import {catalog,recipes,cuisines} from './data.js';
 import {today,dateOffset,dish,zones,take,plan,cash,basketLots,validatePlan} from './domain.js';
 import {load,save,parseBackup} from './storage.js';
-import {availableLots,stockStatuses,shoppingRows,setStockStatus,setManual,removeShopping,checkShopping,confirmPurchases,replanShopping} from './shopping.js';
+import {availableLots,confirmLotQuantity,stockStatuses,shoppingRows,setStockStatus,setManual,removeShopping,checkShopping,confirmPurchases,replanShopping} from './shopping.js';
 import {sources,evidence,rules,techniques,datasets} from './research.js';
 import {estimateNutrition,nutritionIndex} from './nutrition.js';
 
@@ -111,7 +111,7 @@ function week() {
 }
 function kitchen() {
   return page('Mit køkken','Se, hvad du har, og registrér pakker hver for sig, hvis de har forskellige datoer.',
-    `<section class="panel"><h2>Hurtig lagerstatus</h2><p>Status er et overblik, ikke en præcis mængde til madplanen.</p>
+    `<section class="panel"><h2>Hurtig lagerstatus</h2><p>Status er et overblik, ikke en præcis mængde til madplanen. Gamle partier, der er markeret tomme, kræver en bekræftet lagerrettelse før brug igen.</p>
     <form id="quick-stock" class="stack"><label>Vælg vare<select name="item">${items()}</select></label>
     <div class="actions">${stockStatuses.map(label=>'<button name="stock-status" value="'+label+'">'+label+'</button>').join('')}</div></form>
     ${[...new Set([...state.lots.map(l=>l.item),...Object.keys(state.shopping.statuses)])].map(id=>'<div class="item"><strong>'+esc(product(id).name)+'</strong><p>'+esc(state.shopping.statuses[id] ?? 'På lager')+'</p><div class="actions">'+stockStatuses.map((label,i)=>action('stock-'+i,label,id,'secondary')).join('')+'</div></div>').join('')}</section>
@@ -126,7 +126,7 @@ function kitchen() {
     <div><button id="lot-submit">Tilføj til lager</button></div></form>
     <section class="stack">${Object.entries(zones).map(([zone,label])=>{
       const lots = state.lots.filter(lot=>lot.zone===zone);
-      return '<div class="panel"><h3>'+label+'</h3>'+ (lots.length ? lots.map(lot => '<div class="item row spread"><span>'+esc(product(lot.item).name)+' · '+amount(lot.item,lot.quantity)+(lot.useBy?' · Brug senest '+lot.useBy:'')+'</span><div class="actions">'+action('edit','Ret parti',lot.id,'secondary')+action('transfer',zone==='frys'?'Registrér optøning':'Registrér frysning',lot.id,'secondary')+action('discard','Kassér parti',lot.id,'secondary')+'</div></div>').join('') : '<p>Her er endnu ingen registrerede varer.</p>')+'</div>';
+      return '<div class="panel"><h3>'+label+'</h3>'+ (lots.length ? lots.map(lot => '<div class="item row spread"><span>'+esc(product(lot.item).name)+' · '+amount(lot.item,lot.quantity)+(state.shopping.unconfirmedLots.includes(lot.id)?' · Afventer lagerrettelse':'')+(lot.useBy?' · Brug senest '+lot.useBy:'')+'</span><div class="actions">'+action('edit','Ret parti',lot.id,'secondary')+action('transfer',zone==='frys'?'Registrér optøning':'Registrér frysning',lot.id,'secondary')+action('discard','Kassér parti',lot.id,'secondary')+'</div></div>').join('') : '<p>Her er endnu ingen registrerede varer.</p>')+'</div>';
     }).join('')}</section>
     <details class="panel"><summary>Opret egen råvare</summary><form id="custom" class="row"><label>Navn<input name="name" maxlength="80" required></label><label>Enhed<select name="unit"><option>g</option><option>ml</option><option>stk</option></select></label><button>Opret</button></form></details>`);
 }
@@ -140,6 +140,7 @@ function shopping() {
     <section class="stack">${rows.map(row=>'<article class="panel" data-shopping-row="'+esc(row.item)+'"><h2>'+esc(product(row.item).name)+'</h2>'
       +'<label class="check"><input type="checkbox" data-purchase="'+esc(row.item)+'"'+(row.checked?' checked':'')+'> Afkrydset · '+(row.quantity===null?'Vælg mængde ved køb':amount(row.item,row.quantity))+'</label>'
       +'<p>'+esc(row.reasons.join(' · '))+(row.store?' · '+esc(row.store):'')+'</p>'+(row.note?'<p>'+esc(row.note)+'</p>':'')
+      +(row.manual?.quantity!==null && row.manual?.quantity!==undefined && row.quantity<row.calculatedRemaining?'<p>Madplanens beregnede restbehov er '+amount(row.item,row.calculatedRemaining)+'. Dit manuelle valg dækker ikke hele behovet.</p>':'')
       +'<details><summary>Ret mængde og note</summary><form id="manual-line" class="stack"><input name="item" type="hidden" value="'+esc(row.item)+'">'
       +'<label>Restmængde ('+row.unit+')<input name="quantity" type="number" min=".01" max="1000000000" step="any" value="'+(row.quantity??'')+'"></label>'
       +'<label>Note<input name="note" maxlength="500" value="'+esc(row.note)+'"></label><label>Butik<input name="store" maxlength="80" value="'+esc(row.store)+'"></label><button>Gem ændring</button></form></details>'
@@ -256,7 +257,7 @@ main.addEventListener('submit',async e=>{
           litresPerUnit:str('litres')?num('litres')/num('quantity'):null};
         if (lot.acquired && lot.useBy && lot.useBy < lot.acquired) throw Error('Sidste anvendelsesdato ligger før købsdatoen.');
         const lots = previous ? state.lots.map(entry=>entry.id===lot.id?lot:entry) : [...state.lots,lot];
-        update({lots},event(previous?'correct':'add',{lot,previous}));
+        commit(confirmLotQuantity({...state,lots,events:[...state.events,event(previous?'correct':'add',{lot,previous})]},lot.id));
         notify(previous?'Partiet er rettet.':'Råvaren er lagt på lager.');
         break;
       }
@@ -369,7 +370,7 @@ main.addEventListener('click',e=>{
       notify('Lagerstatus er opdateret.');
     }
     if (name==='remove-shopping') {
-      rememberShopping(removeShopping(state,id));notify('Varen er fjernet fra listen.');
+      rememberShopping(removeShopping(state,id));notify('Manuelt genkøbsbehov er fjernet. Eventuelle behov fra madplanen vises fortsat.');
     }
     if (name==='purchase') {
       const picked = shoppingRows(state).filter(row=>row.checked);

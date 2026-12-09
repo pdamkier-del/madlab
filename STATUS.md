@@ -101,3 +101,21 @@ Metadataopdateringer efter dette målepunkt er ikke medregnet. 0 opgaver er form
 accepteret/merged; 012 og 015 leveret til review. Ingen ændring af øvrige projekters
 reservationer eller automatiseringer. Resterende M01-skøn fastholdes på 4–10 timers
 agentarbejde med lav sikkerhed, plus godkendelser og fysisk test.
+
+## 2026-12-09 · Reviewfund PR #4 rettet, afventer re-review
+
+- R1: uafklarede lot-ID'er holdes uden for planlægning efter Løbet tør/Ikke på lager.
+  Køb eller skift til På lager genaktiverer ikke gamle partier. Kun eksplicit
+  bekræftet lagerrettelse frigiver det enkelte parti. Historikken slettes ikke.
+  Ældre shopping-backups migreres konservativt, og UI mærker uafklarede partier.
+- R2: suppression gælder kun et genkøbsbehov fra lagerstatus; beregnede planbehov
+  skjules aldrig. Test både fjernet genkøb og køb med tidligere ukendt mængde.
+- R3: køb ændrer fulfilled adskilt fra planens basket. Et 200g køb mod beregnede
+  500g bevarer synligt behov på 300g; mindre override forklares i UI og testes ved replan.
+- R4: browseren kontrollerer faktisk isChecked() efter to successive delkøb,
+  og tester R1 gennem rigtig UI inklusive individuel lagerrettelse.
+- 19/19 Node-tests; begge nye Chrome-flows ved 1440×1000/390×844 bestod.
+  Eksisterende madplan/køb/tilberedning/backup/offline-flow bestod begge størrelser.
+  Ingen backend eller migration af private produktionsdata. Alle fixtures syntetiske.
+- Main har nu separat verificeret MADLAB-011-release; denne PR er ikke deployed og
+  skal re-reviewes før merge. Aktuel main-STATUS har releasebeviset fra PR #6.
