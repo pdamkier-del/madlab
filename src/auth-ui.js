@@ -1,23 +1,27 @@
 import {createAuthClient,validateBackendConfig} from './auth.js';
 const key='madlab.test-backend-config';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let hooks={},active=false;
+export function setAccountCallbacks(value){hooks=value;}
 let config=null,client=null,households=[],members=[],selected='',notice='',invitation=null,busy=false;
 try {const saved=localStorage.getItem(key);if(saved){config=validateBackendConfig(JSON.parse(saved));client=createAuthClient(config);}}catch{/* Ignore invalid config without accepting privileged keys. */}
 export function renderAccountPanel(){
  const panel=document.querySelector('#account-panel');if(!panel)return;
  const owner=households.find(h=>h.id===selected)?.role==='owner';
- panel.innerHTML=`<h2>Fælles husstand · syntetisk test</h2><p>Denne forbindelse afprøver login og medlemskab. Køkken, plan og indkøb arbejder fortsat lokalt indtil den fælles synkronisering er aktiveret. Brug kun syntetiske testkonti og testdata.</p>
+ panel.innerHTML=`<h2>Fælles husstand · syntetisk test</h2><p>Log ind med en syntetisk testkonto. Vælg derefter udtrykkeligt fælles testdata. Dine eksisterende lokale data bliver bevaret og uploades ikke.</p>
  <p role="status">${esc(notice)}</p>
  <details><summary>Testforbindelse</summary><form id="auth-config" class="stack"><label>Projektadresse<input name="url" type="url" required value="${esc(config?.url??'')}"></label><label>Offentlig publishable/anon-nøgle<input name="key" type="password" required autocomplete="off" value="${esc(config?.key??'')}"></label><button>Gem testforbindelse</button></form></details>
  ${client?.user?`<p>Logget ind som ${esc(client.user.email)}. Sessionen huskes kun indtil siden genindlæses.</p><button type="button" data-auth-action="signout">Log ud</button>
  <form id="auth-create" class="row"><label>Ny testhusstand<input name="name" maxlength="80" required></label><button>Opret testhusstand</button></form>
  <form id="auth-join" class="row"><label>Invitationskode<input name="token" type="password" required autocomplete="off"></label><button>Deltag med invitation</button></form>
  <label>Din testhusstand<select id="auth-household"><option value="">Vælg husstand</option>${households.map(h=>'<option value="'+esc(h.id)+'"'+(selected===h.id?' selected':'')+'>'+esc(h.name)+(h.role==='owner'?' · Ejer':' · Medlem')+'</option>').join('')}</select></label>
+ ${selected?(active?'<p>Fælles testdata er valgt.</p><button type="button" data-auth-action="leave">Tilbage til lokale data</button>':'<label><input id="auth-synthetic-confirm" type="checkbox"> Jeg bruger kun syntetiske testdata</label><button type="button" data-auth-action="activate">Åbn fælles testdata</button>'):''}
  ${selected?'<ul>'+members.map(m=>'<li>'+(m.user_id===client.user.id?'Dig':'Medlem '+esc(m.user_id.slice(0,8)))+' · '+esc(m.role)+(owner&&m.role!=='owner'?' <button type="button" data-auth-action="revoke" data-user="'+esc(m.user_id)+'">Fjern medlem</button>':'')+'</li>').join('')+'</ul>':''}
  ${owner?'<form id="auth-invite" class="row"><label>Modtagerens verificerede test-email<input name="email" type="email" required></label><button>Opret invitation</button></form>':''}
  ${invitation?'<section><p>Engangskoden gælder kun den valgte verificerede modtager i24timer. Del den privat; den gemmes ikke her efter genindlæsning.</p><label>Invitationskode til deling<input id="auth-invite-token" type="password" readonly value="'+esc(invitation.token)+'"></label> <button type="button" data-auth-action="show-token">Vis kode</button> <button type="button" data-auth-action="revoke-invite">Tilbagekald invitation</button></section>':''}`
  :config?'<p>Forbindelse: '+esc(config.url)+'</p><form id="auth-signin" class="stack"><label>Test-email<input name="email" type="email" required autocomplete="username"></label><label>Adgangskode<input name="password" type="password" required autocomplete="current-password"></label><button>Log ind i testhusstand</button></form>':'<p>Opsæt testforbindelsen ovenfor for at logge ind.</p>'}`;
  for(const c of panel.querySelectorAll('button,input,select'))c.disabled=busy;
+ if(active)for(const c of panel.querySelectorAll('#auth-config input,#auth-config button,#auth-create input,#auth-create button,#auth-join input,#auth-join button,#auth-household'))c.disabled=true;
 }
 async function reloadHouseholds(){households=await client.call({action:'list'});if(!households.some(h=>h.id===selected))selected=households[0]?.id??'';members=selected?await client.call({action:'members',householdId:selected}):[];}
 async function task(fn){if(busy)return;busy=true;notice='Arbejder…';renderAccountPanel();try{const message=await fn();notice=message??'Handlingen er gennemført.';}catch(e){notice=e.message;if(e.status===403){invitation=null;try{await reloadHouseholds();}catch{households=[];members=[];selected='';}}}finally{busy=false;renderAccountPanel();}}
@@ -37,9 +41,12 @@ document.addEventListener('change',e=>{if(e.target.id!=='auth-household')return;
 document.addEventListener('click',e=>{
  const button=e.target.closest('[data-auth-action]');if(!button)return;
  const action=button.dataset.authAction;
+ if(action==='activate'&&!document.querySelector('#auth-synthetic-confirm')?.checked){notice='Bekræft først, at du kun bruger syntetiske testdata.';renderAccountPanel();return;}
  if(action==='show-token'){const input=document.querySelector('#auth-invite-token');input.type=input.type==='password'?'text':'password';return;}
  task(async()=>{
-  if(action==='signout'){try{await client.signOut();}finally{households=[];members=[];selected='';invitation=null;}}
+  if(action==='activate'){await hooks.activate({client,householdId:selected,scope:config.url+'|'+client.user.id+'|'+selected});active=true;return 'Fælles testdata er åbnet. Lokale data er bevaret.';}
+  if(action==='leave'){hooks.leave();active=false;return 'Lokale data er åbnet. Afventende fælles handlinger bevares til næste login.';}
+  if(action==='signout'){hooks.leave?.();active=false;try{await client.signOut();}finally{households=[];members=[];selected='';invitation=null;}}
   if(action==='revoke'){await client.call({action:'revoke-member',householdId:selected,userId:button.dataset.user});await reloadHouseholds();}
   if(action==='revoke-invite'){await client.call({action:'revoke-invite',householdId:selected,inviteId:invitation.id});invitation=null;}
   return action==='signout'?'Du er logget ud.':'Ændringen er gemt i testbackend.';

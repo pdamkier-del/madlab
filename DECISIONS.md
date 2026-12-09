@@ -1,5 +1,9 @@
 # Arkitekturbeslutninger
 
+## 010 · Eksplicit cloudmode og durable command-outbox
+
+2026-12-09 · MADLAB-018. Lokale data uploades aldrig af login. Fælles syntetisk mode er et særskilt valg, og eksisterende lokal storage bevares. Alle delte mutationer er afgrænsede serverberegnede commands; ingen generisk snapshot-write. IndexedDB-record pr. verificeret identitet/projekt/husstand gemmes før request under Web Locks. Mistede svar genoptages med samme ID. Revisionskonflikter bevarer køen; ingen automatisk rebase/last-write-wins. Bruger kan eksportere og udtrykkeligt kassere afventende handlinger. Polling bevarer usendte formularer; eget commit kan ikke gentegne formularen midt i gemning. Revokeret adgang skjuler fælles state. Genindlæsning starter lokalt og kræver nyt login/modevalg. Se [synkronisering, test og grænser](docs/HOUSEHOLD_SYNC.md).019/023/020 og fysisk ejeraccept er særskilte gates.
+
 ## 006 · Privat fælles backend (forslag, afventer ejerbeslutning)
 
 [Backendvalg og trusselsmodel](docs/BACKEND_THREAT_MODEL.md) sammenligner Supabase

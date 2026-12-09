@@ -1,10 +1,10 @@
-import {applyCommand} from '../../../src/household.js';
+import {applyCommand,commandKinds} from '../../../src/household.js';
 import {parseBackup} from '../../../src/storage.js';
 
 const url=Deno.env.get('SUPABASE_URL')!;
 const anon=Deno.env.get('SUPABASE_ANON_KEY')!;
 const service=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-const allowed=new Set(['http://127.0.0.1:3019','http://localhost:3000','https://pdamkier-del.github.io']);
+const allowed=new Set(['http://127.0.0.1:3019','http://127.0.0.1:3020','http://localhost:3000','https://pdamkier-del.github.io']);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 class ApiError extends Error {constructor(public status:number,message:string){super(message);}}
 async function rpc(name:string,args:unknown,token:string,key=anon){
@@ -43,7 +43,7 @@ Deno.serve(async req=>{
     const current=await rpc('madlab_read',{p_household:hid},token);
     const state=parseBackup(JSON.stringify(current.state));
     const command=body.command;
-    if(!['plan-confirm','cook','undo-cook','skip','purchase'].includes(command?.kind))throw new ApiError(400,'Unknown command');
+    if(!commandKinds.includes(command?.kind))throw new ApiError(400,'Unknown command');
     const next=applyCommand(state,command);
     parseBackup(JSON.stringify(next));
     // Never use actor/state supplied by the caller. The privileged boundary gets
