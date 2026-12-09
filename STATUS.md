@@ -1,3 +1,15 @@
+# MADLAB-017 · Privat syntetisk backend implementeret · 2026-12-09 17:23:15 UTC
+
+Seneste remote MASTERPLANv0.2/AGENTS/SHARED_HOUSEHOLD og private portfolio er genlæst. Ingen nyere masterplanændring fundet; tre primære sider og M01-prioritet bevares.
+
+Frankfurt-testbackend er faktisk deployed på Free efter kontrol af region/projektnavn/plan; offentlig signup og anonymous login er slået fra. Versionerede SQL-migrationer, private RLS-tabeller, verificeret login, email-bundne engangsinvitationer, ejerstyret revocation og serverberegnede atomiske commands er implementeret. Server actor/tid, revision og receipts skrives atomisk. Husstandsmedlemskab kontrolleres under samme lås før retry-resultat. Ingen privilegeret nøgle/projektref i Git eller klient-defaults. Se docs/PRIVATE_BACKEND.md.
+
+Test:30/30 Node-tests, begge M01- og shoppingbrowserflows ved1440×1000/390×844 samt hele PWA-regressionen består.32 faktiske HTTPS-backendkontroller består (tests/backend/verified-report.json), inklusive direkte API-isolation, forkert/tilbagekaldt invitation, genoprettet identitet kan ikke genbruge kode, idempotent køb, to sessioners cook-race, shortage/undo/skip og revokeret JWT. Ekstra deterministisk SQL-race observerer en ventende receipt-request bag revocationslås og verificerer403 efter commit. To rigtige browserkontekster afprøver login/opret/invitér/join/fjern medlem; telefonstørrelse er ikke en fysisk telefon. Syntetiske Auth-fixtures er slettet, også rester fra fejlbehæftede testruns.
+
+Husstand-panelet er kun syntetisk login-/medlemsprøve. Køkken, plan og indkøb er fortsat lokalt mærket; eksisterende lokale data uploades ikke.017 teknisk accept/merge afventer eksakt remoteCI.018 er næste afhængige opgave; ingen fuld synkronisering/release påstås. Produktions-onboarding/PKCE, recovery/restore, offline outbox, uafhængig020-review og fysisk021-ejeraccept er fortsat åbne.
+
+Faktisk aktiv backendperiode16:57:50UTC–17:23:15UTC=1525s (25m25s), inklusive implementering, deployment, testfejl/rework og koordinering. Tidligere10103s + nu1525s =11628s registreret. Dette er et kumulativt checkpoint, ikke et nyt tillæg per opgave. Pausen12:19–16:57 er ikke talt med. Efterfølgende CI/metadata ligger udenfor checkpoint. Revideret M01-rest3–8h teknisk agentarbejde med lav sikkerhed plus uafhængig review og fysisk prøve;18/12 er fortsat betinget.
+
 # Teknisk accept016 og næste backendopgave · 2026-12-09
 
 Efter ejerens fortsæt-instruktion er016 vurderet mod sine konkrete tekniske acceptkrav:29 Node-tests, stabile events/revisioner/idempotency, migrering/backup, atomisk faktisk tilberedning/historik, modposterende undo/skip samt to lokale faners konflikt og race er dokumenteret. Seneste kode og efterfølgende loghead har grøn CI. PR8 er merged;016 er teknisk accepteret af Codex. Dette er ikke en påstået ChatGPT-accept eller uafhængig releaseaccept. Planens særskilte ChatGPT-review020 efter023 og fysisk ejeraccept er bevaret. Tidligere status' generelle afventning af ChatGPT for hver udviklingsopgave præciseres hermed;016 kræver ikke en særskilt navngiven ChatGPT-gate i sine acceptkrav.
