@@ -1,0 +1,1621 @@
+{
+  "protocol": "0.1",
+  "scope": "synthetic tiny exact-oracle examples, no real prices or food safety, full future trace known",
+  "assertions": 67,
+  "tests": [
+    "F1-weekly complete enumeration",
+    "F1-weekly cash",
+    "F1-weekly consumed",
+    "F1-weekly waste",
+    "F1-weekly terminal",
+    "F1-weekly peak",
+    "F1-offer complete enumeration",
+    "F1-offer cash",
+    "F1-offer consumed",
+    "F1-low-cap complete enumeration",
+    "F1-low-cap infeasible",
+    "F1-twice complete enumeration",
+    "F1-twice cash",
+    "F1-twice peak",
+    "F1-twice-offer complete enumeration",
+    "F1-twice-offer cash",
+    "F1-twice-offer peak",
+    "F2-weekly-expiry complete enumeration",
+    "F2-weekly-expiry infeasible",
+    "F2-twice-expiry complete enumeration",
+    "F2-twice-expiry cash",
+    "F2-twice-expiry waste",
+    "F3-waste complete enumeration",
+    "F3-waste cash",
+    "F3-waste waste",
+    "F3-waste discard",
+    "F3-waste consumed",
+    "F3-waste terminal",
+    "F4-ineligible complete enumeration",
+    "F4-ineligible cash",
+    "F4-stale complete enumeration",
+    "F4-stale cash",
+    "F4-unknown complete enumeration",
+    "F4-unknown cash",
+    "F5-terminal complete enumeration",
+    "F5-terminal cash",
+    "F5-terminal consumed",
+    "F5-terminal terminal",
+    "F5-terminal remaining",
+    "F6-grouped complete enumeration",
+    "F6-grouped cash",
+    "F6-grouped waste",
+    "F6-distributed complete enumeration",
+    "F6-distributed cash",
+    "F6-distributed waste",
+    "F6-distributed discard",
+    "peak before consumption rejected",
+    "purchase on unavailable day rejected",
+    "F7 nine baskets",
+    "F7 fixed all cash10",
+    "F7 cheapest fixed single cash4",
+    "F7 flex two identities cash4",
+    "F7 flex not permutation inflation",
+    "F7 alternatives not simultaneous",
+    "F8 make cheaper in declared fixture",
+    "F8 make can be dearer",
+    "F8 unknown yield refused",
+    "F8 unequal output refused",
+    "F9 no season preference",
+    "F9 season premium",
+    "F9 unknown not credit",
+    "F10 reproducible trace",
+    "F10 identical trace for both policies",
+    "F10 partition and exclusions",
+    "F10 no lost feasibility from added shopping opportunity",
+    "F10 bootstrap reproducible",
+    "F10 all known values balanced"
+  ],
+  "results": [
+    {
+      "id": "F1-weekly",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0
+        ],
+        "life": 99,
+        "cap": 4,
+        "offer": "none"
+      },
+      "examined": 3,
+      "feasible": 1,
+      "best": {
+        "ok": true,
+        "cash": 20,
+        "consumed": 20,
+        "waste": 0,
+        "discard": 0,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 4,
+        "visits": 1,
+        "counts": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F1-offer",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0
+        ],
+        "life": 99,
+        "cap": 4,
+        "offer": "eligible"
+      },
+      "examined": 3,
+      "feasible": 1,
+      "best": {
+        "ok": true,
+        "cash": 12,
+        "consumed": 12,
+        "waste": 0,
+        "discard": 0,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 4,
+        "visits": 1,
+        "counts": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F1-low-cap",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0
+        ],
+        "life": 99,
+        "cap": 2,
+        "offer": "none"
+      },
+      "examined": 3,
+      "feasible": 0,
+      "best": null
+    },
+    {
+      "id": "F1-twice",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0,
+          2
+        ],
+        "life": 99,
+        "cap": 2,
+        "offer": "none"
+      },
+      "examined": 9,
+      "feasible": 1,
+      "best": {
+        "ok": true,
+        "cash": 20,
+        "consumed": 20,
+        "waste": 0,
+        "discard": 0,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 2,
+        "visits": 2,
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F1-twice-offer",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0,
+          2
+        ],
+        "life": 99,
+        "cap": 2,
+        "offer": "eligible"
+      },
+      "examined": 9,
+      "feasible": 1,
+      "best": {
+        "ok": true,
+        "cash": 16,
+        "consumed": 16,
+        "waste": 0,
+        "discard": 0,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 2,
+        "visits": 2,
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F2-weekly-expiry",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0
+        ],
+        "life": 2,
+        "cap": 4,
+        "offer": "none"
+      },
+      "examined": 3,
+      "feasible": 0,
+      "best": null
+    },
+    {
+      "id": "F2-twice-expiry",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0,
+          2
+        ],
+        "life": 2,
+        "cap": 4,
+        "offer": "none"
+      },
+      "examined": 9,
+      "feasible": 4,
+      "best": {
+        "ok": true,
+        "cash": 20,
+        "consumed": 20,
+        "waste": 0,
+        "discard": 0,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 2,
+        "visits": 2,
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F3-waste",
+      "spec": {
+        "demand": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "days": [
+          0,
+          2
+        ],
+        "life": 1,
+        "cap": 4,
+        "offer": "none"
+      },
+      "examined": 9,
+      "feasible": 4,
+      "best": {
+        "ok": true,
+        "cash": 20,
+        "consumed": 10,
+        "waste": 10,
+        "discard": 2,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 2,
+        "visits": 2,
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F4-ineligible",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0
+        ],
+        "life": 99,
+        "cap": 4,
+        "offer": "ineligible"
+      },
+      "examined": 3,
+      "feasible": 1,
+      "best": {
+        "ok": true,
+        "cash": 20,
+        "consumed": 20,
+        "waste": 0,
+        "discard": 0,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 4,
+        "visits": 1,
+        "counts": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F4-stale",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0
+        ],
+        "life": 99,
+        "cap": 4,
+        "offer": "stale"
+      },
+      "examined": 3,
+      "feasible": 1,
+      "best": {
+        "ok": true,
+        "cash": 20,
+        "consumed": 20,
+        "waste": 0,
+        "discard": 0,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 4,
+        "visits": 1,
+        "counts": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F4-unknown",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0
+        ],
+        "life": 99,
+        "cap": 4,
+        "offer": "unknown"
+      },
+      "examined": 3,
+      "feasible": 1,
+      "best": {
+        "ok": true,
+        "cash": 20,
+        "consumed": 20,
+        "waste": 0,
+        "discard": 0,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 4,
+        "visits": 1,
+        "counts": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F5-terminal",
+      "spec": {
+        "demand": [
+          1
+        ],
+        "days": [
+          0
+        ],
+        "life": 99,
+        "cap": 4,
+        "offer": "none"
+      },
+      "examined": 3,
+      "feasible": 2,
+      "best": {
+        "ok": true,
+        "cash": 10,
+        "consumed": 5,
+        "waste": 0,
+        "discard": 0,
+        "terminal": 5,
+        "remaining": 1,
+        "peak": 2,
+        "visits": 1,
+        "counts": [
+          1
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F6-grouped",
+      "spec": {
+        "demand": [
+          2,
+          0,
+          2,
+          0
+        ],
+        "days": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "life": 1,
+        "cap": 4,
+        "offer": "none"
+      },
+      "examined": 81,
+      "feasible": 36,
+      "best": {
+        "ok": true,
+        "cash": 20,
+        "consumed": 20,
+        "waste": 0,
+        "discard": 0,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 2,
+        "visits": 2,
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F6-distributed",
+      "spec": {
+        "demand": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "days": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "life": 1,
+        "cap": 4,
+        "offer": "none"
+      },
+      "examined": 81,
+      "feasible": 16,
+      "best": {
+        "ok": true,
+        "cash": 40,
+        "consumed": 20,
+        "waste": 20,
+        "discard": 4,
+        "terminal": 0,
+        "remaining": 0,
+        "peak": 2,
+        "visits": 4,
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "balance": true
+      }
+    },
+    {
+      "id": "F7",
+      "baskets": [
+        {
+          "a": 0,
+          "b": 0,
+          "cash": 0,
+          "fixed": 0,
+          "flex": 0
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "cash": 4,
+          "fixed": 1,
+          "flex": 2
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "cash": 8,
+          "fixed": 1,
+          "flex": 2
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "cash": 6,
+          "fixed": 1,
+          "flex": 1
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "cash": 10,
+          "fixed": 3,
+          "flex": 3
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "cash": 14,
+          "fixed": 3,
+          "flex": 3
+        },
+        {
+          "a": 2,
+          "b": 0,
+          "cash": 12,
+          "fixed": 1,
+          "flex": 1
+        },
+        {
+          "a": 2,
+          "b": 1,
+          "cash": 16,
+          "fixed": 3,
+          "flex": 3
+        },
+        {
+          "a": 2,
+          "b": 2,
+          "cash": 20,
+          "fixed": 3,
+          "flex": 3
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "low": {
+        "make": {
+          "cash": 8,
+          "consumed": 8,
+          "waste": 0,
+          "terminal": 0
+        },
+        "buy": {
+          "cash": 10,
+          "consumed": 10,
+          "waste": 0,
+          "terminal": 0
+        }
+      },
+      "high": {
+        "make": {
+          "cash": 12,
+          "consumed": 12,
+          "waste": 0,
+          "terminal": 0
+        },
+        "buy": {
+          "cash": 10,
+          "consumed": 10,
+          "waste": 0,
+          "terminal": 0
+        }
+      },
+      "unknownYield": null
+    },
+    {
+      "id": "F9",
+      "options": [
+        {
+          "id": "cheap",
+          "cash": 4,
+          "season": 0
+        },
+        {
+          "id": "known",
+          "cash": 6,
+          "season": 1
+        },
+        {
+          "id": "unknown",
+          "cash": 3,
+          "season": null
+        }
+      ],
+      "noPreference": {
+        "id": "unknown",
+        "cash": 3,
+        "season": null
+      },
+      "knownSeason": {
+        "id": "known",
+        "cash": 6,
+        "season": 1
+      }
+    },
+    {
+      "id": "F10-four-day-oracle-panel",
+      "report": {
+        "n": 100,
+        "baselineFeasible": 6,
+        "armFeasible": 100,
+        "bothFeasible": 6,
+        "excluded": 94,
+        "gained": 94,
+        "lost": 0,
+        "pairedMean": 0,
+        "median": 0,
+        "p10": 0,
+        "p90": 0,
+        "bootstrap95": [
+          0,
+          0
+        ],
+        "seeds": [
+          2000,
+          2099
+        ],
+        "bootstrapSeed": 3001,
+        "trace": [
+          {
+            "seed": 2000,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2001,
+            "demand": [
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 2002,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2003,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2004,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2005,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2006,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2007,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2008,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2009,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2010,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2011,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2012,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2013,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2014,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2015,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2016,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2017,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2018,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2019,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2020,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2021,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2022,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2023,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2024,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2025,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2026,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2027,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2028,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2029,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2030,
+            "demand": [
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 2031,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2032,
+            "demand": [
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 2033,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2034,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2035,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2036,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2037,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2038,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2039,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2040,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2041,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2042,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2043,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2044,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2045,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2046,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2047,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2048,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2049,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2050,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2051,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2052,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2053,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2054,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2055,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2056,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2057,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2058,
+            "demand": [
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 2059,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2060,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2061,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2062,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2063,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2064,
+            "demand": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2065,
+            "demand": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2066,
+            "demand": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2067,
+            "demand": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2068,
+            "demand": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 2069,
+            "demand": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2070,
+            "demand": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2071,
+            "demand": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2072,
+            "demand": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2073,
+            "demand": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2074,
+            "demand": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2075,
+            "demand": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2076,
+            "demand": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2077,
+            "demand": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2078,
+            "demand": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2079,
+            "demand": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2080,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2081,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2082,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2083,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2084,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2085,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2086,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2087,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2088,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2089,
+            "demand": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 2090,
+            "demand": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 2091,
+            "demand": [
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 2092,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2093,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2094,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2095,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2096,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2097,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2098,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 2099,
+            "demand": [
+              0,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
