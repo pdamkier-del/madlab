@@ -1,3 +1,9 @@
+# Verificeret slutkontrol · 2026-12-09 12:02:25 UTC
+
+PWA-testens navigationsrace er rettet og de nye fulde remote-CI-tests er success på eksakte kodeleverancer: PR8 0271ccc2a97ec3608eade7f97a5e9fbefa9a399c, PR9 6124e17c1030f6f70f59c3272510adb65316d994, PR10 3b94aa6ec76f84e682bc0b9cccf4e03baf2f483e. Alle tre PR'er var konfliktfrit mergeable ved sidste kontrol; de forbliver åbne til faglig accept, ikke done. Denne efterfølgende logopdatering ændrer kun dokumentation. Ingen kode, raw data, private husholdningsdata eller backendressource ændres af dette checkpoint.
+
+Faktisk samlet aktiv måling11:13:24UTC–2026-12-09 12:02:25 UTC=2941s, inklusive al CI-diagnose/rework, overdragelse og ventetid indtil checkpoint. Tidligere6244s + nu2941s =9185s registreret. Dette erstatter dagens tidligere kumulative checkpointtal, ikke et ekstra tillæg. Delmålinger må ikke summeres igen. Efterfølgende afsluttende metadata er udenfor checkpointet. M01-rest fortsat4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgang, faglig/sikkerhedsaccept og fysisk telefonprøve;18/12 betinget.
+
 # CI-stabilisering · 2026-12-09 11:59:37 UTC
 
 Efter statusreconciliation fejlede PR10-run48296494351 i PWA-testens afsluttende evaluate: forventet opdaterings-reload ødelagde den gamle execution context. Appkode uændret. Testen venter nu eksplicit på load-navigation samtidig med klik på Opdatér appen; assert af data, formular og layout foretages først i den nye document-context. Lokal PWA-pakke består for både den aktuelle main-UI og v2-tre-siders UI. Identisk testkorrektion er afstemt på PR8/9/10; ny remote-CI afventes, tidligere grønne code-runs ophæver ikke den observerede flake.
