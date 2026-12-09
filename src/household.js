@@ -1,6 +1,6 @@
 import {dish,take,today,dateOffset,packFor} from './domain.js';
 import {catalog} from './data.js';
-import {availableLots,replanShopping,confirmPurchases} from './shopping.js';
+import {availableLots,replanShopping,confirmPurchases,setStockStatus,setManual,removeShopping,checkShopping,confirmLotQuantity} from './shopping.js';
 
 const clone = value => structuredClone(value);
 const canonical = value => JSON.stringify(value,(_,v)=>v && !Array.isArray(v) && typeof v==='object'
@@ -86,6 +86,7 @@ function undoCooking(state,c) {
   state.events.push({id:c.id,type:'meal-cooking-undone',date:c.date,compensates:entry.id});
   return refreshPlan(state);
 }
+export const commandKinds=['plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','custom-add','settings-set','staple-set','favorite-set','offer-add','journal-set','plan-lock'];
 export function applyCommand(state,command) {
   const c=clone(command);
   if (typeof c.id!=='string' || !c.id || c.id.length>160 || !validDate(c.date) || !c.payload) throw Error('Ugyldig hændelse.');
@@ -109,7 +110,47 @@ export function applyCommand(state,command) {
     next.events.push({id:c.id,type:'meal-skipped',date:c.date,instanceId:c.payload.instanceId});
     next=refreshPlan(next);
   } else if (c.kind==='purchase') next=confirmPurchases(next,{id:c.id,date:c.date,...c.payload});
-  else throw Error('Ukendt hændelsestype.');
+  else if (['stock-status','manual-set','shopping-remove','shopping-check'].includes(c.kind)) {
+    const before=clone(next.shopping),p=c.payload;
+    if(c.kind==='stock-status')next=refreshPlan(setStockStatus(next,p.item,p.status));
+    if(c.kind==='manual-set')next=setManual(next,p.item,p.quantity,p.note,p.store);
+    if(c.kind==='shopping-remove')next=removeShopping(next,p.item);
+    if(c.kind==='shopping-check'){if(typeof p.checked!=='boolean')throw Error('Ugyldig afkrydsning.');next=checkShopping(next,p.item,p.checked);}
+    next.events.push({id:c.id,date:c.date,type:c.kind,beforeShopping:before});
+  } else if(c.kind==='shopping-undo') {
+    const entry=next.events.find(e=>e.id===c.payload.eventId);
+    if(!entry?.beforeShopping||entry.revision!==state.revision)throw Error('Listen er ændret siden handlingen. Afstem før fortrydelse.');
+    next=refreshPlan({...next,shopping:clone(entry.beforeShopping)});
+    next.events.push({id:c.id,date:c.date,type:c.kind,compensates:entry.id});
+  } else if(c.kind==='lot-set') {
+    const lot=clone(c.payload.lot),previous=next.lots.find(l=>l.id===lot.id);
+    if(lot.acquired&&lot.useBy&&lot.useBy<lot.acquired)throw Error('Kontrollér partiets datoer.');
+    next.lots=previous?next.lots.map(l=>l.id===lot.id?lot:l):[...next.lots,lot];
+    next=refreshPlan(confirmLotQuantity(next,lot.id));
+    next.events.push({id:c.id,date:c.date,type:previous?'correct':'add',lot,previous});
+  } else if(['lot-discard','lot-transfer'].includes(c.kind)) {
+    const lot=next.lots.find(l=>l.id===c.payload.id);if(!lot)throw Error('Partiet findes ikke længere.');
+    if(c.kind==='lot-discard')next.lots=next.lots.filter(l=>l.id!==lot.id);
+    else {if(!['køl','frys','skab'].includes(c.payload.zone))throw Error('Ugyldig opbevaring.');next.lots=next.lots.map(l=>l.id===lot.id?{...l,zone:c.payload.zone}:l);}
+    next.events.push({id:c.id,date:c.date,type:c.kind,lot:clone(lot),to:c.payload.zone});next=refreshPlan(next);
+  } else if(c.kind==='custom-add') {
+    const {id,name,unit}=c.payload;if(typeof id!=='string'||!/^custom-[a-zA-Z0-9-]+$/.test(id)||Object.hasOwn(catalog,id)||Object.hasOwn(next.custom,id)||typeof name!=='string'||!name.trim()||name.length>200||!['g','ml','stk'].includes(unit))throw Error('Ugyldig egen vare.');
+    next.custom[id]={id,name:name.trim(),unit};
+  } else if(c.kind==='settings-set') {
+    const fields=c.payload.fields;if(!fields||Object.keys(fields).some(k=>!['portions','notes','member','equipment','capacity'].includes(k)))throw Error('Ugyldige indstillinger.');
+    next={...next,...fields};
+  } else if(c.kind==='staple-set') {
+    const {item,quantity}=c.payload;if(!Object.hasOwn({...catalog,...next.custom},item)||!(quantity===0||positive(quantity)))throw Error('Ugyldig fast vare.');
+    if(quantity)next.staples[item]=quantity;else delete next.staples[item];next=refreshPlan(next);
+  } else if(c.kind==='favorite-set') {
+    const {id,value}=c.payload;if(!(()=>{try{dish(id,2,'');return true;}catch{return false;}})()||typeof value!=='boolean')throw Error('Ugyldig favorit.');
+    next.favorites=value?[...new Set([...next.favorites,id])]:next.favorites.filter(x=>x!==id);
+  } else if(c.kind==='offer-add')next.offers=[clone(c.payload.offer),...next.offers];
+  else if(c.kind==='journal-set') {if(typeof c.payload.text!=='string'||c.payload.text.length>50000)throw Error('Ugyldige noter.');next.journal=c.payload.text;}
+  else if(c.kind==='plan-lock') {
+    if(!next.plan||!Array.isArray(c.payload.ids)||!c.payload.ids.every(id=>next.plan.meals.some(m=>m.id===id)))throw Error('Ugyldig planlås.');next.plan.locked=[...new Set(c.payload.ids)];
+  } else throw Error('Ukendt hændelsestype.');
+  if(!next.events.some(e=>e.id===c.id))next.events.push({id:c.id,type:c.kind,date:c.date});
   next.revision=state.revision+1;
   const oldIds=new Set(state.events.map(e=>e.id));
   next.events=next.events.map(e=>oldIds.has(e.id)?e:{...e,schemaVersion:1,revision:next.revision});

@@ -100,6 +100,7 @@ try{
    await pageA.locator('#auth-invite [name=email]').fill(b.email);await pageA.getByRole('button',{name:'Opret invitation',exact:true}).click();await pageA.locator('#auth-invite-token').waitFor();const token=await pageA.locator('#auth-invite-token').inputValue();
    await pageB.locator('#auth-join [name=token]').fill(token);await pageB.getByRole('button',{name:'Deltag med invitation'}).click();await pageB.locator('#auth-household option').filter({hasText:'Synthetic browser household'}).waitFor({state:'attached'});
    const joinedValue=await pageB.locator('#auth-household').inputValue();check('desktop owner and phone-size member log in and join through real UI',()=>assert.ok(joinedValue.length>0));
+   if(process.env.MADLAB_TEST_SHARED_UI){const {sharedUi}=await import('./shared-ui.mjs');await sharedUi({pageA,pageB,contextA,contextB,read:async()=>(await edge(a,{action:'read',householdId:joinedValue})).data.state,check,connect,a,b});}
    await pageA.selectOption('#auth-household',{label:'Synthetic browser household · Ejer'});
    // Refresh the member list by selecting another household, then the browser household.
    const options=await pageA.locator('#auth-household option').evaluateAll(nodes=>nodes.map(n=>({value:n.value,text:n.textContent})));

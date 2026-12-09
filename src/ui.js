@@ -1,4 +1,5 @@
-import {renderAccountPanel} from './auth-ui.js';
+import {createSync} from './sync.js';
+import {renderAccountPanel,setAccountCallbacks} from './auth-ui.js';
 import {activeMeals,materializePlan,applyCommand,refreshPlan} from './household.js';
 import {catalog,recipes,cuisines} from './data.js';
 import {today,dateOffset,dish,zones,take,plan,cash,basketLots,validatePlan} from './domain.js';
@@ -9,6 +10,7 @@ import {estimateNutrition,nutritionIndex} from './nutrition.js';
 
 const main = document.querySelector('main');
 let state = load();
+let shared=null,formDirty=false,remoteWaiting=false,mutating=false;
 let alternatives = [];
 let lastUndo = null;
 let message = '';
@@ -163,7 +165,7 @@ function kitchen() {
 }
 function shopping() {
   const rows = shoppingRows(state);
-  return page('Indkøb','Lokal liste i denne browser. Et kryds lægger ikke varen på lager. Bekræft først det faktiske køb.',
+  return page('Indkøb',(shared?'Fælles syntetisk testliste. ':'Lokal liste i denne browser. ')+'Et kryds lægger ikke varen på lager. Bekræft først det faktiske køb.',
     `<details class="panel" ${rows.length?'':'open'}><summary>Tilføj eller ret en vare</summary><form id="manual-add" class="stack"><p>En angivet mængde erstatter varens samlede restbehov. Tom mængde betyder, at den skal afklares.</p>
     <div class="row"><label>Vare<select name="item">${items()}</select></label><label>Ønsket mængde<input name="quantity" type="number" min=".01" max="1000000000" step="any"></label>
     <label>Note<input name="note" maxlength="500"></label><label>Butik<input name="store" maxlength="80"></label></div><div><button>Gem på listen</button></div></form></details>
@@ -184,8 +186,8 @@ function shopping() {
     <p>Samlet bekræftelse bruger restmængderne og varernes foreslåede opbevaring. Brug delkøb for andre mængder. Ukendte priser registreres ikke som faktiske priser.</p>`);
 }
 function household() {
-  return page('Husstand','Dine varer og indstillinger gemmes i denne browser.',
-    `<section id="account-panel" class="panel stack"></section><details class="panel"><summary>Installér på telefonen</summary><p>iPhone: åbn siden i Safari, vælg Del og Føj til hjemmeskærm. Android: åbn i Chrome og vælg Installér appen eller Føj til startskærm i menuen. Muligheden afhænger af browseren.</p><p>Data bliver på denne enhed. Tag en sikkerhedskopi før flytning til en anden browser eller telefon. Installation giver endnu ikke fælles synkronisering.</p></details>
+  return page('Husstand',shared?'Fælles syntetiske testdata. Brug ingen private husholdningsoplysninger.':'Dine varer og indstillinger gemmes i denne browser.',
+    `<section id="account-panel" class="panel stack"></section><details class="panel"><summary>Installér på telefonen</summary><p>iPhone: åbn siden i Safari, vælg Del og Føj til hjemmeskærm. Android: åbn i Chrome og vælg Installér appen eller Føj til startskærm i menuen. Muligheden afhænger af browseren.</p><p>Lokale data bliver på denne enhed. Fælles syntetisk test kræver særskilt login og valg ovenfor; installation alene forbinder ingen data. Tag en sikkerhedskopi før browserskift.</p></details>
     <form id="settings" class="panel stack"><h2>Portioner og plads</h2><div class="row">
     <label>Portioner som standard<input type="number" name="portions" min="1" max="20" required value="${state.portions}"></label>
     ${Object.entries(zones).map(([zone,name])=>'<label>'+name+' (liter)<input name="'+zone+'" type="number" min=".01" step="any" value="'+(state.capacity[zone]??'')+'"></label>').join('')}</div>
@@ -195,8 +197,8 @@ function household() {
     <section class="panel"><h2>Faste varer</h2><p>Angiv den mængde, der skal reserveres til husstanden pr. uge. Sæt mængden til 0 for at fjerne reservationen.</p>
     <form id="staple" class="row"><label>Vare<select name="item">${items()}</select></label><label>Mængde pr. uge<input name="quantity" type="number" min="0" step="any" required></label><button>Gem fast vare</button></form>
     <ul>${Object.entries(state.staples).map(([id,q])=>'<li>'+esc(product(id).name)+' · '+amount(id,q)+'</li>').join('')}</ul></section>
-    <section class="panel"><h2>Sikkerhedskopi</h2><p>Eksportér husholdningsdata som JSON. En import erstatter dine lokale data.</p>
-    ${action('export','Hent sikkerhedskopi','','secondary')}<form id="import" class="row"><label>JSON-fil<input name="file" type="file" accept=".json,application/json" required></label><button>Indlæs sikkerhedskopi</button></form></section>`);
+    <section class="panel"><h2>Sikkerhedskopi</h2><p>Eksportér husholdningsdata som JSON. Import er kun tilgængelig i lokal tilstand; fælles restore afprøves separat.</p>
+    ${action('export','Hent sikkerhedskopi','','secondary')}${shared?'':'<form id="import" class="row"><label>JSON-fil<input name="file" type="file" accept=".json,application/json" required></label><button>Indlæs sikkerhedskopi</button></form>'}</section>`);
 }
 function economy() {
   return page('Økonomi','Brug en pris, du selv har set i butikken. Kogebogens standardpriser er illustrative.',
@@ -232,13 +234,14 @@ function render() {
   }
   const routes = {'i-dag':week,optimering:advancedWeek,maaltid:()=>cookingPage(id),opskrifter:library,opskrift:()=>recipePage(id,variant,servings),madplan:week,
     koekken:kitchen,indkoeb:shopping,husstand:household,oekonomi:economy,gastro,model};
-  main.innerHTML = status() + (state ? (Object.hasOwn(routes,route)?routes[route]():week())
-    : page('Lageret kan ikke åbnes','Hent de eksisterende data, før du prøver at gendanne en gyldig sikkerhedskopi.',
+  main.innerHTML = status() + (route==='husstand'&&!state?'<div class="page"><h1>Husstand</h1><section id="account-panel"></section></div>':state ? (Object.hasOwn(routes,route)?routes[route]():week())
+    : shared?page('Fælles data er låst','Log ind igen eller kontrollér dit medlemskab i Husstand.',link('#husstand','Åbn Husstand')):page('Lageret kan ikke åbnes','Hent de eksisterende data, før du prøver at gendanne en gyldig sikkerhedskopi.',
       action('recover','Hent eksisterende data')+'<form id="import"><label>JSON-fil<input type="file" name="file" accept=".json" required></label> <button>Indlæs sikkerhedskopi</button></form>'));
-  renderAccountPanel();
+  renderAccountPanel();formDirty=false;paintSync();
 }
 
 async function commit(next) {
+  if(shared)throw Error('Denne handling er kun tilgængelig i lokal tilstand.');
   const controls=[...main.querySelectorAll('input,select,textarea,button')].map(e=>[e,e.disabled]);
   for(const [e] of controls)e.disabled=true;
   let saved;try {saved=await save(next,state?.revision??null);} finally {for(const [e,disabled]of controls)e.disabled=disabled;}
@@ -246,20 +249,23 @@ async function commit(next) {
   state = saved;
   alternatives = [];
 }
-async function rememberShopping(next) {
-  const previous = state;
-  await commit(next);
-  lastUndo = previous;
+async function command(kind,payload,remember=false){const c={id:crypto.randomUUID(),date:today(),kind,expectedRevision:state.revision,payload};await runCommand(c);if(remember)lastUndo=c.id;}
+async function runCommand(c){
+ if(mutating)throw Error('Vent, mens den igangværende handling gemmes.');
+ mutating=true;
+ const controls=[...main.querySelectorAll('input,select,textarea,button')].map(e=>[e,e.disabled]);for(const [e]of controls)e.disabled=true;
+ try{const saved=shared?await shared.submit(c):await save(applyCommand(state,c),state.revision);state=saved;lastUndo=null;alternatives=[];formDirty=false;remoteWaiting=false;}
+ finally{mutating=false;for(const[e,disabled]of controls)e.disabled=disabled;paintSync();}
 }
-function notify(text,failed=false) {message=text;error=failed;}
-function event(type,detail) {return {type,date:today(),id:crypto.randomUUID(),...detail};}
-async function update(fields,entry) {const next={...state,...fields,events:entry?[...state.events,entry]:state.events};await commit(fields.lots||fields.staples?refreshPlan(next):next);}
+
+function notify(text,failed=false) {message=shared?.snapshot.pending&&!failed?'Gemt på denne enhed · afventer fælles bekræftelse.':text;error=failed;}
 function download(text) {
   const url = URL.createObjectURL(new Blob([text],{type:'application/json'}));
   const anchor = Object.assign(document.createElement('a'),{href:url,download:'madlab-backup.json'});
   anchor.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+main.addEventListener('input',()=>{formDirty=true;});
 main.addEventListener('submit',async e=>{
   e.preventDefault();
   const data = new FormData(e.target);
@@ -283,22 +289,22 @@ main.addEventListener('submit',async e=>{
         if (!meal) throw Error('Måltidet er allerede afsluttet.');
         const actual=Object.fromEntries(Object.keys(meal.need).map(id=>[id,num('actual-'+id)]));
         const leftover=num('leftovers')?{quantity:num('leftovers'),zone:str('leftoverZone')}:null;
-        await commit(applyCommand(state,{id:str('commandId'),kind:'cook',date:today(),expectedRevision:state.revision,payload:{instanceId:meal.instanceId,actual,portions:num('portions'),leftover}}));
+        await runCommand({id:str('commandId'),kind:'cook',date:today(),expectedRevision:state.revision,payload:{instanceId:meal.instanceId,actual,portions:num('portions'),leftover}});
         location.hash='madplan';notify('Måltidet er registreret, og lageret er opdateret.'); break;
       }
       case 'quick-stock':
-        await rememberShopping(refreshPlan(setStockStatus(state,str('item'),e.submitter?.value)));
+        await command('stock-status',{item:str('item'),status:e.submitter?.value},true);
         notify('Lagerstatus er opdateret.');
         break;
       case 'manual-add':
       case 'manual-line':
-        await rememberShopping(setManual(state,str('item'),str('quantity')?num('quantity'):null,str('note'),str('store')));
+        await command('manual-set',{item:str('item'),quantity:str('quantity')?num('quantity'):null,note:str('note'),store:str('store')},true);
         notify('Indkøbslisten er opdateret.');
         break;
       case 'partial-purchase': {
         const command = {id:str('commandId'),date:str('date'),lines:[{item:str('item'),quantity:num('quantity'),zone:str('zone'),price:str('price')?num('price'):null}]};
         if (!confirm('Registrér den faktisk købte mængde på lageret?')) return;
-        await commit(applyCommand(state,{id:command.id,date:command.date,kind:'purchase',expectedRevision:state.revision,payload:{lines:command.lines}}));
+        await runCommand({id:command.id,date:command.date,kind:'purchase',expectedRevision:state.revision,payload:{lines:command.lines}});
         notify('Købet er registreret. Et eventuelt restbehov bliver på listen.');
         break;
       }
@@ -311,7 +317,7 @@ main.addEventListener('submit',async e=>{
           litresPerUnit:str('litres')?num('litres')/num('quantity'):null};
         if (lot.acquired && lot.useBy && lot.useBy < lot.acquired) throw Error('Sidste anvendelsesdato ligger før købsdatoen.');
         const lots = previous ? state.lots.map(entry=>entry.id===lot.id?lot:entry) : [...state.lots,lot];
-        await commit(refreshPlan(confirmLotQuantity({...state,lots,events:[...state.events,event(previous?'correct':'add',{lot,previous})]},lot.id)));
+        await command('lot-set',{lot});
         notify(previous?'Partiet er rettet.':'Råvaren er lagt på lager.');
         break;
       }
@@ -319,20 +325,20 @@ main.addEventListener('submit',async e=>{
         const name = str('name').trim();
         if (!name) throw Error('Skriv et navn på varen.');
         const id = 'custom-'+crypto.randomUUID();
-        await update({custom:{...state.custom,[id]:{id,name,unit:str('unit')}}});
+        await command('custom-add',{id,name,unit:str('unit')});
         notify('Varen er oprettet og kan tilføjes til lageret.');
         break;
       }
       case 'settings':
-        await update({portions:num('portions'),notes:str('notes'),member:data.has('member'),equipment:data.getAll('equipment'),
-          capacity:Object.fromEntries(Object.keys(zones).filter(zone=>str(zone)).map(zone=>[zone,num(zone)]))});
+        await command('settings-set',{fields:{portions:num('portions'),notes:str('notes'),member:data.has('member'),equipment:data.getAll('equipment'),
+          capacity:Object.fromEntries(Object.keys(zones).filter(zone=>str(zone)).map(zone=>[zone,num(zone)]))}});
         notify('Indstillinger gemt.');
         break;
       case 'staple': {
         const staples = {...state.staples};
         if (num('quantity')) staples[str('item')]=num('quantity');
         else delete staples[str('item')];
-        await update({staples});
+        await command('staple-set',{item:str('item'),quantity:num('quantity')});
         notify('Reserverede varer opdateret.');
         break;
       }
@@ -349,12 +355,12 @@ main.addEventListener('submit',async e=>{
         if (str('from')>str('to')) throw Error('Slutdatoen skal ligge på eller efter startdatoen.');
         const offer = {item:str('item'),store:str('store'),pack:num('pack'),price:num('price'),
           from:str('from'),to:str('to'),reference:str('reference'),member:data.has('member')};
-        await update({offers:[offer,...state.offers]});
+        await command('offer-add',{offer});
         notify('Prisobservationen er gemt.');
         break;
       }
       case 'journal':
-        await update({journal:str('notes')});
+        await command('journal-set',{text:str('notes')});
         notify('Køkkennoterne er gemt.');
         break;
       case 'import': {
@@ -373,7 +379,7 @@ main.addEventListener('submit',async e=>{
         return;
       }
     }
-  } catch (issue) {notify(issue.message,true);const box=document.querySelector('#status');if(box)box.innerHTML=status();return;}
+  } catch (issue) {notify(issue.message,true);const box=document.querySelector('#status');if(box)box.outerHTML=status();return;}
   render();
 });
 main.addEventListener('change',async e=>{
@@ -384,8 +390,8 @@ main.addEventListener('change',async e=>{
     const field = lock ? state.plan.locked : state.shopping.checked;
     const value = lock || purchase;
     const values = e.target.checked ? [...new Set([...field,value])] : field.filter(id=>id!==value);
-    if (lock) await update({plan:{...state.plan,locked:values}});
-    else await commit(checkShopping(state,purchase,e.target.checked));
+    if (lock) await command('plan-lock',{ids:values});
+    else await command('shopping-check',{item:purchase,checked:e.target.checked});
   } catch (issue) {notify(issue.message,true);render();}
 });
 main.addEventListener('click',async e=>{
@@ -408,71 +414,107 @@ main.addEventListener('click',async e=>{
       form.elements.namedItem('quantity').focus();
       return;
     }
-    if (name==='favorite') await update({favorites:state.favorites.includes(id)?state.favorites.filter(item=>item!==id):[...state.favorites,id]});
+    if (name==='favorite') await command('favorite-set',{id,value:!state.favorites.includes(id)});
     if (name==='choose') {
       const selected = alternatives[Number(id)];
       if (!selected || !validatePlan({...state,lots:availableLots(state)},selected.meals,selected.basket,selected.start).ok) throw Error('Lageret har ændret sig. Find nye madplaner.');
       const locked = (state.plan?.locked ?? []).filter(lockedId=>selected.meals.some(meal=>meal.id===lockedId));
-      await commit(applyCommand(state,{id:crypto.randomUUID(),date:selected.start,kind:'plan-confirm',expectedRevision:state.revision,payload:{slots:selected.meals.map(m=>({...m,instanceId:crypto.randomUUID()}))}}));
+      await runCommand({id:crypto.randomUUID(),date:selected.start,kind:'plan-confirm',expectedRevision:state.revision,payload:{slots:selected.meals.map(m=>({...m,instanceId:crypto.randomUUID()}))}});
       location.hash = 'indkoeb';
       notify('Menuen er valgt. Her er din indkøbsliste.');
     }
     if (name==='undo-shopping' && lastUndo) {
-      const previous = lastUndo;await commit({...previous,revision:state.revision});notify('Listeændringen er fortrudt.');
+      const eventId=lastUndo;await command('shopping-undo',{eventId});notify('Listeændringen er fortrudt.');
     }
     if (name.startsWith('stock-')) {
-      await rememberShopping(refreshPlan(setStockStatus(state,id,stockStatuses[Number(name.slice(6))])));
+      await command('stock-status',{item:id,status:stockStatuses[Number(name.slice(6))]},true);
       notify('Lagerstatus er opdateret.');
     }
     if (name==='remove-shopping') {
-      await rememberShopping(removeShopping(state,id));notify('Manuelt genkøbsbehov er fjernet. Eventuelle behov fra madplanen vises fortsat.');
+      await command('shopping-remove',{item:id},true);notify('Manuelt genkøbsbehov er fjernet. Eventuelle behov fra madplanen vises fortsat.');
     }
     if (name==='purchase') {
       const picked = shoppingRows(state).filter(row=>row.checked);
       if (!picked.length) throw Error('Sæt kryds ved de varer, du har købt.');
       if (picked.some(row=>row.quantity===null)) throw Error('Angiv først faktisk købt mængde under delkøb.');
       if (!confirm('Læg de afkrydsede restmængder på lager med varernes foreslåede opbevaring?')) return;
-      await commit(applyCommand(state,{id:crypto.randomUUID(),date:today(),kind:'purchase',expectedRevision:state.revision,payload:{lines:picked.map(row=>({item:row.item,quantity:row.quantity,zone:product(row.item).zone??'skab',price:null}))}}));
+      await runCommand({id:crypto.randomUUID(),date:today(),kind:'purchase',expectedRevision:state.revision,payload:{lines:picked.map(row=>({item:row.item,quantity:row.quantity,zone:product(row.item).zone??'skab',price:null}))}});
       notify(shoppingRows(state).length?'De valgte varer er lagt på lager. Resten står på listen.':'Varerne er lagt på lager.');
     }
     if (name==='confirm-plan') {
       if (!preview) throw Error('Vis først planens behov.');
       // Freshly recompute at confirmation; never commit stale preview quantities.
-      await commit(applyCommand(state,{id:preview.id,date:preview.start,kind:'plan-confirm',expectedRevision:state.revision,payload:{slots:draft}}));
+      await runCommand({id:preview.id,date:preview.start,kind:'plan-confirm',expectedRevision:state.revision,payload:{slots:draft}});
       preview=null;draft=[];notify('Ugeplanen er gemt. Lageret er uændret.');
     }
     if (name==='skip-meal') {
       if (!confirm('Fjern retten fra den aktive plan uden at trække lager?')) return;
-      await commit(applyCommand(state,{id:crypto.randomUUID(),date:today(),kind:'skip',expectedRevision:state.revision,payload:{instanceId:id}}));notify('Retten er fjernet uden forbrug.');
+      await runCommand({id:crypto.randomUUID(),date:today(),kind:'skip',expectedRevision:state.revision,payload:{instanceId:id}});notify('Retten er fjernet uden forbrug.');
     }
     if (name==='undo-cook') {
       if (!confirm('Fortryd tilberedningen og gendan de berørte lagerpartier, hvis de stadig er uændrede?')) return;
-      await commit(applyCommand(state,{id:crypto.randomUUID(),date:today(),kind:'undo-cook',expectedRevision:state.revision,payload:{eventId:id}}));notify('Tilberedningen er fortrudt med en modpostering.');
+      await runCommand({id:crypto.randomUUID(),date:today(),kind:'undo-cook',expectedRevision:state.revision,payload:{eventId:id}});notify('Tilberedningen er fortrudt med en modpostering.');
     }
     if (name==='discard' || name==='transfer') {
       const lot = state.lots.find(entry=>entry.id===id);
       if (!lot) throw Error('Partiet findes ikke længere.');
       if (name==='discard') {
         if (!confirm('Kassér hele partiet fra lageret?')) return;
-        await update({lots:state.lots.filter(entry=>entry.id!==id)},event('discard',{lot}));
+        await command('lot-discard',{id});
       } else {
         const thaw = lot.zone==='frys';
         if (!confirm(thaw?'Registrér at partiet er flyttet til køleskab? Kontrollér selv datoen på pakken.':'Registrér at partiet er flyttet til fryseren?')) return;
         const zone = thaw?'køl':'frys';
-        await update({lots:state.lots.map(entry=>entry.id===id?{...lot,zone}:entry)},event('transfer',{lot:id,from:lot.zone,to:zone}));
+        await command('lot-transfer',{id,zone});
       }
       notify('Lageret er opdateret.');
     }
   } catch (issue) {notify(issue.message,true);}
   render();
 });
-window.addEventListener('storage',e=>{if(e.key==='madlab.household'){lastUndo=null;notify('Data er ændret i en anden fane. Genindlæs før du gemmer, så dine indtastninger kan kontrolleres.',true);const box=document.querySelector('#status');if(box)box.innerHTML=status();}});
+window.addEventListener('storage',e=>{if(!shared&&e.key==='madlab.household'){lastUndo=null;notify('Data er ændret i en anden fane. Genindlæs før du gemmer, så dine indtastninger kan kontrolleres.',true);const box=document.querySelector('#status');if(box)box.outerHTML=status();}});
 window.addEventListener('hashchange',()=>{
   document.querySelector('.more').open=false;
   render();
   main.focus({preventScroll:true});
   window.scrollTo(0,0);
 });
+function paintSync(){
+ const band=document.querySelector('.local-mode[role=note]');if(!band)return;
+ if(!shared){band.textContent='Lokal tilstand · Dine data gemmes kun i denne browser. Ingen fælles synkronisering.';return;}
+ const snap=shared.snapshot,labels={synced:'Synkroniseret',pending:'Afventer',offline:'Offline',conflict:'Konflikt',locked:'Adgang kræver nyt login eller medlemskab'};
+ band.innerHTML=esc('Fælles syntetiske testdata · '+(remoteWaiting?'Nye fælles ændringer · formular bevaret':labels[snap.status])+(snap.pending?' · '+snap.pending+' afventende handlinger':''))+
+  (remoteWaiting?' <button type="button" data-sync="refresh">Hent fælles ændringer</button>':'')+
+  (snap.pending?' <button type="button" data-sync="export">Hent afventende handlinger</button>':'')+
+  (['conflict','locked'].includes(snap.status)?' <button type="button" data-sync="discard">Hent fælles data og kassér afventende</button>':'');
+}
+function onSharedChange(snap){
+ if(!shared)return;
+ if(!snap.state){state=null;render();return;}
+ if(mutating){paintSync();return;}
+ if(snap.state.revision!==state?.revision){
+  if(formDirty){remoteWaiting=true;paintSync();return;}
+  state=snap.state;lastUndo=null;render();
+ }else paintSync();
+}
+setAccountCallbacks({async activate(options){
+ const engine=createSync({...options,onChange:onSharedChange});await engine.start();
+ shared?.stop();shared=engine;state=engine.snapshot.state;lastUndo=null;draft=[];preview=null;render();
+},leave(){shared?.stop();shared=null;state=load();lastUndo=null;draft=[];preview=null;remoteWaiting=false;render();}});
+document.addEventListener('click',async e=>{
+ const action=e.target.closest('[data-sync]')?.dataset.sync;if(!action||!shared)return;
+ try{
+  if(action==='export')return download(JSON.stringify({version:1,scope:'synthetic-household-pending',commands:shared.snapshot.commands},null,2));
+  if(action==='discard'){
+   if(!confirm('Hent de seneste fælles data og kassér denne enheds afventende handlinger? Hent dem først som fil, hvis de skal bevares.'))return;
+   await shared.discardPending();
+  }else if(formDirty&&!confirm('Hent fælles ændringer og forlad dine ugemte formularindtastninger?'))return;
+  formDirty=false;remoteWaiting=false;state=shared.snapshot.state;render();
+ }catch(error){notify(error.message,true);paintSync();}
+});
+window.addEventListener('online',()=>{if(shared)shared.refresh().catch(()=>{});});
+window.addEventListener('offline',()=>{if(shared)shared.refresh().catch(()=>{});});
+setInterval(()=>{if(shared)shared.refresh().catch(()=>{});},4000);
 render();
 
 import './pwa.js';
