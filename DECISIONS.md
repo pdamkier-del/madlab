@@ -32,3 +32,7 @@ Cash er hele pakkekøbet. Råvareforbrug beregnes ud fra de forbrugte mængder m
 ## 005 · Proveniens og afgrænsede forskningsdata
 
 Teknik, forskningsregel og kilde har hver sit id. En regel angiver art, evidensniveau, anvendelsesområde og begrænsninger. Kulinariske hypoteser får redaktionel begrundelse, og kildeopslag viser registreret adgangsniveau. Opskriftsmotoren kræver en eksplicit opskriftsregel og kompatibel råvareform. Forskning kan åbne en idé, mens Madlabs gennemgang er nødvendig før automatisk brug. Se [indlæsning af forskningsdata](research/INGESTION.md).
+
+## 008 · Supabase Frankfurt – syntetisk0kr-test godkendt og oprettet
+
+2026-12-09. Ejer har valgt Supabase,0DKK loft, præcis eu-central-1 og kun syntetiske data. Supabase CLIv3.5.0 oprettede et separat Frankfurt-testprojekt; Management API bekræftede ACTIVE_HEALTHY og organisationens free-plan. London-testen er bevaret. Provider/adgang er godkendt til test, ikke privat produktionsdrift.013 kan afsluttes i dette scope;017 kræver fortsat accepteret016. Se [opsætning og grænser](docs/SUPABASE_TEST_SETUP.md). Ingen kontoid, projektref, adgangstoken, databasekodeord eller privilegeret nøgle i repo. Lokale credentials er Windows-DPAPI-krypterede uden for Git-checkouts. Ingen betalt tjeneste eller private husstandsdata godkendt.
