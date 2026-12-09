@@ -1,3 +1,11 @@
+# Seneste checkpoint · 2026-12-09 11:38:31 UTC
+
+MADLAB-014/016 implementering leveret i PR #8, head 18de5d2d4cabe5847e3ef2d7be6b545a0aeec04e. GitHub Actions [48293184676](https://github.com/pdamkier-del/madlab/actions/runs/48293184676) har test success på eksakt head (build/deploy skipped for PR). PR er åben til faglig accept, ikke merged/done. 28 Node-tests samt M01-, shopping- og PWA-browserpakker består. Mobil/desktop 1440×1000/390×844, individuel2/3/4/2-plan, purchase/cook/undo/skip, tom plan/ny plan, JSONv1/v2/recovery og samtidig lokal revisionsrace afprøvet. Der er fortsat ingen autentificeret fælles backend eller fysisk telefonaccept. Den offentlige side har de merged review-/kontraktrettelser; tre-siders v2-cyklus er endnu kun PR-kode.
+
+Faktisk samlet aktiv sessionsvarighed11:13:24UTC–2026-12-09 11:38:31 UTC: 1507s. Inkluderer reviewrettelse, integration, koordinering, implementering, tests, CI og publiceringsarbejde; ikke CPU-tid og ikke separat summerbar pr. opgave. Registreret samlet med tidligere6244s: 7751s. Dette slutcheckpoint erstatter denne sessions foreløbige1305s; efterfølgende afsluttende metadata udenfor målingen. Rest-M01 fortsat4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgang, faglig/sikkerhedsaccept og fysisk telefonprøve. Mål18/12 betinget.
+
+MADLAB-012 og015 afsluttet/merged, godkendt v0.2 integreret fraPR5.014/016 forbliver in_progress indtil relevante acceptgates.017 er afhængig af013+016. Ejerbeslutning013 er efterspurgt som separat0kr syntetisk EU-test/provider- og kontoadgang; ingen beslutning udledt af ventetid. Ingen ressourcer, udgifter eller private data oprettet. Smertelab/FPL-holds, automations og andres reservationer er bevaret. Implementeringsdetaljer, rollback og de øvrige testbeviser findes i PR8/DECISIONS007.
+
 # M01 checkpoint · 2026-12-09
 
 - MADLAB-012 fagligt accepteret og PR #3 merged (4a599906). Provider-/adgangsgate MADLAB-013 er fortsat separat og ikke godkendt.
