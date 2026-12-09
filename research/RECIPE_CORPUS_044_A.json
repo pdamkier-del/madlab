@@ -45,7 +45,7 @@
       "type": "editorial Danish season review"
     }
   },
-  "notes": "Batch A. Existing 40 corpus pinned at 9a348bea86a8766536cbdc0bd07477aa081cab51. 16 new distinct base dish candidates; no alternative counted as a new base identity. Ingredient IDs/forms/units reused from pinned reviewed corpus (not active production catalog). No inferred nutrition, price, timings, cooking safety or yield. Season and budget not validated; no authenticity claim. Ordinary cooking only. Review is editorial, not actual cooking or production acceptance. Alternative water requirements may differ; unresolved water quantity stays unknown.",
+  "notes": "Batch A. Existing 40 corpus pinned at 9a348bea86a8766536cbdc0bd07477aa081cab51. 16 new distinct base dish candidates; no alternative counted as a new base identity. Ingredient IDs/forms/units reused from pinned reviewed corpus (not active production catalog). No inferred nutrition, price, timings, cooking safety or yield. Season and budget not validated; no authenticity claim. Ordinary cooking only. Review is editorial, not actual cooking or production acceptance. Alternative water requirements may differ; unresolved water quantity stays unknown. Plant is a candidate class, not verified vegetarian. Budget variation remains qualitative; source links are carried forward from the pinned reviewed corpus, not freshly re-audited here.",
   "summary": {
     "count": 16,
     "cumulative": 56,
@@ -58,7 +58,7 @@
   },
   "cases": [
     {
-      "id": "ml044-frittata-style",
+      "id": "ml044-potato-rosti",
       "name": "Kartoffelrösti med svampe og sennepsyoghurt",
       "origin": "Madlab original 044 batch A",
       "identity": "Nordisk inspireret",
@@ -188,7 +188,7 @@
       ],
       "alternatives": [
         {
-          "id": "ml044-frittata-style-adapted",
+          "id": "ml044-potato-rosti-adapted",
           "label": "Rösti med porre og sennepsyoghurt",
           "identity": "adapted",
           "replace": [
@@ -267,7 +267,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -299,7 +300,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
@@ -502,7 +504,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -541,7 +544,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
@@ -1249,7 +1253,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -1288,7 +1293,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
@@ -1481,7 +1487,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -1526,7 +1533,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
@@ -1759,7 +1767,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -1791,7 +1800,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
@@ -2004,7 +2014,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -2036,7 +2047,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
@@ -2259,7 +2271,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -2298,7 +2311,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
@@ -2531,7 +2545,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -2570,7 +2585,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
@@ -2787,7 +2803,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -2819,7 +2836,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
@@ -3344,7 +3362,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -3383,7 +3402,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
@@ -3930,7 +3950,8 @@
           "guards": [
             "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
             "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+            "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+            "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
           ],
           "approval": "editorial-reviewed; not production-approved"
         }
@@ -3969,7 +3990,8 @@
       "safety": [
         "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér produktanvisninger og deklaration/allergener. Køl rester hurtigt; ingen holdbarhedsforlængelse eller sikkerhedsclaim fra modellen.",
         "Brug kun drænede færdigkogte konserves hvor angivet; tørrede linser koges efter produktanvisning.",
-        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det."
+        "Kontrollér udstyr og belastning ved opskalering; varm væske i blender kræver udstyr godkendt til det.",
+        "Plant er en kandidatklasse; kontrollér osteløbe, sauce, deklaration og allergener. Ingen verificeret vegetar-/allergenfri påstand."
       ]
     },
     {
