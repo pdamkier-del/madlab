@@ -24,3 +24,20 @@ Priser i standardkataloget er syntetiske. Netto og 365discount kan tilføjes man
 Vælg **GitHub Actions** som kilde under **Settings → Pages**. Workflowet **CI and Pages** kører matematiske tests og Chromium på mobil og desktop. Kun appfilerne publiceres fra `main`.
 
 Læs [STATUS.md](STATUS.md) for aktuelle tests og afgrænsninger, og [DECISIONS.md](DECISIONS.md) for datamodel og beslutninger.
+
+## Installation og opdatering
+
+På iPhone bruges Safari → Del → Føj til hjemmeskærm; på Android bruges Chromes
+installationsvalg. Data flyttes ikke mellem enheder ved installation. Appen er
+fortsat lokal, indtil en godkendt backend og virkelig synkronisering er implementeret.
+Fysisk installation på telefoner skal stadig afprøves.
+
+Service workeren cacher kun eksplicitte offentlige appfiler. Hver Pages-build
+stempler cachen med release-SHA, så ændringer bliver en ny version. En installeret
+opdatering venter, indtil brugeren vælger **Opdatér appen**; gem formularer først.
+Private API-svar og eksportfiler må aldrig tilføjes til cachelisten. Nye appmoduler
+skal føjes til shell-listen, ellers er de ikke tilgængelige offline.
+
+`node tests/pwa.cjs` kræver samme Playwright/Chrome-opsætning som browserflowet.
+Den kontrollerer projektsti, manifest/ikoner, offline hash-ruter, fejlet installation,
+cacheafgrænsning og at en opdatering bevarer lagerdata og en anden fanes formular.

@@ -21,6 +21,15 @@
 - Næste: review/accept af 012; ejerbeslutning 013; uafhængigt kan 015 udvikles lokalt.
   017 og senere fælles drift må vente på gates. Ingen live-data eller betalt ressource.
 
+
+## 2026-12-09 · ADR-review PR #3
+
+Medlemskab kontrolleres under husstandslåsen og før receipt returneres, også på
+retry. Revocation bruger samme lås. Negative race-/retry-tests er specificeret til
+017; de er ikke påstået udført på en backend. Reviewfundet er præciseret i ADR 006.
+013 kræver stadig ejerbeslutning; ingen udbyder, konto, udgift eller live-data er aktiveret.
+
+
 ## Implementeret første milepæl
 
 - Dansk kogebog med fem primære menupunkter, seks originale opskrifter, 22 katalogvarer og genereret rigatonifoto.
@@ -40,13 +49,48 @@ Domænet testes deterministisk for substitutioner, FEFO og lagerbevarelse, kapac
 - Prisregistreringen vælger senest registrerede gyldige tilbud for varen. Der er endnu ingen kvitteringsimport, prisoptimering mellem butikker, rullende lagersimulering eller automatisk tilbudsfeed.
 - Køkkenatlas skal udvides med kildebelagte regioner, historik, ingrediens-unlocks og udforskningstemaer. Private noter er klar til præferencer og referencer. Bogudtræk og præferencebaseret rangering mangler.
 - Gastro Lab dækker et enkelt smagsforsøg, journal og en legetøjsmodel. Der er ingen proceskalender, komponentproduktion eller validerede risikoprocesser. Model Lab sammenligner kun portionsstørrelser.
-- Husstanden gemmes lokalt. Privat fælleslager er et bindende M01-releasekrav efter
-  docs/SHARED_HOUSEHOLD.md; det kræver stadig implementeret autentificering og
-  sikkerhedstest. ADR 006 er kun beslutningsgrundlaget.
-- GitHub Pages-workflowet ligger i repositoryet. API-aktivering returnerede HTTP 403 (integrationens rettigheder). Først efter aktivering og en vellykket deploy kan den offentlige adresse verificeres.
+- Husstanden gemmes lokalt. Fælles autentificeret lager er et bindende M01-krav, men endnu ikke implementeret.
+- GitHub Pages er aktiveret af ejeren og verificeret på HTTPS efter MADLAB-011; se releasebeviset nedenfor.
 
 ## Seneste faglige udvidelse
 
 Kilde-, regel- og teknikregistre dækker udvalgte emner fra `research/SOURCES.md`. Katalogvarer har form, roller, smags- og teksturbeskrivelser og tilberedningsmetoder. Motoren kontrollerer form, rolle, enhed, teknik og regel-id ved udskiftning. Regelmærkning vises i opskriften. Frida har normaliseringskontrol, beregning med eksplicit manglende dækning og en licenseret importprocedure. Ingen forskningsdata er importeret. FlavorGraph og GISMo afventer licens- og upstreamkontrol.
 
 Ni lokale tests bestod, inklusive syntetiske testdata for næringsberegning og dækning. Chromium bestod ved 1440 × 1000 og 390 × 844, inklusive udskiftningens faglige mærkning, indkøb, tilberedning, lagerrettelse, eksport/import og offline genindlæsning.
+
+## 2026-12-09 · MADLAB-011 verificeret
+
+- Ejerens MADLAB-010 er færdig. Den gamle deploy-retry (run 47060886716,
+  attempt 2) manglede en github-pages-artifact; derfor frisk build i PR #6.
+- PR #6 merged efter grøn test-CI. Main release f9d7ad0ff062a4150c02863a951f73998c091295:
+  https://github.com/pdamkier-del/madlab/actions/runs/48279206665 — test, build og deploy success.
+- https://pdamkier-del.github.io/madlab/ svarer HTTPS 200. version.json returnerede
+  præcis release-SHA. Begge live Chrome-flows bestod ved 1440×1000 og 390×844:
+  billede, menu, køb, tilberedning, lagerrettelse, eksport/import, reload og offline.
+  Isolerede syntetiske browserprofiler; ingen private husholdningsdata uploadet.
+- Alle sider viser Lokal tilstand / kun denne browser / ingen fælles synkronisering.
+  Dette er ikke en fælles husholdningsrelease eller bevis for PWA-installation.
+- Review #3: dokumentrettelse publiceret c2f0df39; medlemskontrol efter lock og før
+  receipt-return, plus negative cases for revocation-race og retry efter revocation.
+  Ingen backend implementeret. #4's tre integritetsfund rettes separat og er ikke deployed.
+- Målepunkt: 09:39:07–10:17:29 UTC = 38m22s samlet for 011 + reviewarbejde, inklusive
+  research, tooling, test og publicering; ikke separat CPU-tid. Review #4 er endnu under
+  afsluttende test/publicering. Opgaver må ikke tælles dobbelt ved tidskalibrering.
+- Næste: 014 PWA/mobil kan udføres uafhængigt. 012/015 afventer reviewaccept;
+  backend/adgang/omkostningsramme i 013 er fortsat ejerbeslutning.
+
+## 2026-12-09 · MADLAB-014 PWA-kandidat
+
+- Relativ manifest/scope/startsti til Pages-projektet; 192/512 PNG-ikoner med maskable
+  variant samt Apple-touch-ikon. Eksisterende Madlab-farver og wordmark, ingen ekstern font.
+- Versionsstyret offentlig app-cache v4; kun allowlistede appfiler, ikke API/auth/exports.
+  Offline hash-ruter, fejl under installation og eksplicit brugerinitieret update testes.
+  To åbne faner: opdatering bevarer lagret syntetisk lager og genindlæser ikke en anden
+  fanes ufærdige formular. Ingen brugerdatasletning ved cacheoprydning.
+- Manifest-parser, projektsti og billedstørrelser kontrolleret. PWA-testserver under
+  /madlab/ dækker offline, private-cache-eksklusion, fejlet installation og update.
+  Den eksisterende browserregression består ved 1440×1000 og 390×844; 9 Node-tests består.
+- Fysisk iOS/Android-installation er ikke udført. Appens installationsvejledning
+  beskriver Safari/Chrome og at data ikke flyttes mellem enheder ved installation.
+- Kandidaten afventer CI og HTTPS-verifikation. Det er stadig lokal tilstand, ikke
+  den fælles husholdningsrelease. PR #4's indkøbsændring afventer separat re-review.
