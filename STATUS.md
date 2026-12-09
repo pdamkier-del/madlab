@@ -1,3 +1,9 @@
+# Ejerafklaring og næste tilgængelige opgave · 2026-12-09
+
+Ejer har godkendt syntetisk Supabase-test i EU med budgetloft0kr og sørger selv for konto/adgang. Konto/projektadgang foreligger endnu ikke;013 er ikke fuldt afsluttet. Ingen produktionsdata, betalt drift eller andre ydelser er godkendt. M01-PR8 afventer faglig accept; backendopgaver reserveres først efter gældende afhængigheder.
+
+Mens disse gates afventer, fortsættes med næste klare Codex-opgave MADLAB-034 (officiel Frida-release, licens, checksum og schema, ingen aktivering af næringsdata). Ny separat måling/reservation starter ved dette handoff; foregående M01-session har slutcheckpoint11:38:31UTC og1507s, ikke dobbeltregnet.
+
 # Seneste checkpoint · 2026-12-09 11:38:31 UTC
 
 MADLAB-014/016 implementering leveret i PR #8, head 18de5d2d4cabe5847e3ef2d7be6b545a0aeec04e. GitHub Actions [48293184676](https://github.com/pdamkier-del/madlab/actions/runs/48293184676) har test success på eksakt head (build/deploy skipped for PR). PR er åben til faglig accept, ikke merged/done. 28 Node-tests samt M01-, shopping- og PWA-browserpakker består. Mobil/desktop 1440×1000/390×844, individuel2/3/4/2-plan, purchase/cook/undo/skip, tom plan/ny plan, JSONv1/v2/recovery og samtidig lokal revisionsrace afprøvet. Der er fortsat ingen autentificeret fælles backend eller fysisk telefonaccept. Den offentlige side har de merged review-/kontraktrettelser; tre-siders v2-cyklus er endnu kun PR-kode.
