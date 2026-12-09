@@ -1,5 +1,15 @@
 # Status
 
+## 2026-12-09 · Sidste reviewfund PR #4 lukket
+
+Manuelle restmængder har en særskilt fulfilledBaseline. En note-/mængderettelse
+nulstiller ikke planens registrerede købskredit. Legacy-manualfelter bruger baseline0;
+ny baseline valideres i backup og nulstilles korrekt ved replan. Regressionen plan500g,
+køb200g, noteændring med300g rest, køb300g efterlader ingen falsk mangel. Removal/replan
+med delkøb testes også. 21 Node-tests og alle tre browser-/PWA-testflows består;
+UI-reproduktionen køres ved både 390×844 og 1440×1000. Ingen private data anvendt.
+
+
 ## 2026-12-09 · MADLAB-015 reviewfund rettet, klar til re-review
 
 R1: gamle partier forbliver uafklarede efter statusændring og køb; kun eksplicit

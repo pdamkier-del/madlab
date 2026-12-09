@@ -28,6 +28,7 @@ export function validateShopping(state) {
   for (const [id,row] of Object.entries(s.manual)) {
     if (!known(state,id) || !record(row) || !(row.quantity === null || positive(row.quantity))
       || typeof row.note !== 'string' || row.note.length > 500
+      || (row.fulfilledBaseline!==undefined && (!Number.isFinite(row.fulfilledBaseline) || row.fulfilledBaseline<0 || row.fulfilledBaseline>1e9))
       || typeof row.store !== 'string' || row.store.length > 80) throw Error('Ugyldig manuel vare.');
   }
   if (!Object.entries(s.statuses).every(([id,status])=>known(state,id) && stockStatuses.includes(status))
@@ -58,7 +59,8 @@ export function shoppingRows(state) {
   return [...rows.values()].map(row=>{
     const total = row.manual?.quantity ?? (row.calculated || null);
     const done = s.fulfilled[row.item] ?? 0;
-    return {...row,total,quantity:total===null?null:Math.max(0,total-done),calculatedRemaining:Math.max(0,row.calculated-done),
+    const baseline=row.manual?.fulfilledBaseline ?? 0;
+    return {...row,total,quantity:total===null?null:Math.max(0,total-(done-baseline)),calculatedRemaining:Math.max(0,row.calculated-done),
       note:row.manual?.note ?? '',store:row.manual?.store || row.store,
       checked:s.checked.includes(row.item),unit:products(state)[row.item].unit};
   }).filter(row=>row.quantity===null || row.quantity>1e-8);
@@ -78,8 +80,8 @@ export function setManual(state,id,quantity,note='',store='') {
     || note.length>500 || typeof store!=='string' || store.length>80) throw Error('Kontrollér vare, mængde og note.');
   const s=state.shopping;
   // The explicit amount is the new remaining amount, not an extra demand on top of a plan.
-  return {...state,shopping:{...s,manual:{...s.manual,[id]:{quantity,note:note.trim(),store:store.trim()}},
-    fulfilled:{...s.fulfilled,[id]:0},suppressed:s.suppressed.filter(x=>x!==id)}};
+  return {...state,shopping:{...s,manual:{...s.manual,[id]:{quantity,note:note.trim(),store:store.trim(),fulfilledBaseline:s.fulfilled[id]??0}},
+    suppressed:s.suppressed.filter(x=>x!==id)}};
 }
 export function removeShopping(state,id) {
   const s=state.shopping;const manual={...s.manual};delete manual[id];
@@ -93,7 +95,7 @@ export function checkShopping(state,id,checked) {
 export function replanShopping(state) {
   // Manual rows/notes/status choices survive; new calculated needs use the actual updated stock.
   const manual=Object.fromEntries(Object.entries(state.shopping.manual).map(([id,row])=>[id,
-    {...row,quantity:row.quantity===null?null:Math.max(0,row.quantity-(state.shopping.fulfilled[id]??0))}])
+    {...row,quantity:row.quantity===null?null:Math.max(0,row.quantity-((state.shopping.fulfilled[id]??0)-(row.fulfilledBaseline??0))),fulfilledBaseline:0}])
     .filter(([,row])=>row.quantity===null || row.quantity>1e-8));
   return {...state,shopping:{...state.shopping,manual,fulfilled:{},checked:[]}};
 }

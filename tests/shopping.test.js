@@ -96,3 +96,26 @@ test('new shopping data survives backup, old v1 receives empty defaults; malform
   assert.throws(()=>parseBackup(JSON.stringify({...state,shopping:{...state.shopping,statuses:{salt:'ukendt'}}})));
   assert.throws(()=>parseBackup(JSON.stringify({...state,shopping:{...state.shopping,manual:{salt:{quantity:1,note:3,store:''}}}})));
 });
+test('final review: note edits keep previous purchase credit against a plan',()=>{
+  const state={...blank(),plan:{basket:[{item:'pasta',pack:500,count:1,price:17,store:'A'}]}};
+  const partial=confirmPurchases(state,command('first','pasta',200));
+  const edited=setManual(partial,'pasta',300,'Kun ny note');
+  assert.equal(edited.shopping.fulfilled.pasta,200);
+  assert.equal(shoppingRows(edited)[0].quantity,300);
+  const restored=parseBackup(JSON.stringify(edited));
+  assert.equal(restored.shopping.manual.pasta.fulfilledBaseline,200);
+  const done=confirmPurchases(edited,command('second','pasta',300));
+  assert.equal(done.shopping.fulfilled.pasta,500);assert.deepEqual(shoppingRows(done),[]);
+  assert.equal(done.lots.reduce((sum,l)=>sum+l.quantity,0),500);
+});
+test('final review: removal and replanning after partial purchase preserve correct independent remainders',()=>{
+  const state={...blank(),plan:{basket:[{item:'pasta',pack:500,count:1,price:17,store:'A'}]}};
+  const partial=confirmPurchases(state,command('first','pasta',200));
+  const edited=setManual(partial,'pasta',300,'Behold');
+  assert.equal(shoppingRows(removeShopping(edited,'pasta'))[0].quantity,300);
+  const replanned=replanShopping({...edited,plan:{basket:[{item:'pasta',pack:300,count:1,price:10,store:'A'}]}});
+  assert.equal(shoppingRows(replanned)[0].quantity,300);
+  assert.equal(shoppingRows(replanned)[0].note,'Behold');
+  assert.equal(replanned.shopping.manual.pasta.fulfilledBaseline,0);
+  assert.deepEqual(shoppingRows(confirmPurchases(replanned,command('rest','pasta',300))),[]);
+});

@@ -88,6 +88,23 @@ const {chromium} = require('playwright');
         return availableLots(JSON.parse(localStorage.getItem('madlab.household'))).reduce((sum,l)=>sum+l.quantity,0);
       }),150);
       assert.deepEqual(errors,[]);
+      await page.evaluate(async()=>{
+        const {blank}=await import('./src/storage.js');const s=blank();
+        s.plan={meals:[],locked:[],start:'2026-12-09',basket:[{item:'pasta',pack:500,count:1,price:17,store:'A'}]};
+        localStorage.setItem('madlab.household',JSON.stringify(s));
+      });
+      await page.goto((process.env.MADLAB_URL??'http://localhost:3000/')+'#indkoeb');await page.reload();
+      await row.getByText('Registrér delkøb eller vælg opbevaring',{exact:true}).click();
+      await row.getByLabel('Faktisk købt (g)').fill('200');
+      await row.getByRole('button',{name:'Bekræft dette køb'}).click();
+      await row.getByText('Ret mængde og note',{exact:true}).click();
+      await row.getByLabel('Note',{exact:true}).fill('Kun ny note');
+      await row.getByRole('button',{name:'Gem ændring'}).click();
+      await row.getByText('Afkrydset · 300 g',{exact:true}).waitFor();
+      await row.getByText('Registrér delkøb eller vælg opbevaring',{exact:true}).click();
+      await row.getByRole('button',{name:'Bekræft dette køb'}).click();
+      await page.getByText('Der er ingen varer på listen.',{exact:true}).waitFor();
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('madlab.household')).lots.reduce((sum,l)=>sum+l.quantity,0)),500);
       await context.close();console.log('Shopping and quick-stock flow passed at '+viewport.width+'×'+viewport.height);
     }
   } finally {await browser.close();}
