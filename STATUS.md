@@ -1,3 +1,13 @@
+# MADLAB-013 · Frankfurt-test faktisk oprettet · 2026-12-09 12:13:58 UTC
+
+Ejer har godkendt Supabase,0DKK loft, præcis eu-central-1 og kun syntetiske testdata. Officiel Windows CLIv3.5.0 hentet/checksumkontrolleret. Efter ejerens verification-code-login oprettedes separat madlab-synthetic-frankfurt; Management API bekræftede eu-central-1 / ACTIVE_HEALTHY og organisationens faktiske free-plan før/efter. London-testprojektet er bevaret. Ingen betalt størrelse, high availability, add-on eller regionfallback. Der er ikke indlæst private husstandsdata eller implementeret fælles sync.
+
+013 afsluttes som test-only provider/adgangsgate, ikke produktionsgodkendelse. Token og databasekodeord er Windows-DPAPI-krypteret i lokal, ACL-beskyttet mappe uden for Git-checkouts. Plaintext fallback-token er rundturkontrolleret og fjernet. Dokumentation/logs kontrolleret for token/password-læk; ingen. Konkrete kontoid/projektref og forbindelsesoplysninger publiceres ikke. Se docs/SUPABASE_TEST_SETUP.md / beslutning008. Privat produktion, betalt transport/drift og restoreaccept er stadig ikke godkendt.
+
+Næste M01-opgave017 afhænger fortsat af accepteret016. PR8 er åben uden faglig accept i GitHub/plan ved kontrollen; ejer er spurgt om ChatGPT har accepteret den. Ingen stiltiende frigivelse af017. Denne dokumentationsændring medtager den tidligere verificerede PWA-testrettelse (vent på faktisk opdaterings-navigation), uden ændring af appkode.
+
+Målt periode fra første tidscheckpoint12:04:33UTC til2026-12-09 12:13:58 UTC: 565s, inklusive loginventetid, download, sikker lokal nøglelagring, projektoprettelse, kontroller og dokumentation. Første indledende læsninger før tidscheckpoint og afsluttende metadata efter checkpoint er ikke medregnet. Tidligere registreret9185s + dette checkpoint565s =9750s. Ingen dobbelttælling af delmålinger. M01-rest foreløbigt4–10h teknisk agentarbejde med lav sikkerhed plus faglig accept/fysiske prøver; konto/Frankfurt-adgang er nu løst i syntetisk scope.18/12 betinget.
+
 # Samlet handoff · 2026-12-09 11:55:29 UTC
 
 ## M01 og reviewintegration
