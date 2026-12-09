@@ -1,3 +1,7 @@
+# MADLAB-060 afsluttet · 2026-12-09
+
+[OFFER_SOURCE_REVIEW.md](research/OFFER_SOURCE_REVIEW.md), commit 35dd98d6: seks kildeveje med officielle/leverandørkilder, adgang, licensstatus, scope, dato, begrænsninger, fælles SKU-/prisobservation, 14 foreslåede acceptfixtures og fallback. Prej er dokumenteret 0 kr evalueringsmulighed (25 kald/døgn), ikke godkendt permanent feed; Netto katalog uden struktureret avis og 365discount flyer-only. Salling OpenAPI direkte visning utilgængelig; Tjek/Tilbudsdata kræver særskilt aftale. Anbefal manuelle tilbud som 0-kr baseline; 062 vælger kilde og godkender vilkår/adgang, 063 deaktiveret indtil gate. Ingen oprettet konto, nøgle, udgift, dataimport, scraping eller runtime/API-test. Særskilt dokumentationsbranch; readback kontrolleret. Samtidige Codex-reservationer bevares.
+
 # Teknisk accept051 og næste052 · 2026-12-09 19:18:51 UTC
 
 PR16 merged somaa9ef5e040a682154f214a659d7965349883ec2b efter eksakt grøn CI på356c885aa4c94b35f10899d90434023ecbd824d3 (run48384083949).051 teknisk accepteret mod lager-/kapacitetskravene:46 Node-tests, nye inventory-formularflows ved mobil/desktop og fuld M01/shopping/PWA,54 faktiske syntetiske HTTPS-backend-/to-profils kontroller med12 nye lager-API-prøver. Fødevaresikkerhed er ikke certificeret; virkelige procedurer og procesgrafer er særskilt afgrænset i INVENTORY_EVENTS.md. Ingen private data eller betalt drift.
