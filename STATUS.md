@@ -1,3 +1,11 @@
+# MADLAB-029 · Versionslåst forskningshandoff · 2026-12-09 11:53:51 UTC
+
+PR2 gennemgået som teknisk snapshot99297b90d4fa4799e96403337a686b5dea296c1d. Versionsstyret handoff med Git-blob/SHA-256-manifest,9/10 beståede strukturkontroller og ét konkret importfund: spidskommen står tør i kandidat/review mod stødt i den aktuelle app. Alle22 ID'er/navne/enheder bevares, men direkte formimport skal stoppe.649 kandidater/reviewrækker,21 eksisterende hold og denne ekstra formafstemning dokumenteret. Ingen kandidat eller risikoprocedure aktiveret.
+
+Alle fire separate forskningsreferencer kørt i Node: ernæring12, planlægning23, komponentregnskab24, idealiseret gastrofysik29 =88 beståede syntetiske tests.40 opskriftsgrafer/alternativer,44 sæsonprofiler,18 teknikopslag,6 procesgrafer og13 køkkenfamilier/34 regioner strukturelt kontrolleret. Ingen claim-level faglig/sikkerhedsmæssig/juridisk genvalidering eller produktionsgodkendelse påstået. Den aktive forskningsbranch og dens historiske STATUS er ikke merged/overskrevet. Se research/RESEARCH_HANDOFF.md og låst maskinrapport.21 eksisterende Node-tests bestået.
+
+Faktisk separat029-session 2026-12-09 11:49:05 UTC–2026-12-09 11:53:51 UTC=286s. TidligereM01-session1507s og034-session469s summeres ikke igen. Samlet registreret6244+1507+469+286=8506s; efterfølgende publicering/metadata ligger udenfor checkpoint. M01-rest stadig4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgang, faglig/sikkerhedsaccept og fysisk telefonprøve.018/017 kan ikke springe deres gates over. Leveret til faglig accept, ikke done.
+
 # Ejerafklaring og næste tilgængelige opgave · 2026-12-09
 
 Ejer har godkendt syntetisk Supabase-test i EU med budgetloft0kr og sørger selv for konto/adgang. Konto/projektadgang foreligger endnu ikke;013 er ikke fuldt afsluttet. Ingen produktionsdata, betalt drift eller andre ydelser er godkendt. M01-PR8 afventer faglig accept; backendopgaver reserveres først efter gældende afhængigheder.
