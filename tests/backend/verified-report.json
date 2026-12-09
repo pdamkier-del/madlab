@@ -1,5 +1,10 @@
 {
-  "passed": 41,
+  "frontend": {
+    "url": "https://pdamkier-del.github.io/madlab/",
+    "commit": "fffea8faad25f8d4e1bd68e17d4e27e8ebfa8e1b"
+  },
+  "backendRuntimeVersion": "5",
+  "passed": 42,
   "tests": [
     "public signup remains closed for invite-only synthetic test",
     "anonymous request denied",
@@ -41,11 +46,12 @@
     "offline concurrent cooking cannot double-complete or double-deduct a shared instance",
     "shared undo, skip without consumption, empty plan and explicit restart preserve history",
     "returning to local mode preserves original local storage after cloud workflow",
+    "revocation hides active shared cached UI without waiting for token expiry",
     "owner revocation is enforced in member UI without a new login"
   ],
   "scope": "synthetic-only",
   "actualHttps": true,
   "independentSessions": 3,
   "privateDataUsed": false,
-  "verifiedAt": "2026-12-09T17:42:49.889Z"
+  "verifiedAt": "2026-12-09T18:47:05.904Z"
 }
