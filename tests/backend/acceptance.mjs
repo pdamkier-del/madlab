@@ -24,7 +24,9 @@ async function account(label,existingEmail){
  assert.equal(login.status,200,'synthetic password login failed');secrets.push(password,login.data.access_token);return{id:r.data.id,email,password,token:login.data.access_token};
 }
 let report;
+let frontend=null;
 try{
+ if(process.env.MADLAB_TEST_EXPECTED_FRONTEND){const frontendUrl=process.env.MADLAB_TEST_BROWSER_URL;if(!frontendUrl?.startsWith('https://'))throw Error('Actual HTTPS frontend required');const r=await fetch(frontendUrl+'version.json',{cache:'no-store'});assert.equal(r.status,200);frontend={url:frontendUrl,commit:(await r.json()).commit};assert.equal(frontend.commit,process.env.MADLAB_TEST_EXPECTED_FRONTEND,'Wait for exact deployed frontend');}
  const a=await account('a'),b=await account('b'),c=await account('c');
  const signup=await request('/auth/v1/signup',{email:'unregistered-'+randomUUID()+'@example.invalid',password:randomBytes(24).toString('base64url')});check('public signup remains closed for invite-only synthetic test',()=>assert.match(signup.data.error_code??signup.data.msg??signup.data.message??'',/signup_disabled|signups not allowed/i));
  const noAuth=await edge(null,{action:'list'});check('anonymous request denied',()=>assert.equal(noAuth.status,401));
@@ -106,14 +108,17 @@ try{
    const options=await pageA.locator('#auth-household option').evaluateAll(nodes=>nodes.map(n=>({value:n.value,text:n.textContent})));
    const browserId=options.find(o=>o.text.includes('Synthetic browser household')).value;
    await pageA.selectOption('#auth-household','');await pageA.locator('#auth-household:not([disabled])').waitFor();await pageA.selectOption('#auth-household',browserId);
+   if(process.env.MADLAB_TEST_SHARED_UI){await pageB.locator('#auth-synthetic-confirm').check();await pageB.getByRole('button',{name:'Åbn fælles testdata',exact:true}).click();await pageB.locator('.local-mode[role=note]').filter({hasText:'Synkroniseret'}).waitFor();await pageB.getByRole('navigation',{name:'Hovedmenu'}).getByRole('link',{name:'Ugeplan',exact:true}).click();await pageB.locator('[data-meal]').first().waitFor();}
    await pageA.getByRole('button',{name:'Fjern medlem'}).waitFor();await pageA.getByRole('button',{name:'Fjern medlem'}).click();await pageA.getByRole('button',{name:'Fjern medlem'}).waitFor({state:'detached'});
+   if(process.env.MADLAB_TEST_SHARED_UI){await pageB.getByRole('heading',{name:'Fælles data er låst',exact:true}).waitFor();check('revocation hides active shared cached UI without waiting for token expiry',()=>assert.equal(true,true));await pageB.getByRole('link',{name:'Data og indstillinger'}).click();await pageB.getByRole('button',{name:'Tilbage til lokale data',exact:true}).click();}
+
    await pageB.selectOption('#auth-household','');await pageB.locator('#auth-household:not([disabled])').waitFor();await pageB.selectOption('#auth-household',browserId);await pageB.getByText('Du har ikke adgang til denne handling.',{exact:true}).waitFor();
    assert.deepEqual(errors,[]);const denial=await pageB.locator('#account-panel [role=status]').innerText();check('owner revocation is enforced in member UI without a new login',()=>assert.equal(denial,'Du har ikke adgang til denne handling.'));
    for(const p of [pageA,pageB])assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    await contextA.close();await contextB.close();
   }finally{await browser.close();}
  }
- report={passed:tests.length,tests,scope:'synthetic-only',actualHttps:true,independentSessions:3,privateDataUsed:false};
+ report={frontend,backendRuntimeVersion:process.env.MADLAB_TEST_FUNCTION_VERSION??null,passed:tests.length,tests,scope:'synthetic-only',actualHttps:true,independentSessions:3,privateDataUsed:false};
  if(process.env.MADLAB_TEST_REPORT)writeFileSync(process.env.MADLAB_TEST_REPORT,JSON.stringify({...report,verifiedAt:new Date().toISOString()},null,2)+'\n');
  console.log(JSON.stringify(report));
 }catch(error){console.error('Backend acceptance failed:',secrets.reduce((m,s)=>s?m.replaceAll(s,'[REDACTED]'):m,error.message),'completed checks:',tests.join('; '),'location:',error.stack?.split('\n').slice(-2).join(' '));process.exitCode=1;}

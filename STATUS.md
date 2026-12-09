@@ -1,3 +1,13 @@
+# MADLAB-023 · Faktisk HTTPS-to-sessioners slutprøve · 2026-12-09 18:47:58 UTC
+
+Faktisk offentlig frontend https://pdamkier-del.github.io/madlab/ på eksakt SHAfffea8faad25f8d4e1bd68e17d4e27e8ebfa8e1b og privat Supabase Edge-deploymentversion5 er verificeret. Ingen konfiguration/credentials eller private data i public assets.42 faktiske HTTPS-kontroller består nu mod den offentlige frontend, ikke kun localhost: hele to-profils fælles liste/lager/4slot2-3-4-2/offline-cook/undo/skip/tomplan/genstart, bevaret lokaldata, direkte API-isolation/engangsinvitation/revocation/låserace samt aktiv shared cache skjules efter revocation. Testkonti slettet.
+
+Fuld lokal M01/shopping-regression består også mod den virkelige HTTPS-side ved1440×1000/390×844. Normal isoleret Chromeprofil på samme SHA har0manifest-/installabilityfejl, releasecache, offline hash-route og bevaret123g syntetisk lager. En gammel persistent testprofil beholdt korrekt sin gamle aktive service worker og ventede på eksplicit opdatering; frisk normal profil bekræfter den nye release. Opdaterings-/formularbevarelse dækkes af PWA-regressionen. Fysisk telefoninstallation er ikke udført.
+
+Ingen appkodeændring i023; test udvidet med versionsregistrering og aktiv cached revocation. docs/M01_RELEASE_REVIEW.md samler leverancer, præcise prøver og åbne punkter til den særskilte ChatGPT020-review.020 er ikke udført/selvaccepteret;024 afhænger fortsat af dens fund,021 kræver to faktiske telefoner,025 er ikke frigivet. Private husholdningsdata/betaling er stadig ikke godkendt. Runtime-rate limits, privat onboarding/PKCE/recovery, ekstern automatisk backup/retention og fuld provider/Auth-restore er udtrykkeligt åbne review-/ejergates.
+
+Samlet wall-clock16:57:50–18:47:58UTC=6608s inklusive alle fejlrettelser/test/CI-/værktøjsventetid/koordination, med tidligere10103s samlet16711s. Erstatter6312s-checkpoint, ikke tillæg;023-delen18:43:15–18:47:58=283s indgår allerede. Pausen12:19–16:57udeladt. RestM011–4h lav sikkerhed plus uafhængig review/fund/fysisk prøve.051 er en uafhængig klar Codex-opgave i frisk portfolio og kan tages efter denne overdragelse.
+
 # Teknisk accept019 og HTTPS-slutprøve023 · 2026-12-09 18:43:02 UTC
 
 PR14 merged somc37dd6a7edfcc9ff90d1df96f4df4f18b988766c efter eksakt grøn CI på8df3c5a6f5912ee3a1ff734e815cbf8823e5577a (run48376980282).019 teknisk accepteret i det godkendte syntetiske scope:37 Node-tests,19 faktiske recovery-/mobilbrowserkontroller og fuld lokal M01/shopping/PWA-regression. Restore på separat PostgreSQL/PGlite med fem uændrede produktmigrationer er bevist; fuld Supabase Auth-/provider-restore og produktions-RPO/RTO er udtrykkeligt ikke påstået.020/ejergates bevares.
