@@ -1,3 +1,11 @@
+# Teknisk accept014/017 og overgang til018 · 2026-12-09 17:26:46 UTC
+
+PR12 er merged som7d00b4930b24e196eff723bf3130f4ef662e97e9 efter eksakt grøn CI på1bad4fe95bdb21d2a077d62882135ce3de913f1e (run48361361919).32 syntetiske HTTPS-backendkontroller og30 Node-tests samt M01/shopping/PWA-browserpakker er accepteret teknisk mod017's konkrete krav. Dette er Codex teknisk accept, ikke ChatGPT's uafhængige020-releaseaccept.
+
+014 er teknisk accepteret mod sine konkrete krav: offentlig HTTPS200/version186e881, præcis tre faner/Ugeplan standard, fulde M01/shoppingflows ved1440×1000/390×844, normal isoleret Chromeprofil uden manifest-/installabilityfejl, releasecache og offline hash-route med bevaret123g syntetisk lager. Opdaterings-/formularbevarelse er testet i PWA-pakken. Fysisk iPhone/Android-installation er ikke udført; den særskilte fysiske ejeraccept er bevaret og må ikke forveksles med disse browserprøver.
+
+018 kan nu reserveres efter014+017. Appdata er stadig lokale. Pausen12:19–16:57 tælles ikke. Kumulativ backendmåling16:57:50–17:26:46UTC=1736s, tidligere10103s + nu1736s =11839s registreret; erstatter1525s-checkpoint, ikke ekstra tillæg. RestM01 fortsat3–8h teknisk agentarbejde med lav sikkerhed plus review/fysisk prøve.
+
 # MADLAB-017 · Privat syntetisk backend implementeret · 2026-12-09 17:23:15 UTC
 
 Seneste remote MASTERPLANv0.2/AGENTS/SHARED_HOUSEHOLD og private portfolio er genlæst. Ingen nyere masterplanændring fundet; tre primære sider og M01-prioritet bevares.
