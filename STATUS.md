@@ -1,3 +1,26 @@
+# Samlet handoff · 2026-12-09 11:55:29 UTC
+
+## M01 og reviewintegration
+
+- Accepteret MADLAB-012/PR3 merged. Sidste reviewfund i015/PR4 rettet og merged; manuel restmængde nulstiller ikke plankøbskredit. Godkendt Masterplanv0.2/PR5 integreret.
+- [PR8](https://github.com/pdamkier-del/madlab/pull/8): lokal tre-siders v0.2-cyklus, uafhængige portioner, atomisk faktisk tilberedning/historik, receipts/revisioner, modposterende undo/skip, v1/v2-migration og sikker lokal lagring.28 Node-tests og M01/shopping/PWA-browserpakker består; CI success påa523a9a8. Afventer faglig accept; ikke merged/done. Fysisk telefonaccept og autentificeret to-enhedstest mangler.
+- Offentlig HTTPS200 og version.json=da7d3bc0b0e1cb07f232f083b23a40af8e65c20d verificeret. Shopping-/quick-stock-browserregression består mod den virkelige offentlige side ved1440×1000/390×844, inkl. sidste reviewfund. Alle testdata er syntetiske i isolerede lokale browserprofiler. PR8's tre-siders v2-kode er ikke publiceret endnu.
+- Ejer har godkendt syntetisk Supabase EU-test med0kr loft og sørger for konto/adgang. Konto/projektadgang foreligger endnu ikke;013 er ikke fuldt afsluttet. Ingen betalt drift/private produktionsdata godkendt.017 er fortsat afhængig af013+016.
+
+## Næste tilgængelige opgaver leveret til accept
+
+- [PR9](https://github.com/pdamkier-del/madlab/pull/9),034: officiel FCDB6.1/v1-XLSX versionslåst, to downloads med samme SHA-256/officiel MD5, komplette schema-/parametermetadata og reproducerbar stdlibCLI.3 Python-tests,21 Node-tests og CI success påe21815be. Ingen aktiverede næringsværdier eller redistribuerede PDF'er.
+- [PR10](https://github.com/pdamkier-del/madlab/pull/10),029: låst teknisk handoff af PR2@99297b90,9/10 strukturkontroller og88 beståede separate Node-referenceprøver. Fund: spidskommen-form tør kontra stødt skal afstemmes før katalogimport.21 eksisterende Node-tests og CI success på4e069b5a. Forskningsbranch uændret, kildepåstande ikke genvalideret, ingen kandidater aktiveret.
+- 014/016/029/034 forbliver in_progress til relevante acceptgates. Ingen anden klar planned Codex-opgave uden hold/afhængighed er tilbage ved dette checkpoint. Senere prioritering følger altid frisk portfolio. Ingen automatisk overtagelse af andres reservationer eller Smertelab/FPL-holds/automatiseringer.
+
+## Faktisk tid og restestimat
+
+Samlet aktiv målt session11:13:24UTC–2026-12-09 11:55:29 UTC=2525s (42m05s), inklusive al koordinering, CI/HTTPS-kontrol og publicering frem til checkpointet. Delmålinger M01/review1507s,034469s,029286s; yderligere263s er fælles overdragelses-/verifikations-/metadataarbejde. Summér ikke delmålinger og session igen. Tidligere6244s + denne session =8769s (2t26m09s) registreret, ikke CPU-tid. Afsluttende metadata efter dette checkpoint ligger udenfor målingen.
+
+Revideret M01-rest:4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgang, faglig/sikkerhedsaccept og fysisk telefonprøve. Frida/handoff reducerer senere datakilderisiko, men beviser ikke backendens tidsbehov.18. december2026 er fortsat betinget af adgang, isolation/synkronisering/restore og releaseaccept.
+
+Efterfølgende statusreconciliation af PR8/9/10 mod denne main er dokumentation-only; code-headenes grønne CI ovenfor er faktisk verificeret. Nye automatiske CI-kørsler efter statusmerge må ikke fejlagtigt omtales som afsluttet før kontrol.
+
 # MADLAB-029 · Versionslåst forskningshandoff · 2026-12-09 11:53:51 UTC
 
 PR2 gennemgået som teknisk snapshot99297b90d4fa4799e96403337a686b5dea296c1d. Versionsstyret handoff med Git-blob/SHA-256-manifest,9/10 beståede strukturkontroller og ét konkret importfund: spidskommen står tør i kandidat/review mod stødt i den aktuelle app. Alle22 ID'er/navne/enheder bevares, men direkte formimport skal stoppe.649 kandidater/reviewrækker,21 eksisterende hold og denne ekstra formafstemning dokumenteret. Ingen kandidat eller risikoprocedure aktiveret.
