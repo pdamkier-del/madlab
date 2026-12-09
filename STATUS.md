@@ -1,3 +1,9 @@
+# Teknisk accept016 og næste backendopgave · 2026-12-09
+
+Efter ejerens fortsæt-instruktion er016 vurderet mod sine konkrete tekniske acceptkrav:29 Node-tests, stabile events/revisioner/idempotency, migrering/backup, atomisk faktisk tilberedning/historik, modposterende undo/skip samt to lokale faners konflikt og race er dokumenteret. Seneste kode og efterfølgende loghead har grøn CI. PR8 er merged;016 er teknisk accepteret af Codex. Dette er ikke en påstået ChatGPT-accept eller uafhængig releaseaccept. Planens særskilte ChatGPT-review020 efter023 og fysisk ejeraccept er bevaret. Tidligere status' generelle afventning af ChatGPT for hver udviklingsopgave præciseres hermed;016 kræver ikke en særskilt navngiven ChatGPT-gate i sine acceptkrav.
+
+013 er accepteret til syntetisk0kr Frankfurt-test. Dermed kan017 nu reserveres.014's fysiske platformafprøvning er stadig åben; ingen fælles apprelease eller synkronisering påstås endnu.
+
 # Verificeret setup og reviewrettelse · 2026-12-09 12:19:51 UTC
 
 MADLAB-013 er afsluttet for den godkendte syntetiske0kr Supabase-test; Frankfurt/eu-central-1, ACTIVE_HEALTHY og organisationens free-plan blev verificeret efter oprettelsen. PR11 merged som13177954857b8d2751c2fc0006d5b9f262e4086f. London er bevaret, ingen private husholdningsdata eller betalt drift godkendt. Konkrete credentials/projektreferencer forbliver lokale og DPAPI-krypterede.
