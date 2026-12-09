@@ -1,18 +1,31 @@
-const cacheName = 'madlab-shell-v2';
-const shell = ['./','./index.html','./style.css','./assets/rigatoni.webp','./src/ui.js','./src/domain.js','./src/data.js','./src/storage.js','./src/research.js','./src/ingredients.js','./src/nutrition.js'];
+const cacheName = 'madlab-shell-v4';
+const shell = ['./','./index.html','./style.css','./manifest.webmanifest','./assets/rigatoni.webp',
+  './assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./src/ui.js','./src/pwa.js',
+  './src/domain.js','./src/data.js','./src/storage.js','./src/research.js','./src/ingredients.js','./src/nutrition.js'];
+const assetURLs = new Set(shell.map(path=>new URL(path,self.registration.scope).href));
+const entryURLs = new Set(['./','./index.html'].map(path=>new URL(path,self.registration.scope).href));
 
 self.addEventListener('install',event=>{
+  // Failed installation leaves the old active worker available.
   event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell)));
+});
+self.addEventListener('message',event=>{
+  if (event.data?.type==='APPLY_UPDATE') self.skipWaiting();
 });
 self.addEventListener('activate',event=>{
   event.waitUntil(caches.keys().then(keys=>Promise.all(keys
     .filter(key=>key.startsWith('madlab-shell-') && key!==cacheName).map(key=>caches.delete(key)))));
 });
 self.addEventListener('fetch',event=>{
+  if (event.request.method!=='GET') return;
   const url = new URL(event.request.url);
-  if (event.request.method!=='GET' || url.origin!==self.location.origin) return;
-  event.respondWith(fetch(event.request).catch(async()=>{
-    const cache = await caches.open(cacheName);
-    return await cache.match(event.request) ?? (event.request.mode==='navigate' ? await cache.match('./') : null) ?? Response.error();
+  url.hash = ''; // Hash routes are the same cached entry document, including on offline reload.
+  // API/auth/export/version requests pass through; no private responses enter this cache.
+  if (!assetURLs.has(url.href)) return;
+  event.respondWith(caches.open(cacheName).then(async cache=>{
+    const cached=await cache.match(event.request);
+    if (cached) return cached;
+    try {return await fetch(event.request);}
+    catch {return entryURLs.has(url.href) ? (await cache.match('./')) ?? Response.error() : Response.error();}
   }));
 });
