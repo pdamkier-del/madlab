@@ -151,15 +151,15 @@ function validHistory(e) {
   }) && e.after.every(l=>e.before.some(b=>b.id===l.id&&b.item===l.item));
 }
 export function validateContract(state) {
-  if (state.version!==2 || !Number.isSafeInteger(state.revision)||state.revision<0
+  if (!Array.isArray(state.cooked)||!state.cooked.every(id=>typeof id==='string') || state.version!==2 || !Number.isSafeInteger(state.revision)||state.revision<0
     || !Array.isArray(state.receipts)||!Array.isArray(state.history)||!state.history.every(validHistory)
     || !state.receipts.every(r=>typeof r.id==='string' && typeof r.fingerprint==='string' && Number.isSafeInteger(r.revision))
     || new Set(state.receipts.map(r=>r.id)).size!==state.receipts.length
     || !state.events.every(e=>e && typeof e.id==='string' && e.id)
     || new Set(state.events.map(e=>e.id)).size!==state.events.length) throw Error('Ugyldig hændelsesversion eller revision.');
-  if (state.plan && (typeof state.plan.id!=='string' || !Array.isArray(state.plan.meals) || !Array.isArray(state.plan.basket)
+  if (state.plan && (typeof state.plan.id!=='string' || !Array.isArray(state.plan.locked) || !state.plan.locked.every(id=>typeof id==='string') || !Array.isArray(state.plan.meals) || !Array.isArray(state.plan.basket)
     || !validDate(state.plan.start) || new Set(state.plan.meals.map(m=>m.instanceId)).size!==state.plan.meals.length
-    || !state.plan.meals.every(m=>typeof m.instanceId==='string' && ['active','completed','skipped'].includes(m.status)
+    || !state.plan.meals.every(m=>typeof m.instanceId==='string' && m.instanceId.length>0 && typeof m.name==='string' && (m.date==null||validDate(m.date)) && ['active','completed','skipped'].includes(m.status)
       && m.need && !Array.isArray(m.need) && Object.entries(m.need).every(([id,q])=>Object.hasOwn(catalog,id)&&positive(q))
       && (()=>{try {dish(m.id,m.portions,m.variant??'');return true;}catch{return false;}})())
     || !state.plan.basket.every(l=>Object.hasOwn({...catalog,...state.custom},l.item)&&positive(l.pack)&&positive(l.count)

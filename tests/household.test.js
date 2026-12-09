@@ -64,3 +64,10 @@ test('v1 backup migrates active/completed instances and retains old plans, lots,
  assert.throws(()=>parseBackup(JSON.stringify({...restored,revision:-1})));
  assert.throws(()=>parseBackup(JSON.stringify({...restored,events:[...restored.events,restored.events[0]]})));
 });
+
+test('backup rejects malformed legacy UI fields and dates without losing valid text',()=>{
+ const s=plan(blank());
+ for (const bad of [{...s,cooked:null},{...s,plan:{...s.plan,locked:null}},{...s,plan:{...s.plan,meals:s.plan.meals.map((m,i)=>i===0?{...m,date:'invalid-date'}:m)}}])assert.throws(()=>parseBackup(JSON.stringify(bad)));
+ s.plan.meals[0].name='<img src=x onerror=alert(1)>';
+ assert.equal(parseBackup(JSON.stringify(s)).plan.meals[0].name,s.plan.meals[0].name);
+});

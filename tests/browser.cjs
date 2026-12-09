@@ -49,6 +49,11 @@ await page.getByRole('heading',{name:'Plads til noget godt'}).waitFor();await pa
 // Retain subordinate recipe/substitution and common-basket optimizer flows.
 await page.getByRole('link',{name:'Åbn kogebogen'}).click();await page.getByRole('link',{name:'Rigatoni med bagte tomater',exact:true}).first().click();await page.getByLabel('Ingrediensvalg').selectOption('tomat');await page.getByLabel('Portioner',{exact:true}).fill('4');await page.getByRole('button',{name:'Tilpas opskrift'}).click();await page.getByText('400 g passata',{exact:true}).waitFor();
 await page.goto(url+'#optimering');await page.getByRole('checkbox',{name:'Find to menuer til samme kurv'}).check();await page.getByRole('button',{name:'Find madplaner'}).click();await page.getByRole('heading',{name:'To menuer, én indkøbskurv'}).waitFor();assert.equal(await page.locator('article ol').count(),2);
+// Imported meal labels remain plain text in the subordinate planner too.
+const payload='<img src=x onerror="window.__backupXss=true">';
+await page.evaluate(name=>{const s=JSON.parse(localStorage.getItem('madlab.household'));s.plan.meals[0].name=name;localStorage.setItem('madlab.household',JSON.stringify(s));},payload);
+await page.reload();await page.getByText(payload,{exact:false}).first().waitFor();
+assert.equal(await page.evaluate(()=>window.__backupXss),undefined);
 // Recovery from unreadable local data preserves the raw export and accepts a valid backup.
 await page.evaluate(()=>localStorage.setItem('madlab.household','{broken'));await page.reload();await page.getByRole('heading',{name:'Lageret kan ikke åbnes'}).waitFor();await page.getByLabel('JSON-fil').setInputFiles(await file.path());await page.getByRole('button',{name:'Indlæs sikkerhedskopi'}).click();await page.getByText('Husholdningsdata er gendannet.').waitFor();
 assert.deepEqual(errors,[]);await context.close();console.log('M01 three-page, independent servings, shortage, purchase/cook/undo/skip, backup, two-tab conflict and offline flow passed at '+viewport.width);

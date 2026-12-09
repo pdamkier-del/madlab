@@ -95,7 +95,7 @@ function recipePage(id,givenSwap,givenPortions) {
 function advancedWeek() {
   const active = state.plan;
   return page('Ugens madplan','Find forskellige middage, og vælg den menu, der passer til ugen.',
-    `${active ? '<section class="panel"><h2>Din valgte menu</h2>'+active.meals.map(meal=>'<div class="item row spread"><span>'+(meal.date?esc(day(meal.date)):'Valgfri dag')+' · <a href="'+href(meal.id,meal.variant,meal.portions)+'">'+meal.name+'</a></span>'+ (state.cooked.includes(meal.id) ? '<span>Tilberedt</span>' : '<label class="check"><input type="checkbox" data-lock="'+meal.id+'"'+(active.locked.includes(meal.id)?' checked':'')+'> Behold retten</label>')+'</div>').join('')+'<p><a href="#indkoeb">Åbn indkøbslisten →</a></p></section>' : ''}
+    `${active ? '<section class="panel"><h2>Din valgte menu</h2>'+active.meals.map(meal=>'<div class="item row spread"><span>'+(meal.date?esc(day(meal.date)):'Valgfri dag')+' · <a href="'+href(meal.id,meal.variant,meal.portions)+'">'+esc(meal.name)+'</a></span>'+ (state.cooked.includes(meal.id) ? '<span>Tilberedt</span>' : '<label class="check"><input type="checkbox" data-lock="'+meal.id+'"'+(active.locked.includes(meal.id)?' checked':'')+'> Behold retten</label>')+'</div>').join('')+'<p><a href="#indkoeb">Åbn indkøbslisten →</a></p></section>' : ''}
     <form id="planner" class="panel stack">
     <div class="row"><label>Middage<input name="count" type="number" required min="1" max="${recipes.length}" value="${active?.meals.length ?? 3}"></label>
     <label>Portioner pr. ret<input name="portions" type="number" required min="1" max="20" value="${state.portions}"></label>
@@ -105,7 +105,7 @@ function advancedWeek() {
     <label class="check"><input type="checkbox" name="same"> Find to menuer til samme kurv</label>
     <div><button>Find madplaner</button></div></form>
     ${alternatives.length ? '<section><h2>'+ (alternatives[0].basket === alternatives[1]?.basket ? 'To menuer, én indkøbskurv' : 'Vælg en menu')+'</h2><div class="cards">'+alternatives.map((entry,i)=>`<article class="card"><h3>Menu ${i+1}</h3>
-      <ol>${entry.meals.map(meal=>'<li><a href="'+href(meal.id,meal.variant,meal.portions)+'">'+meal.name+'</a> · '+meal.portions+' port.</li>').join('')}</ol>
+      <ol>${entry.meals.map(meal=>'<li><a href="'+href(meal.id,meal.variant,meal.portions)+'">'+esc(meal.name)+'</a> · '+meal.portions+' port.</li>').join('')}</ol>
       <p>${money(cash(entry.basket))} i indkøb</p><details><summary>Kurv og beregning</summary><ul>${entry.basket.map(line=>'<li>'+line.count+' × '+esc(product(line.item).name)+' ('+esc(line.source)+')</li>').join('')}</ul>
       <p>Råvareforbrug: ${money(entry.check.value)}${entry.check.unknownValue?' for varer med kendt pris':''} · ${money(entry.check.value / entry.meals.reduce((sum,meal)=>sum+meal.portions,0))} pr. portion${entry.check.unknownValue?' med kendte priser':''}.</p>
       <p>${entry.check.expiring.length} resterende lagerpartier med sidste anvendelsesdato i perioden. Kcal og makroer afventer verificerede data.</p>
