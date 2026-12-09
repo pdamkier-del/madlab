@@ -1,3 +1,11 @@
+# Teknisk accept023 · Overdraget til020 · 2026-12-09 18:49:40 UTC
+
+PR15 merged som276eebc1e77dd216bc823e4dea28bb448820dbd7 efter eksakt grøn CI påbe409d6c22c7d79801107416fdf18861d9b651b9 (run48378392294).023 teknisk accepteret mod sine konkrete krav:42 faktiske kontroller på HTTPS-frontendfffea8fa/Edgev5, fulde M01/shopping mobil/desktop og normal Chrome PWA/offline123g. Testkonti slettet. Handoff: docs/M01_RELEASE_REVIEW.md.020 kan nu udføres af sin eksisterende ChatGPT-ejer; den er ikke selvaccepteret eller overtaget.024/021/025 er fortsat afhængige gates. Ingen privat release.
+
+Frisk portfolio viser051 som uafhængig klar Codex-opgave efter016+050. Accepteret050-spec påd8d6b08a er genhentet og identisk med seneste forskningsbranchs PLANNING_FOUNDATION.md; forskningsbranch/andres claims ændres ikke.051 kan udvikles separat, mens M01 venter på uafhængig review.
+
+Kumulativ målt wall-clock16:57:50–18:49:40UTC=6710s inkl. værktøjs-/CI-ventetid/koordination, med tidligere10103s samlet16813s; erstatter6608s-checkpoint, ikke tillæg. Pausen12:19–16:57udeladt. M01-rest1–4h lav sikkerhed plus uafhængig review/fund/fysisk prøve.
+
 # MADLAB-023 · Faktisk HTTPS-to-sessioners slutprøve · 2026-12-09 18:47:58 UTC
 
 Faktisk offentlig frontend https://pdamkier-del.github.io/madlab/ på eksakt SHAfffea8faad25f8d4e1bd68e17d4e27e8ebfa8e1b og privat Supabase Edge-deploymentversion5 er verificeret. Ingen konfiguration/credentials eller private data i public assets.42 faktiske HTTPS-kontroller består nu mod den offentlige frontend, ikke kun localhost: hele to-profils fælles liste/lager/4slot2-3-4-2/offline-cook/undo/skip/tomplan/genstart, bevaret lokaldata, direkte API-isolation/engangsinvitation/revocation/låserace samt aktiv shared cache skjules efter revocation. Testkonti slettet.
