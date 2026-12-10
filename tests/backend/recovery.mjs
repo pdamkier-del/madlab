@@ -43,7 +43,7 @@ try{
  await db.exec("create role anon;create role authenticated;create role service_role;create schema auth;create schema extensions;create extension pgcrypto with schema extensions;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);create function auth.uid()returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;");
  const migrations=(await readdir(new URL('../../supabase/migrations/',import.meta.url))).filter(f=>f.endsWith('.sql')).sort();
  for(const file of migrations)await db.exec(await readFile(new URL('../../supabase/migrations/'+file,import.meta.url),'utf8'));
- check('all versioned production SQL migrations apply to a fresh isolated PostgreSQL database',()=>assert.equal(migrations.length,8));
+ check('all versioned production SQL migrations apply to a fresh isolated PostgreSQL database',()=>assert.equal(migrations.length,9));
  const owner=randomUUID(),outsider=randomUUID(),restoredId=randomUUID();
  await db.query("insert into auth.users values($1,'restored-owner@example.invalid',now()),($2,'outsider@example.invalid',now())",[owner,outsider]);
  const invalidId=randomUUID();await assert.rejects(restorePrivate(db,{...opened,receipts:opened.receipts.slice(1)},{ownerId:owner,householdId:invalidId}),/Missing receipt/);assert.equal((await db.query('select count(*)::int as n from madlab_private.households where id=$1',[invalidId])).rows[0].n,0);tests.push('inconsistent backup restore rolls back the entire target transaction');

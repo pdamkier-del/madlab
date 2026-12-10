@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-10T12:41:26.822Z",
+  "verifiedAt": "2026-12-10T21:07:42.454Z",
   "passed": 8,
   "checks": [
     "second SQL identity sees new reviewed catalog request without stock mutation",

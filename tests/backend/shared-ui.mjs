@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+import {decryptBackup} from '../../src/backup.js';
 import assert from 'node:assert/strict';
 export async function sharedUi({pageA,pageB,contextA,contextB,read,check,connect,a,b}){
  const name='Synthetic browser household';
@@ -37,12 +39,12 @@ export async function sharedUi({pageA,pageB,contextA,contextB,read,check,connect
  // after fresh login use the actual approved HTTPS backend.
  await contextA.setOffline(true);await add(pageA,'ris',250,'offline conflicting edit');
  await pageA.route('**/functions/v1/household',route=>route.fulfill({status:401,contentType:'application/json',headers:{'Access-Control-Allow-Origin':new URL(pageA.url()).origin},body:JSON.stringify({error:'Synthetic expired-session fault injection'})}));
- await contextA.setOffline(false);await band(pageA).filter({hasText:'Adgang kræver nyt login'}).waitFor();
+ await contextA.setOffline(false);await band(pageA).filter({hasText:'Adgang kræver nyt login'}).waitFor();assert.equal(await pageA.locator('[data-sync=export],[data-sync=discard]').count(),0);
  await pageB.locator('[data-shopping-row=ris]').getByRole('button',{name:'Fjern fra listen',exact:true}).click();await ready(pageB);
  await pageA.unroute('**/functions/v1/household');await pageA.reload();await connect(pageA,a);await pageA.selectOption('#auth-household',{label:name+' · Ejer'});await ready(pageA);
  await pageA.locator('#auth-synthetic-confirm').check();await pageA.getByRole('button',{name:'Åbn fælles testdata',exact:true}).click();
  await band(pageA).filter({hasText:'Konflikt'}).waitFor();state=await read();assert.equal(state.shopping.manual.ris,undefined);
- const download=pageA.waitForEvent('download');await pageA.getByRole('button',{name:'Hent afventende handlinger',exact:true}).click();assert.ok((await download).suggestedFilename());
+ const download=pageA.waitForEvent('download');await pageA.getByRole('button',{name:'Hent krypterede afventende handlinger',exact:true}).click();await pageA.locator('dialog [name=password]').fill('synthetic pending passphrase');await pageA.getByRole('button',{name:'Hent krypteret fil',exact:true}).click();const file=await download;const envelope=JSON.parse(await readFile(await file.path(),'utf8'));assert.equal(envelope.format,'madlab-private-backup');assert.ok(!JSON.stringify(envelope).includes('offline conflicting edit'));assert.equal((await decryptBackup(envelope,'synthetic pending passphrase')).commands[0].payload.note,'offline conflicting edit');
  await pageA.getByRole('button',{name:'Hent fælles data og kassér afventende',exact:true}).click();await band(pageA).filter({hasText:'Synkroniseret'}).waitFor();
  check('R03 injected expired401 then actual foreign revision and fresh login preserves reachable conflict/export/discard',()=>assert.equal(state.shopping.manual.ris,undefined));
  console.log('Shared UI: edit/delete conflict resolved');
