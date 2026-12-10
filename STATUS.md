@@ -1,3 +1,87 @@
+# MADLAB-031 afsluttet og integreret;052 genoptages · 2026-12-10 21:37:35 UTC
+
+031 er merged i PR23 som6e19fbf3b17359cf8d7fd8663466cb7c60ed62a2 efter teknisk accept mod katalogkravene og grøn eksaktCI48652744241@767788ca. PostmergeCI48653067008success.628 reviewed valg/18batches og21hold, kompatibel legacy/custom-state, progressiv søgning, eksplicit faktisk opbevaring og tagget backup er integreret. Faglig katalogreview030 og sikkerhedsreview024 bevares; ingen nærings-/pris-/sikkerhedsdata opfundet. Katalogcompiler blev ikke regenereret fra en ny checkout; data/compiler uændret, kildecheckoutlimitation er dokumenteret.
+
+Faktisk isoleret Renderfrontendd9ce5a439e409d17071a028ca3ec727ccf3c754e, backend17/fingerprintsha256:31f4af15dac6063d73504d0c8ea77de9eb6d017dfb4d37fe819dbbb2eba7af08 og9migrationer:78nye HTTPS-prøver/3syntetiske sessioner og20actual-source/isoleret PostgreSQL-recoveryprøver består. De inkluderer ny vare/alias/nonfood/partialpurchase/proveniens/replay/isolation/tagged backup og desktop->telefon40aktuel/60resterende.67Node+3Python, fuld browser/PWA og8lokale katalogSQLprøver består. Første run fejlede korrekt på fixture-cleanupfeltet confirmation; rettet tilconfirmName og hele78-run genkørt. Ingen falsk accept af det ufuldstændige run. Recovery er ikke SupabaseAuth-service/PITR/SLA.
+
+Ejerlogin løste hostinggaten. Browser+connector bekræfter031branch/autoDeployoff i eksisterende gratis workspace; ingen nye tjenester/kort/upgrade.031done er teknisk syntetisk katalogscope, ikke privat release. Alle private/fysiske R05/R06/Auth/cache/logout/headers/origin/onboarding/long-term-gates bevares.
+
+Eksisterende052claim/PR21 genoptages nu til afstemning på integreret031 og samlet syntetisk faktiskHTTPS/recovery. Tidligere81Node+3Python/12isolerede SQLprøver og historiske9Decemberrapporter bevares; de er endnu ikke ny hosted052-evidens. Ingen personlige defaults eller ændret ejerskab/parkering.
+
+Målt nyt checkpoint fra21:28:15UTC til2026-12-10 21:37:35 UTC=560s inklusive test/deploy/toolventetid. Dagens målte sessioner34890s, kumulativt55505s; tidligere brugerloginventetid og pauser udeladt. Indledende browserhandlinger før første clockcheckpoint er ikke særskilt målt. Erstatter tidligere checkpoint i denne session, ikke tillæg. M01 teknisk rest4–10aktive timer med lav sikkerhed plus review/adgang/fysisk/accept og eventuelle fund.
+
+---
+
+# Katalogkandidat klar; Render-login er næste nødvendige adgang · 2026-12-10 21:22:21 UTC
+
+031 er afstemt på accepteret sikkerhedsmain og ejerens hverdagsplan. Ny kandidat d9ce5a439e409d17071a028ca3ec727ccf3c754e i PR23 har eksakt grøn CI48650159497 (67Node+3Python og alle konfigurerede mobil/desktop/PWA-pakker). De nye catalog-api/catalog-ui og recoveryfixtures er forberedt til faktisk fælles HTTPS-kørsel; de er endnu ikke hosted-genkørt og påstås ikke bestået. Den lokale8prøvers SQL-gendannelse og projected-cap-fixtures med9migrationer består.052's afstemte b6e35996/CI48648528296 med81Node+3Python og12isolerede SQLprøver er bevaret, men ikke hosted udgivet.
+
+Konkrete blocker: den eksisterende gratis Render-service er fortsat på codex/madlab-024-release-qa, autoDeployoff. Connector understøtter ikke branchændring. Render Settings er åbnet, men browseren kræver login til eksisterende konto. Der er ikke oprettet nye tjenester, adgangsnøgler, betalingsmetoder eller upgrades. Ejer skal logge ind i fanen; derefter kan Codex ændre branch til031 og gennemføre koordineret katalogmigration/Edge/frontend/actualHTTPS/recovery. Backend16, otte anvendte migrationer og frontendf2a6193f er bevaret i mellemtiden.031 sættes blocked med claim bevaret;052 afventer031. Ingen falsk done eller ny hostingclaim.
+
+024 er afsluttet efter afgrænset uafhængig accept og exact integration, ikke privat release. PR24's hverdags-/waste-first-plan er integreret. Privat auth/cache/logout/headers/origin/fysiske/onboarding/recovery/langtidsdrift-gates og parkerede opgaver bevares. Den nødvendige adgang er eneste aktuelle spørgsmål; ingen password eller token må sendes i chat.
+
+Målt checkpoint: denne session15:59:53–2026-12-10 21:22:21 UTC=19348s inklusive implementering, rework, tests og værktøjs-/adgangsventetid. Dagens sessioner34330s og kumulativt54945s; erstatter21:04-checkpoint, ikke tillæg. Pause13:30:24–15:59:53 udeladt. Ventetid på kommende ejerlogin tælles ikke som nyt arbejde. Produktiv tastatur-/CPU-tid er ikke særskilt målt. M01 teknisk rest4–10 aktive timer, lav sikkerhed, plus review/adgang/fysiske/acceptgates og eventuelle nye fund.
+
+---
+
+# MADLAB-024 integreret; hverdagsplan vedtaget;031 genoptages
+
+ChatGPT-review6288278664 accepterer afgrænset R03a/R03b/projiceret R06-cap til syntetisk integration. PR22 er integreret som77a10d67ef765ef6118015a61c4fde5c422b4d55 efter nyeste main-afstemning c697b8aa og grøn eksakt CI48648936600; post-merge CI48649304156 er success. src/index/style/sw/manifest/assets/supabase-træerne er byteidentiske med faktisk testet runtimef2a6193f/backend16,69HTTPS+19recovery.024 er done for sit afgrænsede QA-remediation-scope, ikke privat/langvarig release. Alle R05/private auth/cache/logout/headers/origin/fysiske/onboarding/recovery og langtidsdrift-gates bevares før private data.021 er en fysisk ejergate, ikke selvtestet.
+
+PR24 er afstemt på sikkerhedsmain og integreret somf720c98286c443cbe1041d304f96a712b9308766 efter CI48649432079 success@079106c1. Hverdagsrelease og waste-first prioritet er dokumenteret i docs/EVERYDAY_RELEASE_SCOPE.md; forskningsfixture20/20 er kørt med Node, ingen produktionssolver aktiveret. Parkerede opgaver/acceptkrav/claims bevares. Egen manuel opskrift er senere basis-UX; foto-/URL-import er nu parkeret efter ejerbeslutningen.
+
+031/052 er afstemt på sikkerhedsdeltaret: PR23@86220c50 CI48648516176 success (67Node+3Python, fuld mobil/desktop/PWA,8isolerede katalogSQLprøver) og PR21@b6e35996 CI48648528296 success (81Node+3Python, alle browserpakker inkl.reservation,12isolerede SQLprøver). Ny9.migration med katalogtag+cap er lokalt afprøvet. Der er endnu ingen faktisk hosted regression på disse kombinerede kandidater; nedarvede qa-r03-rapporter gælder kun024. Katalogcompiler-regeneration kunne ikke gentages: tidligere pinned sourcecheckout findes ikke længere lokalt; genererede data/compiler er uændrede, strukturelle tests består. Ingen ny reproducerbarhedsclaim.
+
+031 genoptages under eksisterende claim til koordineret syntetisk schema/Edge/frontend/HTTPS/recovery og integration;052 følger under eksisterende claim. Ingen nye private data, tjenester eller udgifter. Seneste tidscheckpoint nedenfor suppleres ved næste afsluttede måling.
+
+---
+
+# Hverdagsoptimering · ejerpræference 2026-12-10
+
+Prioritér mindst muligt madspild under faktiske krav, forskellige grundretter/køkkenfamilier og genbrug af råvarer frem for ekstra variation. Se docs/EVERYDAY_RELEASE_SCOPE.md og research/waste_first_reference.mjs. 20/20 syntetiske assertions kørt i ChatGPT JS; seks to-retters alternativer enumereret, nul modelspild med koreansk/græsk eksempel og 500 g brugbart terminalt rislager; andre kombinationer efterlader 200 g kål ved syntetisk udløb. Ingen Node/CI, appimplementering eller fødevaresikkerhedscertificering. 053/056 krav, eksisterende ejerskab og sikkerhedsgates bevares. Hvis gentaget køkken reducerer spild, præsenter konflikt frem for automatisk lempelse. 035-afhængighed og parkerede labs uændrede.
+
+---
+
+# Ejerbeslutning 2026-12-10 · Hverdagsrelease først
+
+Madlab fokuserer nu på Ugeplan, Mit køkken og Indkøb. Se docs/EVERYDAY_RELEASE_SCOPE.md for aktiv arbejdskø og parkerede udvidelser. Gastro Lab/Model Lab, 150+ korpus, avancerede tilbud/atlas/import og samlet senere release er ikke længere førsteprioritet. Tidligere arbejde og gates bevares; eksisterende sikkerhedsreview/claims og syntetisk scope ændres ikke. Ingen appkode eller deployment ændret i denne dokumentationsbranch.
+
+---
+
+# MADLAB-024 · nye reviewfund rettet og genprøvet · 2026-12-10 21:04:25 UTC
+
+Det uafhængige review6280810611 fandt R03a/R03b og en R06-kvotegrænse. Rettelserne er leveret under den eksisterende claim; opgaven er fortsat in_progress til ChatGPTs uafhængige accept, ikke merged/done eller privat release.
+
+Runtime f2a6193f98b28ec7a3f7b1afaf25ca65408c39d2 er live på https://madlab-household-test.onrender.com/. Backendversion16 / sha256:e1140971a56a1b0a3a8da3496c655c11047a38682f96bd8d0c6594262b6eb9eb og otte migrationer. Eksakt kode-CI48640153122 og evidens-CI48642254782 består; evidenshead8b3cb1bc3f9292d63c1d48d444c08450eb4e3188 ændrer kun dokumentation/rapporter.60 Node-tests, fulde M01/indkøb/lager/sikkerhed-browserpakker ved390/1440 og PWA-regression består.
+
+Nye afsluttede69 faktiske HTTPS-kontroller/3 syntetiske sessioner og19 pinned actual-source/isoleret PostgreSQL-gendannelseskontroller består.69 er denne nye færdige kørsel, ikke den uafsluttede historiske9December-kørsel. Rapporter: qa-r03-https-report.json og qa-r03-recovery-report.json. SQL auth.uid/users-harness er ikke gendannelse af Supabase Auth-tjenesten, PITR, scheduled backup eller SLA.
+
+R03a: en allerede aktiv konflikt kontrollerer medlemskab read-only ved refresh, uden at afsende/rebase kø. Faktisk owner-revocation af en åben member-conflict bliver låst via polling uden nyt login og med nul command-uploads. R03b: raw commands er fjernet fra snapshots; låst projection/payload/count og eksport/discard skjules. Eksport har password-masket dialog, AES-GCM/PBKDF2 og frisk adgangskontrol før og efter kryptering. En forged stale-button afprøver selve browserhandleren: ingen download efter lock og durable IndexedDB-kø bevaret. Autoriseret eksport dekrypteres/verificeres; offline management nægtes.401 i den tidligere expiry-sekvens er eksplicit fault-injected; efterfølgende login/backend er faktiske.
+
+R06: ny migration inkluderer incoming request plus faktisk kompakt result i8MiB-grænsen under row lock før state/receipt-mutation. Lokal isoleret PostgreSQL-prøve bekræfter under-cap eksisterende fixture, som ny post ville overskride, atomisk afvisning og fitting request. Ingen hosted8MiB-load påstås. R01/R02/R04-regressionsbevis bevares. R05/private Auth/cache/logout/responseheaders/production-origin/fysisk/onboarding/recovery samt R06-langvarig drift forbliver åbne gates.
+
+Nyt fagligt re-review er overdraget til ChatGPT: PR22#issuecomment-7600214494.031/052 forbliver blocked drafts og skal afstemmes på denne nye base efter accept; deres tidligere lokale/CI-resultater er ikke regression på denne runtime. Ingen afhængigheder, anden ejerskab/044-pause/Smertelab-/FPL-holds eller automatiseringer er omgået. Ingen private data, nye tjenester, betalingsmetoder eller opgraderinger.
+
+Tidsmåling: ny session 2026-12-10 15:59:53 UTC–2026-12-10 21:04:25 UTC = 18272s forløbstid inklusive implementering, test, rework og værktøjs-/adgangsventetid. Pausen13:30:24–15:59:53 er udeladt. Dagens målte sessioner samlet33254s, kumulativt53869s; erstatter tidligere checkpoints, ikke additive med delperioder. Produktiv tastatur-/CPU-tid er ikke særskilt målt og opfindes ikke. M01 teknisk rest4–10 aktive timer, lav sikkerhed, plus uafhængigt review/fysiske/adgangs-/acceptgates og nye fund; ingen ubetinget slutdato.
+
+---
+
+# Madlab · seneste samlede status · 2026-12-10 13:30:24 UTC
+
+MADLAB-029 og MADLAB-034 er afsluttet og integreret efter afgrænset faglig accept og grøn integrations-CI. MADLAB-035 er klar hos sin eksisterende ChatGPT-ejer.
+
+MADLAB-024 er leveret til uafhængigt ChatGPT-re-review i PR #22. Testmiljøet er fortsat pinnet til frontend 4826c853 og backend version 15: 55 Node-tests, 68 faktiske syntetiske HTTPS-kontroller og 19 isolerede gendannelseskontroller. Ingen privat release er accepteret. Responseheaders/frame-ancestors, privat login/onboarding/recovery, fysisk prøve og vurdering af begrænset pilot kontra langvarig drift er fortsat åbne gates. Ejer har bekræftet, at Render-workspacet ikke har en betalingsmetode; ingen kort eller opgradering er godkendt.
+
+MADLAB-031 ligger i draft PR #23 @9ddc20a2: 628 reviewed varevalg, alias-/kategorisøgning og kompatibel backupmigration. Eksakt CI 48549463390 er grøn (62 Node, 3 Python og mobil-/desktopbrowserpakker); 8 isolerede SQL-/gendannelsesprøver er særskilt lokal evidens. Ingen hosted 031-udgivelse. Venter på 024-review/integration.
+
+MADLAB-052 er afstemt på sikkerheds- og kataloggrundlaget i eksisterende draft PR #21 @f9da7d6fc2c183514477d064738fe32685d8ae7d, stacked på PR #23. Eksakt CI 48556718418 er grøn: 76 Node-tests, 3 Python-tests og browserpakker for M01, PWA, indkøb, lager, daglige reservationer, sikkerhed og katalog ved mobil/desktop. Derudover består 12 lokale isolerede PostgreSQL/PGlite-prøver for SQL og gendannelse. De er ikke hosted Supabase Auth-/HTTP-tests. Historiske 67/19-resultater fra 9. december er bevaret og dateret; de validerer ikke den nye kandidat, og ingen 69-testpåstand fremsættes. Ingen ny hosted 052-udgivelse. Næste tekniske trin er samlet syntetisk deployment og faktisk HTTPS-/recovery-regression efter 024/031-review og integration.
+
+Designet bevarer Indkøb · Mit køkken · Ugeplan. Egne opskrifter og kogebogsbilleder følger fortsat 031 → 042 → 072; de er ikke færdigimplementeret. 044-ejerpause og øvrige claims/holds er bevaret. Der er aktuelt ingen anden afhængighedsklar, ureserveret Codex-opgave i Madlab; faglige reviews overdrages til ChatGPT uden selvaccept eller ny automatisering.
+
+Målt aktiv wall-clock 10. december 09:20:42–2026-12-10 13:30:24 UTC = 14982 sekunder; kumulativt med tidligere 20.615 sekunder = 35597 sekunder. Dette erstatter dagens tidligere checkpoints og omfatter implementering, rework, tests og værktøjs-/CI-ventetid; natpausen er udeladt. 031-fasen 12:07:08–12:52:58 = 2.750 sekunder, og den genoptagne 052-/afstemningsfase 12:52:58–2026-12-10 13:30:24 UTC = 2246 sekunder er delmængder af dagen, ikke ekstra tid. M01 teknisk restestimat: 4–10 aktive timer, lav sikkerhed, plus uafhængigt review, fysisk test, adgang/accept og eventuelle nye fund. Ingen ubetinget slutdato.
+
+---
+
 # MADLAB-031 leveret i PR #23; næste reservation afstemmes
 
 Katalogkandidaten ligger i draft PR #23 på 9ddc20a2baaeadf62750126d5c74f4079df0571c. Eksakt remote-CI 48549463390 er grøn: 62 Node-tests, 3 Python-tests og browserpakkerne for mobil/desktop, katalog, sikkerhed og PWA. De otte isolerede SQL-/gendannelseskontroller er særskilt lokal evidens. Ingen hosted 031-test er udført, og det pinnede 024-reviewmiljø er uændret.

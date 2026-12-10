@@ -25,6 +25,7 @@ try{
  }
  let state=(await edge(a,{action:'read',householdId:hid})).data.state;let purchase;
  async function command(kind,payload){const cmd={id:randomUUID(),date:'2026-12-09',kind,payload,expectedRevision:state.revision};const result=await edge(a,{action:'command',householdId:hid,command:cmd});assert.equal(result.status,200,'fixture command failed: '+kind);state=result.data.state;return cmd;}
+ if(process.env.MADLAB_TEST_CATALOG)await command('manual-set',{item:'ing-kinaradise',quantity:100,note:'synthetic restore catalogue',store:''});
  await command('manual-set',{item:'salt',quantity:100,note:'synthetic source',store:''});
  await command('plan-confirm',{slots:recipes.slice(0,4).map((r,i)=>({id:r.id,portions:[2,3,4,2][i],instanceId:randomUUID()}))});
  purchase=await command('purchase',{lines:shoppingRows(state).map(l=>({item:l.item,quantity:l.quantity,zone:'skab',price:null}))});
@@ -34,6 +35,8 @@ try{
  await command('person-set',{id:'recovery-person',name:'Syntetisk restoreperson'});await command('habit-set',{id:'recovery-habit',habit:{person:'recovery-person',item:'pasta',quantity:10,weekdays:[2],slot:'morgen',from:'2026-12-09',until:''}});await command('habit-consume',{demandId:'recovery-habit@2026-12-09',quantity:10});
  const exported=await edge(a,{action:'export',householdId:hid});assert.equal(exported.status,200);const backup=exported.data;
  check('owner export is consistent and excludes emails, invitations and sessions',()=>{assert.deepEqual(backup.household.state,state);assert.equal(backup.members.length,1);const text=JSON.stringify(backup);assert.ok(!text.includes(a.email)&&!text.includes(b.email)&&!text.includes(invitation.data.token));assert.equal(backup.receipts.length,state.receipts.length);});
+ if(process.env.MADLAB_TEST_CATALOG)check('actual source backup preserves new catalogue lot and contract tag',()=>{assert.equal(backup.catalogRelease,'madlab-catalog-2026-12-10-v1');assert.ok(backup.household.state.lots.some(l=>l.item==='ing-kinaradise'));});
+ check('actual recurring backup preserves profile, habit, consumption and immutable event',()=>{assert.equal(backup.household.state.routines.consumed['recovery-habit@2026-12-09'].quantity,10);assert.ok(backup.household.state.events.some(e=>e.type==='routine-consumed'));});
  const password=randomBytes(32).toString('base64url'),sealed=await encryptBackup(backup,password);secrets.push(password);
  const ciphertext=JSON.stringify(sealed);if(process.env.MADLAB_TEST_BACKUP_FILE)await writeFile(process.env.MADLAB_TEST_BACKUP_FILE,ciphertext,{flag:'wx'});
  const opened=await decryptBackup(JSON.parse(ciphertext),password);check('encrypted backup roundtrip preserves complete projection and receipt ledger',()=>assert.deepEqual(opened,backup));
