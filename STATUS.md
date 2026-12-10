@@ -1,3 +1,9 @@
+# MADLAB-035 · første kandidatrapport · 2026-12-10
+
+22/22 eksisterende råvarer har nu en form-/enheds-/basisafgrænset kandidatbeskrivelse, tre historiske/web FoodID-spor og eksplicitte afvisningskriterier. Genhentet JSON kontrolleret for 22 unikke ID'er og ingen godkendte eller opdigtede værdier. Se research/NUTRITION_LEGACY_MATCH_DRAFT.json. 034's officielle XLSX er tidligere verificeret af Codex; min aktuelle download af den låste fil mislykkedes, og offentlig webvisning var ikke læsbar. For videre fagligt review kræves adgang til den pinnede workbook eller et reproducerbart kildeudtræk fra Codex' eksisterende cache med FoodID, dansk/engelsk navn, relevante parameter-ID'er, rå værdier/kvalifikatorer, kildelocator og basis. Dette er ikke 035-accept; ingen ændring i produktionsnæring. Eksportér kun tilladte CC BY4.0 datasetfelter, ikke dokumentations-PDF'er eller private data.
+
+---
+
 # MADLAB-024 · nye reviewfund rettet og genprøvet · 2026-12-10 21:04:25 UTC
 
 Det uafhængige review6280810611 fandt R03a/R03b og en R06-kvotegrænse. Rettelserne er leveret under den eksisterende claim; opgaven er fortsat in_progress til ChatGPTs uafhængige accept, ikke merged/done eller privat release.
