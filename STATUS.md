@@ -1,3 +1,11 @@
+# Ny arbejdsplan afstemt · MADLAB-024 først · 2026-12-10
+
+Nyeste private portfolio, handoffs/MADLAB_CODEX_2026-12-09.md, MASTERPLANv0.2, AGENTS og020-review@e84ac2dc er læst.024 er klar efter020. R01–R04 skal rettes med reproduktion/regression; R05-origin ogR06vækst/kvoter skal løses eller tydeligt disponeres før privat release. Der er ingen faglig/releaseaccept af rettelser endnu; re-review tilhører ChatGPT.
+
+052's eksisterende lokale arbejde er bevaret i draftPR21@2ec56cd977fc767b748fb6ce074a339c4bf2b4ff på den eksisterende branch.56 Node-tests er genkørt10/12 og består. Daterede67 backendkontroller og19 recoverykontroller er eksisterende9/12-evidens, ikke genkørt i dag. Den ekstra69-kørsel var ikke afsluttet i rapporten; den påstås ikke bestået.052 forbliver in_progress og må afstemmes på rettet024-grundlag.029/034 og ejerpausen044 samt andres claims bevares.
+
+Tidsreconciliation: sidste aktive9/12-checkpoint16:57:50–19:53:02UTC=10512s, med tidligere10103s samlet20615s; erstatter18564s-totalen. Natpausen tælles ikke. Ny periode begynder10/12 09:20:42UTC; dagens endelige måling kommer ved checkpoint. Tidligere M01-estimat1–4h er overhalet af seks konkrete QA-fund og revurderes efter valg af origin-/kvoteløsning. Ingen nye udgifter, konti eller private produktionsdata godkendt.
+
 # Teknisk accept051 og næste052 · 2026-12-09 19:18:51 UTC
 
 PR16 merged somaa9ef5e040a682154f214a659d7965349883ec2b efter eksakt grøn CI på356c885aa4c94b35f10899d90434023ecbd824d3 (run48384083949).051 teknisk accepteret mod lager-/kapacitetskravene:46 Node-tests, nye inventory-formularflows ved mobil/desktop og fuld M01/shopping/PWA,54 faktiske syntetiske HTTPS-backend-/to-profils kontroller med12 nye lager-API-prøver. Fødevaresikkerhed er ikke certificeret; virkelige procedurer og procesgrafer er særskilt afgrænset i INVENTORY_EVENTS.md. Ingen private data eller betalt drift.
