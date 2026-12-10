@@ -1,5 +1,6 @@
 import {applyCommand} from './household.js';
 import {parseBackup} from './storage.js';
+import {encryptBackup} from './backup.js';
 
 // One atomic record per authenticated identity + project + household. No tokens.
 export function indexedOutbox(){
@@ -19,18 +20,37 @@ export function indexedOutbox(){
 const validate=state=>parseBackup(JSON.stringify(state));
 export function createSync({client,householdId,scope,storage=indexedOutbox(),online=()=>navigator.onLine,
  lock=fn=>{if(!navigator.locks)throw Error('Sikker offlinekø kræver Web Locks.');return navigator.locks.request('madlab.sync:'+scope,fn);},onChange=()=>{}}){
- let record=null,stopped=false;
+ let record=null,stopped=false,access='unknown';
  const budgetWarning=()=>record?.base&&(record.base.receipts.length>=4000||new TextEncoder().encode(JSON.stringify(record.base)).length>=1048576||record.base.receipts.reduce((n,r)=>n+new TextEncoder().encode(r.fingerprint).length,0)>=4194304)?'Testlageret nærmer sig en grænse. Hent krypteret backup i Husstand og få kapaciteten gennemgået.':'';
- const snapshot=()=>({state:record?.status==='locked'?null:record?.remote??record?.view??null,
-  warning:record?.status==='locked'?'':budgetWarning(),status:record?.status??'pending',pending:record?.queue.length??0,commands:structuredClone(record?.queue??[])});
+ const snapshot=()=>{const visible=access!=='unknown'&&access!=='locked'&&record?.status!=='locked';
+  return{state:visible?record?.remote??record?.view??null:null,warning:visible?budgetWarning():'',
+   status:record?.status??'pending',access,pending:visible?record?.queue.length??0:0,
+   canExport:access==='verified'&&online()&&record?.status!=='locked'&&!!record?.queue.length,
+   canDiscard:access==='verified'&&online()&&record?.status==='conflict'};
+ };
  const emit=()=>{if(!stopped)onChange(snapshot());};
  const persist=async()=>{await storage.write(scope,record);emit();};
  const read=async()=>validate((await client.call({action:'read',householdId})).state);
+ async function denied(error){
+  if(error.status===401||error.status===403){access='locked';record.status='locked';record.remote=null;}
+  else access='offline';
+  await persist();
+ }
+ async function authorize(){
+  if(record?.status==='locked'||!online())throw Error('Frisk online adgang og medlemskontrol kræves. Log ind igen ved ændret adgang.');
+  try{const state=await read();access='verified';return state;}catch(error){await denied(error);throw error;}
+ }
+
  async function flush(){
-  if(record.status==='conflict'||record.status==='locked'){emit();return;}
-  if(!online()){record.status='offline';await persist();return;}
+  if(record.status==='locked'){access='locked';emit();return;}
+  if(!online()){access='offline';if(record.status!=='conflict')record.status='offline';await persist();return;}
+  // Conflict refresh is read-only: check membership even when the queue cannot
+  // be sent. Keep IDs, payloads and base unchanged; never implicitly rebase.
+  if(record.status==='conflict'){
+   try{record.remote=await authorize();await persist();}catch{}return;
+  }
   try{
-   if(!record.queue.length&&record.status==='synced'){const probe=await client.call({action:'revision',householdId});if(probe.revision===record.base.revision){emit();return;}}
+   if(!record.queue.length&&record.status==='synced'){const probe=await client.call({action:'revision',householdId});access='verified';if(probe.revision===record.base.revision){emit();return;}}
    while(record.queue.length){
     const result=await client.call({action:'command',householdId,command:record.queue[0]});
     record.base=validate(result.state);record.queue.shift();
@@ -38,11 +58,11 @@ export function createSync({client,householdId,scope,storage=indexedOutbox(),onl
     // rebase queued commands on a newer server revision between responses.
     record.status='pending';await persist();
    }
-   record.base=await read();record.view=record.base;record.remote=null;record.status='synced';await persist();
+   record.base=await read();access='verified';record.view=record.base;record.remote=null;record.status='synced';await persist();
   }catch(error){
-   if(error.status===401||error.status===403){record.status='locked';record.remote=null;}
-   else if(error.status===400||error.status===409){record.status='conflict';try{record.remote=await read();}catch(e){if(e.status===401||e.status===403)record.status='locked';}}
-   else record.status='offline';
+   if(error.status===401||error.status===403){access='locked';record.status='locked';record.remote=null;}
+   else if(error.status===400||error.status===409){record.status='conflict';try{record.remote=await read();access='verified';}catch(e){access=e.status===401||e.status===403?'locked':'offline';if(access==='locked'){record.status='locked';record.remote=null;}}}
+   else {access='offline';record.status='offline';}
    await persist();
   }
  }
@@ -54,7 +74,7 @@ export function createSync({client,householdId,scope,storage=indexedOutbox(),onl
   async start(){await exclusive(async()=>{
    if(!online())throw Error('Fælles data kræver online adgangskontrol, før de åbnes igen. Køen bevares.');
    let authorized;
-   try{authorized=await read();}catch(error){if(record&&(error.status===401||error.status===403)){record.status='locked';record.remote=null;await persist();}throw error;}
+   try{authorized=await read();access='verified';}catch(error){if(record&&(error.status===401||error.status===403)){access='locked';record.status='locked';record.remote=null;await persist();}throw error;}
    if(!record)record={version:1,base:authorized,view:authorized,queue:[],remote:null,status:'pending'};
    if(record.version!==1)throw Error('Offlinekøens version understøttes ikke. Bevar data og kontakt support.');
    validate(record.base);validate(record.view);
@@ -78,8 +98,15 @@ export function createSync({client,householdId,scope,storage=indexedOutbox(),onl
    return snapshot().state;
   });},
   async refresh(){return exclusive(async()=>{if(record)await flush();return snapshot();});},
+  async exportPending(password){return exclusive(async()=>{
+   await authorize();
+   if(!record.queue.length)throw Error('Ingen afventende handlinger.');
+   const envelope=await encryptBackup({version:1,kind:'madlab-private-pending',householdId,commands:structuredClone(record.queue)},password);
+   // PBKDF2 is asynchronous. Recheck after encryption, before releasing a file.
+   await authorize();return envelope;
+  });},
   async discardPending(){return exclusive(async()=>{
-   const state=await read();record={version:1,base:state,view:state,queue:[],remote:null,status:'synced'};await persist();return snapshot();
+   const state=await authorize();record={version:1,base:state,view:state,queue:[],remote:null,status:'synced'};await persist();return snapshot();
   });},
   stop(){stopped=true;}
  };
