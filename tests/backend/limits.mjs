@@ -22,5 +22,5 @@ await db.query('update madlab_private.rate_windows set hits=300,window_start=clo
 await db.query("update madlab_private.rate_windows set window_start=clock_timestamp()-interval '2 minutes' where user_id=$1",[uid]);assert.equal((await db.query('select public.madlab_read($1)as value',[hid])).rows[0].value.revision,2);
 const huge={...s,revision:3,notes:'x'.repeat(2100000)};await assert.rejects(db.query('select public.madlab_commit($1,$2,$3,$4,$5,$6)',[hid,uid,'huge','{}',2,JSON.stringify(huge)]),/quota/);assert.equal((await db.query('select revision from madlab_private.households')).rows[0].revision,2);
 await db.query("select public.madlab_create_household('two')");await db.query("select public.madlab_create_household('three')");await assert.rejects(db.query("select public.madlab_create_household('four')"),/quota/);
-console.log('All seven migrations, compact receipt, membership-before-replay, direct RPC rate/reset, atomic size quota and household cap passed in isolated PostgreSQL');
+console.log('All eight migrations, compact receipt, membership-before-replay, direct RPC rate/reset, atomic size quota and household cap passed in isolated PostgreSQL');
 }catch(e){console.error(e.message,e.code,e.where);process.exitCode=1;}finally{await db.close()}

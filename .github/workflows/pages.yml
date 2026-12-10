@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: python3 -m unittest discover -s tests -p '*_test.py'
+      - run: node scripts/fingerprint-backend.mjs --check
       - run: npm test
       - run: npm install --prefix /tmp/madlab-browser --no-audit --no-fund playwright@1.58.2
       - run: |
@@ -38,6 +40,7 @@ jobs:
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/shopping-browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/inventory-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/security-browser.cjs
+          MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/catalog-browser.cjs
   build:
     if: github.ref == 'refs/heads/main'
     needs: test

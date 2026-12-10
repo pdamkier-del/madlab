@@ -1,3 +1,4 @@
+import {catalogRelease} from '../src/data.js';
 import {parseBackup} from '../src/storage.js';
 const canonical=value=>JSON.stringify(value,(_,v)=>v&&!Array.isArray(v)&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -5,6 +6,7 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
 // Auth identities/sessions/invites are deliberately never restored from a file.
 export async function restorePrivate(db,backup,{ownerId,householdId}){
  if(!uuid.test(ownerId)||!uuid.test(householdId)||ownerId===backup?.household?.owner_id||backup?.format!=='madlab-private-database'||backup.version!==1)throw Error('Invalid restore envelope');
+ if(backup.catalogRelease!==undefined&&backup.catalogRelease!==catalogRelease)throw Error('Unsupported catalog release; retain original backup');
  const state=parseBackup(JSON.stringify(backup.household?.state));
  if(backup.household.revision!==state.revision||!Array.isArray(backup.receipts)||!Array.isArray(backup.members)
   ||backup.members.filter(m=>m.role==='owner'&&m.user_id===backup.household.owner_id).length!==1)throw Error('Inconsistent backup');
