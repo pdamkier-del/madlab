@@ -59,3 +59,7 @@ DTU's landingsside angiver XLSX/ODS som [CC BY4.0](https://creativecommons.org/l
 ## Afgrænsning og næste gate
 
 Tre deterministiske Python-tests dækker byte-/hashændring, ukendt header/enhed og release-/licensgrænser. Faktisk originalfil er kontrolleret ende-til-ende, og en anden download har samme hash. Testen i CI bruger ingen netværksdownload. Der er ikke kørt Excel-/LibreOffice-recalculation eller ændret styling/formler i kildefilen.035 skal gennemgå basis, match og kvalifikatorer, og dernæst kan036 teste et godkendt næringsudtræk. Indtil da er produktionsdata stadig uaktiverede og manglende værdier ukendte.
+
+## Genverifikation og integrationsafstemning10December2026
+
+ChatGPT har afgrænset fagligt accepteret kilde-/schemalåsen påPR9@7b3c2b5a med forbehold om frisk integrationstest og uden godkendelse af senere fødevare-/basis-/proxy-/næringsmapping. Den officielle låste fil er nyhentet10/12 til separat lokal cache og fuldt genverificeret:12591387bytes, SHA256aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09, officieltMD5 og alle7ark/schema/parametermetadata matcher.3 Python-tests består. Ingen dokumentations-PDF hentet/redistribueret eller næringsværdi aktiveret. Produktionslåsen5.5 bevares til035/036. Seneste main-STATUS/øvrige hemmeligheds-/cache-ignorefelter og browserregressioner bevares under afstemning; Python-check tilføjes iCI. Frisk integrations-CI kontrolleres før034 done.035 tilhører ChatGPT.
