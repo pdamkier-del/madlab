@@ -11,6 +11,7 @@ const tests=[],users=[],secrets=[anon,service],removed=new Set();
 const check=(name,fn)=>{fn();tests.push(name);};
 async function request(path,body,token,key=anon,extra={}){
  const r=await fetch(url+path,{method:body===undefined?'GET':'POST',headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json',...extra},body:body===undefined?undefined:JSON.stringify(body)});
+ if(path==='/functions/v1/household'&&process.env.MADLAB_TEST_RUNTIME_FINGERPRINT)assert.equal(r.headers.get('x-madlab-runtime'),process.env.MADLAB_TEST_RUNTIME_FINGERPRINT,'Unexpected backend code fingerprint');
  let data;try{data=await r.json();}catch{data=null;}return{status:r.status,data};
 }
 const edge=(user,body,extra={})=>request('/functions/v1/household',body,user?.token,anon,{'x-region':'eu-central-1',...extra});
@@ -50,10 +51,13 @@ try{
  const revokedInvite=await edge(c,{action:'join',token:invitation2.data.token});check('revoked invite rejected',()=>assert.equal(revokedInvite.status,403));
  if(process.env.MADLAB_TEST_INVENTORY){const {inventoryApi}=await import('./inventory-api.mjs');await inventoryApi({edge,a,b,c,check});}
  const slots=recipes.slice(0,2).map((r,i)=>({id:r.id,portions:i+2,instanceId:randomUUID()}));
+ const unsafePlan=command(read.data.state,'plan-confirm',{slots:[{...slots[0],instanceId:'x" onclick=alert(1)'}]});const unsafePlanResult=await edge(a,{action:'command',householdId:hid,command:unsafePlan});check('R01 executable meal identity rejected by actual API',()=>assert.equal(unsafePlanResult.status,400));
+ const forgedMeal=command(read.data.state,'plan-confirm',{slots:[{...slots[0],name:'injected',need:{}}]});assert.equal((await edge(a,{action:'command',householdId:hid,command:forgedMeal})).status,400);check('R01 arbitrary meal metadata rejected by actual API',()=>assert.ok(true));
  const planCommand=command(read.data.state,'plan-confirm',{slots});let result=await edge(a,{action:'command',householdId:hid,command:planCommand});assert.equal(result.status,200,'server plan command failed');let state=result.data.state;
  const lines=shoppingRows(state).map(row=>({item:row.item,quantity:row.quantity,zone:'køl',price:null}));const buy=command(state,'purchase',{lines});
  const forgedActor=await edge(b,{action:'command',householdId:hid,command:{...buy,actor:c.id}});check('foreign command actor rejected',()=>assert.equal(forgedActor.status,400));
  for(const field of ['id','date','actor','state']){const malicious={...buy,payload:{...buy.payload,[field]:'injected'}};const denied=await edge(b,{action:'command',householdId:hid,command:malicious});check('foreign purchase '+field+' rejected',()=>assert.equal(denied.status,400));}
+ for(const field of ['id','date','actor','state']){const malicious={...buy,payload:{lines:[{...lines[0],[field]:'injected'}]}};const denied=await edge(b,{action:'command',householdId:hid,command:malicious});check('foreign purchase line '+field+' rejected',()=>assert.equal(denied.status,400));}
  const unchanged=await edge(a,{action:'read',householdId:hid});check('rejected envelope leaves state unchanged',()=>assert.deepEqual(unchanged.data.state,state));
  result=await edge(b,{action:'command',householdId:hid,command:buy});assert.equal(result.status,200,'purchase command failed');state=result.data.state;const purchased=structuredClone(state);
  const purchaseEvent=state.events.find(e=>e.id===buy.id);check('actor and committed time are set by server after rejecting forged actor',()=>{assert.equal(purchaseEvent.actor,b.id);assert.ok(Math.abs(Date.now()-Date.parse(purchaseEvent.committedAt))<300000);});
@@ -123,7 +127,7 @@ try{
    await contextA.close();await contextB.close();
   }finally{await browser.close();}
  }
- report={frontend,backendRuntimeVersion:process.env.MADLAB_TEST_FUNCTION_VERSION??null,passed:tests.length,tests,scope:'synthetic-only',actualHttps:true,independentSessions:3,privateDataUsed:false};
+ report={frontend,backendCodeFingerprint:process.env.MADLAB_TEST_RUNTIME_FINGERPRINT??null,backendRuntimeVersion:process.env.MADLAB_TEST_FUNCTION_VERSION??null,passed:tests.length,tests,scope:'synthetic-only',actualHttps:true,independentSessions:3,privateDataUsed:false};
  if(process.env.MADLAB_TEST_REPORT)writeFileSync(process.env.MADLAB_TEST_REPORT,JSON.stringify({...report,verifiedAt:new Date().toISOString()},null,2)+'\n');
  console.log(JSON.stringify(report));
 }catch(error){console.error('Backend acceptance failed:',secrets.reduce((m,s)=>s?m.replaceAll(s,'[REDACTED]'):m,error.message),'completed checks:',tests.join('; '),'location:',error.stack?.split('\n').slice(-2).join(' '));process.exitCode=1;}

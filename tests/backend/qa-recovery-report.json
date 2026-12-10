@@ -24,11 +24,11 @@
   "source": "actual approved synthetic HTTPS backend",
   "target": "separate in-process PostgreSQL/PGlite 0.6.3",
   "authTarget": "SQL auth.uid/users compatibility harness; not Supabase Auth service restore",
-  "schemaMigrations": 6,
-  "restoreMs": 3299,
-  "backupAgeMs": 11079,
-  "backupSha256": "46a901d136ac237458743e69e9ee21585b0c903dab07f67501ba178bb98374c5",
+  "schemaMigrations": 7,
+  "restoreMs": 4926,
+  "backupAgeMs": 12640,
+  "backupSha256": "d4ebb949ea1b6131054137f8861c1ce79df1979c1da343c3220b8fae80d43e4f",
   "scheduledBackupOrSlaVerified": false,
   "privateDataUsed": false,
-  "verifiedAt": "2026-12-10T09:51:33.348Z"
+  "verifiedAt": "2026-12-10T11:08:17.971Z"
 }

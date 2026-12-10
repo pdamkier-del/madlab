@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');const{chromium}=require('playwright');
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox']});try{const context=await browser.newContext(),old=await context.newPage(),fresh=await context.newPage();
+const legacy='https://pdamkier-del.github.io/madlab/',isolated='https://madlab-household-test.onrender.com/';
+await old.goto(legacy);await old.evaluate(()=>localStorage.setItem('madlab-origin-synthetic-probe','old-origin-only'));
+await fresh.goto(isolated);await fresh.getByRole('heading',{name:'Ugeplan',exact:true}).waitFor();assert.equal(await fresh.evaluate(()=>localStorage.getItem('madlab-origin-synthetic-probe')),null);
+await fresh.evaluate(()=>{localStorage.setItem('madlab-origin-synthetic-probe','isolated-origin-only');window.cspViolations=[];document.addEventListener('securitypolicyviolation',e=>window.cspViolations.push(e.effectiveDirective));const script=document.createElement('script');script.textContent='window.syntheticInjected=true';document.head.append(script)});
+await fresh.waitForFunction(()=>window.cspViolations.length>0);assert.equal(await fresh.evaluate(()=>window.syntheticInjected),undefined);assert.equal(await old.evaluate(()=>localStorage.getItem('madlab-origin-synthetic-probe')),'old-origin-only');
+await fresh.evaluate(async()=>{await navigator.serviceWorker.ready});const scopes=await fresh.evaluate(async()=> (await navigator.serviceWorker.getRegistrations()).map(r=>r.scope));assert.deepEqual(scopes,[isolated]);
+for(const p of[old,fresh])await p.evaluate(()=>localStorage.removeItem('madlab-origin-synthetic-probe'));
+console.log('Actual HTTPS origins have isolated WebStorage; CSP rejects inline script; PWA worker is scoped to the new origin');await context.close();}finally{await browser.close()}})().catch(e=>{console.error(e.message);process.exit(1)});

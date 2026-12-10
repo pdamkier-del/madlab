@@ -42,3 +42,10 @@ test('R02: legacy frozen stock cannot become eligible through an ordinary lot fo
  assert.equal(next.lots[0].phase,'thawed');assert.equal(next.lots[0].safetyStatus,'unverified');assert.equal(next.lots[0].useBy,lot.useBy);assert.equal(eligible(next.lots[0],date),false);assert.equal(s.lots[0].zone,'frys');
  const again=applyCommand(next,command(next,'quantity','lot-set',{lot:{...next.lots[0],quantity:90}}));assert.equal(eligible(again.lots[0],date),false);
 });
+
+test('R02: extending or replacing label dates through correction cannot grant allocation eligibility',()=>{
+ const s=blank();const lot={id:'labelled',item:'pasta',quantity:100,zone:'skab',acquired:date,useBy:'2026-12-11',unitPrice:null,litresPerUnit:null};s.lots=[lot];
+ for(const change of [{useBy:'2030-12-11'},{acquired:'2026-12-09'},{bestBefore:'2030-12-11'},{item:'ris'}]){
+  const next=applyCommand(s,command(s,'correct-label','lot-set',{lot:{...lot,...change}}));assert.equal(next.lots[0].safetyStatus,'unverified');assert.equal(eligible(next.lots[0],date),false);assert.equal(s.lots[0].useBy,lot.useBy);
+ }
+});

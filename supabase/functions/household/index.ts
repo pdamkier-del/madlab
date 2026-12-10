@@ -1,3 +1,4 @@
+const runtimeFingerprint='sha256:741d762e86a4a91957df9d5859ea2728683a7836bddb87460f82a8393121a554';
 import {shape} from '../../../src/contracts.js';
 import {applyCommand,commandKinds} from '../../../src/household.js';
 import {parseBackup} from '../../../src/storage.js';
@@ -16,7 +17,7 @@ async function rpc(name:string,args:unknown,token:string,key=anon){
 }
 Deno.serve(async req=>{
  const origin=req.headers.get('origin');const cors=origin&&allowed.has(origin)?{'Access-Control-Allow-Origin':origin,'Vary':'Origin','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-region','Access-Control-Allow-Methods':'POST, OPTIONS'}:{};
- const response=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,'Content-Type':'application/json','Cache-Control':'no-store'}});
+ const response=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,'Content-Type':'application/json','Cache-Control':'no-store','X-Madlab-Runtime':runtimeFingerprint}});
  if(origin&&!allowed.has(origin))return response({error:'Origin not allowed'},403);
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
  if(req.method!=='POST')return response({error:'Method not allowed'},405);
