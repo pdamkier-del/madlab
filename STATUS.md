@@ -1,3 +1,15 @@
+# Hverdagsoptimering · ejerpræference 2026-12-10
+
+Prioritér mindst muligt madspild under faktiske krav, forskellige grundretter/køkkenfamilier og genbrug af råvarer frem for ekstra variation. Se docs/EVERYDAY_RELEASE_SCOPE.md og research/waste_first_reference.mjs. 20/20 syntetiske assertions kørt i ChatGPT JS; seks to-retters alternativer enumereret, nul modelspild med koreansk/græsk eksempel og 500 g brugbart terminalt rislager; andre kombinationer efterlader 200 g kål ved syntetisk udløb. Ingen Node/CI, appimplementering eller fødevaresikkerhedscertificering. 053/056 krav, eksisterende ejerskab og sikkerhedsgates bevares. Hvis gentaget køkken reducerer spild, præsenter konflikt frem for automatisk lempelse. 035-afhængighed og parkerede labs uændrede.
+
+---
+
+# Ejerbeslutning 2026-12-10 · Hverdagsrelease først
+
+Madlab fokuserer nu på Ugeplan, Mit køkken og Indkøb. Se docs/EVERYDAY_RELEASE_SCOPE.md for aktiv arbejdskø og parkerede udvidelser. Gastro Lab/Model Lab, 150+ korpus, avancerede tilbud/atlas/import og samlet senere release er ikke længere førsteprioritet. Tidligere arbejde og gates bevares; eksisterende sikkerhedsreview/claims og syntetisk scope ændres ikke. Ingen appkode eller deployment ændret i denne dokumentationsbranch.
+
+---
+
 # MADLAB-024 · nye reviewfund rettet og genprøvet · 2026-12-10 21:04:25 UTC
 
 Det uafhængige review6280810611 fandt R03a/R03b og en R06-kvotegrænse. Rettelserne er leveret under den eksisterende claim; opgaven er fortsat in_progress til ChatGPTs uafhængige accept, ikke merged/done eller privat release.
