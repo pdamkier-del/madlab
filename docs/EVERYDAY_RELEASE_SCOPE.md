@@ -1,0 +1,20 @@
+# Madlab · Hverdagsrelease først
+Ejerbeslutning 2026-12-10: fokusér på en praktisk ugeplansoptimerer med køkkenlager og fælles indkøbsliste. Gastro Lab, Model Lab og de øvrige avancerede udvidelser sættes på pause. Dette er en ændring af release-rækkefølgen, ikke sletning af MASTERPLAN v0.2 eller eksisterende forskning, og ikke accept af utestet software.
+
+## Første leverance: tre sider, ét komplet kredsløb
+- Ugeplan (default): vælg antal retter og individuelle portioner, udnyt brugbart lager, vis realistiske forslag og beregnet ekstra indkøb. Budget/pris og næringsestimater kun med passende data; ukendt er ukendt. Hensyn til madspild, faste varer, kapacitet, holdbarhed og relevante præferencer. Lås/bytte/replan uden lagerændring; bekræft faktisk madlavning én gang, behold historik, undo og tom-plan restart.
+- Mit køkken: hurtigt tilføj, søg, ret mængde, markér tom/snart tom, køl/frys/skab, datoer/partier og egne varer. Ingen tracking af hvert krydderikorn som krav; usikre mængder må ikke fremstå præcise.
+- Indkøb: fælles liste med planbehov, faste varer og egne tilføjelser, kompatibel mængdesammenlægning, checkoff/undo, faktisk helt/delvist køb opdaterer lager atomisk. Manuel kendt pris og pakke som pragmatisk grundlag; ingen opdigtede aktuelle tilbud.
+- Bevar præcis Indkøb · Mit køkken · Ugeplan som primære faner. Sekundære avancerede laboratorier er ikke nødvendige for hverdagsrelease; ingen ny hovedfane. Varm, enkel kogebogsoplevelse.
+- Brug de første 40 gennemgåede retter og de allerede udarbejdede ekstra kandidater, hvor de kan integreres og valideres uden at forsinke hverdagsflowet. 116 er redaktionelt korpus, ikke nuværende produktionsopskrifter; 150+ gate udskydes. Egen manuel opskrift er fortsat et ønsket næste UX-trin; foto-/URL-import og fuld personlig kogebog parkeres til efter hverdagsrelease. Ingen uverificerede opskrifter automatisk aktiveret.
+
+## Aktiv arbejdskø (frisk portfolio og eksisterende claims har forrang)
+1. 024 sikkerhedsre-review og eventuelle rettelser -> 021 fysisk to-telefoners prøve -> 025 fælles release -> 022 privat onboarding. Ingen private data før de relevante auth/origin/cache/backup/recovery- og sikkerhedsgates er godkendt. Intet køb eller kort/upgrade uden ejeraccept.
+2. 031/052 eksisterende stacked drafts integreres efter 024 og genverificeres ved faktisk syntetisk HTTPS/recovery. 033 sæson; 035 (ChatGPT) råvare-/næringsmatch -> 036 -> 037 datakvalitet.
+3. 042/045 første opskriftsmotor og batch -> 053 ugeoptimering -> 054/055 sæson og komplet ugeflow -> 056 uafhængig QA -> 058 rettelser -> 057 komplet privat ugepilot efter 022. 061 praktisk manuel pris/pakning/historik kan udvikles når 031 er done, uden at live tilbud er en releasegate. Eksisterende acceptkrav og afhængigheder bevares. Prioritér basisflow og valide kandidater frem for bredde.
+4. Afslut hverdagsrelease med dokumenteret sikkerhed, recovery, mobil/desktop og én reel ugepilot; løbende drift skal være forsvarlig inden for kendte kvoter. M01 og M04's egne acceptgates erstatter ikke fuld produktrelease M09, som forbliver parkeret. Ingen claims om fuld release eller langtidsdrift på baggrund af pilot.
+
+## Parkerede udvidelser
+044/046 (150+ korpus), 062–066 (tilbudsleverandør, automatisk tilbud, kvitteringsimport, flerugeoptimering og QA), 071–074 (atlas, foto-/URL-kogebogsimport, avanceret præferencerangering), 081/083/085–088 (Gastro Lab, komponentproduktion og forsøg), 091/092 (Model Lab), 100–106 (fuld produktrelease og avanceret driftsarkitektur), 110–114 (fuld selvstændig drift). Bevar afsluttede forskningsopgaver, PR'er, alle acceptkriterier og afhængigheder, eksisterende reservationer og evidens. Parkering er ikke done, og ingen genstart af disse uden ny ejerprioritering. Grundlæggende sikkerhed/backup/drift for hverdagsappen forbliver obligatorisk via aktive M01-gates.
+
+Ingen appkode, live deployment, ny tjeneste eller private data ændret i denne koordinering. Seneste faktiske tests og åbne PR'er skal stadig kontrolleres før accept. Ingen ubetinget leveringstid.
