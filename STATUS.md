@@ -1,3 +1,15 @@
+# MADLAB-035 · reproducerbart kildeudtræk · 2026-12-10
+
+Tilføjet tools/frida_review_extract.py til eksisterende researchbranch. Officiel binær download forsøgt igen uden succes. Helper bruger 034's byte/SHA256/MD5- og schema-verifikation før read-only XML-udtræk. Uden --food-id genereres navneindeks; med gentagne --food-id udtrækkes rå celletyper, værdier, locators og normaliserede kilderegistreringer for 356/218/141/172/168; ingen konvertering, basisgodkendelse eller produktion. Lokal Python py_compile og 10 syntetiske XML-fixture-assertions bestod (navne, 0 vs null, kvalifikator, absent, locator, korrekt tilgængeligt kulhydrat frem for total, provenance, null basis, afvisning af ukendt ID). Ægte XLSX/schema end-to-end ikke kørt. To utilstrækkeligt dokumenterede historiske FoodID-spor i tidligere draft er trukket tilbage; kun tidligere pasta-webobservation bevares som uverificeret lead. 22/22 kandidatbeskrivelser, 0 godkendte. Codex bedes køre helper på eksisterende checksum-verificeret cache og levere tilladt navneindeks/udtræk i PR25 eller separat koordineret branch. 035 forbliver blocked, eksisterende claim og 036-gate bevares.
+
+---
+
+# MADLAB-035 · første kandidatrapport · 2026-12-10
+
+22/22 eksisterende råvarer har nu en form-/enheds-/basisafgrænset kandidatbeskrivelse, tre historiske/web FoodID-spor og eksplicitte afvisningskriterier. Genhentet JSON kontrolleret for 22 unikke ID'er og ingen godkendte eller opdigtede værdier. Se research/NUTRITION_LEGACY_MATCH_DRAFT.json. 034's officielle XLSX er tidligere verificeret af Codex; min aktuelle download af den låste fil mislykkedes, og offentlig webvisning var ikke læsbar. For videre fagligt review kræves adgang til den pinnede workbook eller et reproducerbart kildeudtræk fra Codex' eksisterende cache med FoodID, dansk/engelsk navn, relevante parameter-ID'er, rå værdier/kvalifikatorer, kildelocator og basis. Dette er ikke 035-accept; ingen ændring i produktionsnæring. Eksportér kun tilladte CC BY4.0 datasetfelter, ikke dokumentations-PDF'er eller private data.
+
+---
+
 # MADLAB-024 · nye reviewfund rettet og genprøvet · 2026-12-10 21:04:25 UTC
 
 Det uafhængige review6280810611 fandt R03a/R03b og en R06-kvotegrænse. Rettelserne er leveret under den eksisterende claim; opgaven er fortsat in_progress til ChatGPTs uafhængige accept, ikke merged/done eller privat release.
