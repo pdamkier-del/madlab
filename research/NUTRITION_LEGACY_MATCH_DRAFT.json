@@ -72,10 +72,10 @@
       "unit": "g",
       "targetQuery": "Røde linser, tørre og rå",
       "decision": "unknown_pending_pinned_workbook",
-      "candidateFoodId": 1799,
-      "candidateName": "Linser, røde, tørrede, rå",
-      "candidateEvidence": "DTU historic 5.1 documentation search result, not 6.1 verification",
-      "reason": "Kogte linser må ikke bruges på tør inputmasse.",
+      "candidateFoodId": null,
+      "candidateName": null,
+      "candidateEvidence": null,
+      "reason": "Kogte linser må ikke bruges på tør inputmasse. Tidligere historisk ID-spor fjernet: ikke underbygget af en versionslåst, kontrollerbar kildelocator.",
       "approvedFoodId": null,
       "approvedBasis": null,
       "edibleFraction": null,
@@ -96,10 +96,10 @@
       "unit": "g",
       "targetQuery": "Lyse kikærter, kogte, konserves, drænet",
       "decision": "unknown_pending_pinned_workbook",
-      "candidateFoodId": 1812,
-      "candidateName": "Kikærter, lyse, kogte, konserves",
-      "candidateEvidence": "DTU historic 5.1 documentation search result, not 6.1 verification",
-      "reason": "Afvis tørre og ikke-drænede værdier; kontroller analysens drænbasis.",
+      "candidateFoodId": null,
+      "candidateName": null,
+      "candidateEvidence": null,
+      "reason": "Afvis tørre og ikke-drænede værdier; kontroller analysens drænbasis. Tidligere historisk ID-spor fjernet: ikke underbygget af en versionslåst, kontrollerbar kildelocator.",
       "approvedFoodId": null,
       "approvedBasis": null,
       "edibleFraction": null,
@@ -549,6 +549,7 @@
   "limitations": [
     "No independently accessible pinned workbook bytes; no 6.1 row/parameter extraction yet.",
     "Historic candidate FoodIDs are leads, not approved mappings.",
-    "No numerical nutrient values or conversion factors inferred."
+    "No numerical nutrient values or conversion factors inferred.",
+    "Two unsupported historic FoodID leads withdrawn; only earlier documented pasta web observation remains, not 6.1 approval."
   ]
 }
