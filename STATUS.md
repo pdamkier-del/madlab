@@ -1,3 +1,15 @@
+# MADLAB-024 integreret; hverdagsplan vedtaget;031 genoptages
+
+ChatGPT-review6288278664 accepterer afgrænset R03a/R03b/projiceret R06-cap til syntetisk integration. PR22 er integreret som77a10d67ef765ef6118015a61c4fde5c422b4d55 efter nyeste main-afstemning c697b8aa og grøn eksakt CI48648936600; post-merge CI48649304156 er success. src/index/style/sw/manifest/assets/supabase-træerne er byteidentiske med faktisk testet runtimef2a6193f/backend16,69HTTPS+19recovery.024 er done for sit afgrænsede QA-remediation-scope, ikke privat/langvarig release. Alle R05/private auth/cache/logout/headers/origin/fysiske/onboarding/recovery og langtidsdrift-gates bevares før private data.021 er en fysisk ejergate, ikke selvtestet.
+
+PR24 er afstemt på sikkerhedsmain og integreret somf720c98286c443cbe1041d304f96a712b9308766 efter CI48649432079 success@079106c1. Hverdagsrelease og waste-first prioritet er dokumenteret i docs/EVERYDAY_RELEASE_SCOPE.md; forskningsfixture20/20 er kørt med Node, ingen produktionssolver aktiveret. Parkerede opgaver/acceptkrav/claims bevares. Egen manuel opskrift er senere basis-UX; foto-/URL-import er nu parkeret efter ejerbeslutningen.
+
+031/052 er afstemt på sikkerhedsdeltaret: PR23@86220c50 CI48648516176 success (67Node+3Python, fuld mobil/desktop/PWA,8isolerede katalogSQLprøver) og PR21@b6e35996 CI48648528296 success (81Node+3Python, alle browserpakker inkl.reservation,12isolerede SQLprøver). Ny9.migration med katalogtag+cap er lokalt afprøvet. Der er endnu ingen faktisk hosted regression på disse kombinerede kandidater; nedarvede qa-r03-rapporter gælder kun024. Katalogcompiler-regeneration kunne ikke gentages: tidligere pinned sourcecheckout findes ikke længere lokalt; genererede data/compiler er uændrede, strukturelle tests består. Ingen ny reproducerbarhedsclaim.
+
+031 genoptages under eksisterende claim til koordineret syntetisk schema/Edge/frontend/HTTPS/recovery og integration;052 følger under eksisterende claim. Ingen nye private data, tjenester eller udgifter. Seneste tidscheckpoint nedenfor suppleres ved næste afsluttede måling.
+
+---
+
 # Hverdagsoptimering · ejerpræference 2026-12-10
 
 Prioritér mindst muligt madspild under faktiske krav, forskellige grundretter/køkkenfamilier og genbrug af råvarer frem for ekstra variation. Se docs/EVERYDAY_RELEASE_SCOPE.md og research/waste_first_reference.mjs. 20/20 syntetiske assertions kørt i ChatGPT JS; seks to-retters alternativer enumereret, nul modelspild med koreansk/græsk eksempel og 500 g brugbart terminalt rislager; andre kombinationer efterlader 200 g kål ved syntetisk udløb. Ingen Node/CI, appimplementering eller fødevaresikkerhedscertificering. 053/056 krav, eksisterende ejerskab og sikkerhedsgates bevares. Hvis gentaget køkken reducerer spild, præsenter konflikt frem for automatisk lempelse. 035-afhængighed og parkerede labs uændrede.
