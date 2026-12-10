@@ -5,7 +5,7 @@ import {parseBackup} from '../../../src/storage.js';
 const url=Deno.env.get('SUPABASE_URL')!;
 const anon=Deno.env.get('SUPABASE_ANON_KEY')!;
 const service=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-const allowed=new Set(['http://127.0.0.1:3019','http://127.0.0.1:3020','http://127.0.0.1:3021','http://127.0.0.1:3022','http://127.0.0.1:3024','http://localhost:3000','https://pdamkier-del.github.io']);
+const allowed=new Set(['http://127.0.0.1:3019','http://127.0.0.1:3020','http://127.0.0.1:3021','http://127.0.0.1:3022','http://127.0.0.1:3024','http://localhost:3000','https://pdamkier-del.github.io','https://madlab-household-test.onrender.com']);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 class ApiError extends Error {constructor(public status:number,message:string){super(message);}}
 async function rpc(name:string,args:unknown,token:string,key=anon){
@@ -29,7 +29,7 @@ Deno.serve(async req=>{
   const user=await userResponse.json();if(!uuid.test(user.id)||!user.email_confirmed_at||user.is_anonymous===true)throw new ApiError(401,'Authentication required');
   const text=await req.text();if(text.length>1000000)throw new ApiError(413,'Request too large');
   const body=JSON.parse(text);
-  const fields:Record<string,string[]>={create:['name'],list:[],join:['token'],export:['householdId'],delete:['householdId','confirmName'],members:['householdId'],read:['householdId'],invite:['householdId','email'],'revoke-member':['householdId','userId'],'revoke-invite':['householdId','inviteId'],command:['householdId','command']};
+  const fields:Record<string,string[]>={create:['name'],list:[],join:['token'],export:['householdId'],delete:['householdId','confirmName'],members:['householdId'],read:['householdId'],revision:['householdId'],invite:['householdId','email'],'revoke-member':['householdId','userId'],'revoke-invite':['householdId','inviteId'],command:['householdId','command']};
   if(!body||typeof body.action!=='string'||!Object.hasOwn(fields,body.action))throw new ApiError(400,'Unknown action');
   shape(body,['action',...fields[body.action]],['action',...fields[body.action]]);
   const hid=body.householdId;
@@ -40,6 +40,7 @@ Deno.serve(async req=>{
    case 'export':return response(await rpc('madlab_export',{p_household:hid},token));
    case 'delete':return response(await rpc('madlab_delete_household',{p_household:hid,p_name:body.confirmName},token));
    case 'members':return response(await rpc('madlab_members',{p_household:hid},token));
+   case 'revision':return response(await rpc('madlab_revision',{p_household:hid},token));
    case 'read':return response(await rpc('madlab_read',{p_household:hid},token));
    case 'invite':return response(await rpc('madlab_invite',{p_household:hid,p_email:body.email},token));
    case 'join':return response({id:await rpc('madlab_join',{p_token:body.token},token)});

@@ -11,6 +11,7 @@ function fixture(){
  const storage={read:async k=>clone(rows.get(k)??null),write:async(k,v)=>{rows.set(k,clone(v));}};
  const lock=fn=>{const result=chain.then(fn);chain=result.catch(()=>{});return result;};
  const client={async call(body){if(expired)throw Object.assign(Error('expired'),{status:401});if(deny)throw Object.assign(Error('revoked'),{status:403});if(!connected)throw TypeError('offline');
+  if(body.action==='revision')return{revision:state.revision};
   if(body.action==='read')return{state:clone(state)};
   try{state=parseBackup(JSON.stringify(applyCommand(state,body.command)));}catch(e){throw Object.assign(e,{status:e.message.includes('anden fane')?409:400});}
   if(lose){lose=false;throw TypeError('response lost after commit');}return{state:clone(state)};

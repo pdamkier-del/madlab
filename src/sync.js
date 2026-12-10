@@ -20,8 +20,9 @@ const validate=state=>parseBackup(JSON.stringify(state));
 export function createSync({client,householdId,scope,storage=indexedOutbox(),online=()=>navigator.onLine,
  lock=fn=>{if(!navigator.locks)throw Error('Sikker offlinekø kræver Web Locks.');return navigator.locks.request('madlab.sync:'+scope,fn);},onChange=()=>{}}){
  let record=null,stopped=false;
+ const budgetWarning=()=>record?.base&&(record.base.receipts.length>=4000||new TextEncoder().encode(JSON.stringify(record.base)).length>=1048576||record.base.receipts.reduce((n,r)=>n+new TextEncoder().encode(r.fingerprint).length,0)>=4194304)?'Testlageret nærmer sig en grænse. Hent krypteret backup i Husstand og få kapaciteten gennemgået.':'';
  const snapshot=()=>({state:record?.status==='locked'?null:record?.remote??record?.view??null,
-  status:record?.status??'pending',pending:record?.queue.length??0,commands:structuredClone(record?.queue??[])});
+  warning:record?.status==='locked'?'':budgetWarning(),status:record?.status??'pending',pending:record?.queue.length??0,commands:structuredClone(record?.queue??[])});
  const emit=()=>{if(!stopped)onChange(snapshot());};
  const persist=async()=>{await storage.write(scope,record);emit();};
  const read=async()=>validate((await client.call({action:'read',householdId})).state);
@@ -29,6 +30,7 @@ export function createSync({client,householdId,scope,storage=indexedOutbox(),onl
   if(record.status==='conflict'||record.status==='locked'){emit();return;}
   if(!online()){record.status='offline';await persist();return;}
   try{
+   if(!record.queue.length&&record.status==='synced'){const probe=await client.call({action:'revision',householdId});if(probe.revision===record.base.revision){emit();return;}}
    while(record.queue.length){
     const result=await client.call({action:'command',householdId,command:record.queue[0]});
     record.base=validate(result.state);record.queue.shift();

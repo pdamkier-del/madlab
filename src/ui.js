@@ -503,6 +503,7 @@ function paintSync(){
  const snap=shared.snapshot,labels={synced:'Synkroniseret',pending:'Afventer',offline:'Offline',conflict:'Konflikt',locked:'Adgang kræver nyt login eller medlemskab'};
  band.innerHTML=esc('Fælles syntetiske testdata · '+(remoteWaiting?'Nye fælles ændringer · formular bevaret':labels[snap.status])+(snap.pending?' · '+snap.pending+' afventende handlinger':''))+
   (remoteWaiting?' <button type="button" data-sync="refresh">Hent fælles ændringer</button>':'')+
+  (snap.warning?' <strong>'+esc(snap.warning)+'</strong>':'')+
   (snap.pending?' <button type="button" data-sync="export">Hent afventende handlinger</button>':'')+
   (['conflict','locked'].includes(snap.status)?' <button type="button" data-sync="discard">Hent fælles data og kassér afventende</button>':'');
 }
@@ -532,7 +533,8 @@ document.addEventListener('click',async e=>{
 });
 window.addEventListener('online',()=>{if(shared)shared.refresh().catch(()=>{});});
 window.addEventListener('offline',()=>{if(shared)shared.refresh().catch(()=>{});});
-setInterval(()=>{if(shared)shared.refresh().catch(()=>{});},4000);
+setInterval(()=>{if(shared&&document.visibilityState==='visible')shared.refresh().catch(()=>{});},10000);
+window.addEventListener('visibilitychange',()=>{if(shared&&document.visibilityState==='visible')shared.refresh().catch(()=>{});});
 render();
 
 import './pwa.js';
