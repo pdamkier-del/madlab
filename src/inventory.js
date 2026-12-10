@@ -1,9 +1,10 @@
+import {safeId as canonicalId} from './contracts.js';
 import {catalog} from './data.js';
 const zones=['køl','frys','skab'];
 const clone=structuredClone;
 const record=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
-const safeId=v=>typeof v==='string'&&v.length>0&&v.length<=200&&!['__proto__','constructor','prototype'].includes(v);
+const safeId=canonicalId;
 const canonical=v=>JSON.stringify(v,(_,x)=>record(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
 export function micros(q){
  if(!Number.isFinite(q)||q<0||q>1e9||Math.abs(q*1e6-Math.round(q*1e6))>0.001)throw Error('Mængder skal være positive og have højst seks decimaler.');
@@ -66,7 +67,8 @@ export function applyInventoryEvent(state,event,{procedures={}}={}){
   if((event.kind==='add'&&found)||(event.kind==='correct'&&!found))throw Error('Partiet er ændret.');
   if((p.lot.safetyStatus!==undefined&&p.lot.safetyStatus!==found?.safetyStatus&&p.lot.safetyStatus!=='unverified'&&p.lot.safetyStatus!=='excluded')||(p.lot.safetyReference!==undefined&&p.lot.safetyReference!==found?.safetyReference))throw Error('Godkendelse af tilstand kan ikke ændres gennem en almindelig lagerrettelse.');
   const updated={...found,...clone(p.lot)};for(const field of['containerId','fixedLitres','volumeSource'])if(updated[field]===null)delete updated[field];
-  if((!found&&(updated.opened||updated.phase))||(found&&(updated.opened!==found.opened||updated.phase!==found.phase)))updated.safetyStatus='unverified';
+  if((!found&&(updated.opened||updated.phase))||(found&&(updated.zone!==found.zone||updated.item!==found.item||updated.basis!==found.basis||updated.unit!==found.unit||updated.containerId!==found.containerId||updated.opened!==found.opened||updated.phase!==found.phase)))updated.safetyStatus='unverified';
+  if(found&&updated.zone!==found.zone)updated.phase=updated.zone==='frys'?'frozen':found.zone==='frys'?'thawed':updated.phase;
   if(found&&((found.useBy&&!updated.useBy)||(found.bestBefore&&!updated.bestBefore)))updated.safetyStatus='unverified';
   if(found&&['unverified','excluded'].includes(found.safetyStatus))updated.safetyStatus=found.safetyStatus;
   next.lots=found?next.lots.map(l=>l.id===found.id?updated:l):[...next.lots,updated];

@@ -32,8 +32,9 @@ export function createSync({client,householdId,scope,storage=indexedOutbox(),onl
    while(record.queue.length){
     const result=await client.call({action:'command',householdId,command:record.queue[0]});
     record.base=validate(result.state);record.queue.shift();
-    record.view=record.queue.reduce((s,c)=>applyCommand(s,c),structuredClone(record.base));
-    record.status=record.queue.length?'pending':'synced';await persist();
+    // Keep the durable optimistic view until the queue is acknowledged. Never
+    // rebase queued commands on a newer server revision between responses.
+    record.status='pending';await persist();
    }
    record.base=await read();record.view=record.base;record.remote=null;record.status='synced';await persist();
   }catch(error){
@@ -49,12 +50,18 @@ export function createSync({client,householdId,scope,storage=indexedOutbox(),onl
  return{
   get snapshot(){return snapshot();},
   async start(){await exclusive(async()=>{
-   if(!record){const state=await read();record={version:1,base:state,view:state,queue:[],remote:null,status:'pending'};}
+   if(!online())throw Error('Fælles data kræver online adgangskontrol, før de åbnes igen. Køen bevares.');
+   let authorized;
+   try{authorized=await read();}catch(error){if(record&&(error.status===401||error.status===403)){record.status='locked';record.remote=null;await persist();}throw error;}
+   if(!record)record={version:1,base:authorized,view:authorized,queue:[],remote:null,status:'pending'};
    if(record.version!==1)throw Error('Offlinekøens version understøttes ikke. Bevar data og kontakt support.');
    validate(record.base);validate(record.view);
-   // A previous 401 needs fresh login; a revoked identity still fails read.
-   if(record.status==='locked'){record.base=await read();record.view=record.queue.reduce((s,c)=>applyCommand(s,c),structuredClone(record.base));record.status='pending';}
-   await flush();
+   if(record.status==='conflict'){record.remote=authorized;await persist();return;}
+   if(!record.queue.length){record.base=authorized;record.view=authorized;}
+   // Fresh membership was checked. Retry unchanged IDs/payloads against the server;
+   // a foreign revision becomes a persisted, reachable conflict instead of throwing
+   // while reconstructing the old optimistic view before UI activation.
+   record.remote=null;record.status='pending';await persist();await flush();
   });return snapshot();},
   async submit(command){return exclusive(async()=>{
    if(!record||['locked','conflict'].includes(record.status))throw Error('Afklar adgang eller konflikten før flere ændringer.');

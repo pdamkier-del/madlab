@@ -32,9 +32,10 @@ try{
  const noAuth=await edge(null,{action:'list'});check('anonymous request denied',()=>assert.equal(noAuth.status,401));
  const badAuth=await edge({token:'invalid'},{action:'list'});check('invalid token denied',()=>assert.equal(badAuth.status,401));
  const badOrigin=await edge(a,{action:'list'},{origin:'https://example.invalid'});check('unapproved browser origin denied',()=>assert.equal(badOrigin.status,403));
- const created=await edge(a,{action:'create',name:'Synthetic A',state:{revision:999}});assert.equal(created.status,200,'create household failed');const hid=created.data.id;
+ const forgedCreate=await edge(a,{action:'create',name:'Synthetic A',state:{revision:999}});check('foreign create snapshot rejected',()=>assert.equal(forgedCreate.status,400));
+ const created=await edge(a,{action:'create',name:'Synthetic A'});assert.equal(created.status,200,'create household failed');const hid=created.data.id;
  const other=await edge(c,{action:'create',name:'Synthetic C'});assert.equal(other.status,200);
- let read=await edge(a,{action:'read',householdId:hid});assert.equal(read.status,200);check('household starts from server blank, ignoring client snapshot',()=>assert.deepEqual(read.data.state,blank()));
+ let read=await edge(a,{action:'read',householdId:hid});assert.equal(read.status,200);check('household starts from server blank',()=>assert.deepEqual(read.data.state,blank()));
  const denied=await edge(c,{action:'read',householdId:hid});check('other household cannot read by guessed id',()=>assert.equal(denied.status,403));
  const directRead=await rpc(c,'madlab_read',{p_household:hid});check('direct RPC read enforces household membership',()=>assert.equal(directRead.status,403));
  const directWrite=await rpc(a,'madlab_commit',{p_household:hid,p_actor:a.id,p_command:'forged',p_request:{},p_expected:0,p_state:{}});check('authenticated browser cannot invoke privileged write RPC',()=>assert.equal(directWrite.status,403));
@@ -50,9 +51,12 @@ try{
  if(process.env.MADLAB_TEST_INVENTORY){const {inventoryApi}=await import('./inventory-api.mjs');await inventoryApi({edge,a,b,c,check});}
  const slots=recipes.slice(0,2).map((r,i)=>({id:r.id,portions:i+2,instanceId:randomUUID()}));
  const planCommand=command(read.data.state,'plan-confirm',{slots});let result=await edge(a,{action:'command',householdId:hid,command:planCommand});assert.equal(result.status,200,'server plan command failed');let state=result.data.state;
- const lines=shoppingRows(state).map(row=>({item:row.item,quantity:row.quantity,zone:'køl',price:null}));const buy={...command(state,'purchase',{lines}),actor:c.id};
+ const lines=shoppingRows(state).map(row=>({item:row.item,quantity:row.quantity,zone:'køl',price:null}));const buy=command(state,'purchase',{lines});
+ const forgedActor=await edge(b,{action:'command',householdId:hid,command:{...buy,actor:c.id}});check('foreign command actor rejected',()=>assert.equal(forgedActor.status,400));
+ for(const field of ['id','date','actor','state']){const malicious={...buy,payload:{...buy.payload,[field]:'injected'}};const denied=await edge(b,{action:'command',householdId:hid,command:malicious});check('foreign purchase '+field+' rejected',()=>assert.equal(denied.status,400));}
+ const unchanged=await edge(a,{action:'read',householdId:hid});check('rejected envelope leaves state unchanged',()=>assert.deepEqual(unchanged.data.state,state));
  result=await edge(b,{action:'command',householdId:hid,command:buy});assert.equal(result.status,200,'purchase command failed');state=result.data.state;const purchased=structuredClone(state);
- const purchaseEvent=state.events.find(e=>e.id===buy.id);check('actor and committed time are set by server, ignoring forged actor',()=>{assert.equal(purchaseEvent.actor,b.id);assert.ok(Math.abs(Date.now()-Date.parse(purchaseEvent.committedAt))<300000);});
+ const purchaseEvent=state.events.find(e=>e.id===buy.id);check('actor and committed time are set by server after rejecting forged actor',()=>{assert.equal(purchaseEvent.actor,b.id);assert.ok(Math.abs(Date.now()-Date.parse(purchaseEvent.committedAt))<300000);});
  check('confirmed purchase adds actual quantities atomically',()=>assert.equal(state.lots.length,lines.length));
  const retry=await edge(b,{action:'command',householdId:hid,command:buy});check('purchase retry returns receipt without adding stock',()=>{assert.equal(retry.status,200);assert.equal(retry.data.replayed,true);assert.deepEqual(retry.data.state.lots,state.lots);});
  const changed={...buy,payload:{lines:lines.map((l,i)=>i?l:{...l,quantity:l.quantity+1})}};

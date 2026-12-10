@@ -1,0 +1,25 @@
+import {readFile,readdir} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {blank} from '../../src/storage.js';
+import {applyCommand} from '../../src/household.js';
+const root=pathToFileURL(process.env.MADLAB_TEST_PGLITE).href;
+const {PGlite}=await import(root+'/dist/index.js'),{pgcrypto}=await import(root+'/dist/contrib/pgcrypto.js');
+const db=new PGlite({extensions:{pgcrypto}});
+try{
+await db.exec("create role anon;create role authenticated;create role service_role;create schema auth;create schema extensions;create extension pgcrypto with schema extensions;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);create function auth.uid()returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;");
+for(const f of(await readdir(new URL('../../supabase/migrations/',import.meta.url))).sort())await db.exec(await readFile(new URL('../../supabase/migrations/'+f,import.meta.url),'utf8'));
+const uid=randomUUID(),other=randomUUID();await db.query('insert into auth.users values($1,$2,now()),($3,$4,now())',[uid,'synthetic@example.invalid',other,'other@example.invalid']);await db.query("select set_config('request.jwt.claim.sub',$1,false)",[uid]);
+const hid=(await db.query("select public.madlab_create_household('synthetic') as id")).rows[0].id;
+let s=blank();const c={id:'first-command',date:'2026-12-10',kind:'journal-set',payload:{text:'synthetic'},expectedRevision:0};s=applyCommand(s,c);
+const args=[hid,uid,c.id,JSON.stringify({kind:c.kind,date:c.date,payload:c.payload}),0,JSON.stringify(s)];const call=()=>db.query('select public.madlab_commit($1,$2,$3,$4,$5,$6)as value',args);
+await call();const receipt=(await db.query('select result from madlab_private.receipts')).rows[0].result;assert.equal(receipt.state,undefined);assert.equal(receipt.revision,1);
+const replay=(await call()).rows[0].value;assert.equal(replay.replayed,true);assert.equal(replay.state.revision,1);
+await db.query('delete from madlab_private.members where household_id=$1 and user_id=$2',[hid,uid]);await assert.rejects(call(),/Forbidden/);await db.query("insert into madlab_private.members values($1,$2,'owner')",[hid,uid]);
+await db.query('update madlab_private.rate_windows set hits=300,window_start=clock_timestamp() where user_id=$1',[uid]);await assert.rejects(db.query('select public.madlab_read($1)',[hid]),/Request limit/);await assert.rejects(db.query('select * from public.madlab_list_households()'),/Request limit/);
+await db.query("update madlab_private.rate_windows set window_start=clock_timestamp()-interval '2 minutes' where user_id=$1",[uid]);assert.equal((await db.query('select public.madlab_read($1)as value',[hid])).rows[0].value.revision,1);
+const huge={...s,revision:2,notes:'x'.repeat(2100000)};await assert.rejects(db.query('select public.madlab_commit($1,$2,$3,$4,$5,$6)',[hid,uid,'huge','{}',1,JSON.stringify(huge)]),/quota/);assert.equal((await db.query('select revision from madlab_private.households')).rows[0].revision,1);
+await db.query("select public.madlab_create_household('two')");await db.query("select public.madlab_create_household('three')");await assert.rejects(db.query("select public.madlab_create_household('four')"),/quota/);
+console.log('All six migrations, compact receipt, membership-before-replay, direct RPC rate/reset, atomic size quota and household cap passed in isolated PostgreSQL');
+}catch(e){console.error(e.message,e.code,e.where);process.exitCode=1;}finally{await db.close()}

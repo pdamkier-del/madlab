@@ -12,7 +12,7 @@ export function createAuthClient(config){
  async function auth(path,body,token){
   const r=await fetch(c.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
   const raw=await r.text();const data=raw?JSON.parse(raw):null;
-  if(!r.ok)throw Error('Login kunne ikke gennemføres. Kontrollér oplysningerne.');return data;
+  if(!r.ok)throw Object.assign(Error('Login kunne ikke gennemføres. Kontrollér oplysningerne.'),{status:401});return data;
  }
  return {
   get user(){return session?.user??null;},

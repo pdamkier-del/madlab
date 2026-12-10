@@ -1,0 +1,20 @@
+{
+  "environment": "Local Node v24.22.3; pure reducer; synthetic journal commands. JSON byte sizes, not PostgreSQL physical size or hosted throughput.",
+  "generatedAt": "2026-12-10T09:47:50.291Z",
+  "points": [
+    {
+      "commands": 100,
+      "elapsedMs": 95,
+      "stateJsonBytes": 53759,
+      "legacyReceiptJsonBytes": 2742732,
+      "compactReceiptMetadataJsonBytes": 9592
+    },
+    {
+      "commands": 1000,
+      "elapsedMs": 8731,
+      "stateJsonBytes": 537964,
+      "legacyReceiptJsonBytes": 269353338,
+      "compactReceiptMetadataJsonBytes": 96893
+    }
+  ]
+}

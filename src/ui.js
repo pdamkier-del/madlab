@@ -1,3 +1,4 @@
+import {safeHref,routeParts} from './contracts.js';
 import {volumeAt} from './inventory.js';
 import {createSync} from './sync.js';
 import {renderAccountPanel,setAccountCallbacks} from './auth-ui.js';
@@ -30,12 +31,12 @@ const day = date => new Intl.DateTimeFormat('da-DK',{weekday:'long',day:'numeric
 const products = () => ({...catalog,...state.custom});
 const product = id => products()[id];
 const amount = (id,q) => fmt.format(q) + ' ' + product(id).unit;
-const href = (id,variant='',servings='') => '#opskrift/' + id + (variant || servings ? '/' + variant + '/' + servings : '');
+const href = (id,variant='',servings='') => '#opskrift/' + encodeURIComponent(id) + (variant || servings ? '/' + encodeURIComponent(variant) + '/' + encodeURIComponent(servings) : '');
 const option = (value,label,selected=false) => '<option value="' + esc(value) + '"' + (selected ? ' selected' : '') + '>' + esc(label) + '</option>';
 const items = (selected='') => Object.entries(products()).sort(([,a],[,b])=>a.name.localeCompare(b.name,'da'))
   .map(([id,item])=>option(id,item.name+' ('+item.unit+')',selected===id)).join('');
 const action = (name,label,data='',style='') => '<button type="button" class="'+style+'" data-action="'+name+'" data-id="'+esc(data)+'">'+esc(label)+'</button>';
-const link = (url,label,style='') => '<a class="button '+style+'" href="'+url+'">'+esc(label)+'</a>';
+const link = (url,label,style='') => '<a class="button '+style+'" href="'+esc(safeHref(url))+'">'+esc(label)+'</a>';
 const page = (title,intro,body) => '<div class="page"><h1>'+title+'</h1><p>'+intro+'</p>'+body+'</div>';
 const status = () => '<div id="status" role="status">'+(message ? '<p class="notice '+(error?'error':'')+'">'+esc(message)+'</p>' : '')+(lastUndo ? action('undo-shopping','Fortryd seneste listeændring','','secondary') : '')+'</div>';
 const card = recipe => '<article class="card"><p class="eyebrow">'+recipe.label+'</p><h3><a href="'+href(recipe.id)+'">'+recipe.name+'</a></h3><p>'+recipe.description+'</p><small>'+recipe.time+' min.</small></article>';
@@ -69,7 +70,7 @@ function explainRule(id) {
   const label = {documented:'Dokumenteret viden',hypothesis:'Kulinarisk hypotese',editorial:'Kulinarisk praksis',model:'Idealiseret model'}[rule.kind];
   return '<p>'+label+(evidence[rule.evidence]!==label?' · '+evidence[rule.evidence]:'')+'</p><p>'+rule.scope+'. '+rule.limits+'</p>'
     +(rule.rationale?'<p>'+rule.rationale+'</p>':'')
-    +rule.sources.map(id=>'<p><a href="'+sources[id].url+'">'+sources[id].title+'</a><br><small>'+sources[id].access+'</small></p>').join('');
+    +rule.sources.map(id=>'<p><a href="'+esc(safeHref(sources[id].url))+'">'+sources[id].title+'</a><br><small>'+sources[id].access+'</small></p>').join('');
 }
 function recipePage(id,givenSwap,givenPortions) {
   const template = recipes.find(entry => entry.id === id);
@@ -91,15 +92,15 @@ function recipePage(id,givenSwap,givenPortions) {
     ${template.swap ? '<label>Ingrediensvalg<select name="swap">'+option('','Som i opskriften',!swap)+Object.entries(template.swap).map(([key,rule])=>option(key,product(rule.id).name+' i stedet for '+product(key).name.toLowerCase(),swap===key)).join('')+'</select></label>' : ''}
     <button>Tilpas opskrift</button>${action('favorite',favorite?'Fjern favorit':'Gem favorit',id,'secondary')}</form>
     <section class="recipe-grid"><div><h2>Ingredienser</h2><ul>${Object.entries(meal.need).map(([ingredient,q])=>'<li>'+amount(ingredient,q)+' '+product(ingredient).name.toLowerCase()+'</li>').join('')}</ul></div>
-    <div><h2>Sådan gør du</h2><ol>${meal.steps.map(step=>'<li>'+step+'</li>').join('')}</ol></div></section>
+    <div><h2>Sådan gør du</h2><ol>${meal.steps.map(step=>'<li>'+esc(step)+'</li>').join('')}</ol></div></section>
     <details class="panel"><summary>Lager og næring</summary><p>${Object.keys(reserve.missing).length ? 'Mangler på lageret: '+Object.entries(reserve.missing).map(([item,q])=>amount(item,q)+' '+product(item).name.toLowerCase()).join(', ') : 'Der er registreret nok til retten efter reservation af faste varer.'}</p><p>${nutrition.perServing.kcal==null?'Der mangler verificerede næringsdata til en beregning.':fmt.format(nutrition.perServing.kcal)+' kcal pr. portion (estimat).'}</p></details>
     ${meal.researchRule?'<details class="panel"><summary>Hvorfor passer udskiftningen her?</summary>'+explainRule(meal.researchRule)+'</details>':''}
-    <section>${activeMeals(state).filter(m=>m.id===id && m.portions===portions && m.variant===swap).map(m=>link('#maaltid/'+m.instanceId,'Retten er lavet')).join('') || link('#madplan','Vælg retten i en ugeplan')}</section>`);
+    <section>${activeMeals(state).filter(m=>m.id===id && m.portions===portions && m.variant===swap).map(m=>link('#maaltid/'+encodeURIComponent(m.instanceId),'Retten er lavet')).join('') || link('#madplan','Vælg retten i en ugeplan')}</section>`);
 }
 function advancedWeek() {
   const active = state.plan;
   return page('Ugens madplan','Find forskellige middage, og vælg den menu, der passer til ugen.',
-    `${active ? '<section class="panel"><h2>Din valgte menu</h2>'+active.meals.map(meal=>'<div class="item row spread"><span>'+(meal.date?esc(day(meal.date)):'Valgfri dag')+' · <a href="'+href(meal.id,meal.variant,meal.portions)+'">'+esc(meal.name)+'</a></span>'+ (state.cooked.includes(meal.id) ? '<span>Tilberedt</span>' : '<label class="check"><input type="checkbox" data-lock="'+meal.id+'"'+(active.locked.includes(meal.id)?' checked':'')+'> Behold retten</label>')+'</div>').join('')+'<p><a href="#indkoeb">Åbn indkøbslisten →</a></p></section>' : ''}
+    `${active ? '<section class="panel"><h2>Din valgte menu</h2>'+active.meals.map(meal=>'<div class="item row spread"><span>'+(meal.date?esc(day(meal.date)):'Valgfri dag')+' · <a href="'+href(meal.id,meal.variant,meal.portions)+'">'+esc(meal.name)+'</a></span>'+ (state.cooked.includes(meal.id) ? '<span>Tilberedt</span>' : '<label class="check"><input type="checkbox" data-lock="'+esc(meal.id)+'"'+(active.locked.includes(meal.id)?' checked':'')+'> Behold retten</label>')+'</div>').join('')+'<p><a href="#indkoeb">Åbn indkøbslisten →</a></p></section>' : ''}
     <form id="planner" class="panel stack">
     <div class="row"><label>Middage<input name="count" type="number" required min="1" max="${recipes.length}" value="${active?.meals.length ?? 3}"></label>
     <label>Portioner pr. ret<input name="portions" type="number" required min="1" max="20" value="${state.portions}"></label>
@@ -120,7 +121,7 @@ function week() {
   const remaining=activeMeals(state);
   return page('Ugeplan','Dine valgte retter, klar når det passer jer. Ingen faste ugedage.',`
     <div class="actions">${link('#opskrifter','Åbn kogebogen','secondary')}${link('#indkoeb','Se indkøbslisten','secondary')}</div>
-    ${remaining.length?'<section class="cards">'+remaining.map(m=>'<article class="card" data-meal="'+esc(m.instanceId)+'"><p class="eyebrow">'+m.portions+' portioner · '+m.time+' min.</p><h2><a href="'+href(m.id,m.variant,m.portions)+'">'+esc(m.name)+'</a></h2><p>'+esc(m.description)+'</p><div class="actions">'+link('#maaltid/'+m.instanceId,'Retten er lavet')+action('skip-meal','Fjern uden tilberedning',m.instanceId,'secondary')+'</div></article>').join('')+'</section>':'<section class="empty-plan"><h2>Plads til noget godt</h2><p>Alle retter er færdige, eller der er endnu ingen plan. Vælg selv næste runde nedenfor.</p></section>'}
+    ${remaining.length?'<section class="cards">'+remaining.map(m=>'<article class="card" data-meal="'+esc(m.instanceId)+'"><p class="eyebrow">'+m.portions+' portioner · '+esc(m.time)+' min.</p><h2><a href="'+href(m.id,m.variant,m.portions)+'">'+esc(m.name)+'</a></h2><p>'+esc(m.description)+'</p><div class="actions">'+link('#maaltid/'+encodeURIComponent(m.instanceId),'Retten er lavet')+action('skip-meal','Fjern uden tilberedning',m.instanceId,'secondary')+'</div></article>').join('')+'</section>':'<section class="empty-plan"><h2>Plads til noget godt</h2><p>Alle retter er færdige, eller der er endnu ingen plan. Vælg selv næste runde nedenfor.</p></section>'}
     <details class="panel" ${remaining.length?'':'open'}><summary>${remaining.length?'Lav en ny plan':'Opret næste ugeplan'}</summary>
       <p>Vælg antal retter og dernæst en opskrift og portioner til hver. Det ændrer ikke lageret. De seks gennemgåede opskrifter kan vælges manuelt; avancerede præferencefiltre kommer senere.</p>
       <form id="slot-count" class="row"><label>Antal retter<input name="count" type="number" min="1" max="20" required value="${draft.length||4}"></label><button>Vælg retter</button></form>
@@ -229,7 +230,7 @@ function gastro() {
       (technique.rule?explainRule(technique.rule):'<p>Madlab · kulinarisk praksis.</p>')+
       (technique.mode==='undervisning'?'<p>Undervisningsopslag uden handlingsanvisning.</p>':'')+'</details>').join('')+
     '<details class="panel"><summary>Forskningsdatasæt</summary>'+Object.values(datasets).map(dataset=>
-      '<p><a href="'+sources[dataset.source].url+'">'+sources[dataset.source].title+'</a><br>'+dataset.scope+
+      '<p><a href="'+esc(safeHref(sources[dataset.source].url))+'">'+sources[dataset.source].title+'</a><br>'+dataset.scope+
       (dataset.status==='pending-download'?' Import afventer kortlægning af råvarer.':' Import afventer licensgennemgang.')+'</p>').join('')+'</details></section>');
 }
 function model() {
@@ -237,7 +238,7 @@ function model() {
     '<form id="model" class="panel row"><label>Portioner A<input name="a" type="number" min="1" max="20" required value="2"></label><label>Portioner B<input name="b" type="number" min="1" max="20" required value="4"></label><button>Sammenlign</button></form><div id="comparison"></div>');
 }
 function render() {
-  const [route='madplan',id,variant,servings] = (location.hash.slice(1) || 'madplan').split('/');
+  const [route='madplan',id,variant,servings] = routeParts(location.hash);
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === '#'+(['opskrift','opskrifter','maaltid','optimering','i-dag'].includes(route)?'madplan':route)) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
@@ -436,7 +437,7 @@ main.addEventListener('click',async e=>{
       const selected = alternatives[Number(id)];
       if (!selected || !validatePlan({...state,lots:availableLots(state)},selected.meals,selected.basket,selected.start).ok) throw Error('Lageret har ændret sig. Find nye madplaner.');
       const locked = (state.plan?.locked ?? []).filter(lockedId=>selected.meals.some(meal=>meal.id===lockedId));
-      await runCommand({id:crypto.randomUUID(),date:selected.start,kind:'plan-confirm',expectedRevision:state.revision,payload:{slots:selected.meals.map(m=>({...m,instanceId:crypto.randomUUID()}))}});
+      await runCommand({id:crypto.randomUUID(),date:selected.start,kind:'plan-confirm',expectedRevision:state.revision,payload:{slots:selected.meals.map(m=>({id:m.id,portions:m.portions,variant:m.variant??'',date:m.date??null,instanceId:crypto.randomUUID()}))}});
       location.hash = 'indkoeb';
       notify('Menuen er valgt. Her er din indkøbsliste.');
     }
