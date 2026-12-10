@@ -1,3 +1,7 @@
+# MADLAB-029 · afstemt forskningshandoff · 2026-12-10
+
+Eksisterende claim/PR10 er genoptaget efter ChatGPTs afgrænsede faglige accept af81253fca. Frisk main-STATUS bevares. Reviewfundet om dirty/untracked kildeinput er rettet og genprøvet med positiv ren99297b90-audit og negativ untracked-probe:9/10 strukturkontroller,88 referenceassertions og46 aktuelle main-Node-tests. Kendt spidskommen-formkonflikt/21hold bevares; ingen runtime-import. Senere PR17–20 er afstemt særskilt i research/RESEARCH_HANDOFF.md, inklusive116-redaktionelle-retter/ejerpause044 og072-fotoflow. Frisk integrations-CI afventer;029 ikke done før den kontrol. Kilders faglige/juridiske rettigheder udvides ikke.
+
 # MADLAB-024 · sikkerhedsrettelser og isoleret testhosting · 2026-12-10 11:05:32 UTC
 
 Fortsat in_progress, ikke privat release. Draft PR22@8811f98d304543266ca1d9ee0e159fbb5c41c597 indeholder streng ID/commandkontrakt og URL/CSP, uafklaret eligibility ved zone/formskift, frisk autorisation og bevaret konfliktkø efter login, kompakte SQL-kvitteringer og konservative syntetiske kvoter.53 Node-tests, fuld M01/shopping/inventory ved390/1440 og PWA-regression består.61 faktiske syntetiske HTTPS-backend/to-profils kontroller er bestået efter kompakt-migrationen;19 faktiske backup-/isolerede PostgreSQL-gendannelseskontroller består. Senere revision-probe og ekstra401browserregression er under ny kørsel, ikke påstået bestået endnu.

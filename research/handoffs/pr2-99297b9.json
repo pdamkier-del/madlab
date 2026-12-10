@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "pdamkier-del/madlab",
+  "sourcePr": 2,
+  "sourceBranch": "research/seasonal-foundation",
+  "sourceCommit": "99297b90d4fa4799e96403337a686b5dea296c1d",
+  "productBaseline": "catalog 22 / recipes 6; no imports",
+  "structuralChecks": [
+    {
+      "label": "649 unique candidates and stable 649-row review overlay",
+      "passed": true
+    },
+    {
+      "label": "All 22 current catalog IDs, names and units preserved",
+      "passed": true
+    },
+    {
+      "label": "Legacy physical forms must match the current product baseline",
+      "passed": false
+    },
+    {
+      "label": "Candidate units and distinct status/missingness are explicit",
+      "passed": true
+    },
+    {
+      "label": "40 base and alternative component graphs reference known IDs/forms/units and are acyclic",
+      "passed": true
+    },
+    {
+      "label": "Six current recipe need totals preserved in the 40-case corpus",
+      "passed": true
+    },
+    {
+      "label": "44 season profiles and 10 pilot profiles use known variants and valid unique months",
+      "passed": true
+    },
+    {
+      "label": "All 18 techniques and six process graphs remain unapproved education-only",
+      "passed": true
+    },
+    {
+      "label": "Ten flavor rules have no invented scores and retain source/locator",
+      "passed": true
+    },
+    {
+      "label": "13 atlas families, regional sources and adaptation/fusion links reference the corpus",
+      "passed": true
+    }
+  ],
+  "findings": [
+    {
+      "check": "Legacy physical forms must match the current product baseline",
+      "detail": "Legacy form drift requires a reviewed overlay; no direct import.\n+ actual - expected\n\n+ [\n+   {\n+     id: 'spidskommen',\n+     productForm: 'stødt',\n+     sourceForm: 'tør'\n+   }\n+ ]\n- []\n"
+    }
+  ],
+  "references": {
+    "nutrition_reference.mjs": {
+      "passed": 12,
+      "tests": [
+        "scaling",
+        "missing fiber",
+        "missing ingredient",
+        "ml not g",
+        "conversion",
+        "form mismatch",
+        "release mismatch",
+        "unverified gross basis",
+        "zero optional ingredient",
+        "nonfood",
+        "zero portions",
+        "unknown is not zero"
+      ]
+    },
+    "planning_reference.mjs": {
+      "passed": 23,
+      "tests": [
+        "FEFO and accounting",
+        "daily recurring demand with expiring stock",
+        "future reservation cannot be stolen",
+        "FEFO excludes expired and frozen",
+        "capacity at purchase before dinner",
+        "unknown capacity not certified",
+        "duplicate event refused",
+        "unit mismatch rejected",
+        "individual split and meat tolerance",
+        "meat outside tolerance",
+        "invalid portion fractions",
+        "cash distinct from consumed waste terminal",
+        "expired waste can be discarded",
+        "unknown cost remains unknown",
+        "verified move thaw available date",
+        "unverified move rejected",
+        "process yield water and cost carry",
+        "unbalanced yield rejected",
+        "process input cannot double allocate",
+        "brute force one menu cheapest",
+        "brute force common basket two menus",
+        "common basket alternative, not simultaneous",
+        "Pareto keeps tradeoffs, drops dominated"
+      ]
+    },
+    "component_reference.mjs": {
+      "passed": 24,
+      "tests": [
+        "material balance",
+        "known value allocated once",
+        "nutrient distinct distribution",
+        "unmeasured nutrient allocation unknown",
+        "unknown cost preserved",
+        "bad mass balance rejected",
+        "duplicate stream rejected",
+        "double allocated value rejected",
+        "double allocated nutrient rejected",
+        "water and evaporation separately",
+        "only served share consumed; separate waste and terminal",
+        "synthetic complete record eligible",
+        "education-only cannot release",
+        "missing gate approved",
+        "missing gate reviewValid",
+        "missing gate officialScopeVerified",
+        "missing gate equipmentVerified",
+        "missing gate actualConfirmed",
+        "missing gate criticalMeasurementsComplete",
+        "missing gate deviationResolved",
+        "missing gate ledgerRevisionValid",
+        "missing gate outputBasisVerified",
+        "missing gate storageRulesVerified",
+        "missing procedure version"
+      ]
+    },
+    "gastrophysics_reference.mjs": {
+      "passed": 29,
+      "tests": [
+        "Fick boundary",
+        "Fick initial interior",
+        "Fick erfc(1) benchmark",
+        "Fick erfc(0.5) benchmark",
+        "Fick similarity",
+        "Fick monotonic depth",
+        "Fick monotonic time",
+        "Fick invalid D",
+        "Fourier boundary",
+        "Fourier exact midpoint",
+        "Fourier thickness scaling",
+        "Fourier diffusivity domain",
+        "fixed PDE convergence",
+        "insulated PDE convergence",
+        "zero flux mass conserved",
+        "bounded PDE",
+        "stable timestep",
+        "Arrhenius identity",
+        "Arrhenius zero activation",
+        "Arrhenius independent doubling benchmark",
+        "Arrhenius reciprocal",
+        "Arrhenius invalid Kelvin",
+        "logistic initial",
+        "logistic equilibrium",
+        "logistic half",
+        "logistic odds doubling",
+        "logistic RK4 comparison",
+        "logistic bounded",
+        "logistic invalid"
+      ]
+    }
+  },
+  "counts": {
+    "candidates": 649,
+    "reviewRows": 649,
+    "held": 21,
+    "corpus": 40,
+    "variantExamples": 10,
+    "season": 44,
+    "pilot": 10,
+    "techniques": 18,
+    "processes": 6,
+    "flavor": 10,
+    "cuisines": 13,
+    "regions": 34
+  },
+  "artifacts": [
+    {
+      "path": "research/COMPONENT_PROCESS_CONTRACT.md",
+      "gitBlob": "d2f02e6bed10a5738238e38373e63fa73993dc42",
+      "bytes": 9853,
+      "sha256": "2994de381975988e3a76f499bdf9242ae75ad5cc9ac85efd7385f8c2cd30e711"
+    },
+    {
+      "path": "research/COMPONENT_PROCESS_GRAPHS.json",
+      "gitBlob": "8ea45b6adc0d50109fdaa573d1c559eec4f39eb7",
+      "bytes": 26524,
+      "sha256": "d932f89fce2c61b1485729af87f90e48f71494a4d065da4004eed585d248fbf2"
+    },
+    {
+      "path": "research/CUISINE_ATLAS.json",
+      "gitBlob": "af11e2c9a2c9cdf445592616fcfa47d4f08732a2",
+      "bytes": 76154,
+      "sha256": "81228cf856e92d614b89d74e053248bb077a315ef8cc8d2b99ac7a735a9ee555"
+    },
+    {
+      "path": "research/CUISINE_ATLAS_FOUNDATION.md",
+      "gitBlob": "eb06fc9eb192f2d671dbcb9bdd0c30adf6f0330f",
+      "bytes": 4815,
+      "sha256": "01d6a73457cdfa512ff38d7625ed2ee1eb30b86ca9bf1539cbfe82d7ee2c3619"
+    },
+    {
+      "path": "research/FLAVOR_EVIDENCE_AND_LICENSES.md",
+      "gitBlob": "9b2a9c358198037aabe5edf43380bf2db9a82500",
+      "bytes": 5677,
+      "sha256": "269d3720d6fe6bd56dcf121f895591235b7672cdb383e12eaa8a123ce1c63811"
+    },
+    {
+      "path": "research/FLAVOR_RULES.json",
+      "gitBlob": "cbbb6662bbe36ef1e81d622c6705d0a0f9e2e1ea",
+      "bytes": 9682,
+      "sha256": "2aea226b9183af84b0a420ce8849a1b0b03d586e831982f8b6ca47c53b84417d"
+    },
+    {
+      "path": "research/GASTROPHYSICS_FOUNDATION.md",
+      "gitBlob": "fcd3a82aa971d93e83fa48816fe8aeea1291a6e7",
+      "bytes": 12358,
+      "sha256": "b8141c20bb598c719db75d2db98dcf17d61afb261b6c2e3746fe17af4af5fec3"
+    },
+    {
+      "path": "research/INGESTION.md",
+      "gitBlob": "3da2ff0cb5453c9f361394e569d821f552ec65f6",
+      "bytes": 3158,
+      "sha256": "0800107358bde1f5107c90fd2367e3d3e19a7ac075ebb354d5c8119cde9d5043"
+    },
+    {
+      "path": "research/INGREDIENT_CANDIDATES.tsv",
+      "gitBlob": "483c40aee31e4662574cd1830af9b6656a1bbe04",
+      "bytes": 33636,
+      "sha256": "5d376d628fb3090736dafd5a5e059d1d003042837bb785768fa7c3254a12b6a9"
+    },
+    {
+      "path": "research/INGREDIENT_FOUNDATION.md",
+      "gitBlob": "aae9327e35fb09b645082ff75c3c553d426987b2",
+      "bytes": 6183,
+      "sha256": "043bacaa3fbab2d2e2d0cbe2132b94557bfc5bb744afa49882e6db76c0eba87a"
+    },
+    {
+      "path": "research/INGREDIENT_REVIEW.md",
+      "gitBlob": "188c19bd2de7091a8a08048072c411042c1fb06c",
+      "bytes": 3977,
+      "sha256": "50439b97a203124e9244c806c80a75772d8d8d0ebe7ab5ca9048e7a85f0e6280"
+    },
+    {
+      "path": "research/INGREDIENT_REVIEW.tsv",
+      "gitBlob": "b9decd9d340910be1c6a95cf409209e2f41bbeaa",
+      "bytes": 141249,
+      "sha256": "391f851348af4264b54f107fb3fa1f9e38eafc3f55ed0740034b71a0cb32784b"
+    },
+    {
+      "path": "research/NUTRITION_FOUNDATION.md",
+      "gitBlob": "34e520e069a149f233e821e9dceb58d9c2142907",
+      "bytes": 5429,
+      "sha256": "51e703aec758405371bd06ca2b4edfb72b28efb5767a6b85291f273cdc0fb009"
+    },
+    {
+      "path": "research/NUTRITION_WEB_PILOT.json",
+      "gitBlob": "04ea50aeb2604bc84131bae65915ba8e6b1232e7",
+      "bytes": 2669,
+      "sha256": "19ae00822c4a143871a702438ed22b930473fd2334ca5bcbbbf45f9bf5e23b5a"
+    },
+    {
+      "path": "research/PLANNING_FOUNDATION.md",
+      "gitBlob": "f43934d281931b3be37b0dbe7ac192a0b7c8baf5",
+      "bytes": 14439,
+      "sha256": "4d1be5059b7d47227c493a12319c8fa0247dd716fc8e59a5be23bb019223b683"
+    },
+    {
+      "path": "research/RECIPE_CONTRACT.md",
+      "gitBlob": "612c2e0a65e08d6909b072eaefa649f864251ed4",
+      "bytes": 7217,
+      "sha256": "d514a51024f6739479421b941818ab752a949be2a80ef3aa4b646cb0be0d9515"
+    },
+    {
+      "path": "research/RECIPE_CORPUS_40.json",
+      "gitBlob": "c7d33eca6b256eb8da555d63707005d15b41284d",
+      "bytes": 391707,
+      "sha256": "544fdc69304dc1d495a37a5b4c9bab2eb22dd67226289c53f57960c394f188c4"
+    },
+    {
+      "path": "research/RECIPE_VARIANT_REVIEW.json",
+      "gitBlob": "38da30431511ae6b168beaf561bfc69215e9a090",
+      "bytes": 77149,
+      "sha256": "8e33b501030f0d6f4e64ff137ede33230c86181d4857de0cd19d61c382b855ec"
+    },
+    {
+      "path": "research/SEASONAL_FOUNDATION.md",
+      "gitBlob": "f25a3e062e8272dcdff4776f0fd7b53f49ac748f",
+      "bytes": 7670,
+      "sha256": "9fd0bb51b5a9ba90b23aa2c89c7ca1686d2c29a5de79155350887f4bb50ae9c9"
+    },
+    {
+      "path": "research/SEASON_PILOT.json",
+      "gitBlob": "82d4f4c4a7ceeacc8bc6844f7e5c86a008cd4169",
+      "bytes": 5494,
+      "sha256": "17cdbab11fe11bbf0cf9c992a2a8b7514b209bd05b4fc53872433a28f6d931e3"
+    },
+    {
+      "path": "research/SEASON_REVIEW.json",
+      "gitBlob": "422c1660d22a8410b0ed4e315fec84d4c6f0e4cb",
+      "bytes": 157023,
+      "sha256": "7d0f919a71795160a803976b9cc880518e6957ec4fa01707e7a939b08b3431d9"
+    },
+    {
+      "path": "research/SOURCES.md",
+      "gitBlob": "6d6216f14c265cd5543bf37b8bb241318ee1b793",
+      "bytes": 8543,
+      "sha256": "81b0eece2ebcfc2c75196f34d20377291d3d35b51beb28c69515bf362f084cdc"
+    },
+    {
+      "path": "research/TECHNIQUE_REGISTER.json",
+      "gitBlob": "545cbc6f1267f4de856bdf59a947957ab3b48d43",
+      "bytes": 57996,
+      "sha256": "955f9bd7f209b0d586064b13bbcb2b33531939fef09e635d07ba82dc4a797fe7"
+    },
+    {
+      "path": "research/TECHNIQUE_SAFETY_CONTRACT.md",
+      "gitBlob": "af46865cedbc77a10feccc577984ca728b89c7dd",
+      "bytes": 6314,
+      "sha256": "c3aff9ea45b870a6bba4112b742e98504296f0f03b243dd537b2b48c1bf9a163"
+    },
+    {
+      "path": "research/component_reference.mjs",
+      "gitBlob": "ee81c6308f010e4d211bf4eb3ee442dc309ca3d3",
+      "bytes": 5059,
+      "sha256": "c2e3dcf98e8d73e08ab78847451fdf2d04b13944afbb885082ea1ebeffee4b29"
+    },
+    {
+      "path": "research/gastrophysics_reference.mjs",
+      "gitBlob": "ce9cfb8b31c4fa5c14e19ff2ce40baa7f0780953",
+      "bytes": 5264,
+      "sha256": "37972bdc7742de6375ff5a9dbd0e473a02a70c28b180d2693f731d4abcfe2db0"
+    },
+    {
+      "path": "research/nutrition_reference.mjs",
+      "gitBlob": "7d7115f38bce67534239b7e17f2d3b3d6d55926f",
+      "bytes": 3414,
+      "sha256": "466b9adf9a46cabc6821a5210570a98928cc16c9cc6f442d7260cf5603ae9dc9"
+    },
+    {
+      "path": "research/planning_reference.mjs",
+      "gitBlob": "6a772fdfd26e61653c404924684aa06cb76e3e75",
+      "bytes": 11331,
+      "sha256": "cfd509fb8065410831f950e51633f3256dc1314b6858812b13b55a25c5684a7f"
+    }
+  ],
+  "productionActivated": false,
+  "sourceClaimsRevalidated": false,
+  "notes": "Technical structure and synthetic arithmetic only. No scientific, safety, legal or production approval. Source STATUS is historical and is not merged."
+}
