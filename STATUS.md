@@ -1,3 +1,21 @@
+# MADLAB-024 · nye reviewfund rettet og genprøvet · 2026-12-10 21:04:25 UTC
+
+Det uafhængige review6280810611 fandt R03a/R03b og en R06-kvotegrænse. Rettelserne er leveret under den eksisterende claim; opgaven er fortsat in_progress til ChatGPTs uafhængige accept, ikke merged/done eller privat release.
+
+Runtime f2a6193f98b28ec7a3f7b1afaf25ca65408c39d2 er live på https://madlab-household-test.onrender.com/. Backendversion16 / sha256:e1140971a56a1b0a3a8da3496c655c11047a38682f96bd8d0c6594262b6eb9eb og otte migrationer. Eksakt kode-CI48640153122 og evidens-CI48642254782 består; evidenshead8b3cb1bc3f9292d63c1d48d444c08450eb4e3188 ændrer kun dokumentation/rapporter.60 Node-tests, fulde M01/indkøb/lager/sikkerhed-browserpakker ved390/1440 og PWA-regression består.
+
+Nye afsluttede69 faktiske HTTPS-kontroller/3 syntetiske sessioner og19 pinned actual-source/isoleret PostgreSQL-gendannelseskontroller består.69 er denne nye færdige kørsel, ikke den uafsluttede historiske9December-kørsel. Rapporter: qa-r03-https-report.json og qa-r03-recovery-report.json. SQL auth.uid/users-harness er ikke gendannelse af Supabase Auth-tjenesten, PITR, scheduled backup eller SLA.
+
+R03a: en allerede aktiv konflikt kontrollerer medlemskab read-only ved refresh, uden at afsende/rebase kø. Faktisk owner-revocation af en åben member-conflict bliver låst via polling uden nyt login og med nul command-uploads. R03b: raw commands er fjernet fra snapshots; låst projection/payload/count og eksport/discard skjules. Eksport har password-masket dialog, AES-GCM/PBKDF2 og frisk adgangskontrol før og efter kryptering. En forged stale-button afprøver selve browserhandleren: ingen download efter lock og durable IndexedDB-kø bevaret. Autoriseret eksport dekrypteres/verificeres; offline management nægtes.401 i den tidligere expiry-sekvens er eksplicit fault-injected; efterfølgende login/backend er faktiske.
+
+R06: ny migration inkluderer incoming request plus faktisk kompakt result i8MiB-grænsen under row lock før state/receipt-mutation. Lokal isoleret PostgreSQL-prøve bekræfter under-cap eksisterende fixture, som ny post ville overskride, atomisk afvisning og fitting request. Ingen hosted8MiB-load påstås. R01/R02/R04-regressionsbevis bevares. R05/private Auth/cache/logout/responseheaders/production-origin/fysisk/onboarding/recovery samt R06-langvarig drift forbliver åbne gates.
+
+Nyt fagligt re-review er overdraget til ChatGPT: PR22#issuecomment-7600214494.031/052 forbliver blocked drafts og skal afstemmes på denne nye base efter accept; deres tidligere lokale/CI-resultater er ikke regression på denne runtime. Ingen afhængigheder, anden ejerskab/044-pause/Smertelab-/FPL-holds eller automatiseringer er omgået. Ingen private data, nye tjenester, betalingsmetoder eller opgraderinger.
+
+Tidsmåling: ny session 2026-12-10 15:59:53 UTC–2026-12-10 21:04:25 UTC = 18272s forløbstid inklusive implementering, test, rework og værktøjs-/adgangsventetid. Pausen13:30:24–15:59:53 er udeladt. Dagens målte sessioner samlet33254s, kumulativt53869s; erstatter tidligere checkpoints, ikke additive med delperioder. Produktiv tastatur-/CPU-tid er ikke særskilt målt og opfindes ikke. M01 teknisk rest4–10 aktive timer, lav sikkerhed, plus uafhængigt review/fysiske/adgangs-/acceptgates og nye fund; ingen ubetinget slutdato.
+
+---
+
 # Madlab · seneste samlede status · 2026-12-10 13:30:24 UTC
 
 MADLAB-029 og MADLAB-034 er afsluttet og integreret efter afgrænset faglig accept og grøn integrations-CI. MADLAB-035 er klar hos sin eksisterende ChatGPT-ejer.
