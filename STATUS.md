@@ -1,3 +1,11 @@
+# MADLAB-031 leveret i PR #23; næste reservation afstemmes
+
+Katalogkandidaten ligger i draft PR #23 på 9ddc20a2baaeadf62750126d5c74f4079df0571c. Eksakt remote-CI 48549463390 er grøn: 62 Node-tests, 3 Python-tests og browserpakkerne for mobil/desktop, katalog, sikkerhed og PWA. De otte isolerede SQL-/gendannelseskontroller er særskilt lokal evidens. Ingen hosted 031-test er udført, og det pinnede 024-reviewmiljø er uændret.
+
+031 er teknisk leveret til integration, men shared deployment og endelig accept afventer den uafhængige 024-reviewgate. Derfor færdigmarkeres den ikke, og 033/042/072 springer ikke deres afhængigheder over. PR #23 er stacked på PR #22 for at bevare sikkerhedsrettelserne. Se docs/CATALOG_MIGRATION.md for migration, kildebegrænsninger og de resterende releaseprøver.
+
+Den eksisterende 052-reservation og draft PR #21 afstemmes nu på dette rettede grundlag. Det tidligere lokale arbejde bevares, og gamle 67/19-resultater forbliver dateret evidens; de bruges ikke som påstand om en ny backendtest. Ingen nye private data, tjenester eller udgifter.
+
 # MADLAB-031 · lokal katalogkandidat til integration · 2026-12-10 12:46:14 UTC
 
 628 reviewed varevalg i18pinnede kategoribatches,21hold udeladt. Compiler læser rene99297b90Gitobjekter med029-SHA256/bytegates; afviser ukendt schema/akser/dubletter/legacydrift.22legacy-ID/navne/enheder/former/opsrkiftsbehov og illustrative gamle priser bevares, spidskommen stødt/ground eksplicitoverride. Ingen nye priser/pakninger/opbevaring/næring/substitutions-/sikkerhedsroller.61tidligere og nu62Node-tests samt3Python-tests består; reproducerbart--check. Fuld M01/shopping/inventory/security ved390/1440 ogPWAoffline/update består. Ny katalogbrowserflow vedbegge størrelser består inkl.aliaser/æøå, kategori/egnevarer, begrænsetdropdown, eksplicitopbevaring, delkøb, backupmetadata ogofflinereload. Faktiske screenshots gennemset.
