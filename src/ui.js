@@ -550,11 +550,11 @@ function paintSync(){
  const band=document.querySelector('.local-mode[role=note]');if(!band)return;
  if(!shared){band.textContent='Lokal tilstand · Dine data gemmes kun i denne browser. Ingen fælles synkronisering.';return;}
  const snap=shared.snapshot,labels={synced:'Synkroniseret',pending:'Afventer',offline:'Offline',conflict:'Konflikt',locked:'Adgang kræver nyt login eller medlemskab'};
- band.innerHTML=esc('Fælles syntetiske testdata · '+(remoteWaiting?'Nye fælles ændringer · formular bevaret':labels[snap.status])+(snap.pending?' · '+snap.pending+' afventende handlinger':''))+
+ band.innerHTML=esc('Fælles syntetiske testdata · '+(remoteWaiting?'Nye fælles ændringer · formular bevaret':labels[snap.status])+(snap.access==='offline'?' · Offline kopi; adgang kan ikke kontrolleres':'')+(snap.pending?' · '+snap.pending+' afventende handlinger':''))+
   (remoteWaiting?' <button type="button" data-sync="refresh">Hent fælles ændringer</button>':'')+
   (snap.warning?' <strong>'+esc(snap.warning)+'</strong>':'')+
-  (snap.pending?' <button type="button" data-sync="export">Hent afventende handlinger</button>':'')+
-  (['conflict','locked'].includes(snap.status)?' <button type="button" data-sync="discard">Hent fælles data og kassér afventende</button>':'');
+  (snap.canExport?' <button type="button" data-sync="export">Hent krypterede afventende handlinger</button>':'')+
+  (snap.canDiscard?' <button type="button" data-sync="discard">Hent fælles data og kassér afventende</button>':'');
 }
 function onSharedChange(snap){
  if(!shared)return;
@@ -569,12 +569,27 @@ setAccountCallbacks({async activate(options){
  const engine=createSync({...options,onChange:onSharedChange});await engine.start();
  shared?.stop();shared=engine;state=engine.snapshot.state;lastUndo=null;draft=[];preview=null;render();
 },leave(){shared?.stop();shared=null;state=load();lastUndo=null;draft=[];preview=null;remoteWaiting=false;render();}});
+async function pendingExport(engine){
+ // The engine rechecks authorization itself; visibility of a button is no gate.
+ const dialog=document.createElement('dialog');
+ dialog.innerHTML='<form><h2>Krypter afventende handlinger</h2><p>Filen kan indeholde private oplysninger. Gem adgangssætningen separat; den kan ikke genskabes.</p><label>Adgangssætning (mindst 16 tegn)<input name="password" type="password" autocomplete="new-password" minlength="16" required></label><p role="status"></p><button>Hent krypteret fil</button><button type="button" data-cancel>Annullér</button></form>';
+ document.body.append(dialog);dialog.showModal();
+ const close=()=>{dialog.querySelector('input').value='';dialog.close();dialog.remove();};
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+ dialog.querySelector('[data-cancel]').onclick=close;
+ dialog.querySelector('form').onsubmit=async e=>{e.preventDefault();const button=dialog.querySelector('button');button.disabled=true;
+  try{const envelope=await engine.exportPending(dialog.querySelector('input').value);
+   if(engine!==shared)throw Error('Forbindelsen er ændret. Åbn husstanden igen.');
+   download(JSON.stringify(envelope,null,2));close();
+  }catch(error){dialog.querySelector('[role=status]').textContent=error.message;}finally{button.disabled=false;}
+ };
+}
 document.addEventListener('click',async e=>{
  const action=e.target.closest('[data-sync]')?.dataset.sync;if(!action||!shared)return;
  try{
-  if(action==='export')return download(JSON.stringify({version:1,scope:'synthetic-household-pending',commands:shared.snapshot.commands},null,2));
+  if(action==='export')return pendingExport(shared);
   if(action==='discard'){
-   if(!confirm('Hent de seneste fælles data og kassér denne enheds afventende handlinger? Hent dem først som fil, hvis de skal bevares.'))return;
+   if(!confirm('Hent de seneste fælles data og kassér denne enheds afventende handlinger? Hent dem først som krypteret fil, hvis de skal bevares.'))return;
    await shared.discardPending();
   }else if(formDirty&&!confirm('Hent fælles ændringer og forlad dine ugemte formularindtastninger?'))return;
   formDirty=false;remoteWaiting=false;state=shared.snapshot.state;render();

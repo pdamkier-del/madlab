@@ -33,3 +33,6 @@ Eight additional checks pass in two isolated PostgreSQL/PGlite0.6.3 databases: n
 ## Remaining gate
 
 Fresh remoteCI and independent024 review/integration precede any shared031 release. Then deploy031 schema/function/frontend together with matching fingerprint, repeat real HTTPS two-session and recovery checks, and retain later035/036/037 nutrition/data-quality gates. No overwrite of024's currently pinned synthetic review environment. No private data, account, paid service or actual price/nutrient import. Source reservations/044 owner pause remain unchanged.
+
+
+Security stack reconciliation: R03a/R03b and projected-cap fixes from024@f2a6193f are included locally, preserving catalogue/recurring semantics. No hosted evidence for this combined source;024 review environment remains pinned to its runtime. Nine migrations now include catalogue backup tagging and projected receipt quota; coordinated deployment and actual HTTPS/recovery still gated.
