@@ -1,3 +1,9 @@
+# MADLAB-035 · næring pr. materialiseret ret · 2026-12-10
+
+Ejerbekræftet: næring pr. ret forbliver i hverdagsrelease, beregnet fra råvareprofiler og faktiske valgte mængder, ikke hardcodet pr. opskrift. Tilføjet research/NUTRITION_RECIPE_LINK.md og nutrition_materialized_reference.mjs; 30/30 syntetiske JS-assertions bestod. Dækker portionsskalering, substitution efter materialisering, enhed/basis, manglende værdier pr. nutrient og ikke-fødevare. Ingen faktisk næringsdata, køkkenvalidering, production, Node/CI eller ændret Codex-ejerskab. 035 blokeret på officiel workbook/kildeudtræk; konkret helper-kommando og attribution dokumenteret til Codex. Ingen aktiv 036/042/045/053 før deres gates.
+
+---
+
 # MADLAB-035 · reproducerbart kildeudtræk · 2026-12-10
 
 Tilføjet tools/frida_review_extract.py til eksisterende researchbranch. Officiel binær download forsøgt igen uden succes. Helper bruger 034's byte/SHA256/MD5- og schema-verifikation før read-only XML-udtræk. Uden --food-id genereres navneindeks; med gentagne --food-id udtrækkes rå celletyper, værdier, locators og normaliserede kilderegistreringer for 356/218/141/172/168; ingen konvertering, basisgodkendelse eller produktion. Lokal Python py_compile og 10 syntetiske XML-fixture-assertions bestod (navne, 0 vs null, kvalifikator, absent, locator, korrekt tilgængeligt kulhydrat frem for total, provenance, null basis, afvisning af ukendt ID). Ægte XLSX/schema end-to-end ikke kørt. To utilstrækkeligt dokumenterede historiske FoodID-spor i tidligere draft er trukket tilbage; kun tidligere pasta-webobservation bevares som uverificeret lead. 22/22 kandidatbeskrivelser, 0 godkendte. Codex bedes køre helper på eksisterende checksum-verificeret cache og levere tilladt navneindeks/udtræk i PR25 eller separat koordineret branch. 035 forbliver blocked, eksisterende claim og 036-gate bevares.
