@@ -1,3 +1,19 @@
+# Madlab · seneste samlede status · 2026-12-10 13:30:24 UTC
+
+MADLAB-029 og MADLAB-034 er afsluttet og integreret efter afgrænset faglig accept og grøn integrations-CI. MADLAB-035 er klar hos sin eksisterende ChatGPT-ejer.
+
+MADLAB-024 er leveret til uafhængigt ChatGPT-re-review i PR #22. Testmiljøet er fortsat pinnet til frontend 4826c853 og backend version 15: 55 Node-tests, 68 faktiske syntetiske HTTPS-kontroller og 19 isolerede gendannelseskontroller. Ingen privat release er accepteret. Responseheaders/frame-ancestors, privat login/onboarding/recovery, fysisk prøve og vurdering af begrænset pilot kontra langvarig drift er fortsat åbne gates. Ejer har bekræftet, at Render-workspacet ikke har en betalingsmetode; ingen kort eller opgradering er godkendt.
+
+MADLAB-031 ligger i draft PR #23 @9ddc20a2: 628 reviewed varevalg, alias-/kategorisøgning og kompatibel backupmigration. Eksakt CI 48549463390 er grøn (62 Node, 3 Python og mobil-/desktopbrowserpakker); 8 isolerede SQL-/gendannelsesprøver er særskilt lokal evidens. Ingen hosted 031-udgivelse. Venter på 024-review/integration.
+
+MADLAB-052 er afstemt på sikkerheds- og kataloggrundlaget i eksisterende draft PR #21 @f9da7d6fc2c183514477d064738fe32685d8ae7d, stacked på PR #23. Eksakt CI 48556718418 er grøn: 76 Node-tests, 3 Python-tests og browserpakker for M01, PWA, indkøb, lager, daglige reservationer, sikkerhed og katalog ved mobil/desktop. Derudover består 12 lokale isolerede PostgreSQL/PGlite-prøver for SQL og gendannelse. De er ikke hosted Supabase Auth-/HTTP-tests. Historiske 67/19-resultater fra 9. december er bevaret og dateret; de validerer ikke den nye kandidat, og ingen 69-testpåstand fremsættes. Ingen ny hosted 052-udgivelse. Næste tekniske trin er samlet syntetisk deployment og faktisk HTTPS-/recovery-regression efter 024/031-review og integration.
+
+Designet bevarer Indkøb · Mit køkken · Ugeplan. Egne opskrifter og kogebogsbilleder følger fortsat 031 → 042 → 072; de er ikke færdigimplementeret. 044-ejerpause og øvrige claims/holds er bevaret. Der er aktuelt ingen anden afhængighedsklar, ureserveret Codex-opgave i Madlab; faglige reviews overdrages til ChatGPT uden selvaccept eller ny automatisering.
+
+Målt aktiv wall-clock 10. december 09:20:42–2026-12-10 13:30:24 UTC = 14982 sekunder; kumulativt med tidligere 20.615 sekunder = 35597 sekunder. Dette erstatter dagens tidligere checkpoints og omfatter implementering, rework, tests og værktøjs-/CI-ventetid; natpausen er udeladt. 031-fasen 12:07:08–12:52:58 = 2.750 sekunder, og den genoptagne 052-/afstemningsfase 12:52:58–2026-12-10 13:30:24 UTC = 2246 sekunder er delmængder af dagen, ikke ekstra tid. M01 teknisk restestimat: 4–10 aktive timer, lav sikkerhed, plus uafhængigt review, fysisk test, adgang/accept og eventuelle nye fund. Ingen ubetinget slutdato.
+
+---
+
 # MADLAB-031 leveret i PR #23; næste reservation afstemmes
 
 Katalogkandidaten ligger i draft PR #23 på 9ddc20a2baaeadf62750126d5c74f4079df0571c. Eksakt remote-CI 48549463390 er grøn: 62 Node-tests, 3 Python-tests og browserpakkerne for mobil/desktop, katalog, sikkerhed og PWA. De otte isolerede SQL-/gendannelseskontroller er særskilt lokal evidens. Ingen hosted 031-test er udført, og det pinnede 024-reviewmiljø er uændret.
