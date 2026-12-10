@@ -1,0 +1,32 @@
+{
+  "release": "DTU FCDB 6.1, May 2026",
+  "articleId": 32312844,
+  "articleVersion": 1,
+  "doi": "https://doi.org/10.11583/DTU.32312844.v1",
+  "metadata_url": "https://api.figshare.com/v2/articles/32312844/versions/1",
+  "landing_url": "https://data.dtu.dk/articles/dataset/The_Danish_Food_Composition_Database_version_6_1/32312844/1",
+  "retrieved": "2026-12-09",
+  "file": {
+    "id": 65016537,
+    "name": "FCDB_6.1_Dataset.xlsx",
+    "bytes": 12591387,
+    "download_url": "https://ndownloader.figshare.com/files/65016537",
+    "sha256": "aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09",
+    "figshare_md5": "22b8de62c580f9384901a8fafd6e41f5"
+  },
+  "license": {
+    "dataset": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026). The Danish Food Composition Database, version 6.1, May 2026. National Food Institute, Technical University of Denmark.",
+    "changes": "Schema/parameter metadata extracted without altering the source workbook; no catalog mappings or nutrient values activated."
+  },
+  "documentation": {
+    "license": "Copyright Technical University of Denmark 2026; separate from dataset CC BY",
+    "downloaded": false,
+    "reviewed": false,
+    "redistributed": false
+  },
+  "schema": "fcdb-6.1.schema.json",
+  "productionActivated": false,
+  "basisReview": "Unit labels observed; edible portion, food matching, conventions and documentation require MADLAB-035 review."
+}

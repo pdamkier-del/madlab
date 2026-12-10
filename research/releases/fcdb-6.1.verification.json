@@ -1,0 +1,30 @@
+{
+  "release": "DTU FCDB 6.1, May 2026",
+  "doi": "https://doi.org/10.11583/DTU.32312844.v1",
+  "sha256": "aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09",
+  "verified": true,
+  "productionActivated": false,
+  "sheets": {
+    "Readme": {
+      "xmlRows": 20
+    },
+    "Data_Table": {
+      "xmlRows": 1394
+    },
+    "Data_Normalised": {
+      "xmlRows": 144247
+    },
+    "Food": {
+      "xmlRows": 1391
+    },
+    "FoodGroup": {
+      "xmlRows": 169
+    },
+    "Parameter": {
+      "xmlRows": 231
+    },
+    "Source": {
+      "xmlRows": 503
+    }
+  }
+}
