@@ -1,3 +1,9 @@
+# Ejerbeslutning 2026-12-10 · Hverdagsrelease først
+
+Madlab fokuserer nu på Ugeplan, Mit køkken og Indkøb. Se docs/EVERYDAY_RELEASE_SCOPE.md for aktiv arbejdskø og parkerede udvidelser. Gastro Lab/Model Lab, 150+ korpus, avancerede tilbud/atlas/import og samlet senere release er ikke længere førsteprioritet. Tidligere arbejde og gates bevares; eksisterende sikkerhedsreview/claims og syntetisk scope ændres ikke. Ingen appkode eller deployment ændret i denne dokumentationsbranch.
+
+---
+
 # Madlab · seneste samlede status · 2026-12-10 13:30:24 UTC
 
 MADLAB-029 og MADLAB-034 er afsluttet og integreret efter afgrænset faglig accept og grøn integrations-CI. MADLAB-035 er klar hos sin eksisterende ChatGPT-ejer.
