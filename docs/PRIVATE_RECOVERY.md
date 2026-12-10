@@ -2,7 +2,7 @@
 
 ## Hvad er leveret
 
-Husstandens ejer kan hente en fuld **krypteret** testbackup fra Husstand. Serveren kontrollerer ejerrollen under husstandens read-lås og eksporterer ét konsistent snapshot: state, revision, hændelser/historik, receipts, medlemsbindinger og migrationsversioner. Emails, invitationer, passwords, Auth-sessions og tokens medtages ikke. Almindelige medlemmer og fremmede husstande kan ikke kalde export-RPC'en. Lokalappens eksisterende JSON-eksport er bevaret separat; fælles fuld backup bruger den krypterede ejerfunktion.
+Husstandens ejer kan hente en fuld **krypteret** testbackup fra Husstand. Serveren kontrollerer ejerrollen under husstandens read-lås og eksporterer ét konsistent snapshot: state, revision, hændelser/historik, receipts, medlemsbindinger og migrationsversioner. Auth-emailfelter, invitationer, passwords, Auth-sessions og tokens medtages ikke. Brugerens egne noter/personnavne bevares som private state-data og kan naturligvis indeholde fritekst. Almindelige medlemmer og fremmede husstande kan ikke kalde export-RPC'en. Lokalappens eksisterende JSON-eksport er bevaret separat; fælles fuld backup bruger den krypterede ejerfunktion.
 
 Filen krypteres i browserens Web Crypto med AES-256-GCM, tilfældig128bit salt/96bit nonce og en PBKDF2-HMAC-SHA256-afledt nøgle med600.000iterationer. Adgangssætningen kræver mindst16tegn; brug en lang tilfældig sætning og opbevar den separat fra filen. Nøglen/adgangssætningen gemmes ikke. Forkert adgangssætning, ændret ciphertext eller ukendt parameterformat afvises. Gemt fil indeholder kun envelope/ciphertext, ikke klartekstdata. Mistet adgangssætning kan ikke genskabes.
 

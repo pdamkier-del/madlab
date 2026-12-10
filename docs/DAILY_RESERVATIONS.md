@@ -1,0 +1,43 @@
+# Personvaner og daglig reservation · MADLAB-052
+
+Grundlag: accepteret050@d8d6b08a og051's lager-/kapacitetskerne. Ingen person, portionsvane, forbrugsmængde, kapacitet eller målsætning lægges ind som personlig standard. Eksisterende lokale data bevares. Kun syntetisk0kr Frankfurt-test er godkendt til fælles data.
+
+## Konfiguration og kalender
+
+Husstand har en underordnet sektion “Personer og daglige behov”. Tilføj personer og vaner med stabilt id, kendt vare/enhed, positiv daglig mængde, ugedage, morgen/frokost/aften og fra-/til-dato. Ingen vane oprettes før bekræftelse. Undtagelser kan markere en person væk hele dagen eller ændre en bestemt vanes mængde (0 springer over). Samme behov skal kun stå ét sted: de tidligere ugentlige fællesreserver er bevaret og ligger **ud over** personvaner.
+
+Kalenderdatoer følger eksplicit Europe/Copenhagen på både server og browser, inklusive midnat og sommertid. Planens/personvanernes periode er synlig. En forældet periode giver en synlig advarsel på alle sider; “Opdatér syvdagesperioden” ruller kun reservationerne og ændrer ikke fysisk stock. En faktisk ny dags handling genberegner også fra sin eksplicitte dato. Ingen cron, reminders, automatisk forbrug eller baggrundsregistrering er indført.
+
+## Planlagt behov er ikke faktisk forbrug
+
+En dags efterspørgsel har stabilt id `habitId@YYYY-MM-DD`. Dens rest er planlagt mængde minus registreret faktisk mængde, aldrig negativ. Reservation fordeles én gang pr. demand-id på kompatible, afstemte partier med dateret FEFO. Daglige behov behandles på deres egne anvendelsesdatoer; derefter holdes den udaterede ugentlige fællesreserve konservativt til periodens slutning. Middage allokeres fra det resterende lager. Samme mængde kan derfor ikke både reserveres til morgenmad og bruges til aftensmad.
+
+Et nær-udløbs-parti kan bruges til en faktisk tidlig behovsdag, selv om det ikke er anvendeligt på dag7. Langtidsholdbart lager bevares i terminal stock og tvinges ikke ind i syv dages forbrug eller forventet spild. FEFO er en deterministisk policy, ikke et bevis for globalt optimal allokering. Der er fortsat ingen automatisk fødevaresikkerhed eller ubekræftet forlængelse af datoer.
+
+Uden valgt plan viser indkøb de præcise ekstra nettomængder for vaner og mål; delkøb reducerer netbehovet ud fra faktisk stock. Prisen er ukendt i denne visning, frem for opdigtet pris på en delpakke. En bekræftet middagsplan materialiserer fortsat hele foreslåede pakker efter den eksisterende kontrakt; dens kvitterings-/restbehovsregler og manuelle noter bevares. Fuld multi-SKU/tilbudsoptimering ligger senere.
+
+## Minimum og ønsket lager
+
+Minimum/target er et separat terminalt lagerbehov, ikke mad som allerede er spist. Når projected stock efter vaner, fællesreserver og middage falder under minimum, aktiveres opfyldning til target. Anmodningen bliver stående gennem delkøb, også hvis et delkøb passerer minimum, og lukkes først ved det ønskede niveau. Det afledte `active`-flag gemmes sammen med state; det er ikke en ny fysisk lagerhændelse. Konfiguration/undtagelser kan ændre projektionen, men kan ikke slette faktiske forbrugsregistreringer.
+
+Minimum og target må ikke være negative, target skal være mindst minimum, og mængder følger051's mikroenheder og eksplicitte katalogenhed. Beregningen lægger kun den manglende buffer til én gang efter de andre reserver; indkøbsrækker samler kompatible behov med kildeangivelse.
+
+## Faktisk dagligt forbrug og fortryd
+
+“Registrér faktisk forbrug” kræver bekræftelse. `habit-consume` kontrollerer dagens person/vane/restmængde og tilgængelige partier, trækker den faktiske mængde og opdaterer fulfilment i samme atomiske command som event/receipt/revision. Partier gemmes før/efter med allokeringer. Gentaget command-id anvendes én gang; to enheder kan ikke bruge samme rest to gange. Mere end rest eller manglende stock afvises uden delvis ændring.
+
+Fortryd er en knyttet modpostering, som gendanner partier og restbehov, hvis berørte partier stadig er uændrede. Den originale forbrugshændelse redigeres ikke. Senere rettelser eller dobbelt-undo afvises. Historik bevares ved fjernelse af en vane/person; et tidligere brugt id må ikke genbruges til en anden historisk identitet. Ændret dato, dag væk eller fremtidig regel er aldrig automatisk fysisk forbrug eller en sletning af tidligere forbrug.
+
+## Husholdningsvarer, næring og privatliv
+
+Egne varer kan klassificeres madvare, husholdningsvare eller ukendt. Alle kan indgå i indkøb og stock. Non-food holdes udenfor food-nutritionklassifikationen; ukendt klassifikation er ukendt og aldrig nul næring. Der beregnes endnu ikke komplette næringstal for personvaner. Verificerede ernæringsdata og hele husstandens næringsmodel er særskilte senere leverancer; der opfindes ingen makroer eller personlige kostmål.
+
+Personer/vaner er fælles husstandsindstillinger, ikke separate private loginidentiteter. Kun autentificerede medlemmer af husstanden kan se/ændre dem; fremmed husstand og anonym adgang afvises server-side. Privat eksport er ejerbeskyttet og bevarer regler, undtagelser, fulfilment og historik inde i den krypterede backup. Ingen virkelige persondata eller credentials lægges i Git.
+
+## Persistens og test
+
+`routines` og `custom.food` er valgfrie v2-felter. Eksisterende v1/v2-data migreres som hidtil uden personlige defaults. Parse/backup validerer profilrelationer, kalender, mængder, varer og historik; gamle faktisk brugte identiteter genfortolkes ikke. Backend anvender de samme rene funktioner som frontend og den eksisterende medlemslås/CAS/receipt-grænse. Ingen ny SQL-migration eller betalt tjeneste kræves.
+
+`recurring.test.js` tester individuelle mængder/undtagelser, dateret FEFO/fremtidig reservation, minimum/target gennem delkøb, faktisk delvist forbrug/idempotency/undo, konkurrence, non-food/ukendt, backup/historik og Europe/Copenhagen. `recurring-browser.cjs` tester reelle formularer ved1440/390px og indgår i CI. `recurring-api.mjs` tester den faktiske private syntetiske HTTPS-backend med to medlemmer, fremmed husstand og race om samme dagsbehov. Se daterede rapporter/STATUS for faktisk resultat; testkode alene er ikke bevis.
+
+020's uafhængige M01-sikkerhedsreview,056's matematiske QA og fysisk ejeraccept er stadig gates. Ingen privat produktionsrelease eller komplet individuel ernæringsrådgivning påstås.

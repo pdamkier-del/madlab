@@ -1,3 +1,5 @@
+import {additionalNeeds} from './recurring.js';
+import {packFor,today} from './domain.js';
 import {micros} from './inventory.js';
 import {catalog} from './data.js';
 import {zones} from './domain.js';
@@ -41,11 +43,15 @@ export function validateShopping(state) {
 export function shoppingRows(state) {
   const s = state.shopping;
   const rows = new Map();
-  for (const line of state.plan?.basket ?? []) {
+  const anchor=state.routines?.anchor||today();
+  const live=!state.plan;
+  const base=live?additionalNeeds(state,[],anchor,7):null;
+  const basket=live?Object.entries(base.missing).map(([item,q])=>({item,pack:q,count:1,price:null,store:'',reasons:base.reasons[item]})):state.plan.basket;
+  for (const line of basket) {
     const old = rows.get(line.item);
     const quantity = line.pack*line.count;
     rows.set(line.item,{item:line.item,calculated:(old?.calculated ?? 0)+quantity,
-      cost:(old?.cost ?? 0)+line.price*line.count,store:old?.store ?? line.store,reasons:['Madplan']});
+      cost:line.price==null||old?.cost===null?null:(old?.cost??0)+line.price*line.count,store:old?.store ?? line.store,reasons:[...new Set([...(old?.reasons??[]),...(line.reasons??['Madplan'])])],liveCalculated:live});
   }
   for (const [id,status] of Object.entries(s.statuses)) {
     if (status!=='Løbet tør' || s.suppressed.includes(id)) continue;
@@ -61,7 +67,8 @@ export function shoppingRows(state) {
     const total = row.manual?.quantity ?? (row.calculated || null);
     const done = s.fulfilled[row.item] ?? 0;
     const baseline=row.manual?.fulfilledBaseline ?? 0;
-    return {...row,total,quantity:total===null?null:Math.max(0,total-(done-baseline)),calculatedRemaining:Math.max(0,row.calculated-done),
+    const calculatedRemaining=row.liveCalculated?row.calculated:Math.max(0,row.calculated-done);
+    return {...row,total,quantity:row.manual?(total===null?null:Math.max(0,total-(done-baseline))):(row.liveCalculated?row.calculated:total===null?null:Math.max(0,total-done)),calculatedRemaining,
       note:row.manual?.note ?? '',store:row.manual?.store || row.store,
       checked:s.checked.includes(row.item),unit:products(state)[row.item].unit};
   }).filter(row=>row.quantity===null || row.quantity>1e-8);

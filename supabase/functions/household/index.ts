@@ -4,7 +4,7 @@ import {parseBackup} from '../../../src/storage.js';
 const url=Deno.env.get('SUPABASE_URL')!;
 const anon=Deno.env.get('SUPABASE_ANON_KEY')!;
 const service=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-const allowed=new Set(['http://127.0.0.1:3019','http://127.0.0.1:3020','http://127.0.0.1:3021','http://127.0.0.1:3022','http://localhost:3000','https://pdamkier-del.github.io']);
+const allowed=new Set(['http://127.0.0.1:3019','http://127.0.0.1:3020','http://127.0.0.1:3021','http://127.0.0.1:3022','http://127.0.0.1:3023','http://localhost:3000','https://pdamkier-del.github.io']);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 class ApiError extends Error {constructor(public status:number,message:string){super(message);}}
 async function rpc(name:string,args:unknown,token:string,key=anon){
