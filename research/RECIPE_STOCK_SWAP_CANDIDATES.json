@@ -1,0 +1,469 @@
+{
+  "version": 1,
+  "status": "recipe-specific editorial candidates; no production approval",
+  "recipeRef": "9a348bea86a8766536cbdc0bd07477aa081cab51",
+  "profileRef": "9dec6f906513fe4b95cf8bef04e90b4ff2f33be4",
+  "rules": [
+    {
+      "id": "stock-swap-01",
+      "recipeId": "linser",
+      "componentId": "stew",
+      "baseIdentity": "linser",
+      "sourceSlot": {
+        "item": "loeg",
+        "role": "aroma",
+        "form": "rå",
+        "unit": "g",
+        "amount": 100
+      },
+      "target": {
+        "item": "ing-roedloeg",
+        "name": "Rødløg",
+        "form": "rå",
+        "unit": "g"
+      },
+      "profileRole": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 0,
+        "expected": "Sautér løg og krydderi; tilsæt skyllede linser og vand, og simr til møre efter pakning.",
+        "replacement": "Sautér finthakket rødløg og krydderi; tilsæt skyllede linser og vand, og simr til møre efter pakning."
+      },
+      "label": "Citronlinser med spinat · med rødløg",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Samme aromatiske base; farve og styrke kan ændres.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-02",
+      "recipeId": "linser",
+      "componentId": "stew",
+      "baseIdentity": "linser",
+      "sourceSlot": {
+        "item": "loeg",
+        "role": "aroma",
+        "form": "rå",
+        "unit": "g",
+        "amount": 100
+      },
+      "target": {
+        "item": "ing-skalotteloeg",
+        "name": "Skalotteløg",
+        "form": "rå",
+        "unit": "g"
+      },
+      "profileRole": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 0,
+        "expected": "Sautér løg og krydderi; tilsæt skyllede linser og vand, og simr til møre efter pakning.",
+        "replacement": "Sautér finthakket skalotteløg og krydderi; tilsæt skyllede linser og vand, og simr til møre efter pakning."
+      },
+      "label": "Citronlinser med spinat · med skalotteløg",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Samme rolle, justér efter styrke; ikke universel masseækvivalens.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-03",
+      "recipeId": "ris",
+      "componentId": "rice-sauce",
+      "baseIdentity": "ris",
+      "sourceSlot": {
+        "item": "loeg",
+        "role": "aroma",
+        "form": "rå",
+        "unit": "g",
+        "amount": 100
+      },
+      "target": {
+        "item": "ing-roedloeg",
+        "name": "Rødløg",
+        "form": "rå",
+        "unit": "g"
+      },
+      "profileRole": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 0,
+        "expected": "Sautér løg og krydderi; simr ris med passata og justér vand efter pakning og konsistens.",
+        "replacement": "Sautér finthakket rødløg og krydderi; simr ris med passata og justér vand efter pakning og konsistens."
+      },
+      "label": "Tomatris med kikærter og citron · med rødløg",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Tomatbase og øvrige ingredienser bevares.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-04",
+      "recipeId": "ml-cabbage-hash",
+      "componentId": "meal",
+      "baseIdentity": "ml-cabbage-hash",
+      "sourceSlot": {
+        "item": "loeg",
+        "role": "aroma",
+        "form": "rå",
+        "unit": "g",
+        "amount": 100
+      },
+      "target": {
+        "item": "ing-roedloeg",
+        "name": "Rødløg",
+        "form": "rå",
+        "unit": "g"
+      },
+      "profileRole": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 1,
+        "expected": "Steg løg og kål i olie, tilsæt kartofler og paprika.",
+        "replacement": "Steg finthakket rødløg og kål i olie, tilsæt kartofler og paprika."
+      },
+      "label": "Kartoffel-kålpande med sorte bønner · med rødløg",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Bevarer aromatisk base i panden.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-05",
+      "recipeId": "ml-mushroom-barley",
+      "componentId": "meal",
+      "baseIdentity": "ml-mushroom-barley",
+      "sourceSlot": {
+        "item": "loeg",
+        "role": "aroma",
+        "form": "rå",
+        "unit": "g",
+        "amount": 80
+      },
+      "target": {
+        "item": "ing-roedloeg",
+        "name": "Rødløg",
+        "form": "rå",
+        "unit": "g"
+      },
+      "profileRole": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 1,
+        "expected": "Svits løg, hvidløg og byg; kog med vand efter pakning.",
+        "replacement": "Svits finthakket rødløg, hvidløg og byg; kog med vand efter pakning."
+      },
+      "label": "Cremet perlebyg med brunede svampe og grønkål · med rødløg",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Bevarer aromatisk base; farve kan ændres.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-06",
+      "recipeId": "ml-aubergine-chickpea",
+      "componentId": "meal",
+      "baseIdentity": "ml-aubergine-chickpea",
+      "sourceSlot": {
+        "item": "loeg",
+        "role": "aroma",
+        "form": "rå",
+        "unit": "g",
+        "amount": 100
+      },
+      "target": {
+        "item": "ing-roedloeg",
+        "name": "Rødløg",
+        "form": "rå",
+        "unit": "g"
+      },
+      "profileRole": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 0,
+        "expected": "Brun auberginetern i olie, tilsæt løg og spidskommen.",
+        "replacement": "Brun auberginetern i olie, tilsæt finthakket rødløg og spidskommen."
+      },
+      "label": "Auberginegryde med kikærter og couscous · med rødløg",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Bevarer varm aromatisk base; bælgfrugtprocedure uændret.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-07",
+      "recipeId": "ml-dal-carrot",
+      "componentId": "meal",
+      "baseIdentity": "ml-dal-carrot",
+      "sourceSlot": {
+        "item": "loeg",
+        "role": "aroma",
+        "form": "rå",
+        "unit": "g",
+        "amount": 100
+      },
+      "target": {
+        "item": "ing-roedloeg",
+        "name": "Rødløg",
+        "form": "rå",
+        "unit": "g"
+      },
+      "profileRole": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 1,
+        "expected": "Svits aromater og krydderier, tilsæt gulerod, linser og ca. 500 ml vand.",
+        "replacement": "Svits finthakket rødløg, øvrige aromater og krydderier, tilsæt gulerod, linser og ca. 500 ml vand."
+      },
+      "label": "Rød linsegryde med gulerod og basmatiris · med rødløg",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Bevarer rollen; linseprocedure uændret.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-08",
+      "recipeId": "ml-chana-spinach",
+      "componentId": "meal",
+      "baseIdentity": "ml-chana-spinach",
+      "sourceSlot": {
+        "item": "loeg",
+        "role": "aroma",
+        "form": "rå",
+        "unit": "g",
+        "amount": 100
+      },
+      "target": {
+        "item": "ing-skalotteloeg",
+        "name": "Skalotteløg",
+        "form": "rå",
+        "unit": "g"
+      },
+      "profileRole": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 0,
+        "expected": "Svits aromater, tilsæt garam masala og passata.",
+        "replacement": "Svits finthakket skalotteløg og øvrige aromater, tilsæt garam masala og passata."
+      },
+      "label": "Kikærter med tomat, spinat og naan · med skalotteløg",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Samme rolle, aromaprofil varierer.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-09",
+      "recipeId": "ml-paneer-pepper",
+      "componentId": "meal",
+      "baseIdentity": "ml-paneer-pepper",
+      "sourceSlot": {
+        "item": "loeg",
+        "role": "aroma",
+        "form": "rå",
+        "unit": "g",
+        "amount": 100
+      },
+      "target": {
+        "item": "ing-roedloeg",
+        "name": "Rødløg",
+        "form": "rå",
+        "unit": "g"
+      },
+      "profileRole": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 1,
+        "expected": "Brun paneer i tern; svits løg, ingefær og peberfrugt.",
+        "replacement": "Brun paneer i tern; svits finthakket rødløg, ingefær og peberfrugt."
+      },
+      "label": "Paneer med krydret peberfrugt og ris · med rødløg",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Bevarer saucebasens funktion.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-10",
+      "recipeId": "misoris",
+      "componentId": "mushroom",
+      "baseIdentity": "misoris",
+      "sourceSlot": {
+        "item": "svamp",
+        "role": "umami/tekstur",
+        "form": "rå",
+        "unit": "g",
+        "amount": 250
+      },
+      "target": {
+        "item": "ing-portobello",
+        "name": "Portobello",
+        "form": "rå",
+        "unit": "g"
+      },
+      "profileRole": "svampefyld",
+      "method": "stegning",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 0,
+        "expected": "Brun de skiveskårne svampe.",
+        "replacement": "Skær portobello i mindre stykker og brun dem; tilpas stegningen efter vandtab og konsistens."
+      },
+      "label": "Misoris med gyldne svampe · med portobello",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Bevarer svampekomponenten, størrelse og tekstur kan ændres.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-11",
+      "recipeId": "rigatoni",
+      "componentId": "pasta",
+      "baseIdentity": "rigatoni",
+      "sourceSlot": {
+        "item": "pasta",
+        "role": "stivelse",
+        "form": "tør",
+        "unit": "g",
+        "amount": 180
+      },
+      "target": {
+        "item": "ing-penne",
+        "name": "Penne",
+        "form": "tør",
+        "unit": "g"
+      },
+      "profileRole": "stivelsesbase",
+      "method": "kogning",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 0,
+        "expected": "Kog pasta efter pakningen; gem eventuelt lidt kogevand.",
+        "replacement": "Kog penne efter pakningen; gem eventuelt lidt kogevand."
+      },
+      "label": "Rigatoni med bagte tomater · med penne",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Samme tørre pasta-rolle; ny form og kogetid, ændret titel.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    },
+    {
+      "id": "stock-swap-12",
+      "recipeId": "draft-tofu-curry",
+      "componentId": "rice",
+      "baseIdentity": "draft-tofu-curry",
+      "sourceSlot": {
+        "item": "ing-basmatiris",
+        "role": "stivelse",
+        "form": "tør",
+        "unit": "g",
+        "amount": 150
+      },
+      "target": {
+        "item": "ing-jasminris",
+        "name": "Jasminris",
+        "form": "tør",
+        "unit": "g"
+      },
+      "profileRole": "stivelsesbase",
+      "method": "kogning",
+      "ratio": 1,
+      "ratioBasis": "same verified edible preparation basis; 1:1 illustrative starting mass, not equivalence",
+      "stepPatch": {
+        "index": 0,
+        "expected": "Kog ris efter pakningen.",
+        "replacement": "Kog jasminris efter pakningen; brug den konkrete sortens væskeforhold."
+      },
+      "label": "Thai-inspireret rød karry med tofu og broccoli · med jasminris",
+      "identity": "adapted",
+      "review": "editorial-candidate",
+      "reason": "Samme tilbehørsrolle; aroma og konsistens ændres.",
+      "guards": [
+        "Exact pinned base recipe and source slot; no chaining or combining with other alternatives until whole-recipe review.",
+        "Confirm exact target variant, compatible edible basis, usable stock, allergens, equipment, safety and recipe suitability; retain original recipe safety and component requirements.",
+        "Do not assume 1:1 nutritional, price or sensory equivalence; recompute after materialization."
+      ],
+      "source": "Madlab original hypothesis linked to pinned base recipe and editorial profiles"
+    }
+  ],
+  "limitations": [
+    "Only named base recipes and specific components; no application to previously modified variants.",
+    "No measured flavor or validated sensory equivalence; actual stock and food safety remain separate gates.",
+    "1:1 is candidate mass only, never automatic conversion. Titles mark adaptations; no new base identity."
+  ]
+}
