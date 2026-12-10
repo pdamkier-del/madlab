@@ -1,10 +1,10 @@
 {
   "frontend": {
     "url": "https://madlab-household-test.onrender.com/",
-    "commit": "d3065a3432ef67c4ef177c4ee5523f2b9898edfe"
+    "commit": "4826c8536260bb0fcf65e7cc9a31d9c1729ed4c2"
   },
-  "backendCodeFingerprint": "sha256:741d762e86a4a91957df9d5859ea2728683a7836bddb87460f82a8393121a554",
-  "backendRuntimeVersion": "14",
+  "backendCodeFingerprint": "sha256:b3114a269b780be9b21603c3ae0b0a6044fdce8fa24d14639b4ebce822951d2e",
+  "backendRuntimeVersion": "15",
   "passed": 68,
   "tests": [
     "public signup remains closed for invite-only synthetic test",
@@ -80,5 +80,5 @@
   "actualHttps": true,
   "independentSessions": 3,
   "privateDataUsed": false,
-  "verifiedAt": "2026-12-10T11:16:04.850Z"
+  "verifiedAt": "2026-12-10T11:21:47.101Z"
 }

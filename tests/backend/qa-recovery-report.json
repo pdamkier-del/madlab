@@ -21,14 +21,17 @@
     "explicit owner deletion denies old read/export while non-owners and wrong confirmation cannot delete",
     "actual database deletion cascades household, members, receipts and invitations"
   ],
+  "frontendCommit": "4826c8536260bb0fcf65e7cc9a31d9c1729ed4c2",
+  "backendRuntimeVersion": "15",
+  "backendCodeFingerprint": "sha256:b3114a269b780be9b21603c3ae0b0a6044fdce8fa24d14639b4ebce822951d2e",
   "source": "actual approved synthetic HTTPS backend",
   "target": "separate in-process PostgreSQL/PGlite 0.6.3",
   "authTarget": "SQL auth.uid/users compatibility harness; not Supabase Auth service restore",
   "schemaMigrations": 7,
-  "restoreMs": 2976,
-  "backupAgeMs": 10990,
-  "backupSha256": "6e06e541f765548ba09481e470c297cd66629b2d99e27cb56cf550c8f3c549b5",
+  "restoreMs": 3786,
+  "backupAgeMs": 12513,
+  "backupSha256": "25b7f7af7a7ca99026196fb648e7a58ef61b9885b671c57028a07cd2a016f2cd",
   "scheduledBackupOrSlaVerified": false,
   "privateDataUsed": false,
-  "verifiedAt": "2026-12-10T11:14:13.743Z"
+  "verifiedAt": "2026-12-10T11:34:50.811Z"
 }
