@@ -29,4 +29,7 @@ export async function recurringApi({edge,a,b,c,check}){
  await send(a,cmd('lot-set',{lot:{id:'long-life',item:'pasta',quantity:1000,zone:'skab',acquired:'2026-12-09',useBy:'2035-12-31',unitPrice:null,litresPerUnit:null}}));
  check('long-term stock is retained rather than forced into seven-day consumption or shopping',()=>{assert.equal(state.lots.find(l=>l.id==='long-life').quantity,1000);assert.ok(!shoppingRows(state).some(r=>r.item==='pasta'));});
  const backup=await edge(a,{action:'export',householdId});check('private owner export preserves daily rules, exceptions, fulfilment and history',()=>{assert.equal(backup.status,200);assert.deepEqual(backup.data.household.state,state);});
+ // Keep the conservative three-households-per-owner quota; this fixture is no longer used.
+ const deleted=await edge(a,{action:'delete',householdId,confirmName:'Synthetic daily household'});assert.equal(deleted.status,200,'synthetic daily fixture cleanup failed');
+
 }

@@ -1,4 +1,5 @@
 import {additionalNeeds,reserveRoutines,editRoutine,consumeRoutine,undoRoutine,latchTargets} from './recurring.js';
+import {validateCommand,safeId,validateStateIds} from './contracts.js';
 import {applyInventoryEvent,capacityAfter,subtractQuantity} from './inventory.js';
 import {dish,take,today,dateOffset,packFor} from './domain.js';
 import {catalog} from './data.js';
@@ -11,15 +12,15 @@ const positive = q => Number.isFinite(q) && q>0 && q<=1e9;
 const validDate = d => typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
 export const activeMeals = state => (state.plan?.meals ?? []).filter(m=>m.status==='active');
 
-// One aggregate demand: stock can cover staples or meals, never both. Without a
-// scheduled date, only stock eligible through the seven-day horizon is counted.
+// One aggregate demand: dated personal reservations precede dinners; explicit
+// weekly shared reserves remain conservative. No stock is allocated twice.
 export function materializePlan(state,slots,id,start=today()) {
-  if (!id || !validDate(start) || !Array.isArray(slots) || !slots.length || slots.length>20
+  if (!safeId(id,160) || !validDate(start) || !Array.isArray(slots) || !slots.length || slots.length>20
     || new Set(slots.map(s=>s.instanceId)).size!==slots.length) throw Error('Kontrollér planens retter.');
   const meals=slots.map((s,i)=>{
-    if (typeof s.instanceId!=='string' || !s.instanceId) throw Error('Måltidet mangler ID.');
+    if (!safeId(s.instanceId,160)) throw Error('Måltidet mangler ID.');
     const meal=dish(s.id,s.portions,s.variant??'');
-    return {...s,...meal,instanceId:s.instanceId,status:s.status??'active',date:s.date??null,order:i};
+    return {...meal,instanceId:s.instanceId,status:s.status??'active',completedBy:s.completedBy??null,date:s.date??null,order:i};
   });
   const anchor=state.routines?.anchor&&state.routines.anchor>start?state.routines.anchor:start;
   const projection=additionalNeeds(state,meals.filter(m=>m.status==='active'),anchor,7),missing=projection.missing;
@@ -89,13 +90,14 @@ function undoCooking(state,c) {
 }
 export const commandKinds=['plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','lot-open','container-set','custom-add','settings-set','staple-set','favorite-set','offer-add','journal-set','plan-lock','person-set','habit-set','exception-set','target-set','period-roll','habit-consume','habit-undo'];
 export function applyCommand(state,command) {
+  validateCommand(command);
   const c=clone(command);
   if (typeof c.id!=='string' || !c.id || c.id.length>160 || !validDate(c.date) || !c.payload) throw Error('Ugyldig hændelse.');
   const fingerprint=canonical({kind:c.kind,date:c.date,payload:c.payload});
   const receipt=state.receipts.find(r=>r.id===c.id);
   if (receipt) {
     if (receipt.fingerprint!==fingerprint) throw Error('Hændelses-ID er allerede brugt med andet indhold.');
-    return state; // Retry is a read of the original result, never a new deduction.
+    return state; // Retry returns the current projection, never a new deduction.
   }
   if(state.events.some(e=>e.id===c.id))throw Error('Hændelses-ID er allerede brugt.');
   if (c.expectedRevision!==state.revision) throw Error('Data er ændret i en anden fane. Genindlæs og kontrollér handlingen.');
@@ -114,7 +116,7 @@ export function applyCommand(state,command) {
     next.plan.meals=next.plan.meals.map(m=>m.instanceId===c.payload.instanceId?{...m,status:'skipped'}:m);
     next.events.push({id:c.id,type:'meal-skipped',date:c.date,instanceId:c.payload.instanceId});
     next=refreshPlan(next);
-  } else if (c.kind==='purchase') next=confirmPurchases(next,{id:c.id,date:c.date,...c.payload});
+  } else if (c.kind==='purchase') next=confirmPurchases(next,{id:c.id,date:c.date,lines:c.payload.lines});
   else if (['stock-status','manual-set','shopping-remove','shopping-check'].includes(c.kind)) {
     const before=clone(next.shopping),p=c.payload;
     if(c.kind==='stock-status')next=refreshPlan(setStockStatus(next,p.item,p.status));
@@ -196,6 +198,7 @@ function validHistory(e) {
   }) && e.after.every(l=>e.before.some(b=>b.id===l.id&&b.item===l.item));
 }
 export function validateContract(state) {
+  validateStateIds(state);
   if (!Array.isArray(state.cooked)||!state.cooked.every(id=>typeof id==='string') || state.version!==2 || !Number.isSafeInteger(state.revision)||state.revision<0
     || !Array.isArray(state.receipts)||!Array.isArray(state.history)||!state.history.every(validHistory)
     || !state.receipts.every(r=>typeof r.id==='string' && typeof r.fingerprint==='string' && Number.isSafeInteger(r.revision))

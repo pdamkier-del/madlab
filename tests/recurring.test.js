@@ -57,9 +57,37 @@ test('backup preserves historical consumption and profiles; rule reassignment ca
  let state=habit(person(person(fixture(),'a'),'b'),'milk',100,'a',{weekdays:[2]});state.lots=[lot('milk',100)];state=send(state,'habit-consume',{demandId:'milk@'+day,quantity:100});assert.deepEqual(parseBackup(JSON.stringify(state)),state);
  assert.throws(()=>habit(state,'milk',100,'b',{weekdays:[2]}),/ny vane/);assert.throws(()=>send(state,'person-set',{id:'a',remove:true}),/vaner først/);
  state=send(state,'habit-set',{id:'milk',remove:true});state=send(state,'person-set',{id:'a',remove:true});assert.equal(state.routines.consumed['milk@'+day].quantity,100);assert.deepEqual(parseBackup(JSON.stringify(state)),state);
- assert.throws(()=>send(state,'target-set',{item:'__proto__',min:1,target:2}),/Ukendt/);
+ assert.throws(()=>send(state,'target-set',{item:'__proto__',min:1,target:2}),/Ugyldig|Ukendt/);
 });
 
 test('household dates follow Europe/Copenhagen across midnight and DST rather than backend UTC',()=>{assert.equal(today(new Date('2026-03-28T23:30:00Z')),'2026-03-29');assert.equal(today(new Date('2026-10-24T22:30:00Z')),'2026-10-25');});
 
 test('rolling the calendar only changes reservations and retains actual stock and consumption history',()=>{let state=habit(person(fixture()));state.lots=[lot('long',1000,{useBy:'2035-12-31'})];state=send(state,'habit-consume',{demandId:'milk@'+day,quantity:100});const before=structuredClone(state.lots),history=structuredClone(state.routines.consumed);state=send(state,'period-roll',{start:'2026-12-10'});assert.deepEqual(state.lots,before);assert.deepEqual(state.routines.consumed,history);assert.equal(dailyDemands(state,'2026-12-10').reduce((n,d)=>n+d.remaining,0),700);});
+
+test('review: strict routine envelopes reject injected fields atomically and preserve imported originals',()=>{
+ let state=habit(person(fixture()),'milk',100,'a',{weekdays:[2]});const before=structuredClone(state);
+ for(const c of[
+  command(state,'person-set',{id:'a',name:'A',actor:'injected'}),
+  command(state,'habit-set',{id:'milk',habit:{...state.routines.habits.milk,state:{}}}),
+  command(state,'exception-set',{date:day,person:'a',away:false,quantities:{milk:10},actor:'injected'}),
+  command(state,'target-set',{item:'custom-milk',min:1,target:2,active:true}),
+  command(state,'period-roll',{start:day,state:{}}),
+  command(state,'habit-consume',{demandId:'milk@2026-12-10',quantity:1})
+ ]){assert.throws(()=>applyCommand(state,c));assert.deepEqual(state,before);}
+ const malformed=structuredClone(state);malformed.routines.exceptions.bad={date:day,person:'a',away:true,quantities:{}};const raw=JSON.stringify(malformed);assert.throws(()=>parseBackup(raw));assert.equal(JSON.stringify(malformed),raw);
+ assert.throws(()=>parseBackup(JSON.stringify({...state,routines:{...state.routines,version:99}})));
+});
+test('review: activated household catalog items and private shadows cannot become food demand',()=>{
+ let state=person(fixture());state=send(state,'habit-set',{id:'household',habit:{person:'a',item:'ing-opvaskemiddel',quantity:1,weekdays:[2],slot:'morgen',from:day,until:''}});
+ assert.equal(dailyDemands(state,day).find(d=>d.habit==='household').food,false);
+ state.custom.pasta={name:'Privat husholdningsvare',unit:'g',food:false};state=send(state,'habit-set',{id:'shadow',habit:{person:'a',item:'pasta',quantity:1,weekdays:[2],slot:'morgen',from:day,until:''}});assert.equal(dailyDemands(state,day).find(d=>d.habit==='shadow').food,false);
+});
+test('review: tampered consumption snapshots cannot pass backup validation or alter the saved state',()=>{
+ let state=habit(person(fixture()),'milk',100,'a',{weekdays:[2]});state.lots=[lot('milk',100)];state=send(state,'habit-consume',{demandId:'milk@'+day,quantity:40});
+ const bad=structuredClone(state);bad.events.find(e=>e.type==='routine-consumed').allocations[0].quantity=50;assert.throws(()=>parseBackup(JSON.stringify(bad)));assert.equal(state.lots[0].quantity,60);
+});
+
+test('review: consumption counters must match immutable events and compensating undo',()=>{
+ let state=habit(person(fixture()),'milk',100,'a',{weekdays:[2]});state.lots=[lot('milk',100)];state=send(state,'habit-consume',{demandId:'milk@'+day,quantity:40});const bad=structuredClone(state);bad.routines.consumed['milk@'+day].quantity=10;assert.throws(()=>parseBackup(JSON.stringify(bad)));assert.equal(state.routines.consumed['milk@'+day].quantity,40);
+ state=send(state,'habit-undo',{eventId:state.events.find(e=>e.type==='routine-consumed').id});assert.equal(state.routines.consumed['milk@'+day].quantity,0);assert.deepEqual(parseBackup(JSON.stringify(state)),state);
+});

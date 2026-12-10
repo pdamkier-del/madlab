@@ -1,7 +1,7 @@
 import {validateRoutines} from './recurring.js';
 import {validateInventory} from './inventory.js';
 import {migrate,validateContract} from './household.js';
-import {catalog,recipes} from './data.js';
+import {catalog,recipes,catalogRelease} from './data.js';
 import {zones} from './domain.js';
 import {emptyShopping,validateShopping} from './shopping.js';
 
@@ -14,7 +14,9 @@ const positive = value => Number.isFinite(value) && value > 0;
 const record = value => value && typeof value === 'object' && !Array.isArray(value);
 const money = value => Number.isFinite(value) && value >= 0;
 export function parseBackup(text) {
-  const data = JSON.parse(text);
+  const parsed = JSON.parse(text);
+  if(parsed?.catalogRelease!==undefined&&parsed.catalogRelease!==catalogRelease)throw Error('Katalogversionen understøttes ikke. Originalfilen er bevaret.');
+  const {catalogRelease:metadata,...data}=parsed??{};
   if (!record(data) || ![1,2].includes(data.version)) throw Error('Backupformatet understøttes ikke.');
   if (data.version===2 && (!Object.hasOwn(data,'revision') || !Object.hasOwn(data,'receipts') || !Object.hasOwn(data,'history'))) throw Error('Ufuldstændig version 2.');
   const state = migrate({...blank(),...data});
@@ -71,3 +73,5 @@ export async function save(state,expectedRevision) {
     return next;
   });
 }
+
+export const serializeBackup=state=>JSON.stringify({...state,catalogRelease});

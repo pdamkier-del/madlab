@@ -13,7 +13,8 @@ test('provenance distinguishes evidence, hypotheses and educational techniques',
     if (rule.kind==='hypothesis') assert.equal(rule.evidence,'hypothesis',id);
   }
   for (const [id,item] of Object.entries(catalog)) {
-    assert.ok(item.form && item.roles.length && item.methods.length && item.provenance,id);
+    assert.ok(item.form&&item.provenance,id);
+    if(item.roleReview==='not-reviewed'){assert.deepEqual(item.roles,[]);assert.deepEqual(item.methods,[]);}else assert.ok(item.roles.length&&item.methods.length,id);
     assert.ok(item.researchRules.every(rule=>Object.hasOwn(rules,rule)),id);
   }
   for (const recipe of recipes) {

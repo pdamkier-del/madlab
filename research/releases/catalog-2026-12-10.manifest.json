@@ -1,0 +1,248 @@
+{
+  "release": "madlab-catalog-2026-12-10-v1",
+  "sourceCommit": "99297b90d4fa4799e96403337a686b5dea296c1d",
+  "inputs": {
+    "INGREDIENT_CANDIDATES.tsv": {
+      "sha256": "5d376d628fb3090736dafd5a5e059d1d003042837bb785768fa7c3254a12b6a9",
+      "gitBlob": "483c40aee31e4662574cd1830af9b6656a1bbe04"
+    },
+    "INGREDIENT_REVIEW.tsv": {
+      "sha256": "391f851348af4264b54f107fb3fa1f9e38eafc3f55ed0740034b71a0cb32784b",
+      "gitBlob": "b9decd9d340910be1c6a95cf409209e2f41bbeaa"
+    },
+    "INGREDIENT_REVIEW.md": {
+      "sha256": "50439b97a203124e9244c806c80a75772d8d8d0ebe7ab5ca9048e7a85f0e6280",
+      "gitBlob": "188c19bd2de7091a8a08048072c411042c1fb06c"
+    }
+  },
+  "batches": [
+    {
+      "id": "korn",
+      "active": 72,
+      "legacy": 3,
+      "held": 4
+    },
+    {
+      "id": "groent",
+      "active": 88,
+      "legacy": 5,
+      "held": 0
+    },
+    {
+      "id": "baelgfrugt",
+      "active": 24,
+      "legacy": 3,
+      "held": 0
+    },
+    {
+      "id": "frugt",
+      "active": 52,
+      "legacy": 1,
+      "held": 1
+    },
+    {
+      "id": "olie",
+      "active": 10,
+      "legacy": 1,
+      "held": 0
+    },
+    {
+      "id": "mejeri",
+      "active": 55,
+      "legacy": 2,
+      "held": 1
+    },
+    {
+      "id": "urter",
+      "active": 19,
+      "legacy": 1,
+      "held": 0
+    },
+    {
+      "id": "krydderi",
+      "active": 52,
+      "legacy": 2,
+      "held": 1
+    },
+    {
+      "id": "sauce",
+      "active": 73,
+      "legacy": 2,
+      "held": 2
+    },
+    {
+      "id": "svampe",
+      "active": 12,
+      "legacy": 1,
+      "held": 0
+    },
+    {
+      "id": "noedder",
+      "active": 18,
+      "legacy": 1,
+      "held": 0
+    },
+    {
+      "id": "planteprotein",
+      "active": 6,
+      "legacy": 0,
+      "held": 1
+    },
+    {
+      "id": "koed",
+      "active": 56,
+      "legacy": 0,
+      "held": 5
+    },
+    {
+      "id": "fisk",
+      "active": 35,
+      "legacy": 0,
+      "held": 2
+    },
+    {
+      "id": "aeg",
+      "active": 3,
+      "legacy": 0,
+      "held": 0
+    },
+    {
+      "id": "bagning",
+      "active": 19,
+      "legacy": 0,
+      "held": 3
+    },
+    {
+      "id": "drikke",
+      "active": 16,
+      "legacy": 0,
+      "held": 0
+    },
+    {
+      "id": "husholdning",
+      "active": 18,
+      "legacy": 0,
+      "held": 1
+    }
+  ],
+  "held": [
+    {
+      "id": "ing-skovbaerblanding-frossen",
+      "category": "frugt",
+      "reason": "Blanding uden kendt sammensætning; produktvalg kræves."
+    },
+    {
+      "id": "ing-plantefars-koelet",
+      "category": "planteprotein",
+      "reason": "Råvarebase og behandling afhænger af produkt; brug produktdata."
+    },
+    {
+      "id": "ing-entrecote",
+      "category": "koed",
+      "reason": "Overlap med Ribeye; slagterens udskæringsdefinition skal afklares. Bevar begge id'er, aktivér kun ribeye som foreløbig hovedpost."
+    },
+    {
+      "id": "ing-vildtkoed-hakket",
+      "category": "koed",
+      "reason": "Art/indhold uklart; match først efter specifikation."
+    },
+    {
+      "id": "ing-cocktailpoelser",
+      "category": "koed",
+      "reason": "Tilberedningsstatus og sammensætning ukendt."
+    },
+    {
+      "id": "ing-wienerpoelser",
+      "category": "koed",
+      "reason": "Tilberedningsstatus afhænger af produkt; hold indtil form præciseres."
+    },
+    {
+      "id": "ing-medister",
+      "category": "koed",
+      "reason": "Rå/forstegt form ukendt; specifikation kræves."
+    },
+    {
+      "id": "ing-fiskefrikadeller",
+      "category": "fisk",
+      "reason": "Rå eller tilberedte samt art/sammensætning ukendt; præcisér."
+    },
+    {
+      "id": "ing-rogn-konserves",
+      "category": "fisk",
+      "reason": "Art og behandling uklare; kræver valg før specifik opskrifts-/næringsbrug."
+    },
+    {
+      "id": "ing-salatost",
+      "category": "mejeri",
+      "reason": "Mælke-/plantebase, behandling og fedtprocent ukendt."
+    },
+    {
+      "id": "ing-risnudler",
+      "category": "korn",
+      "reason": "Form kan være tørre eller friske; pilotnavnet bør udtrykkeligt sige tørre."
+    },
+    {
+      "id": "ing-glasnudler",
+      "category": "korn",
+      "reason": "Råvarebase kan være forskellige stivelser; præciser ved næringsmatch."
+    },
+    {
+      "id": "ing-kokosmel",
+      "category": "korn",
+      "reason": "Kan betyde affedtet kokosmel eller revet kokos; adskil fra Kokosmel, revet med præcist navn før aktivering."
+    },
+    {
+      "id": "ing-gryn-mannagryn",
+      "category": "korn",
+      "reason": "Ret navn til Mannagryn; afgræns fra durumgryn."
+    },
+    {
+      "id": "ing-groen-peber-toerret",
+      "category": "krydderi",
+      "reason": "Uklar tørret/frysetørret form; afklar før præcis regel."
+    },
+    {
+      "id": "ing-chutney-mango",
+      "category": "sauce",
+      "reason": "Opskrift og råvareandel ukendt; produktvalg før præcis brug."
+    },
+    {
+      "id": "ing-boennesauce-sort",
+      "category": "sauce",
+      "reason": "Kan være forskellige fermenterede eller ikke-fermenterede saucer; afklar variant."
+    },
+    {
+      "id": "ing-chokoladeovertraek",
+      "category": "bagning",
+      "reason": "Kan være chokolade eller compound; afklar sammensætning."
+    },
+    {
+      "id": "ing-kokosflager",
+      "category": "bagning",
+      "reason": "Afgræns flager fra revet kokos ved søgning; særskilt tekstur, ikke automatisk dublet."
+    },
+    {
+      "id": "ing-vaniljestang",
+      "category": "bagning",
+      "reason": "Pilotens frisk-form er misvisende; normalt modnet/tørret, ret form."
+    },
+    {
+      "id": "ing-vaskepulver-pakke",
+      "category": "husholdning",
+      "reason": "Stk betyder pakke; vægt og produktstørrelse må angives separat."
+    }
+  ],
+  "overrides": [
+    {
+      "id": "spidskommen",
+      "sourceForm": "tør",
+      "effectiveForm": "stødt",
+      "physical": "ground",
+      "reason": "Preserve existing fine-ground identity. Dry is treatment, not physical grain size."
+    }
+  ],
+  "active": 628,
+  "food": 610,
+  "nonfood": 18,
+  "priceOrNutritionImported": false
+}

@@ -1,21 +1,8 @@
-import {ingredientProfiles} from './ingredients.js';
+export {catalogRelease} from './catalog-data.js';
+import {legacyCatalog} from './legacy-catalog.js';
+import {reviewedRows,legacyMetadata,catalogRelease} from './catalog-data.js';
 
-const items = [
-  ['pasta','Rigatoni',500,17], ['tomat','Cherrytomater',250,18,'køl'],
-  ['linser','Røde linser, tørre',500,22], ['kikaert','Kikærter, drænet',240,10],
-  ['boenne','Hvide bønner, drænet',240,11], ['ris','Ris, tørre',500,19],
-  ['citron','Citron',100,5], ['spinat','Spinat',150,15,'køl'],
-  ['loeg','Løg',500,10], ['hvidloeg','Hvidløg',60,6],
-  ['olie','Olivenolie',500,55,'skab','ml'], ['parmesan','Parmesan',100,24,'køl'],
-  ['basilikum','Basilikum',20,13,'køl'], ['squash','Squash',300,14,'køl'],
-  ['pita','Pitabrød',320,14], ['spidskommen','Stødt spidskommen',40,18],
-  ['passata','Passata',500,13], ['yoghurt','Græsk yoghurt',500,22,'køl'],
-  ['svamp','Champignon',250,16,'køl'], ['miso','Lys miso',200,35,'køl'],
-  ['sesam','Sesamfrø',100,18], ['salt','Fint salt',500,8]
-];
-export const catalog = Object.fromEntries(items.map(([id,name,pack,price,zone='skab',unit='g']) => [
-  id,{id,name,pack,price,zone,unit,...ingredientProfiles[id],source:'Illustrativ pakning og pris'}
-]));
+export const catalog = {...Object.fromEntries(reviewedRows.map(([id,name,category,form,unit,family,market,treatment,physical,quantityBasis,aliases])=>[id,{id,name,category,form,unit,family,market,treatment,physical,quantityBasis,aliases,kind:category==='husholdning'?'nonfood':'food',zone:null,pack:null,price:null,roles:[],methods:[],descriptors:[],researchRules:[],roleReview:'not-reviewed',provenance:'Madlab · katalogreview030',catalogRelease,source:'Ingen registreret pakning eller pris'}])),...Object.fromEntries(Object.entries(legacyCatalog).map(([id,item])=>[id,{...legacyMetadata[id],...item,kind:'food',catalogRelease}]))};
 const base = {olie:15,salt:2};
 export const recipes = [
   {id:'rigatoni',name:'Rigatoni med bagte tomater',region:'Italien',label:'Fra kogebogen',time:35,description:'Søde ovnbagte tomater, frisk basilikum og parmesan, der smelter ind i saucen.',need:{...base,pasta:180,tomat:250,hvidloeg:8,parmesan:30,basilikum:8},steps:[

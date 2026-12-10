@@ -1,21 +1,34 @@
+import {safeId,safeDemandId,isRecord} from './contracts.js';
 import {catalog} from './data.js';
 import {allocationEligible,micros,subtractQuantity} from './inventory.js';
 const clone=value=>structuredClone(value);
-const id=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,160}$/.test(v)&&!['__proto__','constructor','prototype'].includes(v);
+const id=v=>safeId(v,160);
 const canonical=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
-const record=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const record=isRecord;
 const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
 const addDay=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10);};
 const product=(s,key)=>{const all={...catalog,...s.custom};return Object.hasOwn(all,key)?all[key]:null;};
-export const emptyRoutines=()=>({people:{},habits:{},exceptions:{},targets:{},consumed:{},anchor:''});
+export const emptyRoutines=()=>({version:1,people:{},habits:{},exceptions:{},targets:{},consumed:{},anchor:''});
 export function validateRoutines(state){
- if(state.routines===undefined)return;
- const r=state.routines;if(!record(r)||!['people','habits','exceptions','targets','consumed'].every(k=>record(r[k]))||!(r.anchor===''||date(r.anchor)))throw Error('Ugyldige daglige behov.');
+ if(state.routines===undefined){if(state.events?.some(e=>e.type==='routine-consumed'))throw Error('Daglig historik mangler profildata.');return;}
+ const r=state.routines;if(!record(r)||(r.version!==undefined&&r.version!==1)||!['people','habits','exceptions','targets','consumed'].every(k=>record(r[k]))||!(r.anchor===''||date(r.anchor)))throw Error('Ugyldige daglige behov.');
  for(const[key,p]of Object.entries(r.people))if(!id(key)||!record(p)||typeof p.name!=='string'||!p.name.trim()||p.name.length>80)throw Error('Ugyldig person.');
  for(const[key,h]of Object.entries(r.habits))if(!id(key)||!record(h)||!Object.hasOwn(r.people,h.person)||!product(state,h.item)||!micros(h.quantity)||!Array.isArray(h.weekdays)||!h.weekdays.length||new Set(h.weekdays).size!==h.weekdays.length||!h.weekdays.every(n=>Number.isInteger(n)&&n>=0&&n<=6)||!['morgen','frokost','aften'].includes(h.slot)||!date(h.from)||(h.until!==''&&(!date(h.until)||h.until<h.from)))throw Error('Kontrollér vane, person, mængde og dage.');
- for(const e of Object.values(r.exceptions))if(!record(e)||!date(e.date)||!Object.hasOwn(r.people,e.person)||typeof e.away!=='boolean'||!record(e.quantities)||!Object.entries(e.quantities).every(([key,q])=>Object.hasOwn(r.habits,key)&&r.habits[key].person===e.person&&micros(q)>=0))throw Error('Ugyldig undtagelse.');
+ for(const[key,e]of Object.entries(r.exceptions))if(!record(e)||key!==e.date+'@'+e.person||!date(e.date)||!Object.hasOwn(r.people,e.person)||typeof e.away!=='boolean'||!record(e.quantities)||!Object.entries(e.quantities).every(([key,q])=>Object.hasOwn(r.habits,key)&&r.habits[key].person===e.person&&micros(q)>=0))throw Error('Ugyldig undtagelse.');
  for(const[item,t]of Object.entries(r.targets))if(!product(state,item)||!record(t)||micros(t.min)<0||!micros(t.target)||t.target<t.min||(t.active!==undefined&&typeof t.active!=='boolean'))throw Error('Kontrollér minimum og ønsket lager.');
- for(const[key,c]of Object.entries(r.consumed))if(typeof key!=='string'||!record(c)||!date(c.date)||!product(state,c.item)||!id(c.habit)||!id(c.person)||micros(c.quantity)<0)throw Error('Ugyldig registrering af dagligt forbrug.');
+ for(const[key,c]of Object.entries(r.consumed))if(!record(c)||!safeDemandId(key)||key!==c.habit+'@'+c.date||!date(c.date)||!product(state,c.item)||!id(c.habit)||!id(c.person)||micros(c.quantity)<0)throw Error('Ugyldig registrering af dagligt forbrug.');
+ for(const e of state.events??[])if(e.type==='routine-consumed'){
+  const d=e.demand;if(!record(d)||!safeDemandId(d.id)||d.id!==d.habit+'@'+d.date||d.date!==e.date||!id(d.habit)||!id(d.person)||!product(state,d.item)||d.unit!==product(state,d.item).unit||![true,false,null].includes(d.food)||!micros(d.quantity)||micros(d.remaining)>micros(d.quantity)||!micros(e.quantity)||micros(e.quantity)>micros(d.remaining)||!Array.isArray(e.before)||!Array.isArray(e.after)||!Array.isArray(e.allocations)||!e.before.every(record)||!e.after.every(record)||!e.allocations.every(record))throw Error('Ugyldig daglig historik.');
+  const before=new Map(e.before.map(l=>[l.id,l])),after=new Map(e.after.map(l=>[l.id,l]));
+  if(before.size!==e.before.length||after.size!==e.after.length||new Set(e.allocations.map(a=>a.lot)).size!==e.allocations.length||e.allocations.length!==before.size||e.allocations.reduce((n,a)=>n+micros(a.quantity),0)!==micros(e.quantity))throw Error('Ugyldig historisk allokering.');
+  for(const a of e.allocations){const old=before.get(a.lot),remaining=after.get(a.lot);if(!old||a.item!==d.item||old.item!==d.item||remaining&&remaining.item!==d.item||micros(old.quantity)-micros(a.quantity)!==micros(remaining?.quantity??0))throw Error('Ugyldig historisk lagerbalance.');}
+  for(const key of after.keys())if(!before.has(key))throw Error('Ugyldigt historisk output.');
+ }
+ const consumptionEvents=(state.events??[]).filter(e=>e.type==='routine-consumed'),byId=new Map(consumptionEvents.map(e=>[e.id,e])),undos=(state.events??[]).filter(e=>e.type==='routine-consumption-undone'),undone=new Set(undos.map(e=>e.compensates));
+ if(undone.size!==undos.length||undos.some(e=>!byId.has(e.compensates)))throw Error('Ugyldig modpostering af dagligt forbrug.');
+ const totals=new Map(),metadata=new Map();for(const e of consumptionEvents)if(!undone.has(e.id)){const old=metadata.get(e.demand.id);if(old&&['person','habit','item','date'].some(k=>old[k]!==e.demand[k]))throw Error('Daglig identitet er omfordelt.');metadata.set(e.demand.id,e.demand);totals.set(e.demand.id,(totals.get(e.demand.id)??0)+micros(e.quantity));}
+ for(const[key,c]of Object.entries(r.consumed))if(micros(c.quantity)!==(totals.get(key)??0))throw Error('Daglig tæller svarer ikke til hændelserne.');
+ for(const[key,d]of metadata){const c=r.consumed[key];if(!c||['person','habit','item','date'].some(k=>c[k]!==d[k]))throw Error('Daglig historik mangler den oprindelige identitet.');}
 }
 export function dailyDemands(state,start,days=7){
  if(!date(start)||!Number.isInteger(days)||days<1||days>366)throw Error('Ugyldig reservationsperiode.');
@@ -26,7 +39,7 @@ export function dailyDemands(state,start,days=7){
    const exception=r.exceptions[day+'@'+h.person];if(exception?.away)continue;
    const quantity=exception&&Object.hasOwn(exception.quantities,habit)?exception.quantities[habit]:h.quantity;
    if(!quantity)continue;const demandId=habit+'@'+day,done=r.consumed[demandId]?.quantity??0;
-   const p=product(state,h.item),food=Object.hasOwn(catalog,h.item)?true:p.food??null;
+   const p=product(state,h.item),food=Object.hasOwn(state.custom,h.item)?p.food??null:p.kind==='nonfood'?false:true;
    out.push({id:demandId,habit,person:h.person,item:h.item,date:day,slot:h.slot,quantity,remaining:Math.max(0,micros(quantity)-micros(done))/1e6,unit:p.unit,food});
   }
  }

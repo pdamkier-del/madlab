@@ -5,3 +5,4 @@ supabase/.temp/
 supabase/.branches/
 .research-cache/
 __pycache__/
+public/

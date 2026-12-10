@@ -6,7 +6,7 @@ export function fridaIndex(rows,catalog) {
   const result = {};
   for (const row of rows) {
     const item = Object.hasOwn(catalog,row.item) ? catalog[row.item] : null;
-    if (!item || item.unit!=='g' || !item.form || row.form!==item.form || Object.hasOwn(result,row.item)
+    if (!item || (item.kind==='nonfood'||item.food===false) || item.unit!=='g' || !item.form || row.form!==item.form || Object.hasOwn(result,row.item)
         || row.basis!=='edible-100g' || row.release!==datasets.frida.version || !/^\d+$/.test(row.foodId ?? '')
         || !row.per100g || !nutrientKeys.every(key=>Object.hasOwn(row.per100g,key)
           && (row.per100g[key]===null || (Number.isFinite(row.per100g[key]) && row.per100g[key]>=0)))) {

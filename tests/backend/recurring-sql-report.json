@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-12-10T13:08:55.574Z",
+  "passed": 12,
+  "checks": [
+    "second SQL identity sees new reviewed catalog request without stock mutation",
+    "new catalog partial purchase persists exact quantity and60 remaining with server provenance",
+    "old command retry returns latest authorized projection without reapplying new-item demand",
+    "second SQL identity edits daily profiles without consuming or inventing defaults",
+    "new actual daily consumption is atomic with stock, counter and server provenance",
+    "daily consumption retry from another authorized identity cannot debit twice",
+    "daily compensating undo restores exact stock and matches immutable counter history",
+    "revision probe denies unrelated SQL identity",
+    "versioned application backup roundtrips new catalog IDs",
+    "private export tags the catalog contract without altering historical state",
+    "isolated restore preserves exact new-item state and compact receipt identities",
+    "restored new-item purchase is still idempotent"
+  ],
+  "scope": "Two isolated in-process PostgreSQL/PGlite0.6.3 databases; auth.uid/users compatibility fixtures and real SQL RPC/reducer contracts. No Supabase Auth or hosted Edge/network deployment for052 is claimed.",
+  "privateDataUsed": false
+}

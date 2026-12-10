@@ -36,3 +36,8 @@ Apache-2.0; pakken redistribueres ikke i repo.
 - [PGlite/pgcrypto](https://pglite.dev/extensions/): separat PostgreSQL-testinstans med den nødvendige udvidelse.
 - [Officiel npm-pakke](https://www.npmjs.com/package/@electric-sql/pglite/v/0.6.3).
 - [OWASP password-KDF-parametre](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html): reference for PBKDF2-HMAC-SHA256600.000iterationer; ingen FIPS-certificering eller generel sikkerhedscertificering påstås.
+
+
+###031/052 integrationskandidater10December
+
+Migration8tagger katalogkontrakten i owner-only eksport og bevarer rate-/medlemskabskontrol. Profilversion1/legacyuden versionsfelt understøttes; ukendt version og historik-/tællermismatch afvises før restore. Nye lokale12SQL-fixturekontroller for052 er ikke en ny hosted recoverytest eller SupabaseAuth-restaurering. Den hostede024-kandidat på7migrationer og dens19pinned recoverykontroller er uændret. Gamle0529/12-resultater er bevaret med dato i separat rapport. Efter review og samlet integration skal faktisk HTTPS-export, krypteret download og isoleret restore genkøres på det nye schema og eksakte kodefingerprint.
