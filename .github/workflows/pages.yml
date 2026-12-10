@@ -38,6 +38,7 @@ jobs:
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/pwa.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/shopping-browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/inventory-browser.cjs
+          MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/security-browser.cjs
   build:
     if: github.ref == 'refs/heads/main'
     needs: test

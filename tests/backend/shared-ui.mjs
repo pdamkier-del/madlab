@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+import {decryptBackup} from '../../src/backup.js';
 import assert from 'node:assert/strict';
 export async function sharedUi({pageA,pageB,contextA,contextB,read,check,connect,a,b}){
  const name='Synthetic browser household';
@@ -32,11 +34,19 @@ export async function sharedUi({pageA,pageB,contextA,contextB,read,check,connect
  await pageA.reload();await band(pageA).filter({hasText:'Lokal tilstand'}).waitFor();await contextA.setOffline(false);await connect(pageA,a);await pageA.selectOption('#auth-household',{label:name+' · Ejer'});await ready(pageA);await activate(pageA);await nav(pageA,'Indkøb');
  await pageB.locator('[data-shopping-row=ris]').getByText('durable offline',{exact:true}).waitFor();check('IndexedDB outbox survives reload and fresh login then syncs once',()=>assert.ok(true));
  console.log('Shared UI: durable reload passed');
- // Same field: offline edit vs online delete requires explicit resolution.
+ // R03: queued edit -> actual app401 handling -> foreign revision -> reload/login.
+ // Only the expired-session response is injected; all membership/state/retry calls
+ // after fresh login use the actual approved HTTPS backend.
  await contextA.setOffline(true);await add(pageA,'ris',250,'offline conflicting edit');
- await pageB.locator('[data-shopping-row=ris]').getByRole('button',{name:'Fjern fra listen',exact:true}).click();await ready(pageB);await contextA.setOffline(false);
+ await pageA.route('**/functions/v1/household',route=>route.fulfill({status:401,contentType:'application/json',headers:{'Access-Control-Allow-Origin':new URL(pageA.url()).origin},body:JSON.stringify({error:'Synthetic expired-session fault injection'})}));
+ await contextA.setOffline(false);await band(pageA).filter({hasText:'Adgang kræver nyt login'}).waitFor();assert.equal(await pageA.locator('[data-sync=export],[data-sync=discard]').count(),0);
+ await pageB.locator('[data-shopping-row=ris]').getByRole('button',{name:'Fjern fra listen',exact:true}).click();await ready(pageB);
+ await pageA.unroute('**/functions/v1/household');await pageA.reload();await connect(pageA,a);await pageA.selectOption('#auth-household',{label:name+' · Ejer'});await ready(pageA);
+ await pageA.locator('#auth-synthetic-confirm').check();await pageA.getByRole('button',{name:'Åbn fælles testdata',exact:true}).click();
  await band(pageA).filter({hasText:'Konflikt'}).waitFor();state=await read();assert.equal(state.shopping.manual.ris,undefined);
- await pageA.getByRole('button',{name:'Hent fælles data og kassér afventende',exact:true}).click();await band(pageA).filter({hasText:'Synkroniseret'}).waitFor();check('offline edit versus delete retains conflict until explicit discard',()=>assert.equal(state.shopping.manual.ris,undefined));
+ const download=pageA.waitForEvent('download');await pageA.getByRole('button',{name:'Hent krypterede afventende handlinger',exact:true}).click();await pageA.locator('dialog [name=password]').fill('synthetic pending passphrase');await pageA.getByRole('button',{name:'Hent krypteret fil',exact:true}).click();const file=await download;const envelope=JSON.parse(await readFile(await file.path(),'utf8'));assert.equal(envelope.format,'madlab-private-backup');assert.ok(!JSON.stringify(envelope).includes('offline conflicting edit'));assert.equal((await decryptBackup(envelope,'synthetic pending passphrase')).commands[0].payload.note,'offline conflicting edit');
+ await pageA.getByRole('button',{name:'Hent fælles data og kassér afventende',exact:true}).click();await band(pageA).filter({hasText:'Synkroniseret'}).waitFor();
+ check('R03 injected expired401 then actual foreign revision and fresh login preserves reachable conflict/export/discard',()=>assert.equal(state.shopping.manual.ris,undefined));
  console.log('Shared UI: edit/delete conflict resolved');
  // Four independently portioned meals, shared aggregate shopping, offline cook race.
  await nav(pageA,'Ugeplan');await pageA.locator('#slot-count button').click();for(const[i,n]of[2,3,4,2].entries())await pageA.getByLabel('Portioner '+(i+1),{exact:true}).fill(String(n));

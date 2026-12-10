@@ -1,4 +1,5 @@
 import {parseBackup} from '../src/storage.js';
+const canonical=value=>JSON.stringify(value,(_,v)=>v&&!Array.isArray(v)&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 // Operator-only: use a NEW isolated database. No HTTP restore endpoint exists.
 // Auth identities/sessions/invites are deliberately never restored from a file.
@@ -17,8 +18,9 @@ export async function restorePrivate(db,backup,{ownerId,householdId}){
    [householdId,ownerId,(backup.household.name+' · gendannet').slice(0,80),state.revision,JSON.stringify(state),backup.household.created_at]);
   await tx.query("insert into madlab_private.members values($1,$2,'owner')",[householdId,ownerId]);
   for(const r of backup.receipts){
-   if(r.household_id!==backup.household.id||!state.receipts.some(s=>s.id===r.command_id)||!r.result?.state)throw Error('Invalid receipt');
-   parseBackup(JSON.stringify(r.result.state));
+   const projectionReceipt=state.receipts.find(s=>s.id===r.command_id);
+   if(r.household_id!==backup.household.id||!projectionReceipt||!Number.isSafeInteger(r.result?.revision)||r.result.revision<1||r.result.revision!==projectionReceipt.revision||r.result.id!==backup.household.id||projectionReceipt.fingerprint!==canonical(r.request))throw Error('Invalid receipt');
+   if(r.result.state)parseBackup(JSON.stringify(r.result.state));
    await tx.query('insert into madlab_private.receipts(household_id,command_id,request,result,actor,committed_at)values($1,$2,$3,$4,$5,$6)',
     [householdId,r.command_id,JSON.stringify(r.request),JSON.stringify({...r.result,id:householdId}),r.actor,r.committed_at]);
   }

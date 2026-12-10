@@ -11,6 +11,7 @@ const tests=[],users=[],secrets=[anon,service],removed=new Set();
 const check=(name,fn)=>{fn();tests.push(name);};
 async function request(path,body,token,key=anon,extra={}){
  const r=await fetch(url+path,{method:body===undefined?'GET':'POST',headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json',...extra},body:body===undefined?undefined:JSON.stringify(body)});
+ if(path==='/functions/v1/household'&&process.env.MADLAB_TEST_RUNTIME_FINGERPRINT)assert.equal(r.headers.get('x-madlab-runtime'),process.env.MADLAB_TEST_RUNTIME_FINGERPRINT,'Unexpected backend code fingerprint');
  let data;try{data=await r.json();}catch{data=null;}return{status:r.status,data};
 }
 const edge=(user,body,extra={})=>request('/functions/v1/household',body,user?.token,anon,{'x-region':'eu-central-1',...extra});
@@ -32,9 +33,10 @@ try{
  const noAuth=await edge(null,{action:'list'});check('anonymous request denied',()=>assert.equal(noAuth.status,401));
  const badAuth=await edge({token:'invalid'},{action:'list'});check('invalid token denied',()=>assert.equal(badAuth.status,401));
  const badOrigin=await edge(a,{action:'list'},{origin:'https://example.invalid'});check('unapproved browser origin denied',()=>assert.equal(badOrigin.status,403));
- const created=await edge(a,{action:'create',name:'Synthetic A',state:{revision:999}});assert.equal(created.status,200,'create household failed');const hid=created.data.id;
+ const forgedCreate=await edge(a,{action:'create',name:'Synthetic A',state:{revision:999}});check('foreign create snapshot rejected',()=>assert.equal(forgedCreate.status,400));
+ const created=await edge(a,{action:'create',name:'Synthetic A'});assert.equal(created.status,200,'create household failed');const hid=created.data.id;
  const other=await edge(c,{action:'create',name:'Synthetic C'});assert.equal(other.status,200);
- let read=await edge(a,{action:'read',householdId:hid});assert.equal(read.status,200);check('household starts from server blank, ignoring client snapshot',()=>assert.deepEqual(read.data.state,blank()));
+ let read=await edge(a,{action:'read',householdId:hid});assert.equal(read.status,200);check('household starts from server blank',()=>assert.deepEqual(read.data.state,blank()));
  const denied=await edge(c,{action:'read',householdId:hid});check('other household cannot read by guessed id',()=>assert.equal(denied.status,403));
  const directRead=await rpc(c,'madlab_read',{p_household:hid});check('direct RPC read enforces household membership',()=>assert.equal(directRead.status,403));
  const directWrite=await rpc(a,'madlab_commit',{p_household:hid,p_actor:a.id,p_command:'forged',p_request:{},p_expected:0,p_state:{}});check('authenticated browser cannot invoke privileged write RPC',()=>assert.equal(directWrite.status,403));
@@ -49,10 +51,16 @@ try{
  const revokedInvite=await edge(c,{action:'join',token:invitation2.data.token});check('revoked invite rejected',()=>assert.equal(revokedInvite.status,403));
  if(process.env.MADLAB_TEST_INVENTORY){const {inventoryApi}=await import('./inventory-api.mjs');await inventoryApi({edge,a,b,c,check});}
  const slots=recipes.slice(0,2).map((r,i)=>({id:r.id,portions:i+2,instanceId:randomUUID()}));
+ const unsafePlan=command(read.data.state,'plan-confirm',{slots:[{...slots[0],instanceId:'x" onclick=alert(1)'}]});const unsafePlanResult=await edge(a,{action:'command',householdId:hid,command:unsafePlan});check('R01 executable meal identity rejected by actual API',()=>assert.equal(unsafePlanResult.status,400));
+ const forgedMeal=command(read.data.state,'plan-confirm',{slots:[{...slots[0],name:'injected',need:{}}]});assert.equal((await edge(a,{action:'command',householdId:hid,command:forgedMeal})).status,400);check('R01 arbitrary meal metadata rejected by actual API',()=>assert.ok(true));
  const planCommand=command(read.data.state,'plan-confirm',{slots});let result=await edge(a,{action:'command',householdId:hid,command:planCommand});assert.equal(result.status,200,'server plan command failed');let state=result.data.state;
- const lines=shoppingRows(state).map(row=>({item:row.item,quantity:row.quantity,zone:'køl',price:null}));const buy={...command(state,'purchase',{lines}),actor:c.id};
+ const lines=shoppingRows(state).map(row=>({item:row.item,quantity:row.quantity,zone:'køl',price:null}));const buy=command(state,'purchase',{lines});
+ const forgedActor=await edge(b,{action:'command',householdId:hid,command:{...buy,actor:c.id}});check('foreign command actor rejected',()=>assert.equal(forgedActor.status,400));
+ for(const field of ['id','date','actor','state']){const malicious={...buy,payload:{...buy.payload,[field]:'injected'}};const denied=await edge(b,{action:'command',householdId:hid,command:malicious});check('foreign purchase '+field+' rejected',()=>assert.equal(denied.status,400));}
+ for(const field of ['id','date','actor','state']){const malicious={...buy,payload:{lines:[{...lines[0],[field]:'injected'}]}};const denied=await edge(b,{action:'command',householdId:hid,command:malicious});check('foreign purchase line '+field+' rejected',()=>assert.equal(denied.status,400));}
+ const unchanged=await edge(a,{action:'read',householdId:hid});check('rejected envelope leaves state unchanged',()=>assert.deepEqual(unchanged.data.state,state));
  result=await edge(b,{action:'command',householdId:hid,command:buy});assert.equal(result.status,200,'purchase command failed');state=result.data.state;const purchased=structuredClone(state);
- const purchaseEvent=state.events.find(e=>e.id===buy.id);check('actor and committed time are set by server, ignoring forged actor',()=>{assert.equal(purchaseEvent.actor,b.id);assert.ok(Math.abs(Date.now()-Date.parse(purchaseEvent.committedAt))<300000);});
+ const purchaseEvent=state.events.find(e=>e.id===buy.id);check('actor and committed time are set by server after rejecting forged actor',()=>{assert.equal(purchaseEvent.actor,b.id);assert.ok(Math.abs(Date.now()-Date.parse(purchaseEvent.committedAt))<300000);});
  check('confirmed purchase adds actual quantities atomically',()=>assert.equal(state.lots.length,lines.length));
  const retry=await edge(b,{action:'command',householdId:hid,command:buy});check('purchase retry returns receipt without adding stock',()=>{assert.equal(retry.status,200);assert.equal(retry.data.replayed,true);assert.deepEqual(retry.data.state.lots,state.lots);});
  const changed={...buy,payload:{lines:lines.map((l,i)=>i?l:{...l,quantity:l.quantity+1})}};
@@ -110,8 +118,23 @@ try{
    const browserId=options.find(o=>o.text.includes('Synthetic browser household')).value;
    await pageA.selectOption('#auth-household','');await pageA.locator('#auth-household:not([disabled])').waitFor();await pageA.selectOption('#auth-household',browserId);
    if(process.env.MADLAB_TEST_SHARED_UI){await pageB.locator('#auth-synthetic-confirm').check();await pageB.getByRole('button',{name:'Åbn fælles testdata',exact:true}).click();await pageB.locator('.local-mode[role=note]').filter({hasText:'Synkroniseret'}).waitFor();await pageB.getByRole('navigation',{name:'Hovedmenu'}).getByRole('link',{name:'Ugeplan',exact:true}).click();await pageB.locator('[data-meal]').first().waitFor();}
+   let conflictCommands=0,downloads=0;
+   if(process.env.MADLAB_TEST_SHARED_UI){
+    // Leave B open in a real conflict before owner revocation. No fresh login.
+    await pageB.getByRole('navigation',{name:'Hovedmenu'}).getByRole('link',{name:'Indkøb',exact:true}).click();
+    await contextB.setOffline(true);await pageB.getByText('Tilføj eller ret en vare',{exact:true}).click();const f=pageB.locator('#manual-add');await f.locator('[name=item]').selectOption('ris');await f.locator('[name=quantity]').fill('321');await f.locator('[name=note]').fill('synthetic conflict secret');await f.getByRole('button').click();await pageB.locator('.local-mode').filter({hasText:'Offline'}).waitFor();
+    const before=(await edge(a,{action:'read',householdId:browserId})).data.state;assert.equal((await edge(a,{action:'command',householdId:browserId,command:command(before,'journal-set',{text:'synthetic foreign revision'})})).status,200);
+    await contextB.setOffline(false);await pageB.locator('.local-mode').filter({hasText:'Konflikt'}).waitFor();await pageB.locator('[data-sync=export]').waitFor();
+    pageB.on('request',req=>{if(req.url().endsWith('/functions/v1/household')&&req.postDataJSON()?.action==='command')conflictCommands++;});pageB.on('download',()=>downloads++);
+   }
    await pageA.getByRole('button',{name:'Fjern medlem'}).waitFor();await pageA.getByRole('button',{name:'Fjern medlem'}).click();await pageA.getByRole('button',{name:'Fjern medlem'}).waitFor({state:'detached'});
-   if(process.env.MADLAB_TEST_SHARED_UI){await pageB.getByRole('heading',{name:'Fælles data er låst',exact:true}).waitFor();check('revocation hides active shared cached UI without waiting for token expiry',()=>assert.equal(true,true));await pageB.getByRole('link',{name:'Data og indstillinger'}).click();await pageB.getByRole('button',{name:'Tilbage til lokale data',exact:true}).click();}
+   if(process.env.MADLAB_TEST_SHARED_UI){await pageB.getByRole('heading',{name:'Fælles data er låst',exact:true}).waitFor();check('R03a actual owner revocation during active member conflict is detected by polling without login or queue upload',()=>{assert.equal(conflictCommands,0);});
+    await pageB.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+    assert.equal(await pageB.locator('[data-sync=export],[data-sync=discard]').count(),0);assert.ok(!(await pageB.locator('main').innerText()).includes('synthetic conflict secret'));
+    // Exercise the real handler despite a forged stale button: engine must deny.
+    await pageB.evaluate(()=>{const b=document.createElement('button');b.dataset.sync='export';b.textContent='Synthetic stale export';document.body.append(b);});await pageB.getByRole('button',{name:'Synthetic stale export'}).click();await pageB.locator('dialog [name=password]').fill('synthetic pending passphrase');await pageB.getByRole('button',{name:'Hent krypteret fil',exact:true}).click();await pageB.locator('dialog [role=status]').filter({hasText:'Frisk online adgang'}).waitFor();assert.equal(downloads,0);await pageB.getByRole('button',{name:'Annullér',exact:true}).click();
+    const retained=await pageB.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open('madlab.household-outbox',1);r.onsuccess=()=>{const t=r.result.transaction('households'),q=t.objectStore('households').getAll();q.onsuccess=()=>{resolve(q.result.some(v=>v.status==='locked'&&v.remote===null&&v.queue.some(c=>c.payload.note==='synthetic conflict secret')));r.result.close();};q.onerror=()=>reject(q.error);};}));
+    check('R03b locked conflict masks UI and blocks real export handler while durable queue remains intact',()=>assert.equal(retained,true));await pageB.getByRole('link',{name:'Data og indstillinger'}).click();await pageB.getByRole('button',{name:'Tilbage til lokale data',exact:true}).click();}
 
    await pageB.selectOption('#auth-household','');await pageB.locator('#auth-household:not([disabled])').waitFor();await pageB.selectOption('#auth-household',browserId);await pageB.getByText('Du har ikke adgang til denne handling.',{exact:true}).waitFor();
    assert.deepEqual(errors,[]);const denial=await pageB.locator('#account-panel [role=status]').innerText();check('owner revocation is enforced in member UI without a new login',()=>assert.equal(denial,'Du har ikke adgang til denne handling.'));
@@ -119,7 +142,7 @@ try{
    await contextA.close();await contextB.close();
   }finally{await browser.close();}
  }
- report={frontend,backendRuntimeVersion:process.env.MADLAB_TEST_FUNCTION_VERSION??null,passed:tests.length,tests,scope:'synthetic-only',actualHttps:true,independentSessions:3,privateDataUsed:false};
+ report={frontend,backendCodeFingerprint:process.env.MADLAB_TEST_RUNTIME_FINGERPRINT??null,backendRuntimeVersion:process.env.MADLAB_TEST_FUNCTION_VERSION??null,passed:tests.length,tests,scope:'synthetic-only',actualHttps:true,independentSessions:3,privateDataUsed:false};
  if(process.env.MADLAB_TEST_REPORT)writeFileSync(process.env.MADLAB_TEST_REPORT,JSON.stringify({...report,verifiedAt:new Date().toISOString()},null,2)+'\n');
  console.log(JSON.stringify(report));
 }catch(error){console.error('Backend acceptance failed:',secrets.reduce((m,s)=>s?m.replaceAll(s,'[REDACTED]'):m,error.message),'completed checks:',tests.join('; '),'location:',error.stack?.split('\n').slice(-2).join(' '));process.exitCode=1;}

@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox']});try{
+for(const width of[390,1440]){const context=await browser.newContext({viewport:{width,height:900}});const page=await context.newPage();const errors=[],violations=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(process.env.MADLAB_URL);await page.getByRole('heading',{name:'Ugeplan',exact:true}).waitFor();
+await page.evaluate(async()=>{document.addEventListener('securitypolicyviolation',e=>{window.violations??=[];window.violations.push(e.violatedDirective)});const{blank}=await import('./src/storage.js');const s=blank();s.custom.soap={id:'soap',name:'<img src=x onerror="window.injection=1">',unit:'stk'};s.shopping.manual.soap={quantity:1,note:'"><svg onload="window.injection=1">',store:''};s.lots=[{id:'legacy-frozen',item:'pasta',quantity:100,zone:'frys',acquired:'2026-12-10',useBy:'2035-12-31',unitPrice:null,litresPerUnit:null}];localStorage.setItem('madlab.household',JSON.stringify(s));});
+await page.goto(process.env.MADLAB_URL+'#koekken');await page.reload();await page.getByRole('button',{name:'Ret parti',exact:true}).click();await page.locator('#lot [name=zone]').selectOption('køl');await page.locator('#lot-submit').click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('madlab.household')).revision===1);
+const lot=await page.evaluate(()=>JSON.parse(localStorage.getItem('madlab.household')).lots[0]);assert.equal(lot.phase,'thawed');assert.equal(lot.safetyStatus,'unverified');assert.equal(lot.useBy,'2035-12-31');
+await page.getByRole('navigation',{name:'Hovedmenu'}).getByRole('link',{name:'Indkøb',exact:true}).click();await page.getByText('<img src=x onerror="window.injection=1">',{exact:true}).first().waitFor();assert.equal(await page.locator('main img[src=x],main svg[onload]').count(),0);assert.equal(await page.evaluate(()=>window.injection),undefined);
+assert.equal(await page.evaluate(()=>!!document.querySelector('meta[http-equiv="Content-Security-Policy"]')),true);assert.deepEqual(errors,[]);await context.close();console.log('R01 inert text and R02 legacy thaw form passed at '+width);}
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
