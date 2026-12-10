@@ -1,3 +1,9 @@
+# Smagsprofil-batch C · fuld redaktionel dækning af 40 baseretters råvarer · 2026-12-10
+
+Tilføjet research/FLAVOR_PROFILE_BATCH_C.json med 53 originale redaktionelle råvarebeskrivelser. Samlet 103 profiler; 95/95 unikke ingredienser i 40 baseopskrifter (@9a348bea), 344/344 ret-råvare-forekomster, 40/40 baseretters ingredienser tagget. De øvrige otte profiler er relaterede råvarer. 271/271 strukturelle JS-assertions på genhentet JSON bestod (ID, katalog/recipe form/enhed, frekvens, evidens, dækning). Alternative opskriftskomponenter ikke medregnet. Fem kandidatkanter uændrede; ingen nye godkendte substitutioner, målt smagsintensitet, sensorisk validering, Node/CI eller produktionsintegration. Dette er tilstrækkelig tagdækning til første basiskorpus; udvid ikke hele kataloget som releasegate. 035 afventer fortsat faktisk Frida-udtræk; 031 genoptaget af Codex. Ingen ændring i claims, afhængigheder eller private gates.
+
+---
+
 # Smagsprofil-batch B · prioriteret hverdagskorpus · 2026-12-10
 
 Tilføjet research/FLAVOR_PROFILE_BATCH_B.json med 30 nye originale redaktionelle råvarebeskrivelser udvalgt efter forekomst i de første 40 baseopskrifter (@9a348bea). Samlet 50 profiler, alle 22 legacy dækket, 42/95 unikke baseingredienser, 275/344 ret-råvare-forekomster (79,9 %), 8/40 baseopskrifter med alle inputs tagget. Alternatives ikke medregnet. 126/126 strukturelle JS-assertions på genhentet JSON bestod (ID, form/enhed, frekvens, evidens, dækning; spidskommen legacy stødt-overstyring eksplicit). Fem eksisterende kandidatkanter uændrede. Dækning betyder redaktionelle tags, ikke målte smagsprofiler, produktionsgodkendte substitutioner eller faktisk runtime. Ingen Node/CI eller sensorisk test. 035 afventer fortsat Codex' verificerede Frida-udtræk. 031/052 afventer eksisterende Render-login/adgang, ingen ændring i claims eller private gates.
