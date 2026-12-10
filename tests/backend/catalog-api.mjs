@@ -19,5 +19,5 @@ export async function catalogApi({edge,a,b,c,check}){
  const nonfood=Object.entries(catalog).find(([,x])=>x.kind!=='food');assert.ok(nonfood);await send(a,command('manual-set',{item:nonfood[0],quantity:1,note:'synthetic nonfood',store:''}));
  check('reviewed nonfood shares without inventing nutrition or food identity',()=>{assert.equal(catalog[nonfood[0]].kind,'nonfood');assert.equal(state.shopping.manual[nonfood[0]].quantity,1);});
  const exported=await edge(a,{action:'export',householdId});assert.equal(exported.status,200);check('actual owner export tags catalogue version and all nine source migrations',()=>{assert.equal(exported.data.catalogRelease,'madlab-catalog-2026-12-10-v1');assert.equal(exported.data.schemaVersions.length,9);assert.equal(exported.data.household.state.lots[0].item,'ing-kinaradise');});
- }finally{assert.equal((await edge(a,{action:'delete',householdId,confirmation:name})).status,200);}
+ }finally{assert.equal((await edge(a,{action:'delete',householdId,confirmName:name})).status,200);}
 }
