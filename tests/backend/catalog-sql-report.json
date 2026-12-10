@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-12-10T21:07:42.454Z",
+  "passed": 8,
+  "checks": [
+    "second SQL identity sees new reviewed catalog request without stock mutation",
+    "new catalog partial purchase persists exact quantity and60 remaining with server provenance",
+    "old command retry returns latest authorized projection without reapplying new-item demand",
+    "revision probe denies unrelated SQL identity",
+    "versioned application backup roundtrips new catalog IDs",
+    "private export tags the catalog contract without altering historical state",
+    "isolated restore preserves exact new-item state and compact receipt identities",
+    "restored new-item purchase is still idempotent"
+  ],
+  "scope": "Two isolated in-process PostgreSQL/PGlite0.6.3 databases; auth.uid/users compatibility fixtures and real SQL RPC/reducer contracts. No Supabase Auth or hosted Edge/network deployment for031 is claimed.",
+  "privateDataUsed": false
+}

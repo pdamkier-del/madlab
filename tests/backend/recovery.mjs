@@ -25,6 +25,7 @@ try{
  }
  let state=(await edge(a,{action:'read',householdId:hid})).data.state;let purchase;
  async function command(kind,payload){const cmd={id:randomUUID(),date:'2026-12-09',kind,payload,expectedRevision:state.revision};const result=await edge(a,{action:'command',householdId:hid,command:cmd});assert.equal(result.status,200,'fixture command failed: '+kind);state=result.data.state;return cmd;}
+ if(process.env.MADLAB_TEST_CATALOG)await command('manual-set',{item:'ing-kinaradise',quantity:100,note:'synthetic restore catalogue',store:''});
  await command('manual-set',{item:'salt',quantity:100,note:'synthetic source',store:''});
  await command('plan-confirm',{slots:recipes.slice(0,4).map((r,i)=>({id:r.id,portions:[2,3,4,2][i],instanceId:randomUUID()}))});
  purchase=await command('purchase',{lines:shoppingRows(state).map(l=>({item:l.item,quantity:l.quantity,zone:'skab',price:null}))});
@@ -33,6 +34,7 @@ try{
  assert.equal((await edge(a,{action:'revoke-member',householdId:hid,userId:b.id})).status,200);
  const exported=await edge(a,{action:'export',householdId:hid});assert.equal(exported.status,200);const backup=exported.data;
  check('owner export is consistent and excludes emails, invitations and sessions',()=>{assert.deepEqual(backup.household.state,state);assert.equal(backup.members.length,1);const text=JSON.stringify(backup);assert.ok(!text.includes(a.email)&&!text.includes(b.email)&&!text.includes(invitation.data.token));assert.equal(backup.receipts.length,state.receipts.length);});
+ if(process.env.MADLAB_TEST_CATALOG)check('actual source backup preserves new catalogue lot and contract tag',()=>{assert.equal(backup.catalogRelease,'madlab-catalog-2026-12-10-v1');assert.ok(backup.household.state.lots.some(l=>l.item==='ing-kinaradise'));});
  const password=randomBytes(32).toString('base64url'),sealed=await encryptBackup(backup,password);secrets.push(password);
  const ciphertext=JSON.stringify(sealed);if(process.env.MADLAB_TEST_BACKUP_FILE)await writeFile(process.env.MADLAB_TEST_BACKUP_FILE,ciphertext,{flag:'wx'});
  const opened=await decryptBackup(JSON.parse(ciphertext),password);check('encrypted backup roundtrip preserves complete projection and receipt ledger',()=>assert.deepEqual(opened,backup));
@@ -43,7 +45,7 @@ try{
  await db.exec("create role anon;create role authenticated;create role service_role;create schema auth;create schema extensions;create extension pgcrypto with schema extensions;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);create function auth.uid()returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;");
  const migrations=(await readdir(new URL('../../supabase/migrations/',import.meta.url))).filter(f=>f.endsWith('.sql')).sort();
  for(const file of migrations)await db.exec(await readFile(new URL('../../supabase/migrations/'+file,import.meta.url),'utf8'));
- check('all versioned production SQL migrations apply to a fresh isolated PostgreSQL database',()=>assert.equal(migrations.length,8));
+ check('all versioned production SQL migrations apply to a fresh isolated PostgreSQL database',()=>assert.equal(migrations.length,9));
  const owner=randomUUID(),outsider=randomUUID(),restoredId=randomUUID();
  await db.query("insert into auth.users values($1,'restored-owner@example.invalid',now()),($2,'outsider@example.invalid',now())",[owner,outsider]);
  const invalidId=randomUUID();await assert.rejects(restorePrivate(db,{...opened,receipts:opened.receipts.slice(1)},{ownerId:owner,householdId:invalidId}),/Missing receipt/);assert.equal((await db.query('select count(*)::int as n from madlab_private.households where id=$1',[invalidId])).rows[0].n,0);tests.push('inconsistent backup restore rolls back the entire target transaction');

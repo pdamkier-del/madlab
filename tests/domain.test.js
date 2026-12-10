@@ -58,7 +58,7 @@ test('single-meal optimum agrees with an independent brute-force pair search',as
   let expected=Infinity;
   for (const a of menus) for (const b of menus) {
     if (a.id===b.id) continue;
-    const cost=Object.entries(catalog).reduce((sum,[id,item])=>sum+Math.ceil(Math.max(a.need[id]??0,b.need[id]??0)/item.pack)*item.price,0);
+    const cost=Object.entries(catalog).reduce((sum,[id,item])=>{const q=Math.max(a.need[id]??0,b.need[id]??0);if(!q)return sum;assert.ok(item.pack>0&&Number.isFinite(item.price),'Oracle requires known package/price for a used ingredient');return sum+Math.ceil(q/item.pack)*item.price;},0);
     expected=Math.min(expected,cost);
   }
   assert.equal(cash(plan(blank(),{count:1,portions:2,start,same:true})[0].basket),expected);

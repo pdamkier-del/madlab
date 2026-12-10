@@ -50,6 +50,7 @@ try{
  assert.equal((await edge(a,{action:'revoke-invite',householdId:hid,inviteId:invitation2.data.id})).status,200);
  const revokedInvite=await edge(c,{action:'join',token:invitation2.data.token});check('revoked invite rejected',()=>assert.equal(revokedInvite.status,403));
  if(process.env.MADLAB_TEST_INVENTORY){const {inventoryApi}=await import('./inventory-api.mjs');await inventoryApi({edge,a,b,c,check});}
+ if(process.env.MADLAB_TEST_CATALOG){const {catalogApi}=await import('./catalog-api.mjs');await catalogApi({edge,a,b,c,check});}
  const slots=recipes.slice(0,2).map((r,i)=>({id:r.id,portions:i+2,instanceId:randomUUID()}));
  const unsafePlan=command(read.data.state,'plan-confirm',{slots:[{...slots[0],instanceId:'x" onclick=alert(1)'}]});const unsafePlanResult=await edge(a,{action:'command',householdId:hid,command:unsafePlan});check('R01 executable meal identity rejected by actual API',()=>assert.equal(unsafePlanResult.status,400));
  const forgedMeal=command(read.data.state,'plan-confirm',{slots:[{...slots[0],name:'injected',need:{}}]});assert.equal((await edge(a,{action:'command',householdId:hid,command:forgedMeal})).status,400);check('R01 arbitrary meal metadata rejected by actual API',()=>assert.ok(true));
@@ -112,6 +113,7 @@ try{
    await pageB.locator('#auth-join [name=token]').fill(token);await pageB.getByRole('button',{name:'Deltag med invitation'}).click();await pageB.locator('#auth-household option').filter({hasText:'Synthetic browser household'}).waitFor({state:'attached'});
    const joinedValue=await pageB.locator('#auth-household').inputValue();check('desktop owner and phone-size member log in and join through real UI',()=>assert.ok(joinedValue.length>0));
    if(process.env.MADLAB_TEST_SHARED_UI){const {sharedUi}=await import('./shared-ui.mjs');await sharedUi({pageA,pageB,contextA,contextB,read:async()=>(await edge(a,{action:'read',householdId:joinedValue})).data.state,check,connect,a,b});}
+   if(process.env.MADLAB_TEST_CATALOG){const {catalogUi}=await import('./catalog-ui.mjs');await catalogUi({pageA,pageB,read:async()=>(await edge(a,{action:'read',householdId:joinedValue})).data.state,check});}
    await pageA.selectOption('#auth-household',{label:'Synthetic browser household · Ejer'});
    // Refresh the member list by selecting another household, then the browser household.
    const options=await pageA.locator('#auth-household option').evaluateAll(nodes=>nodes.map(n=>({value:n.value,text:n.textContent})));

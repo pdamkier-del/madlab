@@ -1,3 +1,5 @@
+import {legacyCatalog} from './legacy-catalog.js';
+import {searchCatalog,suggestedCatalog,catalogCategories,matchesCatalog} from './catalog.js';
 import {safeHref,routeParts} from './contracts.js';
 import {volumeAt} from './inventory.js';
 import {createSync} from './sync.js';
@@ -5,7 +7,7 @@ import {renderAccountPanel,setAccountCallbacks} from './auth-ui.js';
 import {activeMeals,materializePlan,applyCommand,refreshPlan} from './household.js';
 import {catalog,recipes,cuisines} from './data.js';
 import {today,dateOffset,dish,zones,take,plan,cash,basketLots,validatePlan} from './domain.js';
-import {load,save,parseBackup} from './storage.js';
+import {load,save,parseBackup,serializeBackup} from './storage.js';
 import {availableLots,confirmLotQuantity,stockStatuses,shoppingRows,setStockStatus,setManual,removeShopping,checkShopping} from './shopping.js';
 import {sources,evidence,rules,techniques,datasets} from './research.js';
 import {estimateNutrition,nutritionIndex} from './nutrition.js';
@@ -33,8 +35,15 @@ const product = id => products()[id];
 const amount = (id,q) => fmt.format(q) + ' ' + product(id).unit;
 const href = (id,variant='',servings='') => '#opskrift/' + encodeURIComponent(id) + (variant || servings ? '/' + encodeURIComponent(variant) + '/' + encodeURIComponent(servings) : '');
 const option = (value,label,selected=false) => '<option value="' + esc(value) + '"' + (selected ? ' selected' : '') + '>' + esc(label) + '</option>';
-const items = (selected='') => Object.entries(products()).sort(([,a],[,b])=>a.name.localeCompare(b.name,'da'))
-  .map(([id,item])=>option(id,item.name+' ('+item.unit+')',selected===id)).join('');
+const suggestions=selected=>suggestedCatalog(products(),{legacyIds:Object.keys(legacyCatalog),customIds:Object.keys(state.custom),usedIds:[...state.lots.map(l=>l.item),...Object.keys(state.shopping.statuses),...Object.keys(state.staples)],selected});
+const itemOptions=rows=>rows.map(item=>option(item.id,item.name+' ('+item.unit+')')).join('');
+const itemPicker=label=>'<div data-catalog-picker class="stack"><label>Søg på navn eller alias<input type="search" data-catalog-query placeholder="Fx daikon eller batat" autocomplete="off"></label><label>'+label+'<select name="item" required>'+itemOptions(suggestions(''))+'</select></label><details><summary>Afgræns kategori</summary><label>Kategori<select data-catalog-category>'+option('','Alle')+Object.entries(catalogCategories).map(([id,name])=>option(id,name)).join('')+option('egne','Egne varer')+'</select></label></details><small data-catalog-result aria-live="polite">Søg efter flere varer.</small></div>';
+function filterPicker(box){
+ const query=box.querySelector('[data-catalog-query]').value,category=box.querySelector('[data-catalog-category]').value,select=box.querySelector('select[name=item]'),previous=select.value;
+ const rows=query.trim()||category?searchCatalog(products(),query,{category,customIds:Object.keys(state.custom),limit:30}):suggestions(previous);
+ select.innerHTML=option('','Vælg vare')+itemOptions(rows);select.value=rows.some(p=>p.id===previous)?previous:'';
+ box.querySelector('[data-catalog-result]').textContent=rows.length?(query.trim()||category?rows.length===1?'1 vare fundet':rows.length+' varer fundet · skriv mere for at afgrænse':'Søg efter flere varer.'):'Ingen match. Ret søgningen, eller opret din egen vare i Mit køkken.';
+}
 const action = (name,label,data='',style='') => '<button type="button" class="'+style+'" data-action="'+name+'" data-id="'+esc(data)+'">'+esc(label)+'</button>';
 const link = (url,label,style='') => '<a class="button '+style+'" href="'+esc(safeHref(url))+'">'+esc(label)+'</a>';
 const page = (title,intro,body) => '<div class="page"><h1>'+title+'</h1><p>'+intro+'</p>'+body+'</div>';
@@ -145,21 +154,21 @@ function cookingPage(instanceId) {
 function kitchen() {
   const volume=volumeAt(state.lots,state.capacity,state.containers);
   const containers=state.containers??{};
-  const matches = lot => (!kitchenZone||lot.zone===kitchenZone) && (!kitchenStatus||(state.shopping.statuses[lot.item]??'På lager')===kitchenStatus) && product(lot.item).name.toLocaleLowerCase('da').includes(kitchenQuery.toLocaleLowerCase('da'));
+  const matches = lot => (!kitchenZone||lot.zone===kitchenZone) && (!kitchenStatus||(state.shopping.statuses[lot.item]??'På lager')===kitchenStatus) && matchesCatalog(product(lot.item),kitchenQuery);
   return page('Mit køkken','Se, hvad du har, og registrér pakker hver for sig, hvis de har forskellige datoer.',
     `<form id="kitchen-search" class="row"><label>Søg i dit lager<input name="query" type="search" value="${esc(kitchenQuery)}"></label><label>Vis opbevaring<select name="zone">${option('','Alle')}${Object.entries(zones).map(([id,n])=>option(id,n,kitchenZone===id)).join('')}</select></label><label>Vis status<select name="status">${option('','Alle')}${stockStatuses.map(n=>option(n,n,kitchenStatus===n)).join('')}</select></label><button>Filtrér lager</button></form>
     <section class="panel"><h2>Hurtig lagerstatus</h2><p>Status er et overblik, ikke en præcis mængde til madplanen. Gamle partier, der er markeret tomme, kræver en bekræftet lagerrettelse før brug igen.</p>
-    <form id="quick-stock" class="stack"><label>Vælg vare<select name="item">${items()}</select></label>
+    <form id="quick-stock" class="stack">${itemPicker('Vælg vare')}
     <div class="actions">${stockStatuses.map(label=>'<button name="stock-status" value="'+label+'">'+label+'</button>').join('')}</div></form>
-    ${[...new Set([...state.lots.filter(matches).map(l=>l.item),...Object.keys(state.shopping.statuses).filter(id=>product(id).name.toLocaleLowerCase('da').includes(kitchenQuery.toLocaleLowerCase('da')) && (!kitchenStatus||state.shopping.statuses[id]===kitchenStatus) && (!kitchenZone||state.lots.some(l=>l.item===id&&l.zone===kitchenZone)))])].map(id=>'<div class="item"><strong>'+esc(product(id).name)+'</strong><p>'+esc(state.shopping.statuses[id] ?? 'På lager')+'</p><div class="actions">'+stockStatuses.map((label,i)=>action('stock-'+i,label,id,'secondary')).join('')+'</div></div>').join('')}</section>
+    ${[...new Set([...state.lots.filter(matches).map(l=>l.item),...Object.keys(state.shopping.statuses).filter(id=>matchesCatalog(product(id),kitchenQuery) && (!kitchenStatus||state.shopping.statuses[id]===kitchenStatus) && (!kitchenZone||state.lots.some(l=>l.item===id&&l.zone===kitchenZone)))])].map(id=>'<div class="item"><strong>'+esc(product(id).name)+'</strong><p>'+esc(state.shopping.statuses[id] ?? 'På lager')+'</p><div class="actions">'+stockStatuses.map((label,i)=>action('stock-'+i,label,id,'secondary')).join('')+'</div></div>').join('')}</section>
     <details class="panel"><summary>Plads og beholdere</summary><p>Kendt plads vises separat fra ukendt. En delt beholder tælles én gang og fylder også, når den er tom. Estimater er ikke præcise målinger.</p>
     <ul>${Object.entries(zones).map(([z,label])=>'<li>'+label+': '+fmt.format(volume.known[z])+' liter kendt'+(state.capacity[z]?' af '+fmt.format(state.capacity[z])+' liter':' · ingen grænse angivet')+(volume.unknown[z].length?' · '+volume.unknown[z].length+' ukendte volumener':'')+(volume.exceeded.includes(z)?' · Overskredet':'')+'</li>').join('')}</ul><p>${volume.certified?'Kendt volumen holder sig inden for dine angivne grænser.':'Den samlede kapacitet kan ikke bekræftes. Afklar ukendt volumen eller manglende grænser i Husstand.'}</p>
     <form id="container" class="stack"><input name="containerId" type="hidden"><div class="row"><label>Beholderens navn<input name="label" maxlength="80" required></label><label>Zone<select name="zone">${Object.entries(zones).map(([z,n])=>option(z,n)).join('')}</select></label><label>Ydre plads (liter, tomt felt = ukendt)<input name="litres" type="number" min="0" step="any"></label><label>Grundlag, fx egen måling eller estimat<input name="source" maxlength="200" required></label></div><button>Gem beholder</button></form>
     ${Object.entries(containers).map(([id,c])=>'<div class="item"><strong>'+esc(c.label??id)+'</strong><p>'+esc(zones[c.zone])+' · '+(c.litres===null?'ukendt plads':fmt.format(c.litres)+' liter')+' · '+esc(c.source)+'</p>'+action('edit-container','Ret eller flyt beholder',id,'secondary')+(state.lots.some(l=>l.containerId===id)?'':action('remove-container','Fjern tom beholder',id,'secondary'))+'</div>').join('')}</details>
     <form id="lot" class="panel stack"><input type="hidden" name="lotId"><h2 id="lot-heading">Tilføj råvare</h2>
-    <div class="row"><label>Råvare<select name="item">${items()}</select></label>
+    <div class="row">${itemPicker('Råvare')}
     <label>Mængde<input name="quantity" type="number" min=".01" step="any" required></label>
-    <label>Opbevaring<select name="zone">${Object.entries(zones).map(([id,name])=>option(id,name)).join('')}</select></label>
+    <label>Opbevaring<select name="zone" required>${option('','Vælg opbevaring')}${Object.entries(zones).map(([id,name])=>option(id,name,id==='køl')).join('')}</select></label>
     <label>Sidste anvendelsesdato<input type="date" name="useBy"></label></div>
     <details><summary>Pakke og datoer</summary><div class="row"><label>Købsdato<input type="date" name="acquired" value="${today()}"></label>
     <label>Samlet pris (kr.)<input name="price" type="number" min="0" step=".01"></label>
@@ -178,7 +187,7 @@ function shopping() {
   const rows = shoppingRows(state);
   return page('Indkøb',(shared?'Fælles syntetisk testliste. ':'Lokal liste i denne browser. ')+'Et kryds lægger ikke varen på lager. Bekræft først det faktiske køb.',
     `<details class="panel" ${rows.length?'':'open'}><summary>Tilføj eller ret en vare</summary><form id="manual-add" class="stack"><p>En angivet mængde erstatter varens samlede restbehov. Tom mængde betyder, at den skal afklares.</p>
-    <div class="row"><label>Vare<select name="item">${items()}</select></label><label>Ønsket mængde<input name="quantity" type="number" min=".01" max="1000000000" step="any"></label>
+    <div class="row">${itemPicker('Vare')}<label>Ønsket mængde<input name="quantity" type="number" min=".01" max="1000000000" step="any"></label>
     <label>Note<input name="note" maxlength="500"></label><label>Butik<input name="store" maxlength="80"></label></div><div><button>Gem på listen</button></div></form></details>
     <p>Egne varer, fx husholdningsartikler, kan oprettes under <a href="#koekken">Mit køkken</a>.</p>
     <section class="stack">${rows.map(row=>'<article class="panel" data-shopping-row="'+esc(row.item)+'"><h2>'+esc(product(row.item).name)+'</h2>'
@@ -190,11 +199,11 @@ function shopping() {
       +'<label>Note<input name="note" maxlength="500" value="'+esc(row.note)+'"></label><label>Butik<input name="store" maxlength="80" value="'+esc(row.store)+'"></label><button>Gem ændring</button></form></details>'
       +'<details><summary>Registrér delkøb eller vælg opbevaring</summary><form id="partial-purchase" class="stack"><input name="item" type="hidden" value="'+esc(row.item)+'"><input name="commandId" type="hidden" value="'+crypto.randomUUID()+'">'
       +'<label>Faktisk købt ('+row.unit+')<input name="quantity" type="number" min=".01" max="1000000000" step="any" required value="'+(row.quantity??'')+'"></label>'
-      +'<label>Opbevaring<select name="zone">'+Object.entries(zones).map(([id,name])=>option(id,name,id===(product(row.item).zone??'skab'))).join('')+'</select></label>'
+      +'<label>Opbevaring<select name="zone" required>'+option('','Vælg opbevaring',!product(row.item).zone)+Object.entries(zones).map(([id,name])=>option(id,name,id===product(row.item).zone)).join('')+'</select></label>'
       +'<label>Købsdato<input name="date" type="date" required value="'+today()+'"></label><label>Faktisk pris (kr., valgfri)<input name="price" type="number" min="0" step=".01"></label><button>Bekræft dette køb</button></form></details>'
       +action('remove-shopping','Fjern fra listen',row.item,'secondary')+'</article>').join('') || '<p>Der er ingen varer på listen.</p>'}</section>
     ${rows.length?action('purchase','Bekræft valgte køb'):''}
-    <p>Samlet bekræftelse bruger restmængderne og varernes foreslåede opbevaring. Brug delkøb for andre mængder. Ukendte priser registreres ikke som faktiske priser.</p>`);
+    <p>Samlet bekræftelse bruger restmængderne og varernes kendte forslag til opbevaring. Nye varer kræver dit valg under delkøb. Brug delkøb for andre mængder. Ukendte priser registreres ikke som faktiske priser.</p>`);
 }
 function household() {
   return page('Husstand',shared?'Fælles syntetiske testdata. Brug ingen private husholdningsoplysninger.':'Dine varer og indstillinger gemmes i denne browser.',
@@ -206,7 +215,7 @@ function household() {
     <label>Præferencer og private kildenoter<textarea name="notes" rows="3">${esc(state.notes)}</textarea></label>
     <details><summary>Køkkenudstyr</summary><div class="row">${equipment.map(name=>'<label class="check"><input name="equipment" type="checkbox" value="'+name+'"'+(state.equipment.includes(name)?' checked':'')+'> '+name+'</label>').join('')}</div></details><div><button>Gem indstillinger</button></div></form>
     <section class="panel"><h2>Faste varer</h2><p>Angiv den mængde, der skal reserveres til husstanden pr. uge. Sæt mængden til 0 for at fjerne reservationen.</p>
-    <form id="staple" class="row"><label>Vare<select name="item">${items()}</select></label><label>Mængde pr. uge<input name="quantity" type="number" min="0" step="any" required></label><button>Gem fast vare</button></form>
+    <form id="staple" class="row">${itemPicker('Vare')}<label>Mængde pr. uge<input name="quantity" type="number" min="0" step="any" required></label><button>Gem fast vare</button></form>
     <ul>${Object.entries(state.staples).map(([id,q])=>'<li>'+esc(product(id).name)+' · '+amount(id,q)+'</li>').join('')}</ul></section>
     <section class="panel"><h2>Sikkerhedskopi</h2><p>Eksportér husholdningsdata som JSON. Import er kun tilgængelig i lokal tilstand; fælles restore afprøves separat.</p>
     ${shared?'':action('export','Hent sikkerhedskopi','','secondary')}${shared?'':'<form id="import" class="row"><label>JSON-fil<input name="file" type="file" accept=".json,application/json" required></label><button>Indlæs sikkerhedskopi</button></form>'}</section>`);
@@ -214,7 +223,7 @@ function household() {
 function economy() {
   return page('Økonomi','Brug en pris, du selv har set i butikken. Kogebogens standardpriser er illustrative.',
     `<form id="offer" class="panel stack"><h2>Registrér tilbud</h2>
-    <div class="row"><label>Vare<select name="item">${items()}</select></label><label>Butik<select name="store"><option>Netto</option><option>365discount</option><option>Anden butik</option></select></label>
+    <div class="row">${itemPicker('Vare')}<label>Butik<select name="store"><option>Netto</option><option>365discount</option><option>Anden butik</option></select></label>
     <label>Mængde pr. pakke<input type="number" name="pack" min=".01" step="any" required></label><label>Pakkepris (kr.)<input type="number" name="price" min="0" step=".01" required></label></div>
     <div class="row"><label>Fra<input type="date" name="from" required value="${today()}"></label><label>Til og med<input type="date" name="to" required value="${today()}"></label><label>Kilde eller note<input name="reference" maxlength="200" required></label></div>
     <label class="check"><input type="checkbox" name="member"> Kræver medlemskab</label><div><button>Gem tilbud</button></div></form>
@@ -276,6 +285,11 @@ function download(text) {
   anchor.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+main.addEventListener('input',e=>{if(e.target.matches('[data-catalog-query]'))filterPicker(e.target.closest('[data-catalog-picker]'));});
+main.addEventListener('change',e=>{
+ if(e.target.matches('[data-catalog-category]'))filterPicker(e.target.closest('[data-catalog-picker]'));
+ if(e.target.matches('[data-catalog-picker] select[name=item]')&&e.target.form?.id==='lot')e.target.form.elements.namedItem('zone').value=product(e.target.value)?.zone??'';
+});
 main.addEventListener('input',()=>{formDirty=true;});
 main.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -415,12 +429,13 @@ main.addEventListener('click',async e=>{
   const {action:name,id} = button.dataset;
   notify('');
   try {
-    if (name==='export') return download(JSON.stringify(state,null,2));
+    if (name==='export') return download(serializeBackup(state));
     if (name==='recover') return download(localStorage.getItem('madlab.household') ?? '');
     if (name==='edit') {
       const lot = state.lots.find(entry=>entry.id===id);
       if (!lot) throw Error('Partiet findes ikke længere.');
       const form = document.querySelector('#lot');
+      const itemSelect=form.elements.namedItem('item');if(![...itemSelect.options].some(o=>o.value===lot.item))itemSelect.add(new Option(product(lot.item).name+' ('+product(lot.item).unit+')',lot.item));
       const fields = {lotId:lot.id,item:lot.item,quantity:lot.quantity,zone:lot.zone,acquired:lot.acquired,useBy:lot.useBy,
         price:lot.unitPrice==null?'':(lot.unitPrice*lot.quantity).toFixed(2),litres:lot.litresPerUnit==null?'':lot.litresPerUnit*lot.quantity,fixedLitres:lot.fixedLitres??'',volumeSource:lot.volumeSource??'',containerId:lot.containerId??'',bestBefore:lot.bestBefore??'',qualityCheckedOn:lot.qualityCheckedOn??''};
       for (const [field,value] of Object.entries(fields)) form.elements.namedItem(field).value=value;
@@ -454,6 +469,7 @@ main.addEventListener('click',async e=>{
     if (name==='purchase') {
       const picked = shoppingRows(state).filter(row=>row.checked);
       if (!picked.length) throw Error('Sæt kryds ved de varer, du har købt.');
+      if(picked.some(row=>!product(row.item).zone))throw Error('Vælg først opbevaring under delkøb for varer uden registreret forslag.');
       if (picked.some(row=>row.quantity===null)) throw Error('Angiv først faktisk købt mængde under delkøb.');
       if (!confirm('Læg de afkrydsede restmængder på lager med varernes foreslåede opbevaring?')) return;
       await runCommand({id:crypto.randomUUID(),date:today(),kind:'purchase',expectedRevision:state.revision,payload:{lines:picked.map(row=>({item:row.item,quantity:row.quantity,zone:product(row.item).zone??'skab',price:null}))}});

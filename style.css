@@ -7,3 +7,6 @@
 
 fieldset{border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-width:0}legend{padding-inline:.4rem} .empty-plan{border-block:1px solid var(--line);padding-block:2rem;margin-block:2rem}.cards h2{font-size:1.75rem} .cards .actions{align-items:stretch}.cards .button{text-align:center}
 @media(max-width:760px){body{padding-bottom:calc(4.7rem + env(safe-area-inset-bottom))}.top{min-height:65px;padding-top:0}nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;flex-wrap:nowrap;justify-content:space-around;align-items:center;gap:0;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 18px #252d230a}nav a{min-height:44px;display:flex;align-items:center;justify-content:center;flex:1;padding:.6rem;font-size:.95rem}nav a[aria-current]{background:#edf0e6;border-radius:.35rem;box-shadow:none;font-weight:650}main{padding-top:2rem}.actions>button,.actions>.button{min-height:44px}input,select,button,textarea{font-size:16px}.page h1{font-size:3rem}}
+
+.row>[data-catalog-picker]{flex:1 1 100%}[data-catalog-picker]{min-width:0;max-width:100%}[data-catalog-picker] input,[data-catalog-picker] select{width:100%;min-width:0}
+@media(min-width:761px){[data-catalog-picker]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
