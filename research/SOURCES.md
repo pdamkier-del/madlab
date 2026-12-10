@@ -47,3 +47,7 @@ Status: bibliographic identity and stated scope verified through publisher, univ
 
 ## Handoff
 Codex: read this alongside MASTERPLAN.md and AGENTS.md. Use verified sources as foundation; do not represent bibliography as completed full-text research or validated rule database. First build provenance schema, then ingest Frida where permitted, then reviewed rules/techniques in small batches. Keep source status visible and track open research questions.
+
+## N02 – Versionslåst FCDB6.1-kilde
+
+DTU FCDB6.1, May2026, [DOI v1](https://doi.org/10.11583/DTU.32312844.v1), artikel32312844/version1. Originalt XLSX hentet og kontrolleret2026-12-09; fil65016537,12591387 bytes, SHA-256 aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09. XLSX/ODS CC BY4.0, PDF-dokumentation særskilt copyright og ikke redistribueret. Se [release/schemamanifest](FRIDA_RELEASE.md). Dette supplerer N01/5.5; ingen ny næringsrække aktiveret i produktionsappen.

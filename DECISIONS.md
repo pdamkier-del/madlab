@@ -65,3 +65,17 @@ Rollback: eksportér først v2. En ældre frontend må ikke skrive i v2-lageret;
 ## 009 · Verificeret Edge-identitet og privat atomisk commandgrænse
 
 2026-12-09 · MADLAB-017. Browseren kan ikke skrive snapshots eller kalde den privilegerede commit-RPC. Edge verificerer identitet hos Auth, anvender den rene reducer på autoriseret serverstate og sender kun sit eget validerede resultat til databasen. Medlemskontrol, receipt-return og revision er under samme husstandslås som revocation. Nye events får server actor/tid. Invitationer er email-bundne, tidsbegrænsede og engangsbrug også efter sletning/genoprettelse af Auth-identitet. Private tabeller har RLS og ingen browsergrants. Kun den godkendte syntetiske Frankfurt-test er aktiveret. Password-testlogin og session kun i hukommelsen er afgrænset; ingen produktion/PKCE eller fuld synkronisering påstås. Se [dataflow, test og rollback](docs/PRIVATE_BACKEND.md).018 forbinder appens øvrige mutationshandlinger og outbox; eksisterende lokale data må ikke automatisk uploades.
+
+
+## 2026-12-10 · 024 sikkerhed og031 katalog
+
+024: særskilt Render-origin valgt med ejerens godkendelse af eksisterende workspace/gratisstaticsite/kun syntetiske data og bekræftet fravær af betalingsmetode. AutoDeployoff. GitHub Pages-projektsti giver ikke privat browserisolation. Kompakte receipts bevarer request/ID/revision/proveniens; replay autoriseres under lock og returnerer aktuel state plusoriginalrevision. Ingen automatiskhistoriksletning. Konservative kvoter/rates ogrevisionsprobe begrænser syntetiskpilot; lokal10kvækst viser fortsat ledger-skalering. Ubegrænset/privatdrift samtresponseheaders/owner-/reviewgates erikkeaccepteret. Detaljer: docs/M01_024_REMEDIATION.md.
+
+031: selvstændigt versionslåst redaktionelt katalogoverlay med18batches,628valg og21hold, ingen blind candidateimport eller arvet næring/price/safety/season/substitution. Bevar22legacyID/form/enhed ogprivatecustomshadow; spidskommen tør erbehandling, stødt erbevaret fysiskidentitet. Nye pakke/pris/zonefelter ernull; faktiskopbevaring vælges eksplicit. Versionmetadata i backups, ikke omskrivning afhistoriske events. CompilerpinnedGitobjekter+hash ogsource31releasemetadata erikke en nyfaglig sikkerheds-/næringsaccept. Ingen deploymentaf031før024reviewmiljøgaten.
+
+
+## 2026-12-10 · R03 adgangsgate og projiceret kvote
+
+En aktiv konflikt er ikke bevis for fortsat medlemskab: online refresh kontrollerer adgang uden at sende eller rebase køen. Ved401/403 skjules fælles projection, payloads, counts og management; durable data bevares internt til en ny autoriseret aktivering. Offline konflikt vises som en ubekræftet kopi og tillader ikke eksport/discard. Snapshot eksponerer aldrig rå kommandoer. Afventende eksport bruger eksisterende password-beskyttede PBKDF2/AES-GCM-envelope, med frisk medlemskontrol før og efter kryptering; hverken en synlig eller stale knap er en adgangsgate. En allerede udleveret fil kan ikke tilbagekaldes. IndexedDB-at-rest/private cache-politik forbliver en særskilt releasegate.
+
+Ny migration20261210160000 bevarer historiske migrationsfiler og afviser projected receipt bytes inklusive indkommende request og det faktiske kompakte resultat under household lock før atomisk state/receipt-opdatering. Ingen bounded overshoot accepteres. Bevar history/idempotency/actor og øvrige kvoter. Se PR22 runtimef2a6193f, evidens8b3cb1bc og remediationdokumentet; ændringen er testet syntetisk, ikke privat/langvarig drift eller faglig selvaccept.
