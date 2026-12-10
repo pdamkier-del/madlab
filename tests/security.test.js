@@ -49,3 +49,8 @@ test('R02: extending or replacing label dates through correction cannot grant al
   const next=applyCommand(s,command(s,'correct-label','lot-set',{lot:{...lot,...change}}));assert.equal(next.lots[0].safetyStatus,'unverified');assert.equal(eligible(next.lots[0],date),false);assert.equal(s.lots[0].useBy,lot.useBy);
  }
 });
+
+test('R02: empty legacy optional date fields are not a physical or date-label transition',()=>{
+ const s=blank();const lot={id:'legacy-label',item:'pasta',quantity:100,zone:'skab',acquired:date,useBy:'',unitPrice:null,litresPerUnit:null};s.lots=[lot];
+ const next=applyCommand(s,command(s,'quantity-only','lot-set',{lot:{...lot,quantity:50,bestBefore:'',qualityCheckedOn:''}}));assert.equal(next.lots[0].safetyStatus,undefined);assert.equal(eligible(next.lots[0],date),true);
+});

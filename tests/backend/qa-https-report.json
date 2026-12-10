@@ -1,10 +1,11 @@
 {
   "frontend": {
     "url": "https://madlab-household-test.onrender.com/",
-    "commit": "8811f98d304543266ca1d9ee0e159fbb5c41c597"
+    "commit": "d3065a3432ef67c4ef177c4ee5523f2b9898edfe"
   },
-  "backendRuntimeVersion": null,
-  "passed": 62,
+  "backendCodeFingerprint": "sha256:741d762e86a4a91957df9d5859ea2728683a7836bddb87460f82a8393121a554",
+  "backendRuntimeVersion": "14",
+  "passed": 68,
   "tests": [
     "public signup remains closed for invite-only synthetic test",
     "anonymous request denied",
@@ -35,11 +36,17 @@
     "removing a previously known label date requires reconciliation",
     "R02 ordinary API form correction cannot release frozen stock",
     "actual opening is shared without a fabricated new use-by date",
+    "R01 executable meal identity rejected by actual API",
+    "R01 arbitrary meal metadata rejected by actual API",
     "foreign command actor rejected",
     "foreign purchase id rejected",
     "foreign purchase date rejected",
     "foreign purchase actor rejected",
     "foreign purchase state rejected",
+    "foreign purchase line id rejected",
+    "foreign purchase line date rejected",
+    "foreign purchase line actor rejected",
+    "foreign purchase line state rejected",
     "rejected envelope leaves state unchanged",
     "actor and committed time are set by server after rejecting forged actor",
     "confirmed purchase adds actual quantities atomically",
@@ -73,5 +80,5 @@
   "actualHttps": true,
   "independentSessions": 3,
   "privateDataUsed": false,
-  "verifiedAt": "2026-12-10T11:07:33.246Z"
+  "verifiedAt": "2026-12-10T11:16:04.850Z"
 }

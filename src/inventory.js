@@ -69,7 +69,7 @@ export function applyInventoryEvent(state,event,{procedures={}}={}){
   const updated={...found,...clone(p.lot)};for(const field of['containerId','fixedLitres','volumeSource'])if(updated[field]===null)delete updated[field];
   if((!found&&(updated.opened||updated.phase))||(found&&(updated.zone!==found.zone||updated.item!==found.item||updated.basis!==found.basis||updated.unit!==found.unit||updated.containerId!==found.containerId||updated.opened!==found.opened||updated.phase!==found.phase)))updated.safetyStatus='unverified';
   if(found&&updated.zone!==found.zone)updated.phase=updated.zone==='frys'?'frozen':found.zone==='frys'?'thawed':updated.phase;
-  if(found&&(updated.useBy!==found.useBy||updated.bestBefore!==found.bestBefore||updated.acquired!==found.acquired))updated.safetyStatus='unverified';
+  if(found&&((updated.useBy||'')!==(found.useBy||'')||(updated.bestBefore||'')!==(found.bestBefore||'')||(updated.acquired||'')!==(found.acquired||'')))updated.safetyStatus='unverified';
   if(found&&['unverified','excluded'].includes(found.safetyStatus))updated.safetyStatus=found.safetyStatus;
   next.lots=found?next.lots.map(l=>l.id===found.id?updated:l):[...next.lots,updated];
  }else if(event.kind==='discard'||event.kind==='consume'){
