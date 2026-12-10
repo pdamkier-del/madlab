@@ -1,3 +1,9 @@
+# Ejerpræference · smagsprofiler på råvare-ID · 2026-12-10
+
+Tilføjet research/FLAVOR_PROFILE_LINK.md, FLAVOR_PROFILE_PILOT.json og flavor_profile_reference.mjs: 20 originale redaktionelle råvareprofiler, 5 retningsbestemte kandidatkanter og 20/20 syntetiske JS-assertions på genhentet pilot. Ingen målt smagsintensitet, godkendt substitutionsregel, sensorisk validering, Node/CI eller produktionsintegration. Smagsprofil og ernæring knyttes til samme stabile variant-ID, roller og tilberedning er selvstændige kontekstgates. Codex beholder implementering i 042/045/053 efter eksisterende afhængigheder. Ingen genaktivering af parkerede labs eller nyt releasekrav om 628 fulde profiler.
+
+---
+
 # MADLAB-024 integreret; hverdagsplan vedtaget;031 genoptages
 
 ChatGPT-review6288278664 accepterer afgrænset R03a/R03b/projiceret R06-cap til syntetisk integration. PR22 er integreret som77a10d67ef765ef6118015a61c4fde5c422b4d55 efter nyeste main-afstemning c697b8aa og grøn eksakt CI48648936600; post-merge CI48649304156 er success. src/index/style/sw/manifest/assets/supabase-træerne er byteidentiske med faktisk testet runtimef2a6193f/backend16,69HTTPS+19recovery.024 er done for sit afgrænsede QA-remediation-scope, ikke privat/langvarig release. Alle R05/private auth/cache/logout/headers/origin/fysiske/onboarding/recovery og langtidsdrift-gates bevares før private data.021 er en fysisk ejergate, ikke selvtestet.
