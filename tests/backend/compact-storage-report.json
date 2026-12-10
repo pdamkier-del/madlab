@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-10T11:07:59.526Z",
+  "environment": "Isolated PostgreSQL/PGlite 0.6.3; direct synthetic receipt fixture insertion, not hosted load or reducer throughput. Table size includes deleted/dead rows and indexes across increasing points; not VACUUM FULL.",
+  "points": [
+    {
+      "rows": 100,
+      "jsonbbytes": 24100,
+      "tableandindexesbytes": 90112
+    },
+    {
+      "rows": 1000,
+      "jsonbbytes": 241000,
+      "tableandindexesbytes": 499712
+    },
+    {
+      "rows": 10000,
+      "jsonbbytes": 2410000,
+      "tableandindexesbytes": 4546560
+    }
+  ]
+}

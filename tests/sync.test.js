@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {decryptBackup} from '../src/backup.js';
 import {createSync} from '../src/sync.js';
 import {applyCommand} from '../src/household.js';
 import {blank,parseBackup} from '../src/storage.js';
@@ -7,22 +8,23 @@ import {shoppingRows} from '../src/shopping.js';
 const clone=structuredClone;
 const cmd=(state,kind,payload,id=crypto.randomUUID())=>({id,kind,payload,date:'2026-12-09',expectedRevision:state.revision});
 function fixture(){
- let state=blank(),connected=true,deny=false,lose=false,chain=Promise.resolve();const rows=new Map();
+ let state=blank(),connected=true,deny=false,expired=false,lose=false,chain=Promise.resolve();const rows=new Map(),calls=[];
  const storage={read:async k=>clone(rows.get(k)??null),write:async(k,v)=>{rows.set(k,clone(v));}};
  const lock=fn=>{const result=chain.then(fn);chain=result.catch(()=>{});return result;};
- const client={async call(body){if(deny)throw Object.assign(Error('revoked'),{status:403});if(!connected)throw TypeError('offline');
+ const client={async call(body){calls.push(body.action);if(expired)throw Object.assign(Error('expired'),{status:401});if(deny)throw Object.assign(Error('revoked'),{status:403});if(!connected)throw TypeError('offline');
+  if(body.action==='revision')return{revision:state.revision};
   if(body.action==='read')return{state:clone(state)};
   try{state=parseBackup(JSON.stringify(applyCommand(state,body.command)));}catch(e){throw Object.assign(e,{status:e.message.includes('anden fane')?409:400});}
   if(lose){lose=false;throw TypeError('response lost after commit');}return{state:clone(state)};
  }};
- return{storage,client,lock,online:()=>connected,engine:(scope='a')=>createSync({storage,client,lock,online:()=>connected,scope,householdId:'synthetic'}),
-  get state(){return state;},offline(v=true){connected=!v;},revoke(){deny=true;},lose(){lose=true;},remote(kind,payload){state=applyCommand(state,cmd(state,kind,payload));}};
+ return{storage,client,lock,calls,online:()=>connected,engine:(scope='a')=>createSync({storage,client,lock,online:()=>connected,scope,householdId:'synthetic'}),
+  get state(){return state;},offline(v=true){connected=!v;},revoke(){deny=true;},expire(v=true){expired=v;},lose(){lose=true;},remote(kind,payload){state=applyCommand(state,cmd(state,kind,payload));}};
 }
 test('durable offline queue survives restart, scopes identities, and does not claim sync',async()=>{
  const f=fixture(),a=f.engine();await a.start();f.offline();const change=cmd(a.snapshot.state,'stock-status',{item:'pasta',status:'Løbet tør'});await a.submit(change);await a.submit(change);
  assert.equal(a.snapshot.status,'offline');assert.equal(a.snapshot.pending,1);assert.equal(f.state.revision,0);a.stop();
- const b=f.engine();await b.start();assert.equal(b.snapshot.pending,1);assert.equal(shoppingRows(b.snapshot.state)[0].item,'pasta');
- f.offline(false);await b.refresh();assert.equal(b.snapshot.status,'synced');assert.equal(f.state.revision,1);
+ const b=f.engine();await assert.rejects(b.start(),/online adgangskontrol/);assert.equal((await f.storage.read('a')).queue.length,1);
+ f.offline(false);await b.start();assert.equal(b.snapshot.status,'synced');assert.equal(f.state.revision,1);
  const separate=f.engine('another-identity');await separate.start();assert.equal(separate.snapshot.pending,0);
 });
 test('lost response is retried with same ID after restart without double purchase',async()=>{
@@ -35,12 +37,12 @@ test('concurrent delete/edit becomes explicit durable conflict, never silent ove
  const f=fixture(),a=f.engine();await a.start();await a.submit(cmd(a.snapshot.state,'manual-set',{item:'pasta',quantity:500,note:'original',store:''}));
  f.offline();await a.submit(cmd(a.snapshot.state,'manual-set',{item:'pasta',quantity:100,note:'offline edit',store:''}));
  f.remote('shopping-remove',{item:'pasta'});f.offline(false);await a.refresh();assert.equal(a.snapshot.status,'conflict');assert.equal(a.snapshot.pending,1);assert.equal(f.state.shopping.manual.pasta,undefined);
- a.stop();const b=f.engine();await b.start();assert.equal(b.snapshot.status,'conflict');assert.equal(b.snapshot.commands[0].payload.note,'offline edit');
+ a.stop();const b=f.engine();await b.start();assert.equal(b.snapshot.status,'conflict');assert.equal((await decryptBackup(await b.exportPending('synthetic passphrase 123'),'synthetic passphrase 123')).commands[0].payload.note,'offline edit');
  await b.discardPending();assert.equal(b.snapshot.status,'synced');assert.equal(b.snapshot.pending,0);assert.deepEqual(b.snapshot.state,f.state);
 });
 test('revocation hides cached view and retains blocked queue without leaking it to another scope',async()=>{
  const f=fixture(),a=f.engine();await a.start();f.offline();await a.submit(cmd(a.snapshot.state,'manual-set',{item:'pasta',quantity:null,note:'synthetic',store:''}));
- f.offline(false);f.revoke();await a.refresh();assert.equal(a.snapshot.status,'locked');assert.equal(a.snapshot.state,null);assert.equal(a.snapshot.pending,1);
+ f.offline(false);f.revoke();await a.refresh();assert.equal(a.snapshot.status,'locked');assert.equal(a.snapshot.state,null);assert.equal(a.snapshot.pending,0);assert.equal(a.snapshot.commands,undefined);assert.equal((await f.storage.read('a')).queue.length,1);
 });
 test('two local contexts serialize one durable record and stale UI cannot replace queued edits',async()=>{
  const f=fixture(),a=f.engine(),b=f.engine();await a.start();await b.start();f.offline();
@@ -53,4 +55,42 @@ test('shopping undo is a scoped compensating command and rejects intervening edi
  const restored=applyCommand(state,cmd(state,'shopping-undo',{eventId:change.id}));assert.deepEqual(restored.shopping,blank().shopping);
  state=applyCommand(state,cmd(state,'manual-set',{item:'pasta',quantity:100,note:'later',store:''}));
  assert.throws(()=>applyCommand(state,cmd(state,'shopping-undo',{eventId:change.id})),/ændret siden/);
+});
+
+test('R03: expired queued session can relogin after foreign revision and reach durable conflict/discard',async()=>{
+ const f=fixture(),a=f.engine();await a.start();f.offline();const pending=cmd(a.snapshot.state,'manual-set',{item:'pasta',quantity:100,note:'kept',store:''});await a.submit(pending);
+ f.offline(false);f.expire();await a.refresh();assert.equal(a.snapshot.status,'locked');assert.equal(a.snapshot.state,null);a.stop();
+ f.remote('manual-set',{item:'tomat',quantity:200,note:'foreign change',store:''});f.expire(false);const afterLogin=f.engine();await afterLogin.start();
+ assert.equal(afterLogin.snapshot.status,'conflict');assert.deepEqual((await decryptBackup(await afterLogin.exportPending('synthetic passphrase 123'),'synthetic passphrase 123')).commands,[pending]);assert.equal(afterLogin.snapshot.state.shopping.manual.tomat.quantity,200);assert.equal(f.state.shopping.manual.pasta,undefined);
+ await afterLogin.discardPending();assert.equal(afterLogin.snapshot.status,'synced');assert.equal(afterLogin.snapshot.pending,0);assert.equal(afterLogin.snapshot.state.shopping.manual.tomat.quantity,200);
+});
+test('R03: membership is freshly checked even for an already conflicted cached record',async()=>{
+ const f=fixture(),a=f.engine();await a.start();f.offline();await a.submit(cmd(a.snapshot.state,'manual-set',{item:'pasta',quantity:100,note:'kept',store:''}));f.remote('manual-set',{item:'tomat',quantity:200,note:'other',store:''});f.offline(false);await a.refresh();assert.equal(a.snapshot.status,'conflict');a.stop();
+ f.revoke();const revoked=f.engine();await assert.rejects(revoked.start(),e=>e.status===403);assert.equal(revoked.snapshot.state,null);assert.equal((await f.storage.read('a')).queue.length,1);assert.equal(f.state.shopping.manual.pasta,undefined);
+});
+test('R03: lost committed response followed by401 and another edit retries without duplicate purchase',async()=>{
+ const f=fixture(),a=f.engine();await a.start();await a.submit(cmd(a.snapshot.state,'manual-set',{item:'pasta',quantity:100,note:'',store:''}));f.lose();await a.submit(cmd(a.snapshot.state,'purchase',{lines:[{item:'pasta',quantity:100,zone:'skab',price:null}]}));f.expire();await a.refresh();a.stop();
+ f.remote('manual-set',{item:'tomat',quantity:1,note:'other',store:''});f.expire(false);const again=f.engine();await again.start();assert.equal(again.snapshot.status,'synced');assert.equal(again.snapshot.pending,0);assert.equal(f.state.lots.length,1);assert.equal(f.state.lots[0].quantity,100);assert.equal(again.snapshot.state.shopping.manual.tomat.quantity,1);
+});
+
+async function conflict(f){const a=f.engine();await a.start();f.offline();await a.submit(cmd(a.snapshot.state,'manual-set',{item:'pasta',quantity:100,note:'synthetic private note',store:''}));f.remote('manual-set',{item:'tomat',quantity:200,note:'remote',store:''});f.offline(false);await a.refresh();assert.equal(a.snapshot.status,'conflict');return a;}
+test('R03a: active conflict refresh revocation locks and masks payload without sending queue',async()=>{
+ const f=fixture(),a=await conflict(f),before=await f.storage.read('a');f.calls.length=0;f.revoke();await a.refresh();
+ assert.deepEqual(f.calls,['read']);assert.equal(a.snapshot.status,'locked');assert.equal(a.snapshot.state,null);assert.equal(a.snapshot.pending,0);assert.equal(a.snapshot.commands,undefined);assert.equal(a.snapshot.canExport,false);assert.equal(a.snapshot.canDiscard,false);
+ const after=await f.storage.read('a');assert.deepEqual(after.queue,before.queue);assert.deepEqual(after.base,before.base);assert.equal(after.remote,null);
+ await assert.rejects(a.exportPending('synthetic passphrase 123'));await assert.rejects(a.discardPending());assert.deepEqual(f.calls,['read']);
+});
+test('R03a: authorized conflict refresh is read-only and encrypted export preserves unchanged queue',async()=>{
+ const f=fixture(),a=await conflict(f),before=await f.storage.read('a');f.calls.length=0;await a.refresh();assert.deepEqual(f.calls,['read']);assert.equal(a.snapshot.status,'conflict');
+ const envelope=await a.exportPending('synthetic passphrase 123');assert.equal(envelope.format,'madlab-private-backup');assert.ok(!JSON.stringify(envelope).includes('synthetic private note'));
+ assert.deepEqual((await decryptBackup(envelope,'synthetic passphrase 123')).commands,before.queue);assert.deepEqual((await f.storage.read('a')).queue,before.queue);assert.ok(!f.calls.includes('command'));await assert.rejects(decryptBackup(envelope,'wrong synthetic passphrase'));
+});
+test('R03b: export checks current membership rather than cached button permission',async()=>{
+ const f=fixture(),a=await conflict(f);assert.equal(a.snapshot.canExport,true);f.revoke();await assert.rejects(a.exportPending('synthetic passphrase 123'),e=>e.status===403);assert.equal(a.snapshot.state,null);assert.equal(a.snapshot.canExport,false);assert.equal((await f.storage.read('a')).queue.length,1);
+});
+test('R03b: expired session masks queue and new authorized activation restores protected conflict access',async()=>{
+ const f=fixture(),a=await conflict(f);f.expire();await assert.rejects(a.exportPending('synthetic passphrase 123'),e=>e.status===401);assert.equal(a.snapshot.pending,0);a.stop();f.expire(false);const b=f.engine();await b.start();assert.equal(b.snapshot.status,'conflict');assert.equal(b.snapshot.canExport,true);await b.discardPending();assert.equal(b.snapshot.pending,0);
+});
+test('R03b: offline conflict is explicitly unverified and cannot export or discard durable commands',async()=>{
+ const f=fixture(),a=await conflict(f);f.offline();await a.refresh();assert.equal(a.snapshot.status,'conflict');assert.equal(a.snapshot.access,'offline');assert.equal(a.snapshot.canExport,false);assert.equal(a.snapshot.canDiscard,false);await assert.rejects(a.exportPending('synthetic passphrase 123'));await assert.rejects(a.discardPending());assert.equal((await f.storage.read('a')).queue.length,1);f.offline(false);await a.refresh();assert.equal(a.snapshot.canExport,true);
 });

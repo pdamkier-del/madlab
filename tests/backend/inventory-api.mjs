@@ -26,6 +26,8 @@ export async function inventoryApi({edge,a,b,c,check}){
  await send(a,cmd('lot-discard',{id:'known-lot'}));check('empty physical container remains in shared capacity state after stock is gone',()=>{assert.equal(state.lots.length,0);assert.equal(state.containers['shared-box'].litres,1);});
  await send(b,cmd('container-set',{id:'shared-box',remove:true}));assert.deepEqual(state.containers,{});
  await send(a,cmd('lot-set',{lot:{...raw,id:'cleared-date',containerId:null,zone:'skab',litresPerUnit:0}}));await send(b,cmd('lot-set',{lot:{...state.lots[0],useBy:''}}));check('removing a previously known label date requires reconciliation',()=>assert.equal(state.lots[0].safetyStatus,'unverified'));await send(a,cmd('lot-discard',{id:'cleared-date'}));
+ const legacy={...raw,id:'legacy-frozen',containerId:null,zone:'frys',litresPerUnit:0};await send(a,cmd('lot-set',{lot:legacy}));
+ await send(b,cmd('lot-set',{lot:{...legacy,zone:'køl'}}));check('R02 ordinary API form correction cannot release frozen stock',()=>{const l=state.lots.find(l=>l.id===legacy.id);assert.equal(l.phase,'thawed');assert.equal(l.safetyStatus,'unverified');assert.equal(l.useBy,legacy.useBy);});await send(a,cmd('lot-discard',{id:legacy.id}));
  await send(a,cmd('lot-set',{lot:{...raw,id:'open-lot',containerId:null,zone:'skab',litresPerUnit:0}}));await send(b,cmd('lot-open',{id:'open-lot'}));
  check('actual opening is shared without a fabricated new use-by date',()=>{assert.equal(state.lots[0].opened,'2026-12-09');assert.equal(state.lots[0].useBy,'2026-12-12');assert.equal(state.lots[0].safetyStatus,'unverified');});
 }
