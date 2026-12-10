@@ -1,5 +1,17 @@
 # Arkitekturbeslutninger
 
+## 012 · Lagerhændelser med mikroenheder og eksplicit peak-plads
+
+2026-12-09 · MADLAB-051 efter accepteret050@d8d6b08a. Fysiske mængder bruger hele milliontedele af katalogets enhed; ingen implicit basis-/enhedskonvertering. Private commands og rene simuleringer bruger samme metadata-/kapacitetskerne. Persistent delt beholder tælles én gang også tom; events gemmer før/efter-plads, og transient kendt overskridelse kan ikke gemmes som et gennemførligt forløb. Ukendt volumen/profil er ikke godkendelse. Best-before og use-by adskilles; åbning/transition/datomærke fjernet giver uafklaret allokering, ingen ny sikker holdbarhed. Kun en betroet kodeleveret procedure må godkende i simulatoren; ingen virkelig procedure eller offentlig assessment-API er indført. Metadata bevares som valgfrie v2-felter uden SQL-ændring.051 viderefører atomisk cook/undo, receipt/revocation og planlåse;052 har daglige individuelle reservationer. Se docs/INVENTORY_EVENTS.md.
+
+## 011 · Ejerbeskyttet krypteret backup og isoleret operator-restore
+
+2026-12-09 · MADLAB-019. Servereksport under shared husstandslås omfatter schema/state/receipts/medlemsbindinger uden Auth-secrets, emails eller invitationer. Browser krypterer med AES-256-GCM og PBKDF2-SHA256600.000; ingen gemt nøgle. Sletning kræver ejerrolle, præcist navn og brugerbekræftelse. Operatorrestore er kun til en tom isoleret SQL-database med præcis migrationsversion og ny verificeret ejer; én transaktion, ingen genåbning af gamle sessions/invites eller øvrige medlemskaber. PGlite0.6.3 er en separat PostgreSQL-testinstans, ikke frontendafhængighed; Auth-harness erstatter ikke Supabase Auth-restore. Ingen produktions-RPO/RTO eller automatisk retention påstås. Se [procedure, evidens og begrænsninger](docs/PRIVATE_RECOVERY.md).
+
+## 010 · Eksplicit cloudmode og durable command-outbox
+
+2026-12-09 · MADLAB-018. Lokale data uploades aldrig af login. Fælles syntetisk mode er et særskilt valg, og eksisterende lokal storage bevares. Alle delte mutationer er afgrænsede serverberegnede commands; ingen generisk snapshot-write. IndexedDB-record pr. verificeret identitet/projekt/husstand gemmes før request under Web Locks. Mistede svar genoptages med samme ID. Revisionskonflikter bevarer køen; ingen automatisk rebase/last-write-wins. Bruger kan eksportere og udtrykkeligt kassere afventende handlinger. Polling bevarer usendte formularer; eget commit kan ikke gentegne formularen midt i gemning. Revokeret adgang skjuler fælles state. Genindlæsning starter lokalt og kræver nyt login/modevalg. Se [synkronisering, test og grænser](docs/HOUSEHOLD_SYNC.md).019/023/020 og fysisk ejeraccept er særskilte gates.
+
 ## 006 · Privat fælles backend (forslag, afventer ejerbeslutning)
 
 [Backendvalg og trusselsmodel](docs/BACKEND_THREAT_MODEL.md) sammenligner Supabase
@@ -33,6 +45,23 @@ Cash er hele pakkekøbet. Råvareforbrug beregnes ud fra de forbrugte mængder m
 
 Teknik, forskningsregel og kilde har hver sit id. En regel angiver art, evidensniveau, anvendelsesområde og begrænsninger. Kulinariske hypoteser får redaktionel begrundelse, og kildeopslag viser registreret adgangsniveau. Opskriftsmotoren kræver en eksplicit opskriftsregel og kompatibel råvareform. Forskning kan åbne en idé, mens Madlabs gennemgang er nødvendig før automatisk brug. Se [indlæsning af forskningsdata](research/INGESTION.md).
 
+## 007 · Lokal kontrakt v2 og tre-siders hverdagscyklus
+
+2026-12-09 · MADLAB-014/016. Erstatter nulstilling af arbejdsplanen ved import i001.
+
+`household.js` er en ren command/migrationsmodel. Hver plan og måltidsinstans har stabilt ID; portionsantal gemmes individuelt. Kun bekræftet plan materialiserer ét samlet indkøbsbehov inklusive faste varer. Uden maddato tælles konservativt kun lager, som kan bruges gennem syv dage. Manuel restmængde/noter bevares, og lager tæller én gang. Den tidligere menu-/fælleskurvberegning er en sekundær visning.
+
+Command-kontrakten er `{id, kind, date, expectedRevision, payload}`. En receipt gemmer en kanonisk indholdsfingerprint; samme ID/indhold returnerer eksisterende resultat, andet indhold afvises. Nye command-events har schemaVersion1 og revision. Køb og faktisk tilberedning ændrer ét samlet valideret snapshot. Tilberedning gemmer faktiske mængder, FEFO-allokering, før/efter-partier og færdigmarkering/historik atomisk. Skip forbruger intet. Undo er en modpostering og afvises ved ændrede berørte partier, brugte/ændrede rester eller en erstattet plan. Rester kræver eksplicit lagerafstemning, før de kan bruges; ingen holdbarhed tildeles.
+
+`storage.js` bruger Web Locks til revisionskontrol og én localStorage-skrivning under samme lås på denne origin. Samtidige faner får en synlig konflikt; en usendt formular bevares. Uden Web Locks afvises skrivning frem for en usikker fallback. Dette er **ikke** fælles cloudlagring eller to-enhedssync;017 skal implementere autorisation, serverlås, private receipts og revocation før tilbagelevering af retry-resultat. Hele snapshot valideres før lagring. v1 migreres tilv2 med eksisterende plan, cooked-markører, hændelser og historik bevaret. Import er eksplicit erstatning; ugyldige eksisterende data kan først eksporteres og derefter erstattes med en gyldig backup. Gamle tilberedninger får ikke opdigtede undo-allokeringer.
+
+Rollback: eksportér først v2. En ældre frontend må ikke skrive i v2-lageret; v1-læseren afviser det. Gendan den eksporterede oprindelige v1-backup ved behov for egentlig nedgradering. Versionscache for publicerede assets ændres fortsat med release-SHA; private data caches ikke af service worker.
+
+
 ## 008 · Supabase Frankfurt – syntetisk0kr-test godkendt og oprettet
 
 2026-12-09. Ejer har valgt Supabase,0DKK loft, præcis eu-central-1 og kun syntetiske data. Supabase CLIv3.5.0 oprettede et separat Frankfurt-testprojekt; Management API bekræftede ACTIVE_HEALTHY og organisationens free-plan. London-testen er bevaret. Provider/adgang er godkendt til test, ikke privat produktionsdrift.013 kan afsluttes i dette scope;017 kræver fortsat accepteret016. Se [opsætning og grænser](docs/SUPABASE_TEST_SETUP.md). Ingen kontoid, projektref, adgangstoken, databasekodeord eller privilegeret nøgle i repo. Lokale credentials er Windows-DPAPI-krypterede uden for Git-checkouts. Ingen betalt tjeneste eller private husstandsdata godkendt.
+
+## 009 · Verificeret Edge-identitet og privat atomisk commandgrænse
+
+2026-12-09 · MADLAB-017. Browseren kan ikke skrive snapshots eller kalde den privilegerede commit-RPC. Edge verificerer identitet hos Auth, anvender den rene reducer på autoriseret serverstate og sender kun sit eget validerede resultat til databasen. Medlemskontrol, receipt-return og revision er under samme husstandslås som revocation. Nye events får server actor/tid. Invitationer er email-bundne, tidsbegrænsede og engangsbrug også efter sletning/genoprettelse af Auth-identitet. Private tabeller har RLS og ingen browsergrants. Kun den godkendte syntetiske Frankfurt-test er aktiveret. Password-testlogin og session kun i hukommelsen er afgrænset; ingen produktion/PKCE eller fuld synkronisering påstås. Se [dataflow, test og rollback](docs/PRIVATE_BACKEND.md).018 forbinder appens øvrige mutationshandlinger og outbox; eksisterende lokale data må ikke automatisk uploades.

@@ -12,6 +12,8 @@ if(!sourceArg||!outputArg)throw Error('Usage: node tools/audit_research.mjs SOUR
 const source=resolve(sourceArg),expected='99297b90d4fa4799e96403337a686b5dea296c1d';
 const commit=execFileSync('git',['rev-parse','HEAD'],{cwd:source,encoding:'utf8'}).trim();
 assert.equal(commit,expected,'Research head changed; review and deliberately repin.');
+const dirty=execFileSync('git',['status','--porcelain','--untracked-files=all'],{cwd:source,encoding:'utf8'});
+assert.equal(dirty,'','Pinned source must have no tracked changes or untracked files.');
 const base=resolve(import.meta.dirname,'..');
 const {catalog,recipes}=await import(pathToFileURL(join(base,'src/data.js')).href);
 const json=name=>JSON.parse(readFileSync(join(source,'research',name),'utf8'));

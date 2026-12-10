@@ -20,7 +20,7 @@ Kontrolværktøjet er læsende og kan gentages mod et separat checkout på præc
 node tools/audit_research.mjs PATH_TO_PINNED_CHECKOUT research/handoffs/pr2-99297b9.json
 ```
 
-Det afviser en anden checkout-commit. Exit2 betyder dokumenterede reviewfund; rapporten skrives stadig. Et andet snapshot skal have et nyt review/manifest, ikke en tavs opdatering af låsen.
+Det afviser en anden checkout-commit og nu også dirty/untracked kildecheckout før nogen input eller referenceprogrammer læses. Exit2 betyder dokumenterede reviewfund; rapporten skrives stadig. Et andet snapshot skal have et nyt review/manifest, ikke en tavs opdatering af låsen.
 
 ## Faktisk udførte referenceprøver
 
@@ -49,3 +49,16 @@ Samlet88 referencetests består. Derudover er JSON/TSV-struktur, månedstal og r
 ## Hvad er ikke gennemført?
 
 Ingen produktionsartefakt aktiveret, ingen blind import/merge, ingen ny cloudressource eller privat fil, ingen genpubliceret kildebog/media. Forskningspakkens individuelle kildepåstande er ikke genvalideret her, og denne rapport udvider ikke dens rettigheder eller adgangsniveau. Ingen køkkenforsøg, fuldt historisk/sensorisk review eller risikofyldt procedure er godkendt. STATUS/portfolio registrerer implementeringen som leveret til faglig accept, ikke done.
+
+## Afstemning10December2026 mod seneste arbejdsplan
+
+Den afgrænsede dokumentleverance er fagligt accepteret i PR10-kommentar/review på81253fca; dette er ikke en ny faglig godkendelse af kilder eller runtime. Reviewfundet om dirty/untracked input er rettet: kildecheckout skal være ren før nogen diskinput eller referenceprogrammer læses. Positiv audit mod ren99297b90 giver fortsat9/10 og88 referenceassertions; negativ untracked-probe stopper før rapportfil.46 aktuelle main-Node-tests består på integrationskandidaten. Den kendte spidskommen-formkonflikt består og holdes til031; de21 hold frigives ikke. Ingen runtime-kandidater importeres.
+
+Senere leverancer er læst separat og ændrer ikke det låste28-artefaktmanifest:
+
+- PR17@e84ac2dceee961d9fc034701ef4cce090d458288: M01-sikkerhedsreview R01–R06; implementering i024/PR22 og uafhængigt re-review, ikke en ny kildedataleverance.
+- PR18@ec0f55332868c1d14449de2974f9ff9ae9a3ad22: OFFER_SOURCE_REVIEW.md læst.060 er kilde-/vilkårs-/matchresearch til061/062/063/066. Manuel model kan bygges uden feed; ejerbeslutning062 kræves før licens/API/konto/udgift. Ingen scraping eller prisimport godkendt.
+- PR19@5671abe6fc02a4ef891fe106a93cdd6dfe3d91bd: tre redaktionelle delpartier A/B/C og seneste ejerhandoff er kontrolleret. Seneste STATUS angiver116 samlet med det tidligere40-korpus; PR-titlen/oprindelige body er historisk delpartiA og må ikke bruges som aktuelt totaltal.044 er ejerpauseret, ikke150+ eller produktionsaccepteret.072 skal prioritere enkel manuel/foto-import fra Ugeplans underordnede opskriftsvalg, privat redigerbar preview og eksplicit gem, ingen lagerændring eller ekstern tjeneste uden gate.
+- PR20@5dc5ee900fd1dddf970b74563e5fd87b562aea1a: MODEL_LAB_PROTOCOL.md læst.090 er præregistreret forsøgsdesign med67 rapporterede referenceassertions og200 analytiske krydskontroller; ikke genkørt som del af029 og ikke integreret app-runtime.091 skal bevare parret28-dages panel, immutable spor/versioner, raw/mixed seed-diagnose, unknown/feasibility og ingen lookahead/tidsmonetarisering;092 uafhængig QA.
+
+Disse branchers fulde kode/data eller historiske STATUS er ikke blindt merged. Eksakte runtime-integrationer følger frisk portfolio:031 efter029+030+016;034 kun kildeingestion,035 ChatGPT før036;042 før045/072. Bevar tre hovedfaner og aktuelle main-STATUS ved merge.

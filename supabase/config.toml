@@ -1,0 +1,3 @@
+project_id = "madlab-synthetic-test"
+[functions.household]
+verify_jwt = false

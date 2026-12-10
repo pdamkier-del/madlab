@@ -1,6 +1,136 @@
-# Aktuel adgangsafstemning
+# MADLAB-029 · afstemt forskningshandoff · 2026-12-10
 
-MADLAB-013 er afsluttet for ejerens syntetiske0kr Supabase-test iFrankfurt; PR11 er merged efter grøn CI. Adgang ophæver ikke de øvrige faglige acceptgates, og ingen private husstandsdata eller betaling er godkendt. Denne merge afstemmer dokumentation og den allerede verificerede PWA-testrettelse medmain; branchens egen forskningsleverance ændres ikke.
+Eksisterende claim/PR10 er genoptaget efter ChatGPTs afgrænsede faglige accept af81253fca. Frisk main-STATUS bevares. Reviewfundet om dirty/untracked kildeinput er rettet og genprøvet med positiv ren99297b90-audit og negativ untracked-probe:9/10 strukturkontroller,88 referenceassertions og46 aktuelle main-Node-tests. Kendt spidskommen-formkonflikt/21hold bevares; ingen runtime-import. Senere PR17–20 er afstemt særskilt i research/RESEARCH_HANDOFF.md, inklusive116-redaktionelle-retter/ejerpause044 og072-fotoflow. Frisk integrations-CI afventer;029 ikke done før den kontrol. Kilders faglige/juridiske rettigheder udvides ikke.
+
+# MADLAB-024 · sikkerhedsrettelser og isoleret testhosting · 2026-12-10 11:05:32 UTC
+
+Fortsat in_progress, ikke privat release. Draft PR22@8811f98d304543266ca1d9ee0e159fbb5c41c597 indeholder streng ID/commandkontrakt og URL/CSP, uafklaret eligibility ved zone/formskift, frisk autorisation og bevaret konfliktkø efter login, kompakte SQL-kvitteringer og konservative syntetiske kvoter.53 Node-tests, fuld M01/shopping/inventory ved390/1440 og PWA-regression består.61 faktiske syntetiske HTTPS-backend/to-profils kontroller er bestået efter kompakt-migrationen;19 faktiske backup-/isolerede PostgreSQL-gendannelseskontroller består. Senere revision-probe og ekstra401browserregression er under ny kørsel, ikke påstået bestået endnu.
+
+Ejer har særskilt godkendt gratis Render Static Site i eksisterende My Workspace, kun syntetiske data. https://madlab-household-test.onrender.com serverer isoleret origin og eksakt8811f98d, autoDeploy slået fra. Ingen hemmeligheder eller private husholdningsdata i publiceret frontend. Fuld authenticated HTTPS-rehearsal på denne origin afventer. R05/R06 og uafhængigt ChatGPT-re-review/fysisk prøve er ikke selvaccepteret. Tidligere052-draftPR21 og029/034 samt044-ejerpause/andres claims bevares.
+
+Lokal100/1000/10000-hændelsesmåling afsluttet:10000 kommandoer tog2522618ms (cirka42min); stateJSON5415969bytes, summerede gamle snapshot-resultater27065431344bytes mod978894bytes kompakt metadata alene (request/index/PG-overhead er ikke inkluderet). Dette er lokal reducer/JSON-diagnostik, ikke hosted throughput eller faktisk SQL-diskstørrelse.10k er bevidst udenfor serverens nye adgangsgrænse; ingen hosted belastningstest. Ubegrænset langtidsdrift kræver videre arkitektur/review. Synlig klient advarer konservativt; server stopper ved2MiBstate,64KiBrequest,5000kvitteringer/8MiBkvitteringsJSON;20husstande/projekt og øvrige begrænsninger er dokumenteret i docs/M01_024_REMEDIATION.md. Aktive synlige klienter bruger autoriseret revisionsprobe hvert10.sekund, skjulte pauser; hele state hentes kun ved ændring.
+
+Målt aktiv wall-clock10/12 09:20:42–2026-12-10 11:05:32 UTC=6290s inklusive værktøjs-/test-/deployventetid; kumulativt med tidligere20615s=26905s. Natpausen er udeladt. Dette erstatter dagens foreløbige checkpoint og må ikke lægges oveni. Revideret M01 teknisk rest:4–10 aktive timer med lav sikkerhed plus uafhængig review, ejerens fysiske tests og eventuelle nye fund; tidligere1–4h er overhalet. Ingen ny lovet slutdato.
+
+# Ny arbejdsplan afstemt · MADLAB-024 først · 2026-12-10
+
+Nyeste private portfolio, handoffs/MADLAB_CODEX_2026-12-09.md, MASTERPLANv0.2, AGENTS og020-review@e84ac2dc er læst.024 er klar efter020. R01–R04 skal rettes med reproduktion/regression; R05-origin ogR06vækst/kvoter skal løses eller tydeligt disponeres før privat release. Der er ingen faglig/releaseaccept af rettelser endnu; re-review tilhører ChatGPT.
+
+052's eksisterende lokale arbejde er bevaret i draftPR21@2ec56cd977fc767b748fb6ce074a339c4bf2b4ff på den eksisterende branch.56 Node-tests er genkørt10/12 og består. Daterede67 backendkontroller og19 recoverykontroller er eksisterende9/12-evidens, ikke genkørt i dag. Den ekstra69-kørsel var ikke afsluttet i rapporten; den påstås ikke bestået.052 forbliver in_progress og må afstemmes på rettet024-grundlag.029/034 og ejerpausen044 samt andres claims bevares.
+
+Tidsreconciliation: sidste aktive9/12-checkpoint16:57:50–19:53:02UTC=10512s, med tidligere10103s samlet20615s; erstatter18564s-totalen. Natpausen tælles ikke. Ny periode begynder10/12 09:20:42UTC; dagens endelige måling kommer ved checkpoint. Tidligere M01-estimat1–4h er overhalet af seks konkrete QA-fund og revurderes efter valg af origin-/kvoteløsning. Ingen nye udgifter, konti eller private produktionsdata godkendt.
+
+# Teknisk accept051 og næste052 · 2026-12-09 19:18:51 UTC
+
+PR16 merged somaa9ef5e040a682154f214a659d7965349883ec2b efter eksakt grøn CI på356c885aa4c94b35f10899d90434023ecbd824d3 (run48384083949).051 teknisk accepteret mod lager-/kapacitetskravene:46 Node-tests, nye inventory-formularflows ved mobil/desktop og fuld M01/shopping/PWA,54 faktiske syntetiske HTTPS-backend-/to-profils kontroller med12 nye lager-API-prøver. Fødevaresikkerhed er ikke certificeret; virkelige procedurer og procesgrafer er særskilt afgrænset i INVENTORY_EVENTS.md. Ingen private data eller betalt drift.
+
+052 er næste klar Codex-opgave efter051: individuelle vaner, daglige reservationer, undtagelser og minimum/target uden personlige defaults.020uafhængig M01-review og056senere matematisk QA bevares; ingen overtagelse af deres ejer eller fysisk accept.
+
+Kumulativ målt wall-clock16:57:50–19:18:51UTC=8461s inkl. værktøjs-/CI-ventetid/koordination, med tidligere10103s samlet18564s. Erstatter8223s-checkpoint, ikke tillæg;051-delen18:50–19:18:51=1731s indgår allerede. Pausen12:19–16:57udeladt. M01-rest1–4h lav sikkerhed plus review/fund/fysisk prøve.
+
+# MADLAB-051 · Lagerhændelser og peak-plads · 2026-12-09 19:14:53 UTC
+
+Accepteret050-spec@d8d6b08a er implementeret i en særskilt lager-/kapacitetskerne. Hele mikroenheder (seks decimaler) forhindrer negative støvrester/dobbeltudtag; enhed/basis/datomærkning/metadata valideres. Købstoppe kontrolleres før senere forbrug. Delte fysiske beholdere tælles én gang og optager fortsat plads, når tomme; flyttes samlet. Ukendt volumen og manglende grænser kan ikke give kapacitetsgodkendelse. Simulatorfejl returnerer uændret startstate og afvist peak.
+
+Faktisk åbning/frys/optø, korrektion, kassation, delkøb og cook/undo beholder command-id/revision/serverautorisation og atomisk state/historik. Rettelser bevarer metadata og planlåse (tidligere nulstillingsfejl rettet). Bedst-før og use-by er adskilt. Åbning/flytning og fjernet datomærke giver uafklaret eligibility; ingen automatisk holdbarhedsforlængelse eller klientpromovering via mængderettelse. Ingen virkelig procedure er opfundet: ren simulator-assessment kræver betroet serverregistry, og kun syntetisk testprocedure findes. Ingen browser-API/knap godkender sådanne partier. Procesoutput er uafklaret/ukendt værdi; fulde procesgrafer/yield/allokering er senere opgaver. Se docs/INVENTORY_EVENTS.md.
+
+46/46 Node-tests består (ni nye grupper). Nye inventory-browserflows ved1440/390px består inkl. afvist transient overskridelse, delt beholder/bulkfrys, tom emballage og åbning; tilføjet CI. Fuld lokal M01/shopping/PWA-regression består.54 faktiske syntetiske HTTPS-backend-/to-profils kontroller består inklusive12 nye API-kontroller; serverdeploymentversion7 efterkontrolleret. inventory-report dokumenterer lokal3022-frontend med rigtig privat HTTPS-backend;023's tidligere offentlige HTTPS42rapport er bevaret særskilt. Testkonti slettet. Ingen nye SQL-tabeller/migrationer, ingen private data eller betalt drift.
+
+Publicering/tekniskaccept af051 afventer eksakt remoteCI. M01's020uafhængige review og021fysiske prøve er ikke udført.051 ændrer ikke deres ejer/gates.052 er næste afhængige Codex-opgave, hvis051 accepteres; fulde daglige individuelle faste behov påstås ikke allerede leveret.
+
+Kumulativ målt wall-clock16:57:50–19:14:53UTC=8223s inkl. al implementering/rework/test/CI-/værktøjsventetid/koordination, med tidligere10103s samlet18326s. Erstatter6710s-checkpoint, ikke tillæg.051-delen18:50–19:14:53=1493s indgår allerede. Pausen12:19–16:57udeladt. M01-rest1–4h lav sikkerhed plus uafhængig review/fund/fysisk prøve; videre M04 afhænger af datakilder og særskilt QA.
+
+# Teknisk accept023 · Overdraget til020 · 2026-12-09 18:49:40 UTC
+
+PR15 merged som276eebc1e77dd216bc823e4dea28bb448820dbd7 efter eksakt grøn CI påbe409d6c22c7d79801107416fdf18861d9b651b9 (run48378392294).023 teknisk accepteret mod sine konkrete krav:42 faktiske kontroller på HTTPS-frontendfffea8fa/Edgev5, fulde M01/shopping mobil/desktop og normal Chrome PWA/offline123g. Testkonti slettet. Handoff: docs/M01_RELEASE_REVIEW.md.020 kan nu udføres af sin eksisterende ChatGPT-ejer; den er ikke selvaccepteret eller overtaget.024/021/025 er fortsat afhængige gates. Ingen privat release.
+
+Frisk portfolio viser051 som uafhængig klar Codex-opgave efter016+050. Accepteret050-spec påd8d6b08a er genhentet og identisk med seneste forskningsbranchs PLANNING_FOUNDATION.md; forskningsbranch/andres claims ændres ikke.051 kan udvikles separat, mens M01 venter på uafhængig review.
+
+Kumulativ målt wall-clock16:57:50–18:49:40UTC=6710s inkl. værktøjs-/CI-ventetid/koordination, med tidligere10103s samlet16813s; erstatter6608s-checkpoint, ikke tillæg. Pausen12:19–16:57udeladt. M01-rest1–4h lav sikkerhed plus uafhængig review/fund/fysisk prøve.
+
+# MADLAB-023 · Faktisk HTTPS-to-sessioners slutprøve · 2026-12-09 18:47:58 UTC
+
+Faktisk offentlig frontend https://pdamkier-del.github.io/madlab/ på eksakt SHAfffea8faad25f8d4e1bd68e17d4e27e8ebfa8e1b og privat Supabase Edge-deploymentversion5 er verificeret. Ingen konfiguration/credentials eller private data i public assets.42 faktiske HTTPS-kontroller består nu mod den offentlige frontend, ikke kun localhost: hele to-profils fælles liste/lager/4slot2-3-4-2/offline-cook/undo/skip/tomplan/genstart, bevaret lokaldata, direkte API-isolation/engangsinvitation/revocation/låserace samt aktiv shared cache skjules efter revocation. Testkonti slettet.
+
+Fuld lokal M01/shopping-regression består også mod den virkelige HTTPS-side ved1440×1000/390×844. Normal isoleret Chromeprofil på samme SHA har0manifest-/installabilityfejl, releasecache, offline hash-route og bevaret123g syntetisk lager. En gammel persistent testprofil beholdt korrekt sin gamle aktive service worker og ventede på eksplicit opdatering; frisk normal profil bekræfter den nye release. Opdaterings-/formularbevarelse dækkes af PWA-regressionen. Fysisk telefoninstallation er ikke udført.
+
+Ingen appkodeændring i023; test udvidet med versionsregistrering og aktiv cached revocation. docs/M01_RELEASE_REVIEW.md samler leverancer, præcise prøver og åbne punkter til den særskilte ChatGPT020-review.020 er ikke udført/selvaccepteret;024 afhænger fortsat af dens fund,021 kræver to faktiske telefoner,025 er ikke frigivet. Private husholdningsdata/betaling er stadig ikke godkendt. Runtime-rate limits, privat onboarding/PKCE/recovery, ekstern automatisk backup/retention og fuld provider/Auth-restore er udtrykkeligt åbne review-/ejergates.
+
+Samlet wall-clock16:57:50–18:47:58UTC=6608s inklusive alle fejlrettelser/test/CI-/værktøjsventetid/koordination, med tidligere10103s samlet16711s. Erstatter6312s-checkpoint, ikke tillæg;023-delen18:43:15–18:47:58=283s indgår allerede. Pausen12:19–16:57udeladt. RestM011–4h lav sikkerhed plus uafhængig review/fund/fysisk prøve.051 er en uafhængig klar Codex-opgave i frisk portfolio og kan tages efter denne overdragelse.
+
+# Teknisk accept019 og HTTPS-slutprøve023 · 2026-12-09 18:43:02 UTC
+
+PR14 merged somc37dd6a7edfcc9ff90d1df96f4df4f18b988766c efter eksakt grøn CI på8df3c5a6f5912ee3a1ff734e815cbf8823e5577a (run48376980282).019 teknisk accepteret i det godkendte syntetiske scope:37 Node-tests,19 faktiske recovery-/mobilbrowserkontroller og fuld lokal M01/shopping/PWA-regression. Restore på separat PostgreSQL/PGlite med fem uændrede produktmigrationer er bevist; fuld Supabase Auth-/provider-restore og produktions-RPO/RTO er udtrykkeligt ikke påstået.020/ejergates bevares.
+
+023 kan nu reserveres efter011+014+018+019: genkør to-sessioners fælles cyklus mod den faktiske offentlige HTTPS-frontend med privat autentificeret syntetisk backend og dokumentér præcist release-SHA.
+
+Samlet wall-clock16:57:50–18:43:02UTC=6312s inkl. al værktøjs-/CI-ventetid, med tidligere10103s samlet16415s. Erstatter6146s-checkpoint, ikke tillæg;019-delen18:31–18:43:02=722s indgår allerede. Pausen12:19–16:57udeladt. RestM011–4h lav sikkerhed plus uafhængig review/fund/fysisk prøve.
+
+# MADLAB-019 · Krypteret backup og separat SQL-restore · 2026-12-09 18:40:16 UTC
+
+Ejerbeskyttet konsistent fuld eksport, browserkryptering AES-256-GCM/PBKDF2-SHA256600.000 og navnebekræftet husstandssletning implementeret. Ingen emails/invites/passwords/sessions/tokens i eksport. Klartekstnøgle gemmes ikke. Lokale backups er fortsat særskilte. Femte SQL-migration er anvendt kun på godkendt syntetisk Frankfurt/Free efter ny miljøkontrol.
+
+19 faktiske recoverykontroller består: ægte HTTPS-kilde, krypteret roundtrip, owner/member/anonym isolation, fem uændrede produktmigrationer på separat in-process PostgreSQL/PGlite0.6.3, fuld state/receipt-bevarelse, idempotent replay, fremmed SQL-rolle afvist, ingen reaktivering af revoked medlem, inkonsistent restore og mislykket migration ruller hele transaktionen tilbage, tidligere kompatibel read-kontrakt virker. Mobilbrowser downloader en dekryptérbar fil og kræver navn+bekræftelse før sletning; faktisk database-cascade kontrolleret.37 Node-tests og komplette lokale M01/shopping/PWA-pakker består. Se tests/backend/recovery-report.json og docs/PRIVATE_RECOVERY.md.
+
+Restore-målet bruger auth.users/auth.uid-kompatibilitetsharness og ny verificeret ejer, ikke gendannet Supabase Auth-service. Det er en separat reel SQL-database, men ikke en fuld provider-disaster-recoveryøvelse. Gamle sessioner/invites/medlemskaber genåbnes ikke. Ingen automatisk backup, ekstern retention eller produktions-RPO/RTO påstås; rapportens få sekunder gælder kun den syntetiske lokale prøve. Privat drift kræver fortsat020/ejerbeslutninger.019 tekniskaccept/publicering afventer eksakt remoteCI;023 HTTPS-to-sessioners slutprøve er næste afhængige opgave.
+
+Kumulativ målt wall-clock16:57:50–18:40:16UTC=6146s inklusive test/rework/ventetid/koordination, med tidligere10103s samlet16249s. Erstatter5581s-checkpoint, ikke tillæg.019-delen18:31–18:40:16=556s er del af totalen; pausen12:19–16:57udeladt. RestM011–4h teknisk agentarbejde med lav sikkerhed plus uafhængig review, eventuelle fund og fysisk prøve;18/12betinget.
+
+# Teknisk accept018 · 2026-12-09 18:30:51 UTC
+
+PR13 merged som8cbb80f8af4fbb3ad29951c380aebdea951a8650 efter eksakt grøn CI på52cef3129f80878c180207ba7f07a3596c36859d (run48374451027).36 Node-tests, lokale M01/shopping/PWA-pakker og41 faktiske syntetiske HTTPS-backend-/to-browserkontroller er teknisk accepteret mod018's konkrete krav. Ingen privat release eller uafhængig020accept påstås.019 er næste afhængige opgave: krypteret backup/restore i isoleret miljø, migration/rollback og medlems-/sletningsprøve.
+
+Målt samlet wall-clock-periode16:57:50–18:30:51UTC=5581s inklusive implementering, værktøjs-/review-/CI-ventetid og koordinering; tidligere10103s giver15684s registreret. Dette erstatter2758s-checkpoint, ikke tillæg.018-delen17:27–18:30:51=3831s er del af totalen. Dette er sessionsvarighed, ikke dokumenterede CPU-/tastaturtimer. Pausen12:19–16:57udeladt. RestM012–6h teknisk agentarbejde med lav sikkerhed plus uafhængig review/fysisk prøve.
+
+# MADLAB-018 · Fælles syntetisk synkronisering implementeret · 2026-12-09 17:43:48 UTC
+
+Login alene skifter ikke mode eller uploader lokaldata. Eksplicit valg i Husstand åbner serverens særskilte syntetiske state; lokale data bevares. Køkken, indkøb, indstillinger og aktive måltidsinstanser bruger afgrænsede serverberegnede commands. IndexedDB-outbox med identity/project/household-scope og Web Locks gemmes før request. Genforbindelse/polling genoptager stabile command-id'er. Afventer/Offline/Konflikt er synligt; ingen tavs overskrivning/rebase. Afventende handlinger kan eksporteres og først kasseres efter udtrykkeligt valg. Formularer bevares ved remoteændringer. En fundet UI-race under egen gemning er rettet med mutationslås; fejlstatus indsætter ikke længere dubleret status-id. Se docs/HOUSEHOLD_SYNC.md og ADR010.
+
+36/36 Node-tests består, inklusive6 nye outbox-/konfliktprøver. M01 og shopping består lokalt ved1440×1000/390×844; hele PWA-pakken består.41 faktiske HTTPS-kontroller består med kun syntetiske data (verified-report2026-12-09T17:42:49Z). To autentificerede browserprofiler deler liste/checkoff/delkøb, lagerstatus,4retter med2/3/4/2portioner, planbehov og historie. Testet: usendt formular bevares, offlinekø overlever reload+nytlogin, offline edit mod online delete kræver eksplicit resolution, offline cook mod online cook giver kun én tilberedning/lagerdeduktion, shared undo/skip/tomplan/eksplicit genstart og oprindelig lokal123g/notes bevares. Eksisterende API-isolation/engangsinvitation/revocation/låserace genbestår. Testkonti slettet.
+
+Edge opdateret kun i godkendt syntetisk Frankfurt/Free-miljø efter ny0kr/regionkontrol. Ingen betalt tjeneste, private data eller secrets i Git. Publicering/tekniskaccept af018 afventer eksakt remoteCI.019restore/rollback og023releaseprøve, uafhængig020sikkerhedsaccept samt fysisk021ejerprøve er fortsat åbne; ingen produktionsrelease påstås.
+
+Kumulativ aktiv periode16:57:50–17:43:48UTC=2758s, inklusive al fejlretning/test/deployment/koordination; med tidligere10103s samlet12861s registreret. Erstatter1736s-checkpoint, ikke ekstra tillæg.018-delen fra17:27 er1008s og må ikke lægges oveni totalen. Pausen12:19–16:57er udeladt. Efterfølgende CI/metadata er udenforcheckpoint. Revideret M01-rest2–6h teknisk agentarbejde med lav sikkerhed plus uafhængig review/fysisk prøve;18/12betinget.
+
+# Teknisk accept014/017 og overgang til018 · 2026-12-09 17:26:46 UTC
+
+PR12 er merged som7d00b4930b24e196eff723bf3130f4ef662e97e9 efter eksakt grøn CI på1bad4fe95bdb21d2a077d62882135ce3de913f1e (run48361361919).32 syntetiske HTTPS-backendkontroller og30 Node-tests samt M01/shopping/PWA-browserpakker er accepteret teknisk mod017's konkrete krav. Dette er Codex teknisk accept, ikke ChatGPT's uafhængige020-releaseaccept.
+
+014 er teknisk accepteret mod sine konkrete krav: offentlig HTTPS200/version186e881, præcis tre faner/Ugeplan standard, fulde M01/shoppingflows ved1440×1000/390×844, normal isoleret Chromeprofil uden manifest-/installabilityfejl, releasecache og offline hash-route med bevaret123g syntetisk lager. Opdaterings-/formularbevarelse er testet i PWA-pakken. Fysisk iPhone/Android-installation er ikke udført; den særskilte fysiske ejeraccept er bevaret og må ikke forveksles med disse browserprøver.
+
+018 kan nu reserveres efter014+017. Appdata er stadig lokale. Pausen12:19–16:57 tælles ikke. Kumulativ backendmåling16:57:50–17:26:46UTC=1736s, tidligere10103s + nu1736s =11839s registreret; erstatter1525s-checkpoint, ikke ekstra tillæg. RestM01 fortsat3–8h teknisk agentarbejde med lav sikkerhed plus review/fysisk prøve.
+
+# MADLAB-017 · Privat syntetisk backend implementeret · 2026-12-09 17:23:15 UTC
+
+Seneste remote MASTERPLANv0.2/AGENTS/SHARED_HOUSEHOLD og private portfolio er genlæst. Ingen nyere masterplanændring fundet; tre primære sider og M01-prioritet bevares.
+
+Frankfurt-testbackend er faktisk deployed på Free efter kontrol af region/projektnavn/plan; offentlig signup og anonymous login er slået fra. Versionerede SQL-migrationer, private RLS-tabeller, verificeret login, email-bundne engangsinvitationer, ejerstyret revocation og serverberegnede atomiske commands er implementeret. Server actor/tid, revision og receipts skrives atomisk. Husstandsmedlemskab kontrolleres under samme lås før retry-resultat. Ingen privilegeret nøgle/projektref i Git eller klient-defaults. Se docs/PRIVATE_BACKEND.md.
+
+Test:30/30 Node-tests, begge M01- og shoppingbrowserflows ved1440×1000/390×844 samt hele PWA-regressionen består.32 faktiske HTTPS-backendkontroller består (tests/backend/verified-report.json), inklusive direkte API-isolation, forkert/tilbagekaldt invitation, genoprettet identitet kan ikke genbruge kode, idempotent køb, to sessioners cook-race, shortage/undo/skip og revokeret JWT. Ekstra deterministisk SQL-race observerer en ventende receipt-request bag revocationslås og verificerer403 efter commit. To rigtige browserkontekster afprøver login/opret/invitér/join/fjern medlem; telefonstørrelse er ikke en fysisk telefon. Syntetiske Auth-fixtures er slettet, også rester fra fejlbehæftede testruns.
+
+Husstand-panelet er kun syntetisk login-/medlemsprøve. Køkken, plan og indkøb er fortsat lokalt mærket; eksisterende lokale data uploades ikke.017 teknisk accept/merge afventer eksakt remoteCI.018 er næste afhængige opgave; ingen fuld synkronisering/release påstås. Produktions-onboarding/PKCE, recovery/restore, offline outbox, uafhængig020-review og fysisk021-ejeraccept er fortsat åbne.
+
+Faktisk aktiv backendperiode16:57:50UTC–17:23:15UTC=1525s (25m25s), inklusive implementering, deployment, testfejl/rework og koordinering. Tidligere10103s + nu1525s =11628s registreret. Dette er et kumulativt checkpoint, ikke et nyt tillæg per opgave. Pausen12:19–16:57 er ikke talt med. Efterfølgende CI/metadata ligger udenfor checkpoint. Revideret M01-rest3–8h teknisk agentarbejde med lav sikkerhed plus uafhængig review og fysisk prøve;18/12 er fortsat betinget.
+
+# Teknisk accept016 og næste backendopgave · 2026-12-09
+
+Efter ejerens fortsæt-instruktion er016 vurderet mod sine konkrete tekniske acceptkrav:29 Node-tests, stabile events/revisioner/idempotency, migrering/backup, atomisk faktisk tilberedning/historik, modposterende undo/skip samt to lokale faners konflikt og race er dokumenteret. Seneste kode og efterfølgende loghead har grøn CI. PR8 er merged;016 er teknisk accepteret af Codex. Dette er ikke en påstået ChatGPT-accept eller uafhængig releaseaccept. Planens særskilte ChatGPT-review020 efter023 og fysisk ejeraccept er bevaret. Tidligere status' generelle afventning af ChatGPT for hver udviklingsopgave præciseres hermed;016 kræver ikke en særskilt navngiven ChatGPT-gate i sine acceptkrav.
+
+013 er accepteret til syntetisk0kr Frankfurt-test. Dermed kan017 nu reserveres.014's fysiske platformafprøvning er stadig åben; ingen fælles apprelease eller synkronisering påstås endnu.
+
+# Verificeret setup og reviewrettelse · 2026-12-09 12:19:51 UTC
+
+MADLAB-013 er afsluttet for den godkendte syntetiske0kr Supabase-test; Frankfurt/eu-central-1, ACTIVE_HEALTHY og organisationens free-plan blev verificeret efter oprettelsen. PR11 merged som13177954857b8d2751c2fc0006d5b9f262e4086f. London er bevaret, ingen private husholdningsdata eller betalt drift godkendt. Konkrete credentials/projektreferencer forbliver lokale og DPAPI-krypterede.
+
+Supplerende016-backuprettelse:29/29 Node-tests og fuldt M01-browserflow med tekst-only HTML-payload og gendannelse består ved1440×1000/390×844; fuld remoteCI success på eksakt kodeheadc029d1045f445a7db5a5337fd99592ea4b8ed904. Denne efterfølgende logopdatering ændrer kun dokumentation.017 startes ikke før faglig accept af016; accept er efterspurgt og ikke udledt af ventetid. Fysisk telefonprøve og faktisk autentificeret to-enhedssync er fortsat uprøvet.
+
+Målt periode fra første tidscheckpoint12:04:33UTC til2026-12-09 12:19:51 UTC=918s inklusive loginventetid, setup, kryptering, API-kontroller, dokumentation, reviewrettelse og CI. Dette erstatter dagens tidligere565/821s-checkpoints, ikke et nyt tillæg. Tidligere9185s + nu918s =10103s registreret. Indledende læsninger før første tidscheckpoint og afsluttende metadata efter dette checkpoint er udenfor målingen. RestM014–10h teknisk agentarbejde med lav sikkerhed plus faglig accept/fysiske prøver;18/12 betinget.
+
+# MADLAB-016 · Backupvisning kontrolleret før faglig accept
+
+Importerede måltidsnavne escapes nu også i den underordnede avancerede menu. Regression med syntetisk HTML/onerror-navn viser teksten og udfører ingen kode. Backup-validering afviser desuden cooked/locked-felter af forkert type samt ugyldige valgfrie maddatoer, så ældre underordnede visninger ikke kan crashe efter import.29/29 Node-tests og fuldt M01-browserflow inkl. payload/recovery består ved1440×1000/390×844. Ny remote-CI afventes. Ingen ændring af faktiske private data eller backendadgang.
+
+Afstemt med accepteret013/Frankfurt-dokumentation fra nyeste main.016 afventer fortsat faglig accept på nyeste kode;017 startes ikke før gate er opfyldt. Setup/region/loft/access for syntetisk test er nu løst. Ingen produktion eller private husholdningsdata godkendt.
 
 # Verificeret slutkontrol · 2026-12-09 12:02:25 UTC
 
@@ -37,13 +167,19 @@ Revideret M01-rest:4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgan
 
 Efterfølgende statusreconciliation af PR8/9/10 mod denne main er dokumentation-only; code-headenes grønne CI ovenfor er faktisk verificeret. Nye automatiske CI-kørsler efter statusmerge må ikke fejlagtigt omtales som afsluttet før kontrol.
 
-# MADLAB-029 · Versionslåst forskningshandoff · 2026-12-09 11:53:51 UTC
+# M01 · Tre-siders lokal cyklus og persistens v2 · 2026-12-09
 
-PR2 gennemgået som teknisk snapshot99297b90d4fa4799e96403337a686b5dea296c1d. Versionsstyret handoff med Git-blob/SHA-256-manifest,9/10 beståede strukturkontroller og ét konkret importfund: spidskommen står tør i kandidat/review mod stødt i den aktuelle app. Alle22 ID'er/navne/enheder bevares, men direkte formimport skal stoppe.649 kandidater/reviewrækker,21 eksisterende hold og denne ekstra formafstemning dokumenteret. Ingen kandidat eller risikoprocedure aktiveret.
+Implementeret under MADLAB-014/016 efter accepteret012 og merged015/Masterplanv0.2:
+- Præcis Indkøb · Mit køkken · Ugeplan; Ugeplan er standard. Mobil bundnavigation; kogebog, historik, atlas og tidligere menu-/fælleskurvberegning er underordnede.
+- Stabile måltidsinstanser, individuelle 2/3/4/2 portioner (=11), manuel valg/preview/bekræftelse og én aggregeret indkøbsberegning inkl. faste varer. Ingen lagerændring ved planvalg. Manuel restmængde/noter bevares. Søgbart lager med zone/statusfiltre.
+- Ren versionsstyret command-model med receipts, indholdsfingerprint, revisioner og idempotente køb/tilberedninger. Atomisk faktisk lot-fradrag, færdigmarkering og historik; skip uden forbrug. Modposterende undo afvises ved berørte lagerændringer/ny plan. Rester registreres særskilt og kræver afstemning før brug.
+- Web Locks + revisionskontrol serialiserer lokal check/write mellem faner. Konflikt er synlig, usendt formular bevares. JSONv1 migreres med plan/historik bevaret; v2 roundtrip samt gendannelse efter korrupt lokalt lager afprøvet. Privat backend/sync er ikke implementeret eller påstået.
 
-Alle fire separate forskningsreferencer kørt i Node: ernæring12, planlægning23, komponentregnskab24, idealiseret gastrofysik29 =88 beståede syntetiske tests.40 opskriftsgrafer/alternativer,44 sæsonprofiler,18 teknikopslag,6 procesgrafer og13 køkkenfamilier/34 regioner strukturelt kontrolleret. Ingen claim-level faglig/sikkerhedsmæssig/juridisk genvalidering eller produktionsgodkendelse påstået. Den aktive forskningsbranch og dens historiske STATUS er ikke merged/overskrevet. Se research/RESEARCH_HANDOFF.md og låst maskinrapport.21 eksisterende Node-tests bestået.
+Validering: 28/28 Node-tests. M01-browserflow ved1440×1000 og390×844: tre faner, individuelle portioner, lager-shortage uden mutation, køb, redigeret faktisk forbrug, undo, skip, fuld færdiggørelse/tom plan/eksplicit ny plan, backup/import, to faners konflikt og samtidig save-race (én vinder), offline reload samt bevarede opskrifts-/fælleskurvfunktioner. Shopping-regressioner består ved begge størrelser. PWA-test består (projektsti, manifest/ikoner, offline, privat-cache-eksklusion, fejlet installation, sikker to-fane-opdatering). Mobil/desktop-layout visuelt inspiceret med syntetiske data. Ingen fysisk iOS/Android-test, autentificeret to-enhedstest eller backendtest udført. CI/publiceret release registreres særskilt efter remote-verifikation.
 
-Faktisk separat029-session 2026-12-09 11:49:05 UTC–2026-12-09 11:53:51 UTC=286s. TidligereM01-session1507s og034-session469s summeres ikke igen. Samlet registreret6244+1507+469+286=8506s; efterfølgende publicering/metadata ligger udenfor checkpoint. M01-rest stadig4–10h teknisk agentarbejde med lav sikkerhed plus ejeradgang, faglig/sikkerhedsaccept og fysisk telefonprøve.018/017 kan ikke springe deres gates over. Leveret til faglig accept, ikke done.
+Tid: aktiv session start11:13:24UTC; målecheckpoint11:35:09UTC =1305s (21m45s), samlet arbejde inkl. reviewrettelse, merges, planreservation, implementering og tests. Må ikke summeres på hver opgave. Tidligere6244s + dette checkpoint =7549s (2t05m49s). Publicering/afsluttende kontrol efter checkpoint opgøres ved sessionsslut. Reestimat for M01:4–10 timers teknisk agentarbejde med lav sikkerhed, plus013 ejeradgang/beslutning, uafhængig sikkerhedsaccept og fysisk telefonaccept.18/12 er fortsat betinget, ikke en frigivelsesgaranti.
+
+Næste gate: MADLAB-013 skal godkende konkret provider/konto, EU-region, login/invitation, backupdestination/retention og samlet loft. Ingen konto, betalt tjeneste eller private husstandsdata er oprettet/offentliggjort.017 kan først reserveres, når013 er afsluttet.014 platformaccept og M01-release er fortsat åbne; denne lokale cyklus er ikke en færdig fælles husholdningsrelease.
 
 # MADLAB-013 · Frankfurt-test faktisk oprettet · 2026-12-09 12:13:58 UTC
 
