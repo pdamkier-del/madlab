@@ -27,7 +27,8 @@ export function materializePlan(state,slots,id,start=today()) {
   const projection=additionalNeeds(state,meals.filter(m=>m.status==='active'),anchor,7),missing=projection.missing;
   const basket=Object.entries(missing).map(([item,q])=>{
     const pack=packFor(item,state,anchor);
-    // Unknown price remains unknown; exact additional quantity is never fabricated.
+    // Preserve known physical packs independently of cost. Unknown pack basis
+    // remains an explicit unsized demand, not a claimed purchasable package.
     return pack?{...pack,count:Math.ceil(q/pack.pack),missing:q,reasons:projection.reasons[item]}:{item,pack:q,count:1,price:null,store:'',source:'Ukendt pris',missing:q,reasons:projection.reasons[item]};
   });
   return {id,start,demandStart:anchor,meals,basket,locked:[]};
@@ -103,7 +104,8 @@ export function applyCommand(state,command) {
   if(state.events.some(e=>e.id===c.id))throw Error('Hændelses-ID er allerede brugt.');
   if (c.expectedRevision!==state.revision) throw Error('Data er ændret i en anden fane. Genindlæs og kontrollér handlingen.');
   let next=clone(state);
-  const anchorChanged=!!next.routines&&c.date>next.routines.anchor;if(anchorChanged)next.routines.anchor=c.date;
+  const priceOnly=['price-record','price-select'].includes(c.kind)||c.kind==='settings-set'&&Object.hasOwn(c.payload.fields,'member');
+  const anchorChanged=!priceOnly&&!!next.routines&&c.date>next.routines.anchor;if(anchorChanged)next.routines.anchor=c.date;
   if(['price-record','price-select'].includes(c.kind)){const result=applyPriceCommand(next,c,{...catalog,...next.custom});next.priceBook=result.book;next.events.push(result.event);next=refreshPlan(next);}
   else if(['person-set','habit-set','exception-set','target-set','period-roll'].includes(c.kind))next=refreshPlan(editRoutine(next,c));
   else if(c.kind==='habit-consume')next=refreshPlan(consumeRoutine(next,c));
@@ -143,6 +145,7 @@ export function applyCommand(state,command) {
   } else if(c.kind==='settings-set') {
     const fields=c.payload.fields;if(!fields||Object.keys(fields).some(k=>!['portions','notes','member','equipment','capacity'].includes(k)))throw Error('Ugyldige indstillinger.');
     next={...next,...fields};
+    if(Object.hasOwn(fields,'member')&&fields.member!==state.member)next=refreshPlan(next);
   } else if(c.kind==='staple-set') {
     const {item,quantity}=c.payload;if(!Object.hasOwn({...catalog,...next.custom},item)||!(quantity===0||positive(quantity)))throw Error('Ugyldig fast vare.');
     if(quantity)next.staples[item]=quantity;else delete next.staples[item];next=refreshPlan(next);

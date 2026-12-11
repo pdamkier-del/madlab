@@ -2,8 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {catalog} from '../src/data.js';
 import {blank,parseBackup,serializeBackup} from '../src/storage.js';
-import {applyCommand} from '../src/household.js';
-import {packFor} from '../src/domain.js';
+import {materializePlan,applyCommand} from '../src/household.js';
+import {emptyRoutines} from '../src/recurring.js';
+import {shoppingRows} from '../src/shopping.js';
+import {packFor,cash,basketLots,plan} from '../src/domain.js';
 import {validateCommand} from '../src/contracts.js';
 import {emptyPriceBook,validateSku,validateObservation,validatePriceBook,applyPriceCommand,unitPrice,compareUnitPrices,observationStatus,manualPack,centsFromInput} from '../src/pricing.js';
 const date='2026-12-11';
@@ -33,7 +35,7 @@ test('unknown price is null; explicit zero is a manual free price; cents and mal
 test('dates are inclusive, future/expired/membership prices stay separate and cannot mask as current',()=>{
  const s=sku(),o={...observation(s),observedOn:'2026-12-09',from:'2026-12-10',to:'2026-12-12',member:true};
  assert.equal(observationStatus(o,'2026-12-08',true),'not-yet-observed');assert.equal(observationStatus(o,'2026-12-09',true),'future');assert.equal(observationStatus(o,'2026-12-10',true),'current');assert.equal(observationStatus(o,'2026-12-12',false),'membership-required');assert.equal(observationStatus(o,'2026-12-13',true),'expired');
- let state=record(blank(),s,o);assert.equal(packFor('pasta',state,date),null);state={...state,member:true};assert.equal(packFor('pasta',state,date).price,20);assert.equal(packFor('pasta',state,'2026-12-13'),null);
+ let state=record(blank(),s,o);assert.equal(packFor('pasta',state,date).price,null);state={...state,member:true};assert.equal(packFor('pasta',state,date).price,20);assert.equal(packFor('pasta',state,'2026-12-13').price,null);
  assert.throws(()=>record(blank(),s,{...o,observedOn:'2026-12-12'}));
 });
 test('price commands are atomic, immutable, idempotent and do not change actual stock',()=>{
@@ -48,7 +50,7 @@ test('price history and SKU snapshots survive backup; inconsistent edits reject 
  assert.deepEqual(parseBackup(original),state);assert.equal(Object.hasOwn(parseBackup(serializeBackup(blank())),'priceBook'),false);
 });
 test('selected unknown/expired product never silently falls back to illustrative prices; clearing selection is explicit',()=>{
- const s=sku(),state=record(blank(),s,observation(s,'missing',null));assert.equal(manualPack(state,'pasta',date).selected,true);assert.equal(packFor('pasta',state,date),null);
+ const s=sku(),state=record(blank(),s,observation(s,'missing',null));assert.equal(manualPack(state,'pasta',date).selected,true);assert.equal(packFor('pasta',state,date).price,null);
  const cleared=applyCommand(state,cmd(state,'price-select',{item:'pasta',skuId:null}));assert.equal(packFor('pasta',cleared,date).source,'Illustrativ pris');assert.equal(cleared.priceBook.observations.length,1);
  assert.throws(()=>applyCommand(state,cmd(state,'price-select',{item:'tomat',skuId:s.id})));
 });
@@ -73,10 +75,48 @@ test('nested command injection rejects before mutation; manual literal notes rem
  const text='<img src=x onerror=alert(1)>',next=record(state,{...s,label:text},{...observation(s),reference:text});assert.equal(parseBackup(serializeBackup(next)).priceBook.skus[s.id].label,text);
 });
 test('later unknown observations supersede earlier known quotes, without lookahead or deleting history',()=>{
- const s=sku();let state=record(blank(),s,observation(s,'first'));state=record(state,s,observation(s,'later',null),false);assert.equal(packFor('pasta',state,date),null);assert.equal(state.priceBook.observations.length,2);
- assert.equal(manualPack(state,'pasta','2026-12-10').pack,null);
+ const s=sku();let state=record(blank(),s,observation(s,'first'));state=record(state,s,observation(s,'later',null),false);assert.equal(packFor('pasta',state,date).price,null);assert.equal(state.priceBook.observations.length,2);
+ assert.equal(manualPack(state,'pasta','2026-12-10').pack.price,null);
 });
 test('bounded append-only price history rejects overflow without silently deleting observations',()=>{
  const s=sku(),book=emptyPriceBook();book.skus[s.id]=s;book.observations=Array.from({length:1000},(_,i)=>observation(s,'obs-'+i));validatePriceBook(book,catalog);
  const before=JSON.stringify(book);assert.throws(()=>applyPriceCommand({priceBook:book},{id:'overflow',kind:'price-record',date,payload:{sku:s,observation:observation(s,'too-many'),select:false}},catalog));assert.equal(JSON.stringify(book),before);
+});
+
+test('review R1: known packages survive unknown costs and strict budgets exclude incomplete quotes',()=>{
+ for(const [portions,quantity]of [[2,500],[6,1000]]){
+  const product=sku('tomato-review','tomat',500),priced=record(blank(),product,observation(product,'unknown-review',null));
+  const state=applyCommand(priced,cmd(priced,'plan-confirm',{slots:[{id:'rigatoni',instanceId:'review-meal',portions}]}));
+  const line=state.plan.basket.find(b=>b.item==='tomat');assert.equal(line.pack*line.count,quantity);assert.equal(line.skuId,product.id);assert.equal(line.price,null);
+  assert.equal(shoppingRows(state).find(r=>r.item==='tomat').cost,null);assert.equal(cash(state.plan.basket),null);assert.equal(basketLots([line],date)[0].unitPrice,null);
+  const options={count:1,portions,start:date,locked:[{id:'rigatoni',portions,variant:''}]};
+  assert.equal(plan(priced,{...options,budget:100000}).length,0);assert.equal(cash(plan(priced,options)[0].basket),null);
+ }
+ const product={...sku(),basis:'unknown'},state=record(blank(),product);assert.equal(packFor('pasta',state,date),null);
+});
+test('review R2: price-only actions preserve routine period; explicit roll advances it',()=>{
+ let state=blank();state.routines={...emptyRoutines(),anchor:'2026-12-10'};
+ state=applyCommand(state,{...cmd(state,'plan-confirm',{slots:[{id:'rigatoni',instanceId:'old-routine-meal',portions:2}]}),date:'2026-12-10'});
+ const product=sku('routine-tomato','tomat',500);state=record(state,product);
+ assert.equal(state.routines.anchor,'2026-12-10');assert.equal(state.plan.demandStart,'2026-12-10');assert.equal(state.plan.basket.find(b=>b.item==='tomat').price,null);
+ state=applyCommand(state,cmd(state,'price-select',{item:'tomat',skuId:product.id}));assert.equal(state.routines.anchor,'2026-12-10');assert.equal(state.plan.basket.find(b=>b.item==='tomat').price,null);
+ state=applyCommand(state,cmd(state,'period-roll',{start:date}));assert.equal(state.routines.anchor,date);assert.equal(state.plan.basket.find(b=>b.item==='tomat').price,20);
+});
+test('review R3: same-day membership changes reprice stored basket in both directions',()=>{
+ for(const nonmember of[false,true]){
+  const product=sku('member-tomato','tomat',500);let state=blank();state.member=true;
+  if(nonmember)state=record(state,product,observation(product,'public-price',2500));
+  state=record(state,product,{...observation(product,'member-price'),member:true});state=applyCommand(state,cmd(state,'manual-set',{item:'salt',quantity:11,note:'keep',store:''}));state=applyCommand(state,cmd(state,'plan-confirm',{slots:[{id:'rigatoni',instanceId:'member-meal',portions:2}]}));
+  const original=structuredClone(state);state=applyCommand(state,cmd(state,'settings-set',{fields:{member:false}}));assert.equal(state.plan.basket.find(b=>b.item==='tomat').price,nonmember?25:null);assert.equal(shoppingRows(state).find(r=>r.item==='tomat').cost,nonmember?25:null);
+  assert.deepEqual(state.lots,original.lots);assert.deepEqual(state.shopping.manual,original.shopping.manual);assert.equal(state.plan.demandStart,original.plan.demandStart);
+  state=applyCommand(state,cmd(state,'settings-set',{fields:{member:true}}));assert.equal(state.plan.basket.find(b=>b.item==='tomat').price,20);
+ }
+});
+
+test('review R1 exact300/600g demands round to500/1000g while unknown basis remains unsized',()=>{
+ for(const [need,purchase]of[[300,500],[600,1000]]){
+  const product=sku(),state=record(blank(),product,observation(product,'exact-unknown',null));state.staples.pasta=need;
+  const basket=materializePlan(state,[{id:'linser',instanceId:'exact-demand',portions:2}],'exact-plan',date).basket;
+  const line=basket.find(b=>b.item==='pasta');assert.equal(line.pack*line.count,purchase);assert.equal(line.price,null);assert.equal(line.skuId,product.id);
+ }
 });

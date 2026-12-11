@@ -1,4 +1,4 @@
-const runtimeFingerprint='sha256:e1c093d3222ab976a7608b65e380baa4942b7db550925f8c8a10a1f037ff1ba8';
+const runtimeFingerprint='sha256:771fe75154f57ba9f55f6a7bfcfe97557cbdf8f463550cbb01fee61b316adce4';
 import {shape} from '../../../src/contracts.js';
 import {applyCommand,commandKinds} from '../../../src/household.js';
 import {parseBackup} from '../../../src/storage.js';

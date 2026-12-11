@@ -96,6 +96,6 @@ export function currentObservation(book,skuId,date,member){
 export function manualPack(state,item,date){
  const book=priceBook(state),id=book.selected[item];if(!id)return {selected:false,pack:null};
  const sku=book.skus[id],o=currentObservation(book,id,date,state.member),usable=usablePack(sku);
- if(!o||o.priceCents===null||!usable)return {selected:true,pack:null};
- return {selected:true,pack:{item,pack:usable.quantity,price:o.priceCents/100,store:o.store,source:'Manuel pris · observeret '+o.observedOn,skuId:sku.id,observationId:o.id,priceBasis:sku.basis}};
+ if(!usable)return {selected:true,pack:null};
+ return {selected:true,pack:{item,pack:usable.quantity,price:o?.priceCents==null?null:o.priceCents/100,store:o?.store??'',source:o?'Manuel pris \u00b7 observeret '+o.observedOn:'Manuel pakning \u00b7 pris ukendt',skuId:sku.id,observationId:o?.id??null,priceBasis:sku.basis}};
 }

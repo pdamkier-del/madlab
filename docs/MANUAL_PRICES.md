@@ -97,3 +97,8 @@ are required before release.062–066 and automatic offer ingestion remain parke
 Rollback before release: decline this candidate. After any future rollout, export
 versioned state and test the target version before downgrade; preserve the optional
 price book and original events instead of stripping history to make an import pass.
+
+## Review corrections
+Known package quantity and SKU provenance survive missing, expired or membership-ineligible prices; price remains null. Unknown physical basis remains unsized demand. Cash totals are null if any price is unknown; strict finite budgets exclude incomplete quotes, and unbudgeted previews explicitly show unknown price. Prospective stock value remains unknown, never free.
+
+Price-record, price-select and membership-setting actions preserve the existing routine anchor and plan price date. Membership changes refresh the stored basket at that date. Explicit period-roll or plan-confirm advances the period; other recurring-demand behavior is unchanged.

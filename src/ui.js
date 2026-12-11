@@ -31,7 +31,7 @@ let draft=[]; let preview=null;
 const equipment = ['Airfryer','Vakuumpakker','Stavblender','Fermenteringsglas','Køkkenbrænder','Sous vide','Blender','Foodprocessor','Stegetermometer','pH-meter','Pastamaskine','Espressomaskine'];
 const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const fmt = new Intl.NumberFormat('da-DK',{maximumFractionDigits:2});
-const money = value => fmt.format(value) + ' kr.';
+const money = value => value==null?'Ukendt pris':fmt.format(value) + ' kr.';
 const day = date => new Intl.DateTimeFormat('da-DK',{weekday:'long',day:'numeric',month:'short'}).format(new Date(date+'T12:00:00'));
 const products = () => ({...catalog,...state.custom});
 const product = id => products()[id];
