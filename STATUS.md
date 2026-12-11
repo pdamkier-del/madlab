@@ -1,3 +1,19 @@
+# MADLAB-035 · 6.1 navneindeksreview og næste kildeudtræk · 2026-12-11
+
+Codex leverede det checksum-verificerede 1.390-navneindeks og tre rå pastaeksempler på 750a514f. ChatGPT genoptog eksisterende claim og gennemgik 22/22 legacy mod indeks; research/NUTRITION_LEGACY_INDEX_REVIEW.json er den nye kandidatrapport (erstatter ikke originalhistorik). 7 direkte navn/form-kandidater, 4 proxy-kandidater, 10 hold pga. basis/enhed/variant/form, 1 uden selvstændigt navnematch (basilikum). Ingen produktionsgodkendte profiler endnu. 33 JS-assertions på navn, numerisk værdi og Data_Table/Data_Normalised-overensstemmelse for 3 pasta-ID'er bestod. 305 rå pasta: 361,4 kcal, 12,325990909 g protein, 1,8 g fedt, 72,374009091 g tilgængeligt kulhydrat, 3,2 g fibre pr.100 g som rå kildeværdier, ikke godkendt rigatoni-proxy. 377 fuldkorn og 1296 kogt afvist til almindelig tør rigatoni. Alle 22 godkendte nærings-/basis-/omregningsfelter er fortsat null. Original XLSX er verificeret af Codex, ikke selv åbnet af ChatGPT. Ingen Node/CI/produktion.
+
+## Næste konkrete Codex-hjælp
+
+Kør eksisterende helper med de 30 nu valgte FoodIDs mod samme verificerede cache, output særskilt:
+
+```sh
+python tools/frida_review_extract.py --file <actual checksum-matched XLSX path> --food-id 21 --food-id 50 --food-id 52 --food-id 56 --food-id 205 --food-id 268 --food-id 309 --food-id 370 --food-id 417 --food-id 471 --food-id 556 --food-id 596 --food-id 614 --food-id 679 --food-id 716 --food-id 721 --food-id 756 --food-id 961 --food-id 1246 --food-id 1252 --food-id 1467 --food-id 1698 --food-id 1704 --food-id 1705 --food-id 1764 --food-id 1765 --food-id 1799 --food-id 1812 --food-id 1813 --food-id 1815 --output review/fcdb-legacy-candidates.json
+```
+
+Lever også relevante Food metadata (FoodEx2/variant/form, især drænede bælgfrugter og siede tomater), relevante Readme/basis/parameterforklaringer og Source-rækker/locators for de valgte kildereferencer i det omfang datasætlicensen tillader. Kildebelagt spiselig basis og drænet tilstand, oliedensitet og citron saft/skal/hel basis, hvis den verificerede kilde faktisk indeholder det; ellers markér ukendt. Ingen opfundne omregninger eller dokumentations-PDF-redistribution. Bevar 5.5-låsen og 035-ejerskab. 035 blokeres på dette konkrete råudtræk/basisreview; navnindeksblokeringsdelen er løst. Derefter gennemgås de første 22 og katalogets øvrige relevante kandidater. Ingen ny releasegate, ændret Codex-ejerskab eller falsk done.
+
+---
+
 # MADLAB-035 · næring pr. materialiseret ret · 2026-12-10
 
 Ejerbekræftet: næring pr. ret forbliver i hverdagsrelease, beregnet fra råvareprofiler og faktiske valgte mængder, ikke hardcodet pr. opskrift. Tilføjet research/NUTRITION_RECIPE_LINK.md og nutrition_materialized_reference.mjs; 30/30 syntetiske JS-assertions bestod. Dækker portionsskalering, substitution efter materialisering, enhed/basis, manglende værdier pr. nutrient og ikke-fødevare. Ingen faktisk næringsdata, køkkenvalidering, production, Node/CI eller ændret Codex-ejerskab. 035 blokeret på officiel workbook/kildeudtræk; konkret helper-kommando og attribution dokumenteret til Codex. Ingen aktiv 036/042/045/053 før deres gates.
