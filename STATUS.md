@@ -1,3 +1,19 @@
+# MADLAB-052 afsluttet; HTTP-headergate afprøvet · 2026-12-11 08:33:13 UTC
+
+052 er teknisk accepteret og integreret i PR21 som739e0a9935abef424850635aafc0a86d4feaa6ea. Eksakt evidens-CI48744669187success@338c59cd og postmerge48745155129success. Faktisk Renderfrontend a91617eeb14c43726799fd6d948113148367c373/backend18/fingerprintsha256:301a0927725981342a9ac5b9ed77af822bd743496da425d95e5c534f0a4628ce med9migrationer:94nye HTTPS-prøver/3syntetiske sessioner og21actual-source/isoleret PostgreSQL-recoveryprøver består.81Node+3Python, fuld mobil/desktop/PWA og12isolerede SQLprøver består. Personvaner, minimum/target, undtagelser, faktisk delvist forbrug, race/idempotency/undo, nonfood og langtidslager er dækket; ingen personlige defaults. Ingen SupabaseAuth-service/PITR/SLA- eller fuld produktaccept.
+
+To ufuldstændige HTTPS-forsøg fandt harnessens venten på bevidst låste konto-/husstandsfelter. Profilgemning var gennemført. Ventebetingelsen er afgrænset til daglige formularer og en særskilt assertion bevarer låst husstandsvælger; hele94-run bestod. Ingen appkontroller blev låst op. Senere headerkonfiguration gav en ny fuld94-regression, også bestået, med samme frontend/backend.
+
+R05 HTTP-responseheaders er nu sat via normal Render-UI på/* og genlæst fra faktiskHTTPS: CSP svarer til index.html plusframe-ancestors'none', X-Frame-OptionsDENY, Referrer-Policyno-referrer; eksisterendeX-Content-Type-Optionsnosniff bevares. Oprindeligt var de tre nye headers fraværende. Se docs/HTTP_HEADERS.md for præcise værdier/rollback. Det lukker konfigurationsdelen, ikke privat auth/cache/trusted-device/logout/origin/recovery/onboarding/fysisk021 eller langvarigR06-drift. Ingen private data eller betalte tjenester.
+
+035's ejerbestilte kildeadgangshjælp er leveret til den eksisterende ChatGPT-ejer (PR25kommentar7614488566, branch750a514f);1390navne og3rå pastaeksempler medverificeret6.1-kilde/celleproveniens, ingen faglig mapping eller runtimeaktivering.035er klar til originalreviewer medclaim bevaret. Ejerens hverdags-/waste-first-plan og parkerede udvidelser respekteres.
+
+Næste klare Codex-opgave beregnes fra friskportfolio medprioritetsarv, ikke råprioritet. Indtil nyclaim er publiceret, er ingen ny kodeopgave startet.021forbliver fysisk ejergate.
+
+Tidsreconciliation: seneste observerede10Decemberpubliceringscommit a91617ee er21:38:29UTC. Det giver54s oveni tidligere55505s-checkpoint, dvs55559s målt minimum gennem den tid. Hele den efterfølgende afbrudte/overnatningsperiode til nyt clockcheckpoint11December08:11:41 udelades; enkelte browserhandlinger uden clockcheckpoint er ikke særskilt målt. Nyt11Decembervindue08:11:41–2026-12-11 08:33:13 UTC=1292s inklusive implementering/kildehjælp/test/rework/toolventetid. Kumulativt målt minimum56851s. Dette erstatter dagens tidligere checkpoints, ikke tillæg. Produktiv tastatur-/CPU-tid er ikke særskilt målt. M01 teknisk rest4–10aktive timer, lav sikkerhed, plus uafhængigt review/fysisk/adgang/accept og nye fund.
+
+---
+
 # MADLAB-035 · verificeret kildeadgang leveret til eksisterende ChatGPT-review · 2026-12-11
 
 Den snævre ejerbestilte kildeadgangshjælp er udført uden at overtage035. Uændret PR25-helper@b2e9132251a29dec6408534ae5268fae42a4ef4d/Gitblobc3dd6de3 er kørt mod den allerede cachede officielleFCDB6.1-XLSX. Faktiske12.591.387bytes/SHA256aba52ade...f45c09/officieltMD5 og fuldt7arks/schema matcher034; originalfilen er uændret. Navneindeks med1390unikkeFoodIDs iJSON/TSV og rå udtræk305/377/1296 (leksikale pasta-navne:rå/fuldkorns-rå/kogt) er leveret med DTU/CC BY4.0-attribution og cellereferencer på codex/madlab-035-source-access-20261211@750a514f961ada3093032162b8e977ac603a34bf, review/README.md. PR25-kommentar7614488566 overdrager læsbare kilder og manifest til eksisterende faglige ejer.

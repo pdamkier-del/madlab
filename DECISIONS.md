@@ -79,3 +79,8 @@ Rollback: eksportér først v2. En ældre frontend må ikke skrive i v2-lageret;
 En aktiv konflikt er ikke bevis for fortsat medlemskab: online refresh kontrollerer adgang uden at sende eller rebase køen. Ved401/403 skjules fælles projection, payloads, counts og management; durable data bevares internt til en ny autoriseret aktivering. Offline konflikt vises som en ubekræftet kopi og tillader ikke eksport/discard. Snapshot eksponerer aldrig rå kommandoer. Afventende eksport bruger eksisterende password-beskyttede PBKDF2/AES-GCM-envelope, med frisk medlemskontrol før og efter kryptering; hverken en synlig eller stale knap er en adgangsgate. En allerede udleveret fil kan ikke tilbagekaldes. IndexedDB-at-rest/private cache-politik forbliver en særskilt releasegate.
 
 Ny migration20261210160000 bevarer historiske migrationsfiler og afviser projected receipt bytes inklusive indkommende request og det faktiske kompakte resultat under household lock før atomisk state/receipt-opdatering. Ingen bounded overshoot accepteres. Bevar history/idempotency/actor og øvrige kvoter. Se PR22 runtimef2a6193f, evidens8b3cb1bc og remediationdokumentet; ændringen er testet syntetisk, ikke privat/langvarig drift eller faglig selvaccept.
+
+
+## 2026-12-11 · Hosted response hardening
+
+Existing Render site now serves current meta-CSP plus header-only frame-ancestors none, X-Frame-OptionsDENY and Referrer-Policyno-referrer on/*, configured through normal UI after existing owner login. Actual response values and fresh94 authenticated HTTPS checks pass. Preserve remaining private cache/auth/origin/physical/long-term gates; no private-release inference. Exact configuration and reversible rollback: docs/HTTP_HEADERS.md.
