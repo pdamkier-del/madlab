@@ -604,7 +604,7 @@
     },
     {
       "id": "Q2",
-      "steps": "Before confirm, actual inventory unchanged; 100g fixed rice reservation counted once; lot v1 expired before day5 and cannot fund C/D. Show 100g avoidable-expiry forecast separately from 540g usable terminal stock; no actual discard from planning."
+      "steps": "Before confirm, actual inventory unchanged; 100g fixed rice reservation counted once; lot v1 expired before day5 and cannot fund C/D. Show 100g projected expiry in this fixed candidate scenario separately from 540g usable terminal stock; no actual discard from planning."
     },
     {
       "id": "Q3",
