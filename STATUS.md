@@ -1,3 +1,9 @@
+# MADLAB-042 · korrigeret kandidat har eksakt grøn CI
+
+PR28@3064e9f19c0e2bdc0acc8024d508e6f27771d578 har Actions48783820301 completed/success; runtimekode identisk medd5c3c125/fingerprintb323f797. Den tidligere CIblokering var en STATUSmergekonflikt (mergeable_state dirty), ikke en testfejl. STATUS er afstemt påmain sommetadata-onlymerge, så jobben kunne starte; source/head er genlæst.115Node+3Python og alle konfigurerede browser/PWA/fixturechecks består i eksaktCI;12lokaleSQL er særskilt kildebunden evidens, ikke hostedAuth.042forbliver reviewblocked ogdraft, udenmerge/deploy/done. Fagligre-review7620041833og045/036/053gates bevares.061 er nu reserveret undercodex-madlab-061-20261211 fra12:34:19UTC; pris/pakningsimplementering på separatmain-baseretbranch indeholderikke042'suaccepterede kode. Ingen nye tidscheckpointpåstande i denne korte CIopdatering.
+
+---
+
 # MADLAB-042 · reviewrettelser klar, afventer eksakt CI og re-review
 
 Review7620041833 er reproduceret med fire først fejlede målrettede tests. Kanonisk topologisk orden er nu mindste ready komponent-ID i code-unit/ASCII-orden, uafhængigt af sourcearray/OSlocale. Generatorens indegree/adjacency og validatorens selvstændige sourceguard/ready-set-implementering er separate. Seks sourcepermutationer giver samme kandidat; forkert orden/cyklus/manglende reference afvises. Validatoren har egne symmetriske schema/options/food/role/slot/finite/1e9/6-decimal-guards, ingen null/undefined-fallback, dublerede disabled eller ukendte valg. Positive valgte inputs som ville afrundes til0 afvises, også i cuisinepreviews. Forged candidate sammen med malformed source afvises; slot-/aggregatecaps testes. Klassifikationknown er reproducerbar baseline, ikke national kanon/authenticitet; adapted/experimental og versioneret historik bevares. Ingen ny aktivering.
