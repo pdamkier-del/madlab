@@ -1,3 +1,9 @@
+# MADLAB-035 · nordiske supplerende kilder · 2026-12-11
+
+[Syv svenske kildekandidater](https://github.com/pdamkier-del/madlab/blob/9b3b7648220d47f3e0cfe03dfa8eaf98ddeeeb9e/research/NUTRITION_NORDIC_FALLBACK_REVIEW.json) verificeret i Livsmedelsverkets officielle metadata, release2026-07-01: basilikum379, gurkemeje7198, kokosmælk24%1590 (betinget), kyllingebryst uden ben/skind1173, fast tofu905, tør basmati2475, tør jasmin2477. Tre tidligere ukendte, to hold og to generiske proxyer får alternative leads; FCDB-beslutninger bevaret. CC BY4.0 og dokumenteret100g spiselig basis, rå værdier/qualifiers ikke hentet (API utilgængelig via reviewer); alle approved-felter null ved genlæsning. FAO bekræfter ny officiel DTU6.1 søgeside fcdb.fooddata.dk/search; eksakt dokumentation fortsat utilgængelig. Ingen nye kildebestillinger eller ændret Codex-reservation; [PR25 note](https://github.com/pdamkier-del/madlab/pull/25#issuecomment-7620939031). 035 forbliver in_progress,036 gated. Ingen live-/privatdata-/udgiftsændring.
+
+---
+
 # MADLAB-042 · korrigeret kandidat har eksakt grøn CI
 
 PR28@3064e9f19c0e2bdc0acc8024d508e6f27771d578 har Actions48783820301 completed/success; runtimekode identisk medd5c3c125/fingerprintb323f797. Den tidligere CIblokering var en STATUSmergekonflikt (mergeable_state dirty), ikke en testfejl. STATUS er afstemt påmain sommetadata-onlymerge, så jobben kunne starte; source/head er genlæst.115Node+3Python og alle konfigurerede browser/PWA/fixturechecks består i eksaktCI;12lokaleSQL er særskilt kildebunden evidens, ikke hostedAuth.042forbliver reviewblocked ogdraft, udenmerge/deploy/done. Fagligre-review7620041833og045/036/053gates bevares.061 er nu reserveret undercodex-madlab-061-20261211 fra12:34:19UTC; pris/pakningsimplementering på separatmain-baseretbranch indeholderikke042'suaccepterede kode. Ingen nye tidscheckpointpåstande i denne korte CIopdatering.
