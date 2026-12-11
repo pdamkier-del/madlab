@@ -27,11 +27,31 @@
   "privateStateDowngradeTested": false,
   "schemaRollbackPerformed": false,
   "candidateRepublishDeploy": "dep-dce1mdvlot8c73a2s6fg",
-  "finalCandidateVerification": "pending",
+  "finalCandidateVerification": "passed",
   "limitations": [
     "CDN s-maxage300 observed; no-query versions and exact source checked after propagation.",
     "No automatic client-version write fence or global maintenance lock.",
     "Isolated restore is not hosted Supabase Auth/PITR or a private-data SLA.",
     "Physical phones and private household onboarding remain gated."
-  ]
+  ],
+  "candidateRepublishEdgeVersion": 21,
+  "finalRecoveryChecks": 22,
+  "finalRecoveryReport": "integration-recovery-report.json",
+  "candidateRepublishServedModulesVerified": [
+    "src/household.js",
+    "src/domain.js",
+    "src/pricing.js",
+    "src/pricing-ui.js",
+    "src/recipe-engine.js",
+    "src/storage.js",
+    "src/ui.js",
+    "sw.js",
+    "style.css"
+  ],
+  "pinnedLocalUpgradeRetest": "a916 to exact candidate, preserved stored data and recipe/pricing modules offline",
+  "finalCandidateActualHttpsChecks": 112,
+  "finalCandidateRecoveryChecks": 22,
+  "finalCandidateEdgeVersion": 21,
+  "finalCleanupHouseholds": 0,
+  "verifiedAt": "2026-12-11T15:54:11.728515+00:00"
 }

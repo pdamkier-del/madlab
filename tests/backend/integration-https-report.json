@@ -4,7 +4,7 @@
     "commit": "d637343a9bccb20043d65f83f628e2fff760c3fb"
   },
   "backendCodeFingerprint": "sha256:3ac8354cc4d6938ba11d57027a05ece16e037f33288855ed056c1fe490dddbfc",
-  "backendRuntimeVersion": "19",
+  "backendRuntimeVersion": "21",
   "passed": 112,
   "tests": [
     "public signup remains closed for invite-only synthetic test",
@@ -124,5 +124,5 @@
   "actualHttps": true,
   "independentSessions": 3,
   "privateDataUsed": false,
-  "verifiedAt": "2026-12-11T15:45:12.726Z"
+  "verifiedAt": "2026-12-11T15:53:37.554Z"
 }

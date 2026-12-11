@@ -25,16 +25,16 @@
     "actual database deletion cascades household, members, receipts and invitations"
   ],
   "frontendCommit": "d637343a9bccb20043d65f83f628e2fff760c3fb",
-  "backendRuntimeVersion": "19",
+  "backendRuntimeVersion": "21",
   "backendCodeFingerprint": "sha256:3ac8354cc4d6938ba11d57027a05ece16e037f33288855ed056c1fe490dddbfc",
   "source": "actual approved synthetic HTTPS backend",
   "target": "separate in-process PostgreSQL/PGlite 0.6.3",
   "authTarget": "SQL auth.uid/users compatibility harness; not Supabase Auth service restore",
   "schemaMigrations": 9,
-  "restoreMs": 3087,
-  "backupAgeMs": 13456,
-  "backupSha256": "b08c38aa58ca53334d8f7c3aae640f25a8c68284f5fae6e1b7cf9c80f739e351",
+  "restoreMs": 2754,
+  "backupAgeMs": 11038,
+  "backupSha256": "1bbdbdf003604f88bca952a9f67ee39f4d7109409c35443cf3928abfad33fb68",
   "scheduledBackupOrSlaVerified": false,
   "privateDataUsed": false,
-  "verifiedAt": "2026-12-11T15:40:08.080Z"
+  "verifiedAt": "2026-12-11T15:50:56.346Z"
 }
