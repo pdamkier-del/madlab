@@ -1,3 +1,25 @@
+# MADLAB-115/116 · uafhængigt Codex-review accepteret i modulscopec
+
+# Independent Codex review — MADLAB-115 / MADLAB-116
+
+Reviewed 2026-12-11 19:07:28 UTC. PR34 exact2f73ff699b1a28a5f1f656678360481af60134ca (CI48849671883 success), PR35 exact48a91428723eec40193ddfa6ce622a2292aca6d6 (CI48849684077 success). Four source/test Git blobs independently compared after local materialization; exact matches to public PR files. Source read in full together with both integration contracts. Scoped technical acceptance of these additive modules; no critical findings in the reviewed boundaries. This does not accept a wired household app, source/safety activation, authenticated persistence, production solver or release.
+
+## Actually executed
+
+The two supplied Node tests passed with their84 bundled standalone assertions (46+38). Two additional independent Node tests passed:200 seeded tiny candidate sets checked against a Cartesian-product oracle, and adversarial helper/approval/season/import tests. See review/additive/tests/independent-review.test.js. Four Node tests in total, not284 Node tests. The oracle independently compares exact eligible/locked/distinct-base combinations, ranked stable top7 and feasible/infeasible/unverified/unranked counts. It does not import the candidate search as its oracle. Security/contract probes include NFKC name collisions, wrong units/forms, nonfood, unsupported schema/basis/ID/activation injection, unknown quantities, missing approval and mutation checks. One syntax typo in the new review-only oracle was fixed before successful execution; no product test/guard was changed to obtain acceptance.
+
+## Accepted boundaries and limitations
+
+115: strict versioned draft preview, explicit save revalidation, exact catalog ID/form/unit, duplicate names, unknowns blocking save, pending/technicalEligible:false output; seasons and technical AND household approval intersection. Text is plain data and must be escaped in055. Basis comes from trusted catalog and is not promoted to edible. Stable IDs/versions, current-state duplicate recheck, idempotency, authentication, revision and household isolation remain the055 consumer's responsibility. No runtime/persistence/UI wiring inferred.
+
+116: deterministic bounded complete-candidate search with trusted synchronous domain evaluator; explicit eligibility and lock gates, distinct base option, finite node/evaluation/result bounds. Null objective metrics remain unranked, unverified is separate, no time score, globalOptimalityClaim:false. Exhaustiveness is only the supplied finite set; this is lexicographic waste/cash ranking, not full Pareto or a correctness proof of the caller's stock/FEFO/capacity/package/date/budget/meat/nutrition/safety checks.053 retains actual domain simulator, independent revalidation, performance and integration.
+
+Do not cherry-pick branch-specific Edge fingerprints as combined-release evidence. This evidence branch keeps helpers only under review/additive, outside app source/build output, and adds a CI test step. No main/Pages/runtime deployment, SQL, services, expenses, private data or task ownership takeover. Final runtime wiring will cherry-pick the two additive src/test/doc groups onto the reconciled accepted code and regenerate the aggregate fingerprint. Full source branches remain historical and are not merged wholesale to main.
+
+Measured review window 2026-12-11 19:04:07 UTC–2026-12-11 19:07:28 UTC =201s, cumulative minimum71240s. Prior metadata interval19:02:20→review-start excluded;045rework1200s/045total2724s and0361084s not recounted. Final publication/metadata after checkpoint excluded. Remaining overall everyday estimate stays roughly12–30active hours including overlapping M01private4–10h plus review/owner/physical-pilot wait; low confidence, not an unconditional18December promise.
+
+---
+
 # MADLAB-045 · reviewrettelser og afgrænset basisintegration · 2026-12-11 19:02:20 UTC
 
 Ny re-reviewkandidat efter PR33@415a8ebd og fagligt34basehandoff2aa5e6ee. Eksakt40template/variantmembership, pinned sourcedictionary/source-filemanifest kræves; manglende template, ændret HTTPS-kilde/blob/variant afvises. Tre eksplicitte ordinary-base-v1: ml-beef-patties,ml-beef-chili,ml-ratatouille-beans. Sekslegacyuændrede,31nyebaser+alle34nyevarianterholdte; ingen blanketactivation. Fælles dish/materialiseretneed fra manualplan→indkøb→purchase→cook→replay→undo→history/backup/isolatedrestore. Reviderede actualsteps, hele råfarstilberedning, portionsbestemtebøffer/75C, færdigkogtedrænedebønner, basis/kildelinks/allergennote. Actualequipment og rå/drænede withdrawalsbekræftes fornyebaser. Ingen citrus/juice/peelyield løses implicit; ukendttid/pris/næring bevares. Versioneret procedure/inputmetadata valideres i backup, originalsourcemængder uændrede.
