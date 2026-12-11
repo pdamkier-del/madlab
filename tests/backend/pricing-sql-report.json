@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-12-11T13:52:29.396Z",
+  "sourceFingerprint": "sha256:3ac8354cc4d6938ba11d57027a05ece16e037f33288855ed056c1fe490dddbfc",
+  "passed": 13,
+  "checks": [
+    "old SQL household has no invented price book or observations",
+    "second SQL identity sees explicit drained240g package and12DKK manual price",
+    "price registration changes no actual stock and server stamps actor outside source facts",
+    "another member appends a price while retaining first immutable observation",
+    "inconsistent price-history backup is rejected without changing authoritative source",
+    "stale simultaneous SQL price edit conflicts rather than replacing history",
+    "lost-response retry from another authorized identity appends no duplicate observation",
+    "selected latest unknown price stays unknown rather than illustrative fallback or zero",
+    "unrelated SQL identity cannot read private price history",
+    "revoked member loses access to price book and history",
+    "application JSON backup preserves SKU, selected product, raw facts and event history",
+    "isolated PostgreSQL restore preserves price observations and original immutable package snapshots",
+    "restored price command remains idempotent and unknown stays unknown"
+  ],
+  "scope": "Two isolated in-process PostgreSQL/PGlite0.6.3 databases; real SQL migrations/RPC and candidate JS reducer with synthetic auth.uid fixtures. Not actual hosted Edge/HTTPS/Auth, PITR, live retail data or private household data.",
+  "privateDataUsed": false
+}
