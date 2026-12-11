@@ -1,3 +1,4 @@
+import {validatePriceHistory} from './pricing.js';
 import {validateRoutines} from './recurring.js';
 import {validateInventory} from './inventory.js';
 import {migrate,validateContract} from './household.js';
@@ -46,6 +47,7 @@ export function parseBackup(text) {
   validateInventory(state);
   validateShopping(state);
   validateContract(state);
+  validatePriceHistory(state,{...catalog,...state.custom});
   return state;
 }
 export function load() {
