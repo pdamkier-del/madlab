@@ -27,6 +27,7 @@ jobs:
       - run: node tools/build_recipe_fixtures.mjs --check
       - run: node tools/build_recipe_batch.mjs --check
       - run: node tools/build_nutrition_reference.mjs --check
+      - run: node --test review/additive/tests/*.test.js
       - run: npm test
       - run: npm install --prefix /tmp/madlab-browser --no-audit --no-fund playwright@1.58.2
       - run: |
