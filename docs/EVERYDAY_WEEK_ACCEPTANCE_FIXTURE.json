@@ -1,0 +1,631 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "taskScope": [
+    "MADLAB-053",
+    "MADLAB-055",
+    "MADLAB-056"
+  ],
+  "status": "Pre-implementation synthetic QA oracle, not app test or task reservation",
+  "basis": "Artificial integer grams/prices/eligibility and relative days 0–7; not real products, shelf lives, food safety, costs or personal data. Pack purchase assumed available on need day for this arithmetic case; no capacity certification, not a required purchasing schedule. Actual solver may buy earlier if it preserves stated expiry/eligibility, capacity and same total cash. No global optimum beyond these five explicit last-slot choices.",
+  "products": {
+    "rice": {
+      "pack": 500,
+      "priceOre": 1800,
+      "zone": "skab"
+    },
+    "chicken": {
+      "pack": 400,
+      "priceOre": 3000,
+      "zone": "frys"
+    },
+    "carrot": {
+      "pack": 400,
+      "priceOre": 1200,
+      "zone": "køl"
+    },
+    "potato": {
+      "pack": 500,
+      "priceOre": 800,
+      "zone": "skab"
+    }
+  },
+  "lots": [
+    {
+      "id": "r1",
+      "item": "rice",
+      "q": 200,
+      "lastDay": 1,
+      "availableDay": 0,
+      "eligible": true,
+      "basis": "synthetic-compatible-g"
+    },
+    {
+      "id": "r2",
+      "item": "rice",
+      "q": 150,
+      "lastDay": 7,
+      "availableDay": 0,
+      "eligible": true,
+      "basis": "synthetic-compatible-g"
+    },
+    {
+      "id": "c1",
+      "item": "chicken",
+      "q": 200,
+      "lastDay": 1,
+      "availableDay": 0,
+      "eligible": true,
+      "basis": "synthetic-compatible-g"
+    },
+    {
+      "id": "c2",
+      "item": "chicken",
+      "q": 100,
+      "lastDay": 3,
+      "availableDay": 0,
+      "eligible": true,
+      "basis": "synthetic-compatible-g"
+    },
+    {
+      "id": "v1",
+      "item": "carrot",
+      "q": 100,
+      "lastDay": 4,
+      "availableDay": 0,
+      "eligible": true,
+      "basis": "synthetic-compatible-g"
+    },
+    {
+      "id": "v2",
+      "item": "carrot",
+      "q": 100,
+      "lastDay": 7,
+      "availableDay": 0,
+      "eligible": true,
+      "basis": "synthetic-compatible-g"
+    }
+  ],
+  "recipes": {
+    "A": {
+      "perServing": {
+        "rice": 50,
+        "chicken": 100
+      },
+      "approved": true,
+      "technical": true
+    },
+    "B": {
+      "perServing": {
+        "rice": 50,
+        "chicken": 100
+      },
+      "approved": true,
+      "technical": true
+    },
+    "C": {
+      "perServing": {
+        "rice": 50,
+        "carrot": 60
+      },
+      "approved": true,
+      "technical": true
+    },
+    "D": {
+      "perServing": {
+        "rice": 50,
+        "carrot": 60
+      },
+      "approved": true,
+      "technical": true
+    },
+    "E": {
+      "perServing": {
+        "rice": 50,
+        "chicken": 100
+      },
+      "approved": true,
+      "technical": true
+    },
+    "F": {
+      "perServing": {
+        "potato": 100,
+        "carrot": 60
+      },
+      "approved": true,
+      "technical": true
+    },
+    "G": {
+      "perServing": {
+        "rice": 50
+      },
+      "approved": false,
+      "technical": true
+    },
+    "H": {
+      "perServing": {
+        "rice": 50
+      },
+      "approved": true,
+      "technical": false
+    }
+  },
+  "fixed": [
+    {
+      "id": "routine-rice",
+      "day": 0,
+      "item": "rice",
+      "q": 100
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot1",
+      "day": 1,
+      "portions": 2,
+      "recipe": "A",
+      "locked": true
+    },
+    {
+      "id": "slot2",
+      "day": 3,
+      "portions": 3,
+      "recipe": "B",
+      "locked": false
+    },
+    {
+      "id": "slot3",
+      "day": 5,
+      "portions": 4,
+      "recipe": "C",
+      "locked": false
+    },
+    {
+      "id": "slot4",
+      "day": 6,
+      "portions": 2,
+      "choices": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    }
+  ],
+  "hardConstraints": {
+    "budgetOre": 6000,
+    "meatMaxG": 500,
+    "scope": "dinners only for meat; separate synthetic verified basis; fixed rice included in cash/stock",
+    "approval": "technical AND household approval"
+  },
+  "expected": [
+    {
+      "recipe": "D",
+      "eligible": true,
+      "portions": 11,
+      "demandByItem": {
+        "rice": 650,
+        "chicken": 500,
+        "carrot": 360
+      },
+      "purchases": {
+        "chicken": 1,
+        "rice": 1,
+        "carrot": 1
+      },
+      "cashOre": 6000,
+      "meatG": 500,
+      "terminal": {
+        "chicken": 200,
+        "rice": 200,
+        "carrot": 140
+      },
+      "expired": {
+        "carrot": 100
+      },
+      "hardFeasible": true,
+      "alloc": [
+        {
+          "demand": "routine-rice",
+          "lot": "r1",
+          "item": "rice",
+          "q": 100
+        },
+        {
+          "demand": "slot1",
+          "lot": "r1",
+          "item": "rice",
+          "q": 100
+        },
+        {
+          "demand": "slot1",
+          "lot": "c1",
+          "item": "chicken",
+          "q": 200
+        },
+        {
+          "demand": "slot2",
+          "lot": "r2",
+          "item": "rice",
+          "q": 150
+        },
+        {
+          "demand": "slot2",
+          "lot": "c2",
+          "item": "chicken",
+          "q": 100
+        },
+        {
+          "demand": "slot2",
+          "lot": "buy-chicken-3",
+          "item": "chicken",
+          "q": 200
+        },
+        {
+          "demand": "slot3",
+          "lot": "buy-rice-5",
+          "item": "rice",
+          "q": 200
+        },
+        {
+          "demand": "slot3",
+          "lot": "v2",
+          "item": "carrot",
+          "q": 100
+        },
+        {
+          "demand": "slot3",
+          "lot": "buy-carrot-5",
+          "item": "carrot",
+          "q": 140
+        },
+        {
+          "demand": "slot4",
+          "lot": "buy-rice-5",
+          "item": "rice",
+          "q": 100
+        },
+        {
+          "demand": "slot4",
+          "lot": "buy-carrot-5",
+          "item": "carrot",
+          "q": 120
+        }
+      ]
+    },
+    {
+      "recipe": "E",
+      "eligible": true,
+      "portions": 11,
+      "demandByItem": {
+        "rice": 650,
+        "chicken": 700,
+        "carrot": 240
+      },
+      "purchases": {
+        "chicken": 1,
+        "rice": 1,
+        "carrot": 1
+      },
+      "cashOre": 6000,
+      "meatG": 700,
+      "terminal": {
+        "rice": 200,
+        "carrot": 260
+      },
+      "expired": {
+        "carrot": 100
+      },
+      "hardFeasible": false,
+      "alloc": [
+        {
+          "demand": "routine-rice",
+          "lot": "r1",
+          "item": "rice",
+          "q": 100
+        },
+        {
+          "demand": "slot1",
+          "lot": "r1",
+          "item": "rice",
+          "q": 100
+        },
+        {
+          "demand": "slot1",
+          "lot": "c1",
+          "item": "chicken",
+          "q": 200
+        },
+        {
+          "demand": "slot2",
+          "lot": "r2",
+          "item": "rice",
+          "q": 150
+        },
+        {
+          "demand": "slot2",
+          "lot": "c2",
+          "item": "chicken",
+          "q": 100
+        },
+        {
+          "demand": "slot2",
+          "lot": "buy-chicken-3",
+          "item": "chicken",
+          "q": 200
+        },
+        {
+          "demand": "slot3",
+          "lot": "buy-rice-5",
+          "item": "rice",
+          "q": 200
+        },
+        {
+          "demand": "slot3",
+          "lot": "v2",
+          "item": "carrot",
+          "q": 100
+        },
+        {
+          "demand": "slot3",
+          "lot": "buy-carrot-5",
+          "item": "carrot",
+          "q": 140
+        },
+        {
+          "demand": "slot4",
+          "lot": "buy-rice-5",
+          "item": "rice",
+          "q": 100
+        },
+        {
+          "demand": "slot4",
+          "lot": "buy-chicken-3",
+          "item": "chicken",
+          "q": 200
+        }
+      ]
+    },
+    {
+      "recipe": "F",
+      "eligible": true,
+      "portions": 11,
+      "demandByItem": {
+        "rice": 550,
+        "chicken": 500,
+        "carrot": 360,
+        "potato": 200
+      },
+      "purchases": {
+        "chicken": 1,
+        "rice": 1,
+        "carrot": 1,
+        "potato": 1
+      },
+      "cashOre": 6800,
+      "meatG": 500,
+      "terminal": {
+        "chicken": 200,
+        "rice": 300,
+        "carrot": 140,
+        "potato": 300
+      },
+      "expired": {
+        "carrot": 100
+      },
+      "hardFeasible": false,
+      "alloc": [
+        {
+          "demand": "routine-rice",
+          "lot": "r1",
+          "item": "rice",
+          "q": 100
+        },
+        {
+          "demand": "slot1",
+          "lot": "r1",
+          "item": "rice",
+          "q": 100
+        },
+        {
+          "demand": "slot1",
+          "lot": "c1",
+          "item": "chicken",
+          "q": 200
+        },
+        {
+          "demand": "slot2",
+          "lot": "r2",
+          "item": "rice",
+          "q": 150
+        },
+        {
+          "demand": "slot2",
+          "lot": "c2",
+          "item": "chicken",
+          "q": 100
+        },
+        {
+          "demand": "slot2",
+          "lot": "buy-chicken-3",
+          "item": "chicken",
+          "q": 200
+        },
+        {
+          "demand": "slot3",
+          "lot": "buy-rice-5",
+          "item": "rice",
+          "q": 200
+        },
+        {
+          "demand": "slot3",
+          "lot": "v2",
+          "item": "carrot",
+          "q": 100
+        },
+        {
+          "demand": "slot3",
+          "lot": "buy-carrot-5",
+          "item": "carrot",
+          "q": 140
+        },
+        {
+          "demand": "slot4",
+          "lot": "buy-potato-6",
+          "item": "potato",
+          "q": 200
+        },
+        {
+          "demand": "slot4",
+          "lot": "buy-carrot-5",
+          "item": "carrot",
+          "q": 120
+        }
+      ]
+    },
+    {
+      "recipe": "G",
+      "eligible": false,
+      "reason": "approval or technical gate"
+    },
+    {
+      "recipe": "H",
+      "eligible": false,
+      "reason": "approval or technical gate"
+    }
+  ],
+  "checks": [
+    {
+      "name": "11 portions",
+      "pass": true
+    },
+    {
+      "name": "D cash 60 DKK",
+      "pass": true
+    },
+    {
+      "name": "D packs 1 each",
+      "pass": true
+    },
+    {
+      "name": "D 650 g rice including 100g routine",
+      "pass": true
+    },
+    {
+      "name": "D meat 500 g",
+      "pass": true
+    },
+    {
+      "name": "D carrots 360 g",
+      "pass": true
+    },
+    {
+      "name": "early carrot expires 100g",
+      "pass": true
+    },
+    {
+      "name": "D terminal amounts",
+      "pass": true
+    },
+    {
+      "name": "E not feasible despite same cash",
+      "pass": true
+    },
+    {
+      "name": "F same rice pack plus potato pack",
+      "pass": true
+    },
+    {
+      "name": "unapproved rejected",
+      "pass": true
+    },
+    {
+      "name": "technical hold rejected",
+      "pass": true
+    },
+    {
+      "name": "D sole feasible in restricted candidate set",
+      "pass": true
+    },
+    {
+      "name": "D mass conservation rice",
+      "pass": true
+    },
+    {
+      "name": "D mass conservation chicken",
+      "pass": true
+    },
+    {
+      "name": "D mass conservation carrot",
+      "pass": true
+    },
+    {
+      "name": "D mass conservation potato",
+      "pass": true
+    },
+    {
+      "name": "E mass conservation rice",
+      "pass": true
+    },
+    {
+      "name": "E mass conservation chicken",
+      "pass": true
+    },
+    {
+      "name": "E mass conservation carrot",
+      "pass": true
+    },
+    {
+      "name": "E mass conservation potato",
+      "pass": true
+    },
+    {
+      "name": "F mass conservation rice",
+      "pass": true
+    },
+    {
+      "name": "F mass conservation chicken",
+      "pass": true
+    },
+    {
+      "name": "F mass conservation carrot",
+      "pass": true
+    },
+    {
+      "name": "F mass conservation potato",
+      "pass": true
+    }
+  ],
+  "manualAcceptance": [
+    {
+      "id": "Q1",
+      "steps": "Choose slots 2/3/4/2. Confirm D under 60 DKK and meat max 500g; reject E (meat) and F (cash), G/H (eligibility). Show why. Unknown price or nutrition under hard constraint must be unverified; no automatic relaxation."
+    },
+    {
+      "id": "Q2",
+      "steps": "Before confirm, actual inventory unchanged; 100g fixed rice reservation counted once; lot v1 expired before day5 and cannot fund C/D. Show 100g avoidable-expiry forecast separately from 540g usable terminal stock; no actual discard from planning."
+    },
+    {
+      "id": "Q3",
+      "steps": "Lock A; change slot4 or preference; recompute whole basket; F costs 8 DKK additional even though rice demand drops 100g (rice pack unchanged). Preserve manual shopping line and lock. No stock change until actual purchase or cook."
+    },
+    {
+      "id": "Q4",
+      "steps": "In separate synthetic household, import own simple recipe through preview; reject malformed units/duplicate import without mutation; save with pending approval; second session sees it; approve, select, scale, buy, cook, undo; edit recipe after snapshot and prove history preserved. Revoke approval and verify future proposals exclude; no forced replan."
+    },
+    {
+      "id": "Q5",
+      "steps": "Check 4 seasonal labels, multi/all-year/untagged, Dec-Jan/Mar-Jun boundaries, optional filter; no automatic purchases from tags. Time is preference/constraint only, not score. Confirm mobile 390px/desktop 1440px, only three main tabs."
+    },
+    {
+      "id": "Q6",
+      "steps": "With two authenticated synthetic sessions and outsider, test replay/conflict/offline/undo/backup restore; check household isolation and exact served versions. Physical/private user test remains later."
+    }
+  ],
+  "limitations": [
+    "Arithmetic reference executed in standalone JS, no production solver or browser exercised here.",
+    "Synthetic quantities and approval states do not represent actual food or user choices.",
+    "Use existing accepted mathematical foundation and brute force fixtures for full solver evaluation; this case adds joined workflow, not a new optimization algorithm."
+  ]
+}
