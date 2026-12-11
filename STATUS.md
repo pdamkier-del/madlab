@@ -1,3 +1,9 @@
+# Koordineringsgate efter sæsonhandoff · 2026-12-11
+
+Frisk private portfolio validerer ikke: `I gang kræver reservation: MADLAB-035`.035 er genoptaget af eksisterende ChatGPT-ejer med claim som objekt, mens engine.js kræver en ikke-tom streng ved in_progress. Claim/ejerskab/status er ikke ændret eller overtaget af Codex. Forsøget på at registrere033 som reviewblocked blev stoppet før portfolio-write.033 står derfor fortsat med sin eksisterende in_progress-claim i planen; PR27/STATUS dokumenterer faktisk teknisk kandidat og reviewgate. Planlægger skal levere validerbar plan/reservationsrepræsentation, før ny reservation eller kodearbejde, jf. Projektoverblik AGENTS. Ingen øvrige opgaver er startet. PR27kommentar7615190566 overdrager faglig review; CI48748489337 var endnu i gang ved seneste kontrol. Dagens målte checkpoint08:49:30/57828s er minimum; efterfølgende koordinering er ikke særskilt sluttidsmålt her.
+
+---
+
 # MADLAB-033 · teknisk sæsonkandidat, afventer uafhængig publiceringsreview
 
 44 redaktionelle profiler / 49 eksplicitte ID-, familie-, form- og behandlingsbindinger er kompileret fra fastlåst032-kilde. Sekundær kalender i Mit køkken med I dag, måneds-/årsskifte og uafhængigt sæsonfilter. Friskhøst, lager og drivhus holdes adskilt; null er ukendt. Ingen faktisk oprindelse, pris, sikkerhed eller sæsonscore udledes. Frosne/optøede/forarbejdede varer, egne shadows og nye familiemedlemmer arver ikke friske profiler. Ingen lager-, plan-, private data- eller databaseskemaændring.
