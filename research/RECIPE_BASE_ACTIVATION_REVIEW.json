@@ -1,0 +1,3442 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "task": "MADLAB-045",
+  "scope": "Independent bounded editorial review of 34 held base recipes, prioritised activation candidates, not cooked/validated runtime or release",
+  "sourceCommit": "415a8ebde27dff7a91a9542010fe164bda2d8704",
+  "sourceBlob": "6413007edf69dca3a880b7fc636e60b347db1dd9",
+  "corpusCommit": "9a348bea86a8766536cbdc0bd07477aa081cab51",
+  "sources": {
+    "heat": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/god-koekkenhygiejne/fem-raad-til-god-koekkenhygiejne/varm-mad-ordentligt-op",
+    "legumes": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/kemi-i-maden/mad-med-uoensket-kemi/boenner",
+    "hygiene": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/god-koekkenhygiejne/fem-raad-til-god-koekkenhygiejne",
+    "wash": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/god-koekkenhygiejne/fem-raad-til-god-koekkenhygiejne/skyl-frugt-og-groent",
+    "cool": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/god-koekkenhygiejne/fem-raad-til-god-koekkenhygiejne/koel-mad-hurtigt-ned",
+    "allergens": "https://www.foedevarestyrelsen.dk/kost-og-foedevarer/maerkning-og-markedsfoering-af-foedevarer/generelle-maerkningskrav/oplysning-om-allergener"
+  },
+  "summary": {
+    "reviewedBase": 34,
+    "firstWave": 17,
+    "nextWave": 17,
+    "variantIdsHeld": 34,
+    "runtimeActivated": 0,
+    "checksPassed": 37
+  },
+  "commonConditions": [
+    "Use ordinary home cooking only; no sous vide, fermentation, vacuum storage or low-temperature alternative. Follow actual package instructions and cold chain. Clean hands/utensils, wash produce and keep raw meat/fish separate. Cool leftovers promptly and refrigerate at no more than 5 C; no shelf-life inferred.",
+    "Retain stable ID and original inputs; revisions to quantities/form/units need explicit review, no silent changes. Match dry vs cooked/drained, peeled vs gross stock and raw citrus vs juice; do not infer density, edible fraction, juice yield or process water. Record actual amount withdrawn from compatible stock, confirm uncertain basis, allow nutrition null; preserve atomic cook/undo and history.",
+    "Treat each suggested step revision as editorial overlay, not an already applied patch. Codex implement versioned base activation registry binding exact revised source and runtime tests; display safety guidance in actionable steps, not hidden draft only. Review equipment for actual revised steps. No false hard time, allergen or nutrition feasibility. Raw meat/fish through-cooked; frozen vegetables by packaging. Optional ingredients counted only if selected; no assumed allergen absence. All variations remain held until separately reviewed, existing six legacy recipes unchanged.",
+    "Prioritize first-wave diversity, not a mandatory number or a personalized selection. A technically eligible base can only enter private automatic planning after household approval; favorites do not substitute. No direct release or private data. Coordinate after existing 036 claim; 045 remains blocked until exact candidate and independent re-review."
+  ],
+  "rows": [
+    {
+      "id": "draft-gochujang-bowl",
+      "name": "Gochujang-kylling med ris og sommergrønt",
+      "context": "Koreansk inspireret fusion",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "rice:0",
+          "item": "ris",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:0",
+          "item": "ing-kyllingebryst",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:1",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:2",
+          "item": "ing-gochujang",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:3",
+          "item": "ing-sojasauce-lys",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:4",
+          "item": "ing-ingefaer",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:5",
+          "item": "hvidloeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 6,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:6",
+          "item": "ing-lime",
+          "form": "rå",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:0",
+          "item": "ing-agurk",
+          "form": "rå",
+          "unit": "g",
+          "amount": 120,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:1",
+          "item": "squash",
+          "form": "rå",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:2",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 5,
+          "optional": false
+        },
+        {
+          "slotId": "finish:0",
+          "item": "sesam",
+          "form": "tør",
+          "unit": "g",
+          "amount": 8,
+          "optional": true
+        }
+      ],
+      "sourceSteps": [
+        "Kog ris efter pakningen.",
+        "Hold rå kylling og serveringskomponenter adskilt. Tilbered kylling efter verificeret, gældende sikker procedure; saml med frisktilberedt glaze. Rå kontaktmarinade genbruges ikke som ubehandlet sauce.",
+        "Steg squash separat og servér agurk frisk.",
+        "Servér komponenterne sammen; sesam er valgfrit og kræver allergen-/præferencekontrol."
+      ],
+      "editorialRevision": "Konkret pandestegning af kylling i mindre stykker til helt gennemstegt; tilbered glaze separat uden kontakt med råt kød, vend den i gennemstegt kød og varm igennem. Brug stegetermometer ved behov. Frisk agurk håndteres separat.",
+      "allergenFlags": "Kylling, gochujang/soja (soja, evt hvede), sesam.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "bowl-winter"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "draft-chickpea-salad",
+      "name": "Græsk inspireret kikærtesalat",
+      "context": "Græsk inspireret tilpasning",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "protein:0",
+          "item": "kikaert",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 240,
+          "optional": false
+        },
+        {
+          "slotId": "protein:1",
+          "item": "ing-feta",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 80,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:0",
+          "item": "ing-agurk",
+          "form": "rå",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:1",
+          "item": "tomat",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "dressing:0",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "dressing:1",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "finish:0",
+          "item": "ing-persille-bredbladet",
+          "form": "frisk",
+          "unit": "g",
+          "amount": 10,
+          "optional": true
+        }
+      ],
+      "sourceSteps": [
+        "Brug færdigtilberedte drænede kikærter og feta.",
+        "Skær grønt.",
+        "Vend citron og olie med grøntsager.",
+        "Bland med kikærter og feta; persille er valgfri."
+      ],
+      "editorialRevision": "Skyl grønt/persille; brug færdigkogte drænede kikærter fra dåse/karton og feta klar til spisning. Bland med dressing og server straks eller køl.",
+      "allergenFlags": "Mælk; tjek feta og eventuel krydskontakt.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "salad-winter"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "draft-tofu-curry",
+      "name": "Thai-inspireret rød karry med tofu og broccoli",
+      "context": "Thai-inspireret tilpasning",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "rice:0",
+          "item": "ing-basmatiris",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "curry:0",
+          "item": "ing-tofu-fast",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "curry:1",
+          "item": "ing-kokosmaelk-konserves",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "curry:2",
+          "item": "ing-karrypasta-roed",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "curry:3",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "curry:4",
+          "item": "ing-lime",
+          "form": "rå",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:0",
+          "item": "ing-broccoli",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "finish:0",
+          "item": "ing-koriander-frisk",
+          "form": "frisk",
+          "unit": "g",
+          "amount": 8,
+          "optional": true
+        }
+      ],
+      "sourceSteps": [
+        "Kog ris efter pakningen.",
+        "Rør karrypasta i saucen og tilbered tofu efter pakningen; produktets styrke og allergener skal være kendt. Afslut med lime.",
+        "Del broccoli i buketter og lad den blive mør i saucen.",
+        "Servér med ris og eventuelt koriander."
+      ],
+      "editorialRevision": "Svits karrypasta i den angivne olie, tilsæt kokosmælk og broccoli, kog op og tilbered tofu efter pakningen; afslut med lime og koriander. Tjek karrypastas styrke og deklaration; ikke automatisk vegetarisk.",
+      "allergenFlags": "Soja; karrypasta kan indeholde fisk/skaldyr.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "tofu-curry-blomkaal"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "draft-salmon-potato",
+      "name": "Laks, kartofler og grønne asparges",
+      "context": "Nordisk inspireret",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "potatoes:0",
+          "item": "ing-kartoffel",
+          "form": "rå",
+          "unit": "g",
+          "amount": 400,
+          "optional": false
+        },
+        {
+          "slotId": "potatoes:1",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        },
+        {
+          "slotId": "fish:0",
+          "item": "ing-laks-filet",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "fish:1",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:0",
+          "item": "ing-asparges-groen",
+          "form": "rå",
+          "unit": "g",
+          "amount": 160,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:1",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 5,
+          "optional": false
+        },
+        {
+          "slotId": "finish:0",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "finish:1",
+          "item": "ing-dild",
+          "form": "frisk",
+          "unit": "g",
+          "amount": 8,
+          "optional": true
+        }
+      ],
+      "sourceSteps": [
+        "Kog kartofler til ønsket konsistens.",
+        "Tilbered fisken efter verificeret procedure, produktanvisning og almindelig køkkenhygiejne.",
+        "Steg asparges separat til ønsket mørhed.",
+        "Anret og afslut med citron og eventuelt dild."
+      ],
+      "editorialRevision": "Kog kartofler; pandesteg optøet laksefilet i angivet olie til helt gennemstegt efter pakningsanvisning, separat fra grønt; tjek tykkeste stykke. Tilbered asparges separat.",
+      "allergenFlags": "Fisk.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "salmon-porre"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-potato-leek",
+      "name": "Kartoffel-porresuppe med hvide bønner",
+      "context": "Dansk/nordisk",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-kartoffel",
+          "form": "rå",
+          "unit": "g",
+          "amount": 400,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-porre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "boenne",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 240,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-timian-toerret",
+          "form": "tør",
+          "unit": "g",
+          "amount": 1,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Rens og svits snittet porre med olie og timian.",
+        "Kog kartoffeltern med ca. 550 ml vand til møre.",
+        "Tilsæt færdigkogte bønner, varm igennem, blend og justér med citron."
+      ],
+      "editorialRevision": "Svits renset porre med olie og timian; kog kartofler med vand til møre, tilsæt færdigkogte drænede bønner, varm hele suppen igennem og blend forsigtigt. Ca. 550 ml ved to portioner er kulinarisk startpunkt, ikke en lager- eller udbyttefaktor.",
+      "allergenFlags": "Tjek færdigproduktdeklaration; ingen allergenfri garanti.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-potato-leek-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-root-chicken",
+      "name": "Ovnstegt kylling med rodfrugter og citronyoghurt",
+      "context": "Dansk vinter",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-kyllingebryst",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-kartoffel",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-gulerod",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-pastinak",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-timian-toerret",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "yoghurt",
+          "form": "fermenteret",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Bag ensartede kartoffel- og rodfrugtstykker med olie, timian og salt til møre.",
+        "Gennemsteg kylling separat.",
+        "Rør citronyoghurt og servér med grønt og kylling."
+      ],
+      "editorialRevision": "Bag ensartede rodfrugter til møre; gennemsteg kylling i separat pande, brug rene redskaber til yoghurt og citron. Angiv almindelig ovnvarme som opskriftsvejledning, ikke sikkerhedsgaranti.",
+      "allergenFlags": "Mælk.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-root-chicken-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-cod-mash",
+      "name": "Torsk med kartoffelmos og ærter",
+      "context": "Nordisk",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-torsk-filet",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-kartoffel",
+          "form": "rå",
+          "unit": "g",
+          "amount": 450,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-letmaelk",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 70,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-smoer-usaltet",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-aerter-frosne",
+          "form": "frossen",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog kartofler møre og mos med lun mælk, smør og salt.",
+        "Tilbered ærter efter pakning.",
+        "Gennemtilbered torsken separat og servér med citron."
+      ],
+      "editorialRevision": "Kog kartofler, mos med mælk/smør/salt. Tilbered frosne ærter efter pakning. Steg optøet torsk i olie til helt gennemstegt, server med citron; rengør rå fiskeredskaber.",
+      "allergenFlags": "Fisk, mælk.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-cod-mash-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-cabbage-hash",
+      "name": "Kartoffel-kålpande med sorte bønner",
+      "context": "Nordisk",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-kartoffel",
+          "form": "rå",
+          "unit": "g",
+          "amount": 400,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-hvidkaal",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-sorte-boenner-draenet",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 240,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-paprika-roeget",
+          "form": "tør",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Forkog kartoffeltern.",
+        "Steg løg og kål i olie, tilsæt kartofler og paprika.",
+        "Vend færdigkogte bønner i, varm igennem, afslut med citron."
+      ],
+      "editorialRevision": "Forkog kartofler til delvis mørhed; svits løg/kål, steg kartofler færdige; brug drænede færdigkogte sorte bønner, varm hele retten igennem, afslut med citron.",
+      "allergenFlags": "Tjek produktdeklaration.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-cabbage-hash-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-beet-barley",
+      "name": "Perlebyg med bagte rødbeder, feta og persille",
+      "context": "Nordisk",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-perlebyg",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-roedbede",
+          "form": "rå",
+          "unit": "g",
+          "amount": 350,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-feta",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-persille-bredbladet",
+          "form": "frisk",
+          "unit": "g",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-valnoedder",
+          "form": "tør",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 1,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog perlebyg efter pakning.",
+        "Bag små rødbedetern med en del af olien til møre.",
+        "Vend byg og rødbede med citron og resten af olien; top med feta, persille, valnødder."
+      ],
+      "editorialRevision": "Kog perlebyg efter pakning. Bag rødbeder til møre, bland med olie/citron og byg; tilsæt feta, skyllet persille, valnødder og salt. Separat valg af nødder kræver ny variant.",
+      "allergenFlags": "Byg (gluten), mælk, valnødder.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-beet-barley-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-mackerel-rye",
+      "name": "Rugbrød med makrel, sprødt grønt og dildyoghurt",
+      "context": "Dansk",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-rugbroed",
+          "form": "bagt",
+          "unit": "g",
+          "amount": 240,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-makrel-i-tomat",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-agurk",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-radise",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "yoghurt",
+          "form": "fermenteret",
+          "unit": "g",
+          "amount": 80,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-dild",
+          "form": "frisk",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Rør yoghurt, dild og citron.",
+        "Skær agurk og radise, anret på rugbrød.",
+        "Fordel spiseklar makrel fra korrekt opbevaret produkt og servér straks."
+      ],
+      "editorialRevision": "Brug spiseklar makrel fra korrekt opbevaret produkt; hold koldt indtil servering, skyl grønt og dild. Rugbrød og yoghurt håndteres rent.",
+      "allergenFlags": "Fisk, rug (gluten), mælk; tjek brød og makrelprodukt.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-mackerel-rye-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-beef-patties",
+      "name": "Hakkebøffer med bagte kartofler og løg",
+      "context": "Dansk",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-hakket-oksekoed-8-12",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-kartoffel",
+          "form": "rå",
+          "unit": "g",
+          "amount": 450,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-dijonsennep",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "yoghurt",
+          "form": "fermenteret",
+          "unit": "g",
+          "amount": 80,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Bag kartoffelbåde i olie og salt til møre.",
+        "Sautér løg separat; form to bøffer og steg til mindst 75 °C i kernen.",
+        "Servér med løg og sennepsyoghurt."
+      ],
+      "editorialRevision": "Form bøffer efter portionsantal frem for fast to stykker; steg til mindst 75 °C i midten, separat fra løg og dressing. Bag kartofler i olie/salt, rør sennep og yoghurt.",
+      "allergenFlags": "Mælk, sennep.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": null,
+      "variantIdsHeld": [
+        "ml-beef-patties-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-mushroom-barley",
+      "name": "Cremet perlebyg med brunede svampe og grønkål",
+      "context": "Nordisk/italiensk fusion",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-perlebyg",
+          "form": "tør",
+          "unit": "g",
+          "amount": 160,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "svamp",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-groenkaal",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 80,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "hvidloeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 6,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "parmesan",
+          "form": "lagret",
+          "unit": "g",
+          "amount": 40,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 1,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Brun svampe separat.",
+        "Svits løg, hvidløg og byg; kog med vand efter pakning.",
+        "Vend svampe og snittet grønkål i til mørt, afslut med parmesan og citron."
+      ],
+      "editorialRevision": "Brun svampe i en del af olien; kog byg efter pakning med løg/hvidløg, tilbered skyllet snittet grønkål til mør, afslut med parmesan/citron og salt.",
+      "allergenFlags": "Byg (gluten), mælk.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-mushroom-barley-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-lemon-chicken-bulgur",
+      "name": "Citronkylling med bulgur og bagt peberfrugt",
+      "context": "Levantinsk inspiration",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-kyllingebryst",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-bulgur",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-peberfrugt-roed",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 80,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 40,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 18,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "spidskommen",
+          "form": "stødt",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "yoghurt",
+          "form": "fermenteret",
+          "unit": "g",
+          "amount": 80,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Bag peberfrugt og løg med en del af olien.",
+        "Kog bulgur; krydr kylling og gennemsteg separat.",
+        "Servér med citron og yoghurt."
+      ],
+      "editorialRevision": "Bag peberfrugt og løg; kog bulgur efter pakning. Krydr og gennemsteg kylling separat; rør citronyoghurt med rene redskaber. Ingen rå marinade som dressing.",
+      "allergenFlags": "Hvede (gluten), mælk.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-lemon-chicken-bulgur-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-halloumi-pita",
+      "name": "Halloumi i pita med agurk og tahindressing",
+      "context": "Østmiddelhavsinspiration",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-halloumi",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "pita",
+          "form": "bagt",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-agurk",
+          "form": "rå",
+          "unit": "g",
+          "amount": 160,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "tomat",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-tahini",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 8,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Rør tahini med citron og lidt vand.",
+        "Skær grønt, lun brød.",
+        "Steg halloumi gylden, fyld pita med grønt og dressing."
+      ],
+      "editorialRevision": "Skyl agurk og tomat; rør tahini/citron/vand, lun brød, steg halloumi i angivet olie; saml straks.",
+      "allergenFlags": "Mælk, hvede (gluten), sesam.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-halloumi-pita-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-aubergine-chickpea",
+      "name": "Auberginegryde med kikærter og couscous",
+      "context": "Levantinsk inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-aubergine",
+          "form": "rå",
+          "unit": "g",
+          "amount": 350,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "kikaert",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 240,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "passata",
+          "form": "siet",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-couscous",
+          "form": "tør",
+          "unit": "g",
+          "amount": 140,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "spidskommen",
+          "form": "stødt",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Brun auberginetern i olie, tilsæt løg og spidskommen.",
+        "Simr med passata til mørt, tilsæt kogte kikærter og varm igennem.",
+        "Tilbered couscous og afslut med citron."
+      ],
+      "editorialRevision": "Brun aubergine/løg/krydderi i olie; simr med passata til mør, tilsæt færdigkogte drænede kikærter og varm grundigt. Tilbered couscous efter pakning.",
+      "allergenFlags": "Hvede (gluten).",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-aubergine-chickpea-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-chickpea-patties",
+      "name": "Kikærtefrikadeller med kålsalat og tahini",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "kikaert",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-havregryn",
+          "form": "tør",
+          "unit": "g",
+          "amount": 40,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 50,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "spidskommen",
+          "form": "stødt",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-hvidkaal",
+          "form": "rå",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "ing-gulerod",
+          "form": "rå",
+          "unit": "g",
+          "amount": 120,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "ing-tahini",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "meal:9",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Mos færdigkogte kikærter med finthakket løg, havre, krydderi og salt; form flade deller.",
+        "Steg til gennemvarme og gyldne; snit kål og riv gulerod.",
+        "Rør tahini med citron og lidt vand; servér."
+      ],
+      "editorialRevision": "Brug færdigkogte drænede kikærter, mos med havre/løg/krydderi; form flade deller, steg gennemvarme. Hold salat adskilt og skyl rå grønt. Bindeevne ikke afprøvet; ikke traditionel falafel.",
+      "allergenFlags": "Havre (glutenmærkning), sesam.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-chickpea-patties-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-korean-tofu",
+      "name": "Koreansk-inspireret tofu med kål og ris",
+      "context": "Koreansk inspiration",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-tofu-fast",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ris",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-hvidkaal",
+          "form": "rå",
+          "unit": "g",
+          "amount": 240,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-gulerod",
+          "form": "rå",
+          "unit": "g",
+          "amount": 120,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-gochujang",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-sojasauce-lys",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "ing-sesamolie-ristet",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 6,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "ing-ingefaer",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:9",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog ris.",
+        "Brun tofu efter produktanvisning, steg snittet kål, gulerod og ingefær.",
+        "Vend i gochujang, soja og lidt vand; afslut med sesamolie og citron."
+      ],
+      "editorialRevision": "Kog ris, brun tofu efter pakning i olie, steg kål/gulerod/ingefær; varm sauce med gochujang/soja igennem og afslut med sesamolie/citron.",
+      "allergenFlags": "Soja, sesam; evt hvede i sauce.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-korean-tofu-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-soba-tofu",
+      "name": "Sobanudler med sesamtofu og asparges",
+      "context": "Japansk inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-soba-toerre",
+          "form": "tør",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-tofu-fast",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 240,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-asparges-groen",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-sojasauce-lys",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-sesamolie-ristet",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-riseddike",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "ing-ingefaer",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "sesam",
+          "form": "tør",
+          "unit": "g",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 10,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog soba efter pakning.",
+        "Brun tofu og steg asparges separat.",
+        "Vend med soja, sesamolie, eddike, ingefær og sesam."
+      ],
+      "editorialRevision": "Kog soba efter pakning; brun tofu i olie og steg asparges separat; saml med dressing, tjek sobaens kornblanding og sojadeklaration.",
+      "allergenFlags": "Soja, sesam; evt hvede (gluten) i soba/soja.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": null,
+      "variantIdsHeld": [
+        "ml-soba-tofu-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-pork-noodles",
+      "name": "Stegte nudler med svinefars og kål",
+      "context": "Kinesisk inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-aegnudler-toerre",
+          "form": "tør",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-svinefars",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-hvidkaal",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-gulerod",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-sojasauce-lys",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 18,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-ingefaer",
+          "form": "rå",
+          "unit": "g",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "hvidloeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "ing-riseddike",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 12,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog nudler efter pakning.",
+        "Gennemsteg svinefars med ingefær og hvidløg; adskil rå redskaber.",
+        "Steg grønt separat, saml med nudler, soja og eddike."
+      ],
+      "editorialRevision": "Gennemsteg rå svinefars helt, findel og vend til ensartet varme; brug rene redskaber til færdig mad. Kog nudler efter pakning og tilbered grønt separat, saml varmt.",
+      "allergenFlags": "Æg, soja, evt hvede (gluten).",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": null,
+      "variantIdsHeld": [
+        "ml-pork-noodles-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-beef-broccoli",
+      "name": "Oksekød med broccoli, ingefær og ris",
+      "context": "Kinesisk inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-flanksteak",
+          "form": "rå",
+          "unit": "g",
+          "amount": 280,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ris",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-broccoli",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-sojasauce-lys",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 18,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-ingefaer",
+          "form": "rå",
+          "unit": "g",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "hvidloeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 18,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "ing-majsstivelse",
+          "form": "tør",
+          "unit": "g",
+          "amount": 5,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "ing-riseddike",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 12,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog ris.",
+        "Gennemvarm tynde oksekødsstrimler i pande; rengør redskaber.",
+        "Tilbered broccoli separat; saml med aromater, soja, eddike og majsstivelse rørt i vand; kog saucen op."
+      ],
+      "editorialRevision": "Gennemsteg tynde rå oksekødsstrimler helt, adskil rå redskaber. Kog ris; tilbered broccoli separat; bring sauce med stivelsesjævning i kog.",
+      "allergenFlags": "Soja; evt hvede (gluten).",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": null,
+      "variantIdsHeld": [
+        "ml-beef-broccoli-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-dal-carrot",
+      "name": "Rød linsegryde med gulerod og basmatiris",
+      "context": "Indisk-inspireret dal",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "linser",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-basmatiris",
+          "form": "tør",
+          "unit": "g",
+          "amount": 130,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-gulerod",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-ingefaer",
+          "form": "rå",
+          "unit": "g",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "hvidloeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "ing-gurkemeje-stoedt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "spidskommen",
+          "form": "stødt",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:9",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        },
+        {
+          "slotId": "meal:10",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog ris.",
+        "Svits aromater og krydderier, tilsæt gulerod, linser og ca. 500 ml vand.",
+        "Kog linserne korrekt til møre og afslut med citron."
+      ],
+      "editorialRevision": "Skyl tørre røde linser, kog i vand efter den længere af pakningens anvisning og myndighedens typebestemte interval (røde linser 10–12 min ved mindst 100 °C; kog til møre). Kog ris separat; svits aromater/gulerod og saml med linser. Citron til sidst.",
+      "allergenFlags": "Tjek krydderiblandinger.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-dal-carrot-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-chana-spinach",
+      "name": "Kikærter med tomat, spinat og naan",
+      "context": "Nordindisk inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "kikaert",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "passata",
+          "form": "siet",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "spinat",
+          "form": "rå",
+          "unit": "g",
+          "amount": 120,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "hvidloeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-ingefaer",
+          "form": "rå",
+          "unit": "g",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "ing-garam-masala",
+          "form": "tør",
+          "unit": "g",
+          "amount": 4,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "ing-naan",
+          "form": "bagt",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:9",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "meal:10",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Svits aromater, tilsæt garam masala og passata.",
+        "Simr saucen, tilsæt kogte kikærter, varm igennem; vend spinat i sent.",
+        "Lun naan og afslut med citron."
+      ],
+      "editorialRevision": "Svits løg/hvidløg/ingefær og krydderi, simr passata; tilsæt færdigkogte drænede kikærter, varm igennem, vend skyllet spinat i, lun naan efter pakning.",
+      "allergenFlags": "Hvede (gluten), evt mælk/æg i naan.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-chana-spinach-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-paneer-pepper",
+      "name": "Paneer med krydret peberfrugt og ris",
+      "context": "Indisk inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-paneer",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-basmatiris",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-peberfrugt-roed",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "passata",
+          "form": "siet",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-garam-masala",
+          "form": "tør",
+          "unit": "g",
+          "amount": 4,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "ing-ingefaer",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 18,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:9",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog ris.",
+        "Brun paneer i tern; svits løg, ingefær og peberfrugt.",
+        "Simr passata med krydderi, vend paneer i og afslut med citron."
+      ],
+      "editorialRevision": "Kog ris, brun paneer i olie, steg grønt/aromater, simr passata med krydderi, varm retten igennem og afslut med citron.",
+      "allergenFlags": "Mælk.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-paneer-pepper-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-green-chicken-curry",
+      "name": "Grøn karry med kylling, aubergine og jasminris",
+      "context": "Thai-inspiration",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-kyllingebryst",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-jasminris",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-aubergine",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-kokosmaelk-konserves",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 350,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-karrypasta-groen",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-lime",
+          "form": "rå",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 10,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog ris.",
+        "Steg karrypasta kort, tilsæt kokosmælk og aubergine.",
+        "Gennemtilbered kylling i saucen; kontrollér rå håndtering og gennemstegning; afslut med lime."
+      ],
+      "editorialRevision": "Kog ris; svits karrypasta i olie, kog kokosmælk og aubergine op, tilsæt kyllingestykker og gennemtilbered helt, kontroller tykkeste stykke. Lime til sidst.",
+      "allergenFlags": "Karrypasta kan indeholde fisk/skaldyr; tjek deklaration.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-green-chicken-curry-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-peanut-rice",
+      "name": "Jasminris med tofu, gulerod og peanut-limedressing",
+      "context": "Thai-inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-jasminris",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-tofu-fast",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-gulerod",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-agurk",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-peanutbutter",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 40,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-lime",
+          "form": "rå",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "ing-sojasauce-lys",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "ing-ingefaer",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 10,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog ris efter pakning.",
+        "Brun tofu og skær grønt.",
+        "Rør peanutbutter, lime, soja, ingefær og lidt vand; servér straks med ris."
+      ],
+      "editorialRevision": "Kog ris, brun tofu efter pakning i olie, skyl/skær grønt. Rør peanutbutter/lime/soja/ingefær med lidt vand og server straks.",
+      "allergenFlags": "Jordnød, soja, evt hvede (gluten).",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-peanut-rice-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-black-bean-tacos",
+      "name": "Tacos med sorte bønner, majs og avocado",
+      "context": "Mexicansk inspiration",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-sorte-boenner-draenet",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-majstortilla",
+          "form": "bagt",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-majs-frossen",
+          "form": "frossen",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-avocado",
+          "form": "rå",
+          "unit": "g",
+          "amount": 130,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-roedloeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 60,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-lime",
+          "form": "rå",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "spidskommen",
+          "form": "stødt",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Steg rødløg og spidskommen, tilsæt kogte sorte bønner og majs til gennemvarmt efter pakning.",
+        "Mos avocado med lime og salt.",
+        "Lun tortillas og fyld med bønne-majsblanding."
+      ],
+      "editorialRevision": "Brug færdigkogte drænede sorte bønner og majs tilberedt efter pakning; svits løg/krydderi, varm fyldet igennem. Mos avocado og lime med rene redskaber, lun tortillas.",
+      "allergenFlags": "Tjek tortillas og krydderi; ingen glutenfri garanti.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-black-bean-tacos-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-beef-chili",
+      "name": "Oksekøds-chili med kidneybønner og ris",
+      "context": "Tex-Mex-inspiration",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-hakket-oksekoed-8-12",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-kidneyboenner-draenet",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 240,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "passata",
+          "form": "siet",
+          "unit": "g",
+          "amount": 350,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-peberfrugt-roed",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ris",
+          "form": "tør",
+          "unit": "g",
+          "amount": 140,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "spidskommen",
+          "form": "stødt",
+          "unit": "g",
+          "amount": 4,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "ing-paprika-roeget",
+          "form": "tør",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:9",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog ris.",
+        "Gennemvarm fars, svits løg og peberfrugt, tilsæt krydderi og passata.",
+        "Simr, tilsæt færdigkogte bønner og varm igennem."
+      ],
+      "editorialRevision": "Erstat 'gennemvarm fars' med gennemsteg rå oksefars helt, findel og omrør, før tomat og grønt tilsættes; tilsæt færdigkogte drænede kidneybønner, varm hele gryden igennem. Kog ris separat.",
+      "allergenFlags": "Tjek færdigproduktdeklaration.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": null,
+      "variantIdsHeld": [
+        "ml-beef-chili-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-cod-tacos",
+      "name": "Fisketacos med kålsalat og limeyoghurt",
+      "context": "Mexicansk inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-torsk-filet",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-majstortilla",
+          "form": "bagt",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-hvidkaal",
+          "form": "rå",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-gulerod",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "yoghurt",
+          "form": "fermenteret",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-lime",
+          "form": "rå",
+          "unit": "g",
+          "amount": 40,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "ing-paprika-soed",
+          "form": "tør",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Snit kål og riv gulerod; rør limeyoghurt.",
+        "Gennemtilbered krydret fisk separat; brug rene redskaber.",
+        "Lun tortillas og saml."
+      ],
+      "editorialRevision": "Skyl og snit kål/gulerod, rør yoghurt med lime. Gennemsteg optøet torsk krydret med paprika i olie separat, anvend rene redskaber og lun tortillas efter pakning.",
+      "allergenFlags": "Fisk, mælk; tjek tortilla.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-cod-tacos-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-ricotta-pasta",
+      "name": "Pasta med ricotta, spinat og citron",
+      "context": "Italiensk inspiration",
+      "priority": "first-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-penne",
+          "form": "tør",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-ricotta",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "spinat",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 40,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "hvidloeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "parmesan",
+          "form": "lagret",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog penne og gem lidt kogevand.",
+        "Svits hvidløg, vend spinat i.",
+        "Rør ricotta, citron, parmesan og kogevand med pasta og grønt."
+      ],
+      "editorialRevision": "Kog penne efter pakning, gem lidt kogevand; svits hvidløg i olie, tilbered skyllet spinat, vend med ricotta, parmesan, citron og salt; server varm.",
+      "allergenFlags": "Hvede (gluten), mælk; evt æg i pasta.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-ricotta-pasta-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-lentil-spaghetti",
+      "name": "Spaghetti med linse-tomatsauce",
+      "context": "Italiensk inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-spaghetti",
+          "form": "tør",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "linser",
+          "form": "tør",
+          "unit": "g",
+          "amount": 120,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "passata",
+          "form": "siet",
+          "unit": "g",
+          "amount": 350,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-gulerod",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "hvidloeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "ing-oregano-toerret",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "parmesan",
+          "form": "lagret",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        },
+        {
+          "slotId": "meal:9",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog linser korrekt separat.",
+        "Svits løg, gulerod og hvidløg, simr passata med oregano; tilsæt kogte linser.",
+        "Kog spaghetti og vend med sauce, top med parmesan."
+      ],
+      "editorialRevision": "Kog tørre røde linser korrekt separat ved mindst 100 °C (10–12 min som typeinterval; følg længere pakningsanvisning og kog til møre). Simr tomatsauce med aromater, saml og varm igennem; kog spaghetti separat.",
+      "allergenFlags": "Hvede (gluten), mælk; evt æg i pasta.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": null,
+      "variantIdsHeld": [
+        "ml-lentil-spaghetti-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-ratatouille-beans",
+      "name": "Bagte grøntsager med hvide bønner",
+      "context": "Sydfransk ratatouille-inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-aubergine",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "squash",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-peberfrugt-roed",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "passata",
+          "form": "siet",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "boenne",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 240,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "hvidloeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 22,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "ing-timian-toerret",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "ing-surdejsbroed",
+          "form": "bagt",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:9",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Bag grøntsagsstykker med olie, timian og salt til møre.",
+        "Simr passata med hvidløg, tilsæt færdigkogte bønner og varm igennem.",
+        "Vend grøntsager i saucen, servér med brød."
+      ],
+      "editorialRevision": "Bag grøntsager til møre, simr tomatsauce, tilsæt færdigkogte drænede hvide bønner og varm igennem. Server med brød, kontrollér salt/olie er med.",
+      "allergenFlags": "Hvede/rug (gluten) afhængigt af brød.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": null,
+      "variantIdsHeld": [
+        "ml-ratatouille-beans-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-mustard-chicken",
+      "name": "Sennepskylling med porre og kartofler",
+      "context": "Fransk inspiration",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-kyllingebryst",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-kartoffel",
+          "form": "rå",
+          "unit": "g",
+          "amount": 450,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-porre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-dijonsennep",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-madlavningsfloede",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 120,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Kog kartofler.",
+        "Gennemsteg kylling separat; sautér porre i ren pande.",
+        "Tilsæt fløde og sennep, lad saucen samle sig, afslut med citron."
+      ],
+      "editorialRevision": "Kog kartofler, gennemsteg kylling separat. Sautér porre i ren pande; kog flødesauce op med sennep, vend gennemstegt kylling i, afslut med citron og server.",
+      "allergenFlags": "Mælk, sennep.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-mustard-chicken-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-berbere-lentils",
+      "name": "Berberelinser med fladbrød og kålsalat",
+      "context": "Etiopisk inspiration, ikke traditionel misir wat eller injera",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "linser",
+          "form": "tør",
+          "unit": "g",
+          "amount": 170,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "loeg",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "passata",
+          "form": "siet",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-berbere",
+          "form": "tør",
+          "unit": "g",
+          "amount": 5,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 18,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "ing-hvidkaal",
+          "form": "rå",
+          "unit": "g",
+          "amount": 160,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "citron",
+          "form": "rå",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "ing-lavash",
+          "form": "bagt",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Svits løg og berbere, tilsæt passata, linser og vand.",
+        "Kog linser korrekt til en tyk gryde.",
+        "Snit kål, vend med citron og servér med lunt fladbrød."
+      ],
+      "editorialRevision": "Kog tørre røde linser korrekt i vand ved mindst 100 °C (10–12 min typeinterval; følg længere pakningsanvisning og kog til møre); saml med svitset løg, krydderi og passata, varm igennem. Skyl kål, lun fladbrød.",
+      "allergenFlags": "Hvede (gluten), tjek berbere og lavash.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-berbere-lentils-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    },
+    {
+      "id": "ml-peru-chicken",
+      "name": "Limekylling med majs, kartofler og korianderyoghurt",
+      "context": "Peruviansk inspiration, fusion",
+      "priority": "next-wave",
+      "decision": "editorial-candidate-after-explicit-revision-and-tests",
+      "basePortions": 2,
+      "sourceVersion": "corpus40@9a348bea86a8766536cbdc0bd07477aa081cab51+adapter-v1",
+      "inputs": [
+        {
+          "slotId": "meal:0",
+          "item": "ing-kyllingebryst",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "item": "ing-kartoffel",
+          "form": "rå",
+          "unit": "g",
+          "amount": 350,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "item": "ing-majs-frossen",
+          "form": "frossen",
+          "unit": "g",
+          "amount": 160,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "item": "ing-lime",
+          "form": "rå",
+          "unit": "g",
+          "amount": 40,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "item": "ing-koriander-frisk",
+          "form": "frisk",
+          "unit": "g",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "item": "yoghurt",
+          "form": "fermenteret",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "item": "spidskommen",
+          "form": "stødt",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "item": "olie",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 18,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "item": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "sourceSteps": [
+        "Bag kartoffelbåde med olie og salt.",
+        "Gennemsteg spidskommenkrydret kylling separat; tilbered majs efter pakning.",
+        "Rør yoghurt med lime og koriander, servér."
+      ],
+      "editorialRevision": "Bag kartoffelbåde; gennemsteg spidskommenkrydret kylling separat, tilbered frossen majs efter pakning. Rør lime/koriander/yoghurt med rene redskaber.",
+      "allergenFlags": "Mælk.",
+      "allergenStatus": "non-exhaustive label-check required; not certified",
+      "citrusGuard": "Treat amount as catalog raw fruit requirement, not juice weight; explicitly specify press/use and measured stock withdrawal on same recorded basis; no juice yield or nutrition equivalence. If actual basis unclear, require confirmation.",
+      "variantIdsHeld": [
+        "ml-peru-chicken-v1"
+      ],
+      "runtimeEligible": false,
+      "householdApproved": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "all 34 held base IDs uniquely covered",
+      "pass": true
+    },
+    {
+      "name": "draft-gochujang-bowl positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "draft-chickpea-salad positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "draft-tofu-curry positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "draft-salmon-potato positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-potato-leek positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-root-chicken positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-cod-mash positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-cabbage-hash positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-beet-barley positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-mackerel-rye positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-beef-patties positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-mushroom-barley positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-lemon-chicken-bulgur positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-halloumi-pita positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-aubergine-chickpea positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-chickpea-patties positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-korean-tofu positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-soba-tofu positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-pork-noodles positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-beef-broccoli positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-dal-carrot positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-chana-spinach positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-paneer-pepper positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-green-chicken-curry positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-peanut-rice positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-black-bean-tacos positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-beef-chili positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-cod-tacos positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-ricotta-pasta positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-lentil-spaghetti positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-ratatouille-beans positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-mustard-chicken positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-berbere-lentils positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "ml-peru-chicken positive portions and inputs",
+      "pass": true
+    },
+    {
+      "name": "no runtime/household activation",
+      "pass": true
+    },
+    {
+      "name": "all variants held",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "No dishes physically cooked/tasted; recipe plausibility is editorial. No independent lab safety validation or product label/lot evidence.",
+    "No exact time or temperature claims beyond cited ordinary cooking guidance; source guidance does not certify individual food or household practice.",
+    "No runtime, app CI, deploy or 045 done here. Other claims unchanged."
+  ]
+}
