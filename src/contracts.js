@@ -11,7 +11,7 @@ const boolean=v=>{if(typeof v!=='boolean')fail();};
 const zone=v=>{if(!['køl','frys','skab'].includes(v))fail();};
 const list=(v,validate,max=1024)=>{if(!Array.isArray(v)||v.length>max)fail();v.forEach(validate);};
 export const payloadKeys={
- 'plan-confirm':['slots'],'cook':['instanceId','actual','portions','leftover'],'undo-cook':['eventId'],'skip':['instanceId'],'purchase':['lines'],
+ 'plan-confirm':['slots'],'cook':['instanceId','actual','portions','leftover','basisConfirmed'],'undo-cook':['eventId'],'skip':['instanceId'],'purchase':['lines'],
  'stock-status':['item','status'],'manual-set':['item','quantity','note','store'],'shopping-remove':['item'],'shopping-check':['item','checked'],'shopping-undo':['eventId'],
  'lot-set':['lot'],'lot-discard':['id','quantity'],'lot-transfer':['id','zone'],'lot-open':['id'],'container-set':['id','label','zone','litres','source','remove'],
  'custom-add':['id','name','unit','food'],'settings-set':['fields'],'staple-set':['item','quantity'],'favorite-set':['id','value'],'offer-add':['offer'],'price-record':['sku','observation','select'],'price-select':['item','skuId'],'journal-set':['text'],'plan-lock':['ids'],'person-set':['id','name','remove'],'habit-set':['id','habit','remove'],'exception-set':['date','person','away','quantities','remove'],'target-set':['item','min','target'],'period-roll':['start'],'habit-consume':['demandId','quantity'],'habit-undo':['eventId']
@@ -25,6 +25,7 @@ export function validateCommand(c){
   case 'plan-confirm':list(p.slots,s=>{shape(s,['id','instanceId','portions','variant','date'],['id','instanceId','portions']);identifier(s.id);if(!safeId(s.instanceId,160)||!Number.isInteger(s.portions)||s.portions<1||s.portions>20||(s.variant!==undefined&&!text(s.variant,160))||(s.date!=null&&!calendarDate(s.date)))fail();},20);if(!p.slots.length)fail();break;
   case 'purchase':list(p.lines,l=>{shape(l,['item','quantity','zone','price'],['item','quantity','zone','price']);identifier(l.item);zone(l.zone);if(!quantity(l.quantity)||!(l.price===null||Number.isFinite(l.price)&&l.price>=0))fail();});if(!p.lines.length)fail();break;
   case 'cook':
+   if(Object.hasOwn(p,'basisConfirmed')&&typeof p.basisConfirmed!=='boolean')fail();
    if(!safeId(p.instanceId,160)||!Number.isInteger(p.portions)||p.portions<1||p.portions>20||!isRecord(p.actual)||!Object.entries(p.actual).every(([k,v])=>safeId(k)&&quantity(v,true)))fail();
    if(p.leftover!==null){shape(p.leftover,['quantity','zone'],['quantity','zone']);zone(p.leftover.zone);if(!quantity(p.leftover.quantity))fail();}break;
   case 'undo-cook':case 'shopping-undo':if(!safeId(p.eventId,160))fail();break;

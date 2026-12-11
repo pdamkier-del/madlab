@@ -1,3 +1,4 @@
+import {assertRecipeEquipment,isEligibleBatch} from './recipe-eligibility.js';
 import {hasBatchRecipe} from './recipe-batch.js';
 import {applyPriceCommand} from './pricing.js';
 import {additionalNeeds,reserveRoutines,editRoutine,consumeRoutine,undoRoutine,latchTargets} from './recurring.js';
@@ -21,7 +22,7 @@ export function materializePlan(state,slots,id,start=today()) {
     || new Set(slots.map(s=>s.instanceId)).size!==slots.length) throw Error('Kontrollér planens retter.');
   const meals=slots.map((s,i)=>{
     if (!safeId(s.instanceId,160)) throw Error('Måltidet mangler ID.');
-    const meal=dish(s.id,s.portions,s.variant??'');
+    const meal=dish(s.id,s.portions,s.variant??'',s.sourceVersion);
     return {...meal,instanceId:s.instanceId,status:s.status??'active',completedBy:s.completedBy??null,date:s.date??null,order:i};
   });
   const anchor=state.routines?.anchor&&state.routines.anchor>start?state.routines.anchor:start;
@@ -41,6 +42,7 @@ export function refreshPlan(state) {
 function cooking(state,c) {
   const m=activeMeals(state).find(m=>m.instanceId===c.payload.instanceId);
   if (!m) throw Error('Måltidet er ikke længere aktivt.');
+  if(isEligibleBatch(m.id,m.variant??'')){assertRecipeEquipment(state,m);if(c.payload.basisConfirmed!==true)throw Error('Afstem opskriftens rå/drænede grundlag og faktiske lagertræk.');}
   const {actual,portions,leftover}=c.payload;
   if (!Number.isInteger(portions)||portions<1||portions>20 || !actual || typeof actual!=='object' || Array.isArray(actual)
     || Object.keys(actual).length!==Object.keys(m.need).length
@@ -112,6 +114,7 @@ export function applyCommand(state,command) {
   else if(c.kind==='habit-consume')next=refreshPlan(consumeRoutine(next,c));
   else if(c.kind==='habit-undo')next=refreshPlan(undoRoutine(next,c));
   else if (c.kind==='plan-confirm') {
+    c.payload.slots.forEach(s=>assertRecipeEquipment(next,s));
     next=replanShopping({...next,plan:materializePlan(next,c.payload.slots.map(s=>({...s,status:'active',completedBy:null})),c.id,c.date)});
     next.events.push({id:c.id,type:'plan-confirmed',date:c.date,planId:c.id});
   } else if (c.kind==='cook') next=cooking(next,c);
@@ -190,9 +193,10 @@ const snapshotLot = l => l && typeof l.id==='string' && typeof l.item==='string'
   && (l.unitPrice==null||Number.isFinite(l.unitPrice)&&l.unitPrice>=0) && (l.litresPerUnit==null||Number.isFinite(l.litresPerUnit)&&l.litresPerUnit>=0);
 function validMaterialization(meal){
   const keys=['inputs','sourceVersion','materializationVersion','baseIdentity','classification'];
+  if(isEligibleBatch(meal.id,meal.variant??''))keys.push('steps','equipment','inputBasisPolicy','inputBasisText','allergenNote','activationReview','corpusSourceVersion','eligibilityVersion');
   if(!keys.some(k=>Object.hasOwn(meal,k)))return true;
   try{
-    const expected=dish(meal.id,meal.portions,meal.variant??'');
+    const expected=dish(meal.id,meal.portions,meal.variant??'',meal.sourceVersion);
     return keys.every(k=>canonical(meal[k])===canonical(expected[k]))&&canonical(meal.need)===canonical(expected.need);
   }catch{return false;}
 }

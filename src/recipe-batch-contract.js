@@ -1,11 +1,14 @@
 import {isRecord,safeId,safeHref} from './contracts.js';
 import {materializeRecipe,enumerateCuisineCandidates} from './recipe-engine.js';
 import {validateRecipeCandidate} from './recipe-validator.js';
+import {recipeBatchRelease} from './recipe-batch-release.js';
+const canonical=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const fail=message=>{throw Error(message);};
 const meaningful=s=>typeof s==='string'&&s.trim().length>0;
 const unique=xs=>new Set(xs).size===xs.length;
 export function validateBatch(bundle,products){
- if(!isRecord(bundle)||bundle.version!==1||bundle.status!=='editorial-preview-only'||!Array.isArray(bundle.templates)||!bundle.templates.length||bundle.templates.length>40||!unique(bundle.templates.map(t=>t.id))||!Array.isArray(bundle.profiles)||!unique(bundle.profiles.map(p=>p.id))||!isRecord(bundle.sources))fail('Unknown recipe batch.');
+ if(!isRecord(bundle)||bundle.version!==1||bundle.status!=='editorial-preview-only'||!Array.isArray(bundle.templates)||bundle.templates.length!==40||!unique(bundle.templates.map(t=>t.id))||!Array.isArray(bundle.profiles)||!unique(bundle.profiles.map(p=>p.id))||!isRecord(bundle.sources))fail('Unknown recipe batch.');
+ if(canonical(bundle.templates.map(t=>({id:t.id,variants:t.alternatives?.map(a=>a.id)})))!==canonical(recipeBatchRelease.identities)||canonical(bundle.sources)!==canonical(recipeBatchRelease.sources)||canonical(bundle.manifest?.sourceFiles)!==canonical(recipeBatchRelease.sourceFiles))fail('Pinned membership or source provenance changed.');
  if(bundle.manifest?.corpusCommit!=='9a348bea86a8766536cbdc0bd07477aa081cab51'||bundle.manifest?.flavorCommit!=='6e328c863b544d3337a4a077883fe0f16a1d8814')fail('Unknown pinned source version.');
  const ids=new Set(bundle.profiles.map(p=>p.id));
  for(const [id,s]of Object.entries(bundle.sources))if(!safeId(id)||!isRecord(s)||!meaningful(s.locator)||safeHref(s.url)!==s.url||!s.url.startsWith('https://'))fail('Unknown or unsafe source locator.');

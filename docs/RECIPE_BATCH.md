@@ -1,3 +1,9 @@
+# Current re-review candidate
+
+See [RECIPE_ELIGIBILITY.md](RECIPE_ELIGIBILITY.md): exact40 membership/provenance checks, three bounded new bases,31 held new bases/all34 new variants, accepted036 integration and common plan/cook/undo/backup. The historical preview-only description below describes the raw research layer, which remains non-actionable; eligibility is a separate explicit versioned layer. No deployment or blanket activation.
+
+---
+
 # MADLAB-045 first batch integration candidate
 
 ## Scope and gate

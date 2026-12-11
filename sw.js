@@ -1,7 +1,7 @@
 const cacheName = 'madlab-shell-v4';
 const shell = ['./','./index.html','./style.css','./manifest.webmanifest','./assets/rigatoni.webp',
-  './assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./src/recipe-batch-contract.js','./src/recipe-batch.js','./src/recipe-batch-data.js','./src/recipe-batch-ui.js','./src/recipe-engine.js','./src/recipe-validator.js','./src/recurring.js','./src/catalog.js','./src/catalog-data.js','./src/legacy-catalog.js','./src/contracts.js','./src/inventory.js','./src/backup.js','./src/sync.js','./src/auth.js','./src/auth-ui.js','./src/ui.js','./src/pwa.js','./src/pricing-ui.js','./src/pricing.js',
-  './src/household.js','./src/domain.js','./src/data.js','./src/storage.js','./src/shopping.js','./src/research.js','./src/ingredients.js','./src/nutrition.js'];
+  './assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./src/recipe-batch-contract.js','./src/recipe-batch.js','./src/recipe-batch-core.js','./src/recipe-batch-release.js','./src/recipe-eligibility.js','./src/recipe-batch-data.js','./src/recipe-batch-ui.js','./src/recipe-engine.js','./src/recipe-validator.js','./src/recurring.js','./src/catalog.js','./src/catalog-data.js','./src/legacy-catalog.js','./src/contracts.js','./src/inventory.js','./src/backup.js','./src/sync.js','./src/auth.js','./src/auth-ui.js','./src/ui.js','./src/pwa.js','./src/pricing-ui.js','./src/pricing.js',
+  './src/household.js','./src/domain.js','./src/data.js','./src/storage.js','./src/shopping.js','./src/research.js','./src/ingredients.js','./src/nutrition.js','./src/nutrition-reference.js','./src/nutrition-reference-data.js','./src/nutrition-ui.js','./src/recipe-nutrition-presets.js'];
 const assetURLs = new Set(shell.map(path=>new URL(path,self.registration.scope).href));
 const entryURLs = new Set(['./','./index.html'].map(path=>new URL(path,self.registration.scope).href));
 

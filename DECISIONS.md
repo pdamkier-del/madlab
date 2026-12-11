@@ -127,3 +127,7 @@ Ny migration20261210160000 bevarer historiske migrationsfiler og afviser project
 ## 2026-12-11 · Hosted response hardening
 
 Existing Render site now serves current meta-CSP plus header-only frame-ancestors none, X-Frame-OptionsDENY and Referrer-Policyno-referrer on/*, configured through normal UI after existing owner login. Actual response values and fresh94 authenticated HTTPS checks pass. Preserve remaining private cache/auth/origin/physical/long-term gates; no private-release inference. Exact configuration and reversible rollback: docs/HTTP_HEADERS.md.
+
+## 2026-12-11 — immutable bounded base eligibility
+
+Keep raw80 previews held and separate a three-ID ordinary-base-v1 registry after pinned whole-dish review. Reuse dish/materialized snapshots through manual plan, purchase, cook, undo/history/backup; require actual equipment and raw/drained stock basis confirmation. Pin revised procedure metadata and retain old materializers for future versions. Integrate accepted036 with a small explicit scaled edible-reference preset subset; unknown full totals stay null. Exact40 source membership/provenance replaces structural-only release claims. No new automatic solver, production safety certification or deployment. See docs/RECIPE_ELIGIBILITY.md.

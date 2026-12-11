@@ -9,12 +9,17 @@ import {volumeAt} from './inventory.js';
 import {createSync} from './sync.js';
 import {renderAccountPanel,setAccountCallbacks} from './auth-ui.js';
 import {activeMeals,materializePlan,applyCommand,refreshPlan} from './household.js';
-import {catalog,recipes,cuisines} from './data.js';
+import {catalog,recipes as legacyRecipes,cuisines} from './data.js';
+import {eligibleBatchRecipes} from './recipe-eligibility.js';
+const recipes=[...legacyRecipes,...eligibleBatchRecipes()];
 import {today,dateOffset,dish,zones,take,plan,cash,basketLots,validatePlan} from './domain.js';
 import {load,save,parseBackup,serializeBackup} from './storage.js';
 import {availableLots,confirmLotQuantity,stockStatuses,shoppingRows,setStockStatus,setManual,removeShopping,checkShopping} from './shopping.js';
 import {sources,evidence,rules,techniques,datasets} from './research.js';
-import {estimateNutrition,nutritionIndex} from './nutrition.js';
+import {renderNutrition} from './nutrition-ui.js';
+import {recipeNutritionSelections} from './recipe-nutrition-presets.js';
+let nutritionSelections={};
+let nutritionSignature='';
 
 const main = document.querySelector('main');
 let state = load();
@@ -30,7 +35,7 @@ let filter = '';
 let batchEquipment='',favoritesOnly=false;
 let kitchenQuery=''; let kitchenZone=''; let kitchenStatus='';
 let draft=[]; let preview=null;
-const equipment = ['Airfryer','Vakuumpakker','Stavblender','Fermenteringsglas','Køkkenbrænder','Sous vide','Blender','Foodprocessor','Stegetermometer','pH-meter','Pastamaskine','Espressomaskine'];
+const equipment = ['Ovn','Komfur','Gryde','Pande','Airfryer','Vakuumpakker','Stavblender','Fermenteringsglas','Køkkenbrænder','Sous vide','Blender','Foodprocessor','Stegetermometer','pH-meter','Pastamaskine','Espressomaskine'];
 const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const fmt = new Intl.NumberFormat('da-DK',{maximumFractionDigits:2});
 const money = value => value==null?'Ukendt pris':fmt.format(value) + ' kr.';
@@ -53,7 +58,7 @@ const action = (name,label,data='',style='') => '<button type="button" class="'+
 const link = (url,label,style='') => '<a class="button '+style+'" href="'+esc(safeHref(url))+'">'+esc(label)+'</a>';
 const page = (title,intro,body) => '<div class="page"><h1>'+title+'</h1><p>'+intro+'</p>'+body+'</div>';
 const status = () => '<div id="status" role="status">'+(state?.routines?.anchor&&state.routines.anchor<today()?'<p class="notice">Daglige behov er beregnet fra '+esc(state.routines.anchor)+'. Opdatér perioden før du bruger restbehovet som aktuelt. '+action('roll-routines','Opdatér syvdagesperioden','','secondary')+'</p>':'')+(message ? '<p class="notice '+(error?'error':'')+'">'+esc(message)+'</p>' : '')+(lastUndo ? action('undo-shopping','Fortryd seneste listeændring','','secondary') : '')+'</div>';
-const card = recipe => '<article class="card"><p class="eyebrow">'+recipe.label+'</p><h3><a href="'+href(recipe.id)+'">'+recipe.name+'</a></h3><p>'+recipe.description+'</p><small>'+recipe.time+' min.</small></article>';
+const card = recipe => '<article class="card"><p class="eyebrow">'+recipe.label+'</p><h3><a href="'+href(recipe.id)+'">'+recipe.name+'</a></h3><p>'+recipe.description+'</p><small>'+(recipe.time==null?'Tid ikke angivet':recipe.time+' min.')+'</small></article>';
 
 function home() {
   const meal = state.plan?.meals.find(entry => entry.date === today() && !state.cooked.includes(entry.id));
@@ -95,18 +100,20 @@ function recipePage(id,givenSwap,givenPortions) {
   }
   const meal = dish(id,portions,swap);
   const favorite = state.favorites.includes(id);
-  const nutrition = estimateNutrition(meal,nutritionIndex);
+  const signature=JSON.stringify([meal.id,meal.sourceVersion,meal.variant,meal.portions,meal.inputs]);
+  if(nutritionSignature!==signature){nutritionSelections=recipeNutritionSelections(meal);nutritionSignature=signature;}
   const reserve = take(take(availableLots(state),state.staples,dateOffset(today(),6)).lots,meal.need,today());
   return page(esc(meal.name),meal.description,`
-    <p class="meta">${meal.label} · ${meal.time} min. · Original Madlab-opskrift${swap?' · Tilpasset variant':''}</p>
+    <p class="meta">${meal.label} · ${meal.time==null?'Tid ikke angivet':meal.time+' min.'} · Original Madlab-opskrift${swap?' · Tilpasset variant':''}</p>
     ${id === 'rigatoni' && !swap ? '<img class="recipe-photo" src="./assets/rigatoni.webp" alt="Rigatoni med tomater, parmesan og basilikum">' : ''}
     <form id="recipe" class="row"><label>Portioner<input name="portions" type="number" min="1" max="20" required value="${portions}"></label>
-    ${template.swap ? '<label>Ingrediensvalg<select name="swap">'+option('','Som i opskriften',!swap)+Object.entries(template.swap).map(([key,rule])=>option(key,product(rule.id).name+' i stedet for '+product(key).name.toLowerCase(),swap===key)).join('')+'</select></label>' : ''}
+    ${Object.keys(template.swap??{}).length ? '<label>Ingrediensvalg<select name="swap">'+option('','Som i opskriften',!swap)+Object.entries(template.swap).map(([key,rule])=>option(key,product(rule.id).name+' i stedet for '+product(key).name.toLowerCase(),swap===key)).join('')+'</select></label>' : ''}
     <button>Tilpas opskrift</button>${action('favorite',favorite?'Fjern favorit':'Gem favorit',id,'secondary')}</form>
     <section class="recipe-grid"><div><h2>Ingredienser</h2><ul>${Object.entries(meal.need).map(([ingredient,q])=>'<li>'+amount(ingredient,q)+' '+product(ingredient).name.toLowerCase()+'</li>').join('')}</ul></div>
     <div><h2>Sådan gør du</h2><ol>${meal.steps.map(step=>'<li>'+esc(step)+'</li>').join('')}</ol></div></section>
-    <details class="panel"><summary>Lager og næring</summary><p>${Object.keys(reserve.missing).length ? 'Mangler på lageret: '+Object.entries(reserve.missing).map(([item,q])=>amount(item,q)+' '+product(item).name.toLowerCase()).join(', ') : 'Der er registreret nok til retten efter reservation af faste varer.'}</p><p>${nutrition.perServing.kcal==null?'Der mangler verificerede næringsdata til en beregning.':fmt.format(nutrition.perServing.kcal)+' kcal pr. portion (estimat).'}</p></details>
+    <details class="panel"><summary>Lager og næring</summary><p>${Object.keys(reserve.missing).length ? 'Mangler på lageret: '+Object.entries(reserve.missing).map(([item,q])=>amount(item,q)+' '+product(item).name.toLowerCase()).join(', ') : 'Der er registreret nok til retten efter reservation af faste varer.'}</p>${renderNutrition(meal,nutritionSelections,products())}</details>
     <p><a href="${batchHref(id,'',portions)}">Se komponentudkast og flere redaktionelle variationer</a></p>
+    ${meal.inputBasisPolicy?'<p>'+esc(meal.allergenNote)+'</p><details class="panel"><summary>Udstyr og ingrediensgrundlag</summary><p>'+esc(meal.inputBasisText)+'</p><p>Krævet udstyr skal bekræftes i husstandsindstillinger før plan og tilberedning: '+meal.equipment.map(k=>esc(({oven:'Ovn',pan:'Pande',pot:'Gryde',stove:'Komfur',thermometer:'Stegetermometer'})[k]??k)).join(', ')+'.</p><p>Almindelig hjemmetilberedning, ikke lavtemperatur, sous vide eller sikkerhedscertificering. Allergener kontrolleres på varerne.</p><ul>'+meal.safetySources.map(url=>'<li><a href="'+esc(safeHref(url))+'">Fødevarestyrelsens tilberednings-/hygiejneråd</a></li>').join('')+'</ul></details>':''}
     ${meal.researchRule?'<details class="panel"><summary>Hvorfor passer udskiftningen her?</summary>'+explainRule(meal.researchRule)+'</details>':''}
     <section>${activeMeals(state).filter(m=>m.id===id && m.portions===portions && m.variant===swap).map(m=>link('#maaltid/'+encodeURIComponent(m.instanceId),'Retten er lavet')).join('') || link('#madplan','Vælg retten i en ugeplan')}</section>`);
 }
@@ -151,8 +158,10 @@ function cookingPage(instanceId) {
     <p>${link(href(m.id,m.variant,m.portions),'Læs opskriften','secondary')}</p>
     <form id="cook-confirm" class="panel stack"><input type="hidden" name="instance" value="${esc(instanceId)}"><input type="hidden" name="commandId" value="${crypto.randomUUID()}">
       <label>Faktiske portioner<input name="portions" type="number" required min="1" max="20" value="${m.portions}"></label><p>Ingredienserne nedenfor er planens mængder. Ret dem til det faktiske forbrug; et ændret portionsantal ændrer ikke dine indtastede mængder.</p>
+      ${m.inputBasisText?'<p>'+esc(m.inputBasisText)+'</p>':''}
       <div class="row">${Object.entries(m.need).map(([id,q])=>'<label>'+esc(product(id).name)+' ('+product(id).unit+')<input name="actual-'+esc(id)+'" type="number" required min="0" max="1000000000" step="any" value="'+q+'"></label>').join('')}</div>
       <details><summary>Registrér rester</summary><p>Rester registreres særskilt og afventer lagerrettelse før brug i nye retter. Appen tildeler ingen holdbarhed eller sikkerhedsstatus.</p><div class="row"><label>Restportioner<input name="leftovers" type="number" min="0" step=".5" value="0"></label><label>Resternes opbevaring<select name="leftoverZone"><option value="køl">Køleskab</option><option value="frys">Fryser</option></select></label></div></details>
+      ${m.inputBasisPolicy?'<label class="check"><input type="checkbox" name="basisConfirmed" required> Jeg har afstemt faktisk lagertræk på opskriftens rå/drænede grundlag. Ingen brutto-/saft-/udbytteomregning er antaget.</label>':''}
       <button>Bekræft faktisk tilberedning</button></form>`);
 }
 function kitchen() {
@@ -344,8 +353,9 @@ main.addEventListener('submit',async e=>{
         const meal=activeMeals(state).find(m=>m.instanceId===str('instance'));
         if (!meal) throw Error('Måltidet er allerede afsluttet.');
         const actual=Object.fromEntries(Object.keys(meal.need).map(id=>[id,num('actual-'+id)]));
+        const basisConfirmed=data.has('basisConfirmed');
         const leftover=num('leftovers')?{quantity:num('leftovers'),zone:str('leftoverZone')}:null;
-        await runCommand({id:str('commandId'),kind:'cook',date:today(),expectedRevision:state.revision,payload:{instanceId:meal.instanceId,actual,portions:num('portions'),leftover}});
+        await runCommand({id:str('commandId'),kind:'cook',date:today(),expectedRevision:state.revision,payload:{instanceId:meal.instanceId,actual,portions:num('portions'),leftover,...(meal.inputBasisPolicy?{basisConfirmed}:{})}});
         location.hash='madplan';notify('Måltidet er registreret, og lageret er opdateret.'); break;
       }
       case 'quick-stock':
@@ -366,6 +376,7 @@ main.addEventListener('submit',async e=>{
       }
       case 'search': filter=str('query'); batchEquipment=str('batchEquipment'); favoritesOnly=data.has('favoritesOnly'); break;
       case 'batch-preview': location.hash=batchHref(str('batchId'),str('variant'),num('portions')); break;
+      case 'nutrition-reference': nutritionSelections=Object.fromEntries(data); break;
       case 'recipe': portions=num('portions'); swap=str('swap'); break;
       case 'container': {
         await command('container-set',{id:str('containerId')||crypto.randomUUID(),label:str('label'),zone:str('zone'),litres:str('litres')?num('litres'):null,source:str('source')});notify('Beholderen er gemt. Eventuelle flyttede partier afventer vurdering.');break;

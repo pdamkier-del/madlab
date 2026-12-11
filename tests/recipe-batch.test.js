@@ -14,6 +14,7 @@ test('search is stable and equipment filters describe requirements rather than a
  const all=searchBatch();assert.equal(all.length,40);const result=searchBatch({equipment:'immersion-blender'});assert.ok(result.length>0&&result.length<40);assert.ok(result.every(t=>previewBatch(t.id).candidate.equipment.includes('immersion-blender')));assert.ok(equipmentLabels['immersion-blender']);assert.deepEqual(searchBatch({query:'definitely-unmatched'}),[]);
 });
 test('batch import rejects malformed identity, graph, source, form and profile evidence',()=>{
+ for(const change of [b=>b.templates.pop(),b=>b.sources.O.url='https://example.com/changed',b=>b.manifest.sourceFiles[0].gitBlob='0'.repeat(40),b=>b.templates[0].alternatives[0].id='changed-release-variant']){const b=structuredClone(recipeBatch);change(b);assert.throws(()=>validateBatch(b,catalog));}
  for(const change of[b=>b.templates.push(structuredClone(b.templates[0])),b=>b.templates[0].sources.push('missing'),b=>b.templates[0].components[0].needs[0].form='wrong',b=>b.templates[0].components[0].dependsOn.push('missing'),b=>b.profiles[0].id='missing-profile',b=>b.sources.O.url='javascript:alert(1)',b=>b.manifest.corpusCommit='unknown',b=>b.templates[0].sourceVersion='future',b=>b.registry[0].anchors.push('nonexistent'),b=>b.registry[0].rawCombinationCount++]){const b=structuredClone(recipeBatch);change(b);assert.throws(()=>validateBatch(b,catalog));}
 });
 test('draft favorite uses command contract/backup but cannot become an unapproved plan or actual cooking command',()=>{

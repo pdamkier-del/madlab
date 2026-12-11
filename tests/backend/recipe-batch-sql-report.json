@@ -1,15 +1,21 @@
 {
-  "verifiedAt": "2026-12-11T16:20:08.126Z",
-  "sourceFingerprint": "sha256:e35f6a3de32d2774e0120b4b4bff5d909c77fe018a557c04444cca4285af6e31",
-  "passed": 6,
+  "verifiedAt": "2026-12-11T18:59:09.477Z",
+  "sourceFingerprint": "sha256:01d63818845b6dfbae5035a1d6530858fb037104c47c1817b6178bfb44ba6ef0",
+  "passed": 12,
   "checks": [
     "second isolated SQL identity reads draft favorite without stock or active plan mutation",
     "another authorized SQL identity replays favorite without duplicate event",
     "held draft cannot enter active plan through command reducer",
     "unknown favorite ID rejects rather than entering shared state",
     "unrelated SQL identity cannot read recipe favorites",
-    "isolated restore and application backup preserve held draft favorites and events exactly"
+    "isolated restore and application backup preserve held draft favorites and events exactly",
+    "second SQL identity reads exact reviewed recipe snapshot and three portions",
+    "reviewed recipe without explicit actual raw/drained basis confirmation rejects atomically",
+    "reviewed SQL recipe cook completes once and preserves materialized source snapshot",
+    "second SQL identity retry cannot double deduct reviewed meal",
+    "reviewed recipe SQL undo restores exact compatible lots and active meal",
+    "isolated reviewed recipe recovery preserves snapshot history and compensating undo"
   ],
-  "scope": "Two isolated in-process PostgreSQL/PGlite0.6.3 databases; real SQL migrations/RPC plus candidate JS reducer with synthetic auth.uid fixtures. Not actual hosted Edge/HTTPS/Auth or recipe/safety release.",
+  "scope": "Three isolated in-process PostgreSQL/PGlite0.6.3 databases; real SQL migrations/RPC plus candidate JS reducer with synthetic auth.uid fixtures. Not actual hosted Edge/HTTPS/Auth or recipe/safety release.",
   "privateDataUsed": false
 }

@@ -1,5 +1,6 @@
 import {validateBatch,validateFamilyEvidence} from './recipe-batch-contract.js';
-import {recipeBatchData} from './recipe-batch-data.js';
+import {recipeBatch} from './recipe-batch-core.js';
+export {recipeBatch} from './recipe-batch-core.js';
 import {catalog} from './data.js';
 import {safeId,safeHref,isRecord} from './contracts.js';
 import {materializeRecipe,enumerateCuisineCandidates} from './recipe-engine.js';
@@ -10,8 +11,6 @@ const meaningful=s=>typeof s==='string'&&s.trim().length>0;
 const unique=xs=>new Set(xs).size===xs.length;
 export const equipmentLabels={bowl:'Skål',grater:'Rivejern','immersion-blender':'Stavblender',knife:'Kniv',oven:'Ovn','oven-safe-dish':'Ovnfast fad',pan:'Pande',pot:'Gryde',stove:'Komfur','stove-or-oven':'Komfur eller ovn',thermometer:'Stegetermometer'};
 export {validateBatch} from './recipe-batch-contract.js';
-function freeze(value){if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;}
-export const recipeBatch=freeze(validateBatch(recipeBatchData,catalog));
 export const hasBatchRecipe=id=>recipeBatch.templates.some(t=>t.id===id);
 export function searchBatch({query='',equipment='',favorites=null}={}){
  if(typeof query!=='string'||query.length>200||typeof equipment!=='string'||equipment&&!Object.hasOwn(equipmentLabels,equipment)||favorites!==null&&(!Array.isArray(favorites)||!favorites.every(id=>safeId(id))))fail('Invalid recipe filter.');

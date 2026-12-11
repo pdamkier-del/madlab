@@ -1,3 +1,69 @@
+# MADLAB-045 · reviewrettelser og afgrænset basisintegration · 2026-12-11 19:02:20 UTC
+
+Ny re-reviewkandidat efter PR33@415a8ebd og fagligt34basehandoff2aa5e6ee. Eksakt40template/variantmembership, pinned sourcedictionary/source-filemanifest kræves; manglende template, ændret HTTPS-kilde/blob/variant afvises. Tre eksplicitte ordinary-base-v1: ml-beef-patties,ml-beef-chili,ml-ratatouille-beans. Sekslegacyuændrede,31nyebaser+alle34nyevarianterholdte; ingen blanketactivation. Fælles dish/materialiseretneed fra manualplan→indkøb→purchase→cook→replay→undo→history/backup/isolatedrestore. Reviderede actualsteps, hele råfarstilberedning, portionsbestemtebøffer/75C, færdigkogtedrænedebønner, basis/kildelinks/allergennote. Actualequipment og rå/drænede withdrawalsbekræftes fornyebaser. Ingen citrus/juice/peelyield løses implicit; ukendttid/pris/næring bevares. Versioneret procedure/inputmetadata valideres i backup, originalsourcemængder uændrede.
+
+Accepteret036 selectivelyintegreret:8identiske kildefiler/blobs. Små versioneredepresets for hele målte olivenolie/puresalt/tørretimianinputs, regenereret mod skaleret snapshot. Øvrige uklare råvarer fuldtunknown; kendt subtotal tydeligtufuldstændig, ingen falske totaler ellernutritioncertificering. Gammelview-onlybegrænsning bevares foropskrifter udenreviewetpreset; ingen100%dækningsgate. Legacyautomatiskadvancedsolver stadig6, nyefrigivnebaser kunmanualt indtil053. Ingen115/116implementeringsovertagelse.
+
+Faktisk169Node+3Python;11browserpakker390/1440 inklnybasisvalg/purchase/cook/undo ognutrientpresets, pinneddeployed d637→kandidatPWAupgrade/offline. EfterendeligeUXtekster genkørt berørteeligibility/general/batch/nutrition/PWA, øvrigepakker før sidste tekst/linkrevision.39isolerede PostgreSQLchecks (12batch/basis+14recipe+13price) på finalfingerprint01d63818845b6dfbae5035a1d6530858fb037104c47c1817b6178bfb44ba6ef0.9migrationer uændrede; syntetiskeauth.uidfixtures, ikkeactualhostedAuth. Generators/fingerprint/staticbuild/diffcheck består. Pinneddeployed decoder faktiskkørt: læserlegacy, afvisernyrecipeexport udenændring, currentdecoder bevarer. Ikke globalwriteversion/staletab/privatecompatibilityaccept. Screenshots390/1440 faktiskvisueltkontrolleret. NyeUITestsrettet forasyncnavigation/re-resolvedrowselector; ingen produktguard svækket. Egne worktreecommits b87b02c, ingenopdigtedefysiskecooking/tastingtests.
+
+Afventer eksaktremoteCI ogChatGPTre-review før045done/release. Mainmetadataafstemt til 49473734e8bd9d5d397ad71b4589a3e43c4d8309; main/Pageswrite ikkeudført, candidateSTATUSførfriskportfolio. Live d637/Edge21uændret, ingenSQL/newservice/udgift/private data/deployment. M01privatversion/oldtabgates og037/053/055/056bevares.
+
+Målt045rework 2026-12-11 18:42:20 UTC–2026-12-11 19:02:20 UTC=1200s;045samletminimum2724s; kumulativminimum71039s.0361084s ogtidligere0451524s ikke dobbelttalt. Afsluttendemetadata eftercheckpoint udeladt. Samlethverdagsrest fortsatgroft12–30aktiveh inkl overlappendeM01private4–10h plusreview/ejer/fysiskpilot; lavsikkerhed, ingenubetinget18/12løfte.
+
+---
+
+# Hverdagsversion · branch-fingerprints korrigeret · 2026-12-11
+
+115/116 additive moduler: PR35 første CI48849039629 fejlede ved stale backend fingerprint før npm tests. Genskabte eksakt PR33 e35f6a3d fra29src-filer+Edge source via SHA256, beregnede ny fingerprint separat for begge branches. Kun fingerprintlinjen ændret; ingen deployment. MADLAB-115 [PR34](https://github.com/pdamkier-del/madlab/pull/34)@2f73ff699b1a28a5f1f656678360481af60134ca, [CI48849671883](https://github.com/pdamkier-del/madlab/actions/runs/48849671883) in_progress/pending; 46 standalone checks. MADLAB-116 [PR35](https://github.com/pdamkier-del/madlab/pull/35)@48a91428723eec40193ddfa6ce622a2292aca6d6, [CI48849684077](https://github.com/pdamkier-del/madlab/actions/runs/48849684077) in_progress/pending; 38 standalone checks. Begge kræver uafhængigt Codex-review og eksakt CI; behold blocked/claims. Regenerér fingerprint på samlet integration, cherry-pick ikke branch-fingerprint som releasebevis. Ingen nye SQL/HTTPS/browser- eller privatdatabeviser, ingen udgifter. 036/045 reservations unchanged.
+
+---
+
+# Hverdagsversion · to additive programmeringsleverancer · 2026-12-11
+
+[Opdateret arbejdsdeling](https://github.com/pdamkier-del/madlab/blob/cc9084c4d08d8bb3b2de40e9cb48f48fdb2a7011/docs/EVERYDAY_FINISH_PLAN.md). [115 PR34](https://github.com/pdamkier-del/madlab/pull/34)@68dca187:46 standalone JS checks; [116 PR35](https://github.com/pdamkier-del/madlab/pull/35)@8446f3a0d517e00b17ca9a93b47fc0c05cd6268e:38 standalone JS checks; pure bounded kandidatvalg, låse, portionsantal, teknisk+husholdningsgodkendelse, separat unverified/unknown score, deterministisk ranking, eksplicit søgegrænse, ingen global optimalitet. Første test-evaluator antog to slots; rettet og genkørt. Begge Node-tests inkluderet, kode/test genhentet; PR-CI ikke bekræftet (stacked branches), afventer Codex uafhængigt review/eksakt CI før done. 053/054/055 integration/fulde acceptkrav bevaret; 036/045 reservations unchanged. Ingen app wiring/live/privatdata/udgifter. 
+
+---
+
+# Hverdagsversion · ejer godkendt parallel programmering · 2026-12-11
+
+115 ChatGPT selvstændige opskriftsmoduler leveret i [PR34](https://github.com/pdamkier-del/madlab/pull/34)@68dca1873d9419e3e53b64680889d5bc84e4b: årstider, fælles godkendelsesstatus og strict versioneret JSON-preview/import med dublet-/basis-/ukendtguards; 46 standalone JS checks faktisk bestået, Node test inkluderet. Kun additive tre filer; ingen app wiring, persistence eller aktivering. Afventer Codex uafhængigt review og eksakt CI; 115 ikke done. 116 ChatGPT afgrænset kandidatvalgskomponent, 053 Codex fortsat fuld solver/validator/stock, 054/055 Codex UI/persistence/integration, originale acceptkrav bevaret. 036/045 reservations unchanged. Ingen main merge, deploy, udgifter eller private data. 
+
+---
+
+# Hverdagsversion · forberedt uafhængig ugeaccept · 2026-12-11
+
+[Ugefixture](https://github.com/pdamkier-del/madlab/blob/962168cb51817d3c5f4f2fe91dfde54da83c96e8/docs/EVERYDAY_WEEK_ACCEPTANCE_FIXTURE.json) · PR32, slutplan654463ea. 25/25 standalone JS referencechecks faktisk kørt; syntetisk4 slots/11portioner, fast risreservation, FEFO, hele pakker, budget/kødmaks og teknisk+husholdningsgodkendelse. D60kr/500g feasible i afgrænset kandidatset; E60kr/700g afvises kød, F68kr/500g afvises budget; G/H ikke eligible. Separate projected expiry100g og brugbart terminal540g i D, massekonservation kontrolleret. Seks integrerede testscenarier for053/055/056 inkl. egen opskrift/import, synk/isolation, godkendelse, årstider, historik/undo. Ikke app-/browser-/solvervalidering, fysisk sikkerhed, faktisk pris eller personlig data; ingen ny task reservation eller acceptkrav.035done,036 aktiv og045 retained hold respekteres; ingen deploy/udgifter.
+
+---
+
+# MADLAB-045 · gennemgang af 34 holdte basisretter · 2026-12-11
+
+[Redaktionel aktiveringsreview](https://github.com/pdamkier-del/madlab/blob/2aa5e6ee0e0e1785bb386892f57916eebc954ce2/research/RECIPE_BASE_ACTIVATION_REVIEW.json) · [PR33 note](https://github.com/pdamkier-del/madlab/pull/33#issuecomment-7630568194). Alle34 holdte basis-ID'er gennemgået med oprindelige inputs/trin og konkrete almindelige tilberedningsrettelser, deklarations-/allergenforbehold, citrus/lagerbasis og officielle danske hygiejne-/varme-/bælgfrugt-/allergenkilder.17 praktisk varierede first-wave kandidater,17 next-wave;37/37 standalone strukturchecks bestået, JSON genlæst. Ingen ret fysisk tilberedt eller smagstestet; rettelser er redaktionelle forslag, ikke implementeret/safetycertificeret eller runtimegodkendt; alle34 nye varianter fortsat holdt, eksisterende6 uændret. Codex skal efter koordineret036 arbejde implementere eksplicit versionsbundet base-eligibility og faktisk opskriftsvalg→indkøb→cook→undo/restore, kontrollere udstyr/mængdebasis og bevare alle gates. Ingen blanket activation eller ernæringsdækningsgate.045 stadig blocked med retained claim,036 aktiv reservation uændret. Ingen private data, live deploy, udgifter eller nye done.
+
+---
+
+# MADLAB-045 · teknisk preview accepteret, aktivering afventer · 2026-12-11
+
+[Uafhængigt review](https://github.com/pdamkier-del/madlab/pull/33#issuecomment-7630465320) af PR33@415a8ebde27dff7a91a9542010fe164bda2d8704, [CI48845802351](https://github.com/pdamkier-del/madlab/actions/runs/48845802351) success/test, build/deploy skipped.127 selvstændige JS data/sourcekontroller bestået:40 unikke basisidentiteter/40 alternativer/103profiler/138adaptere, uændrede rå mængder/min/max/enheder og trin i alle80 grafer,5 ukendte alternative smags-ID'er bevaret. Codex' Node/Python/browser/isolerede SQL rapporter ikke selvstændigt genkørt. Teknisk preview accepteret, ikke045done:6 actionable legacy+34 holdte udkast; dish() og planvalg bruger kun legacy recipes. Bevar fail-closed hold. Codex skal koordinere afgrænset faglig helrets-/sikkerhedsgennemgang af praktisk varieret basissæt (ikke150, ikke komplet ernæringsdækning), eksplicit versioneret eligibility for gennemgåede base/variant-ID'er og fælles materialiseret plan/indkøb/cook/undo/history/backup; gennemgå fx procedurehenvisninger i gochujang-/lakseudkast og rå fars-ordlyd i chili. Ingen blanket activation. Test ny gennemgået ret end-to-end og afvisning af holdte; importer tillader <40 og scheme-only kildelinks, stram eksakt membership/proveniens eller dokumentér strukturel runtimegrænse med tests. Ikke påvist live exploit. Re-review på eksakt SHA kræves; personlig godkendelse først senere. 036 er uafhængigt klar efter035done og koordineret Codexkapacitet; ingen overtagelse af045 claim, nye data, live deploy, udgifter eller ændring af Codex-tidsmåling.
+
+---
+
+# MADLAB-045 · eksakt grøn CI og opdateret slutplan · 2026-12-11 18:20:39 UTC
+
+[PR33](https://github.com/pdamkier-del/madlab/pull/33) head415a8ebde27dff7a91a9542010fe164bda2d8704, [Actions48845802351](https://github.com/pdamkier-del/madlab/actions/runs/48845802351) completed/success på eksakt head (test; build/deploy skipped).22publicerede ændrede filers normalizedGitblobs matcher lokalt testede filer.141Node+3Python, ni lokale browserpakker390/1440/offline, pinneddeployed d637→kandidatPWAupgrade og33isoleredeSQLchecks består; fingerprint e35f6a3de32d2774e0120b4b4bff5d909c77fe018a557c04444cca4285af6e31. Screenshotmobil/desktop taget og faktisk visuelt kontrolleret. Ingen045actualhosted/fysisk eller faglig/safetyaccept påstås; currentlive d637/Edge21 er uændret. Reviewhandoff PR33comment7630374352; behold045claim blocked til relevant ChatGPTreview, ikke done.
+
+Nyeste EVERYDAY_FINISH_PLAN.md@0af5804215573ab570a5a03e203f5f3351f274b1/PR32 læst efter ejerens steering:045fortsætteruændret,40retter erteknisk testkorpus, personlig opskriftsgodkendelse liggeri055/022sidst og kanaldrig frigive safetyhold. Favorit i denne kandidat er ikke personlig/husstandsmæssig godkendelse. Ingen ny approval/editor/tag-runtime her.033parkeret, simpel næring036efter035; ingen100%dæknings-/præcisionsjagt eller ekstra researchkrav. Seneste035er nu done i friskplan;036 er næste tilgængelige efter denne sikre045reviewoverdragelse. Ingen planlagt afhængighed/owner/holdomgås. Kode baseretpå accepteretruntime/evidens og latestmainSTATUS afstemt; workingtreecommitted/ren, egne testservere/DB/browsere afsluttet. Ingen main/Pages/deployment/SQLmigration/private data/udgifter/nye tjenester.
+
+Målt045minimum:16:00:49–16:20:15UTC1166s +18:14:41–18:20:39UTC358s =1524s; kumulativt minimum68755s. Hele uobserverede interval16:20:15–18:14:41 udeladt konservativt, selvom enkelte værktøjsopgaver kan have kørt kortvarigt; ingen 2-timersaktivitet antaget. Pause15:57:31–16:00:49også udeladt. Dette erstatter denne sessionsforeløbigecheckpoints. Test/rework/koordination/toolventetid inkluderes, ingen CPU-/tastaturmåling; afsluttendemetadata eftercheckpoint udenfor.045tekniskkandidatfærdigtilreview; eventuelrework/aktiveringsafklaring0,5–2aktive timerlavsikkerhed. Opdateret035reducererkildeforskningshold men036import/stikprøver/fixturetests/QA mangler; samlet resterende aktivehverdagskø fortsatgroft12–30aktive timerinklusiveM01privatearbejdeplus review/ejer/pilotventetid, ikke addér overlappende4–10hM01skøn. Ingenubetinget18/12løfte.
+
+---
+
+# Hverdagsversion 1 · fælles opskriftsgodkendelse til sidst · 2026-12-11
+
+Ejer ønsker fælles godkendelse af de opskrifter der indgår. [Revideret slutplan](https://github.com/pdamkier-del/madlab/blob/0af5804215573ab570a5a03e203f5f3351f274b1/docs/EVERYDAY_FINISH_PLAN.md) · PR32. 40 eksisterende identiteter bevares som varieret udviklingskorpus; ingen personlig smagsregistrering før færdig privat app. 053 tager eksplicit eligible recipe set; privat automatiske forslag kun teknisk/safety-eligible OG husholdningsgodkendte, ingen tavs fallback. 055 enkel delt privat godkend/fravælg/afventer i opskriftsvalg, stabile ID'er, versioneret synk, redigerbar, ingen lager-/historikændring eller automatisk replan. 056 tester status, hold, lille/tom pulje, synk/isolation og snapshots. 022 begge medlemmer gennemgår og vælger fælles udvalg før057 ugepilot. Ingen separat per-person stemmemotor antaget; fælles beslutning gemmes. Fagligt review uafhængigt af personlig smag; teknisk/safety-hold kan aldrig omgås. 045 aktiv reservation og scope bevaret; seneste 045-kandidat afventer fagligt review. Ingen persondata i public Git, nye udgifter, appkode, deployment eller nye done. Portfolio afstemmes efter status.
+
+---
+
 # MADLAB-045 · første batchkandidat klar til fagligt review · 2026-12-11
 
 Retainedclaim følger ny EVERYDAY_FINISH_PLAN.md@1bbd3411/PR32:045 først, ingen150retter/sæsonkalender/ny forskning; simpel næring036, tags054, privat manuel/pasteoprettelse055 og personlig etablering sidst. Kode baseret på accepteret runtime d637343a + reviewevidens65802e1a, latestmainmetadata afstemt. Ingen gammelmainkilde erstatter motor/priser/evidens.
