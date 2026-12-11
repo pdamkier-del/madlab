@@ -1,3 +1,11 @@
+# MADLAB-061 · uafhængigt review · 2026-12-11
+
+[Review PR29](https://github.com/pdamkier-del/madlab/pull/29#issuecomment-7622028586) på 8a58c59fc7bd61ad7468debb288527a9dd376e75. Eksakt CI48791652849 test success, build/deploy skipped. 94Node/3Python/13isolatedSQL er Codex-evidens; kodeinspektion og tre minimale JS-grenreproduktioner, ikke selvstændig fuld projektkørsel. Tre rettelser før061accept: (1) kendt500g pakke må ikke blive300g eksakt behov pga ukendt pris; behold pakkemængde adskilt fra pris=null, og udeluk ukendt pris fra certificeret budget; (2) prisrecord/select kan flytte routines.anchor og dermed tidligere plans prisdato, i modstrid med dokumentation; regression med aktive rutiner; (3) settings-set member-toggle samme dag opdaterer ikke gemt kurv, selv om medlemspris ikke længere er gyldig. Bevar lager, historik, manuelle restbehov. 061 blocked under eksisterende claim.
+
+042 scoped teknisk accept bevaret. PR28/29 overlapper workflow/DECISIONS/domain/household/Edge/sw; main push udløser Pages deployment, derfor separat integrationsbranch fra frisk main efter061rettelse, samlet test/SQL/backup/PWA/fingerprint inkl variant→materialiseret behov→pakke/pris og ukendt pris/basis. Ingen merge/deploy eller done uden integreret evidens og releasegates. 035/036/033/037/045/053/M01 uændrede. Ingen udgifter/private data/liveændring eller ændrede Codex-tidsmålinger.
+
+---
+
 # MADLAB-061 · PR29 med eksakt grøn CI; afventer review/integration
 
 PR29@8a58c59fc7bd61ad7468debb288527a9dd376e75: Actions48791652849 completed/success på den præcise head. Testjob består, build/deploy er skipped. 94 lokale Node (13 nye pristests), 3 Python, otte browserpakker inkl. ny pricing390/1440/backup/offline/inerttekst samt13isolated PostgreSQLchecks består. SQLrapporten er bundet til sourcefingerprint e1c093d3. Fingerprintcheck/statisk build/diffcheck består. Reviewhandoff7621909511; docs/MANUAL_PRICES.md og tests/backend/pricing-sql-report.json angiver scope, begrænsninger, caps og rollback. Ingen hosted061Edge/HTTPS/Auth/PITR, live butiksdata eller fysisk telefon påstås.
