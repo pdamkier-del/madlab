@@ -1,0 +1,2306 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "status": "partial factual source review; identity/conditional proxy selection only, not runtime mapping acceptance",
+  "source": {
+    "release": "DTU FCDB 6.1 May 2026",
+    "doi": "https://doi.org/10.11583/DTU.32312844.v1",
+    "sha256": "aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09",
+    "license": {
+      "dataset": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026). The Danish Food Composition Database, version 6.1, May 2026. National Food Institute, Technical University of Denmark.",
+      "changes": "Schema/parameter metadata extracted without altering the source workbook; no catalog mappings or nutrient values activated."
+    },
+    "indexRef": "750a514f961ada3093032162b8e977ac603a34bf",
+    "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026). The Danish Food Composition Database, version 6.1, May 2026. National Food Institute, Technical University of Denmark.",
+    "extractRef": "b2bfc633b58ad5d2344dc638fb53c0417868767a",
+    "rawTsv": "review/fcdb-legacy-30-review.tsv",
+    "metadata": "review/fcdb-legacy-30-basis-metadata.json"
+  },
+  "checks": {
+    "rows": 150,
+    "foodIds": 30,
+    "uniquePairs": 150,
+    "matchingLiteralTableNormalized": true,
+    "sourceUnitAndCellChecks": true,
+    "legacyRows": 22,
+    "counts": {
+      "conditional-proxy": 5,
+      "direct-identity": 7,
+      "hold": 9,
+      "unknown": 1
+    }
+  },
+  "limitations": [
+    "Source workbook hash/schema independently reported by Codex; reviewer checked extracted TSV and metadata, not original bytes or full 6.1 documentation. Raw 0 is not an inferred missing value. Legacy mass_basis_unverified is not edible mass. No automatic food mapping/production activation. Source metadata FoodEx2 can identify the analysed part, not household yield.",
+    "All 22 legacy IDs reviewed; broader 628-choice catalog still requires systematic candidate coverage; 035 not done. Per100g approval remains null until release basis and input semantics resolved. Candidate report is not an activation manifest."
+  ],
+  "oliveOilConversionCandidate": {
+    "value": 0.918,
+    "unit": "g/ml",
+    "status": "reference estimate; not production-approved",
+    "source": "FAO/INFOODS Density Database version 2.0, p.11 (PDF page 14), Oil, vegetable, olive, TB",
+    "url": "https://www.fao.org/fileadmin/templates/food_composition/documents/density_DB_v2_0_01.pdf",
+    "example": {
+      "ml": 15,
+      "gram": 13.77,
+      "kcal": 123.93
+    }
+  },
+  "next": [
+    "Obtain/read exact FCDB6.1 documentation for edible source basis; cite locator only, no redistribution. Define weighed edible inputs versus stock acquisition mass, not automatic assumption. Explicit drained, juice and trim yields; unknown null.",
+    "Build broad candidate coverage against pinned catalog and 1390-ID index, preserve all unreviewed as unknown. Do not mark 035 or 036 accepted until source/basis/candidate coverage gates satisfied."
+  ],
+  "rows": [
+    {
+      "id": "pasta",
+      "name": "Rigatoni",
+      "form": "tør",
+      "unit": "g",
+      "decision": "conditional-proxy",
+      "selectedCandidateFoodId": "305",
+      "reason": "Generic dry ordinary pasta estimate only; not wholegrain/cooked; previous 305 extract retained. Confirm ordinary wheat formulation and edible dry input.",
+      "candidateFoodIds": [
+        "305"
+      ],
+      "rejected": [
+        {
+          "foodId": "377",
+          "nameDa": "Makaroni, spaghetti, fuldkorns-, rå",
+          "nameEn": "Macaroni, spaghetti, whole meal, raw",
+          "group": "Pastaprodukter",
+          "cell": "Food!A236"
+        },
+        {
+          "foodId": "1296",
+          "nameDa": "Pasta, kogt",
+          "nameEn": "Pasta, boiled",
+          "group": "Pastaprodukter",
+          "cell": "Food!A938"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "305",
+          "foodName": "Pasta, rå",
+          "foodEx2": null,
+          "foodEx2Cell": null,
+          "nutrients": [],
+          "priorExtract": "750a514f961ada3093032162b8e977ac603a34bf/review/fcdb-pasta-candidates.json"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "tomat",
+      "name": "Cherrytomater",
+      "form": "rå",
+      "unit": "g",
+      "decision": "conditional-proxy",
+      "selectedCandidateFoodId": "52",
+      "reason": "Generic raw tomato, stem excluded; cherry cultivar not represented. Explicit estimated proxy only, edible stem-free grams.",
+      "candidateFoodIds": [
+        "52"
+      ],
+      "rejected": [
+        {
+          "foodId": "169",
+          "nameDa": "Tomat, soltørret",
+          "nameEn": "Tomato, sun-dried",
+          "group": "Frugt-grøntsager",
+          "cell": "Food!A119"
+        },
+        {
+          "foodId": "596",
+          "nameDa": "Tomat, flået, konserves",
+          "nameEn": "Tomato, peeled, canned",
+          "group": "Grøntsagskonserves",
+          "cell": "Food!A390"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "52",
+          "foodName": "Tomat, uspec., rå",
+          "foodEx2": "Tomatoes, PART-CONSUMED-ANALYSED = W/o stem",
+          "foodEx2Cell": "Food!G45",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "20.661150377009498",
+              "tableCell": "Data_Table!F48",
+              "normalizedCell": "Data_Normalised!H4950",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "0.78263888888888899",
+              "tableCell": "Data_Table!H48",
+              "normalizedCell": "Data_Normalised!H4952",
+              "sourceIds": "1842, 1859, 2127"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "3.3240880993028901",
+              "tableCell": "Data_Table!L48",
+              "normalizedCell": "Data_Normalised!H4956",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "1.4421212121212099",
+              "tableCell": "Data_Table!N48",
+              "normalizedCell": "Data_Normalised!H4958",
+              "sourceIds": "1305, 1842, 1859, 2127"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0.15",
+              "tableCell": "Data_Table!O48",
+              "normalizedCell": "Data_Normalised!H4959",
+              "sourceIds": "1068, 2127"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "linser",
+      "name": "Røde linser, tørre",
+      "form": "tør",
+      "unit": "g",
+      "decision": "direct-identity",
+      "selectedCandidateFoodId": "1799",
+      "reason": "Red dry raw lentils confirmed; use dry edible weighed input, not cooked weight.",
+      "candidateFoodIds": [
+        "1799"
+      ],
+      "rejected": [
+        {
+          "foodId": "1800",
+          "nameDa": "Linser, grønne, tørrede, rå",
+          "nameEn": "Lentils, green, dried, raw",
+          "group": "Tørrede bælgplanter",
+          "cell": "Food!A1199"
+        },
+        {
+          "foodId": "1807",
+          "nameDa": "Linser, grønne, kogte, konserves",
+          "nameEn": "Lentils, green, boiled, canned",
+          "group": "Konserves af bælgplanter",
+          "cell": "Food!A1206"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "1799",
+          "foodName": "Linser, røde, tørrede, rå",
+          "foodEx2": "Lentils (dry), QUALITATIVE-INFO = Red",
+          "foodEx2Cell": "Food!G1198",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "322.56",
+              "tableCell": "Data_Table!F1201",
+              "normalizedCell": "Data_Normalised!H121327",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "26.0729166666667",
+              "tableCell": "Data_Table!H1201",
+              "normalizedCell": "Data_Normalised!H121329",
+              "sourceIds": "2184"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "40.925416666666699",
+              "tableCell": "Data_Table!L1201",
+              "normalizedCell": "Data_Normalised!H121333",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "18.508333333333301",
+              "tableCell": "Data_Table!N1201",
+              "normalizedCell": "Data_Normalised!H121335",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "1.95",
+              "tableCell": "Data_Table!O1201",
+              "normalizedCell": "Data_Normalised!H121336",
+              "sourceIds": "2184"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "kikaert",
+      "name": "Kikærter, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "decision": "hold",
+      "selectedCandidateFoodId": null,
+      "reason": "1812 canned in water; drained basis not explicit. 1813 steamed is different water content; no interchange.",
+      "candidateFoodIds": [
+        "1812",
+        "1813"
+      ],
+      "rejected": [
+        {
+          "foodId": "1803",
+          "nameDa": "Kikærter, tørrede, rå",
+          "nameEn": "Chickpeas, dry, raw",
+          "group": "Tørrede bælgplanter",
+          "cell": "Food!A1202"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "1812",
+          "foodName": "Kikærter, lyse, kogte, konserves",
+          "foodEx2": "Canned or jarred peas, SOURCE = Chickpea (as plant), SURROUNDING-MEDIUM = In water",
+          "foodEx2Cell": "Food!G1211",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "113.1",
+              "tableCell": "Data_Table!F1214",
+              "normalizedCell": "Data_Normalised!H122692",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "7.21875",
+              "tableCell": "Data_Table!H1214",
+              "normalizedCell": "Data_Normalised!H122694",
+              "sourceIds": "2184"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "11.981249999999999",
+              "tableCell": "Data_Table!L1214",
+              "normalizedCell": "Data_Normalised!H122698",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "7.8",
+              "tableCell": "Data_Table!N1214",
+              "normalizedCell": "Data_Normalised!H122700",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "2.2999999999999998",
+              "tableCell": "Data_Table!O1214",
+              "normalizedCell": "Data_Normalised!H122701",
+              "sourceIds": "2184"
+            }
+          ]
+        },
+        {
+          "foodId": "1813",
+          "foodName": "Kikærter, lyse, dampede, spiseklare",
+          "foodEx2": "Chickpeas (dry), PROCESS = Steaming",
+          "foodEx2Cell": "Food!G1212",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "149.55000000000001",
+              "tableCell": "Data_Table!F1215",
+              "normalizedCell": "Data_Normalised!H122797",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "9.875",
+              "tableCell": "Data_Table!H1215",
+              "normalizedCell": "Data_Normalised!H122799",
+              "sourceIds": "2184"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "15.79",
+              "tableCell": "Data_Table!L1215",
+              "normalizedCell": "Data_Normalised!H122803",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "10.845000000000001",
+              "tableCell": "Data_Table!N1215",
+              "normalizedCell": "Data_Normalised!H122805",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "2.8",
+              "tableCell": "Data_Table!O1215",
+              "normalizedCell": "Data_Normalised!H122806",
+              "sourceIds": "2184"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "boenne",
+      "name": "Hvide bønner, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "decision": "hold",
+      "selectedCandidateFoodId": null,
+      "reason": "1815 boiled dry-origin white beans, no verified equivalence to drained canned beans.",
+      "candidateFoodIds": [
+        "1815"
+      ],
+      "rejected": [
+        {
+          "foodId": "1801",
+          "nameDa": "Bønner, hvide, tørrede, rå",
+          "nameEn": "Beans, white, dried, raw",
+          "group": "Tørrede bælgplanter",
+          "cell": "Food!A1200"
+        },
+        {
+          "foodId": "1808",
+          "nameDa": "Baked beans (hvide bønner i tomatsauce)",
+          "nameEn": "Baked beans (white beans in tomato sauce)",
+          "group": "Konserves af bælgplanter",
+          "cell": "Food!A1207"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "1815",
+          "foodName": "Hvide bønner, tørrede og kogt",
+          "foodEx2": "Borlotti or other common beans (dry), PROCESS = Boiling, QUALITATIVE-INFO = White",
+          "foodEx2Cell": "Food!G1214",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "133.80666666666701",
+              "tableCell": "Data_Table!F1217",
+              "normalizedCell": "Data_Normalised!H123007",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "10.3333333333333",
+              "tableCell": "Data_Table!H1217",
+              "normalizedCell": "Data_Normalised!H123009",
+              "sourceIds": "2184"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "13.4433333333333",
+              "tableCell": "Data_Table!L1217",
+              "normalizedCell": "Data_Normalised!H123013",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "14.1",
+              "tableCell": "Data_Table!N1217",
+              "normalizedCell": "Data_Normalised!H123015",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "1.1666666666666701",
+              "tableCell": "Data_Table!O1217",
+              "normalizedCell": "Data_Normalised!H123016",
+              "sourceIds": "2184"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "ris",
+      "name": "Ris, tørre",
+      "form": "tør",
+      "unit": "g",
+      "decision": "conditional-proxy",
+      "selectedCandidateFoodId": "1252",
+      "reason": "Raw polished white dry rice; generic legacy rice requires explicit white-rice variant and dry edible grams.",
+      "candidateFoodIds": [
+        "1252"
+      ],
+      "rejected": [
+        {
+          "foodId": "156",
+          "nameDa": "Ris, brune, rå",
+          "nameEn": "Rice, brown, raw",
+          "group": "Korn og gryn",
+          "cell": "Food!A109"
+        },
+        {
+          "foodId": "1271",
+          "nameDa": "Ris, parboiled, rå",
+          "nameEn": "Rice, parboiled, raw",
+          "group": "Korn og gryn",
+          "cell": "Food!A922"
+        },
+        {
+          "foodId": "1973",
+          "nameDa": "Ris, kogte",
+          "nameEn": "Rice, boiled",
+          "group": "Korn og gryn",
+          "cell": "Food!A1370"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "1252",
+          "foodName": "Ris, polerede, rå",
+          "foodEx2": "Rice grain, polished, PROCESS = Drying (dehydration), QUALITATIVE-INFO = White",
+          "foodEx2Cell": "Food!G908",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "354.2",
+              "tableCell": "Data_Table!F911",
+              "normalizedCell": "Data_Normalised!H89906",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "8.4014000000000006",
+              "tableCell": "Data_Table!H911",
+              "normalizedCell": "Data_Normalised!H89908",
+              "sourceIds": "1825"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "77.098600000000005",
+              "tableCell": "Data_Table!L911",
+              "normalizedCell": "Data_Normalised!H89912",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0.7",
+              "tableCell": "Data_Table!N911",
+              "normalizedCell": "Data_Normalised!H89914",
+              "sourceIds": "1825"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "1.2",
+              "tableCell": "Data_Table!O911",
+              "normalizedCell": "Data_Normalised!H89915",
+              "sourceIds": "1825"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "citron",
+      "name": "Citron",
+      "form": "rå",
+      "unit": "g",
+      "decision": "hold",
+      "selectedCandidateFoodId": null,
+      "reason": "21 excludes peel/seeds; 268 juice; 756 peel. Existing recipe uses juice or vague seasoning; separate weighed juice/peel/whole inventory and measured yield.",
+      "candidateFoodIds": [
+        "21",
+        "268",
+        "756"
+      ],
+      "rejected": [],
+      "rawEvidence": [
+        {
+          "foodId": "21",
+          "foodName": "Citron, rå",
+          "foodEx2": "Lemons, PART-CONSUMED-ANALYSED = W/o peel, PART-CONSUMED-ANALYSED = W/o seeds",
+          "foodEx2Cell": "Food!G16",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "44.2",
+              "tableCell": "Data_Table!F19",
+              "normalizedCell": "Data_Normalised!H1601",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "0.5",
+              "tableCell": "Data_Table!H19",
+              "normalizedCell": "Data_Normalised!H1603",
+              "sourceIds": "1825"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "3.875",
+              "tableCell": "Data_Table!L19",
+              "normalizedCell": "Data_Normalised!H1607",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "1.2",
+              "tableCell": "Data_Table!N19",
+              "normalizedCell": "Data_Normalised!H1609",
+              "sourceIds": "1825"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "1.1000000000000001",
+              "tableCell": "Data_Table!O19",
+              "normalizedCell": "Data_Normalised!H1610",
+              "sourceIds": "1825"
+            }
+          ]
+        },
+        {
+          "foodId": "268",
+          "foodName": "Citronsaft, friskpresset",
+          "foodEx2": "Juice, lemon",
+          "foodEx2Cell": "Food!G179",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "31.2",
+              "tableCell": "Data_Table!F182",
+              "normalizedCell": "Data_Normalised!H18010",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "0.38124999999999998",
+              "tableCell": "Data_Table!H182",
+              "normalizedCell": "Data_Normalised!H18012",
+              "sourceIds": "1342"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "3.8187500000000001",
+              "tableCell": "Data_Table!L182",
+              "normalizedCell": "Data_Normalised!H18015",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!N182",
+              "normalizedCell": "Data_Normalised!H18017",
+              "sourceIds": "1344"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!O182",
+              "normalizedCell": "Data_Normalised!H18018",
+              "sourceIds": "1342"
+            }
+          ]
+        },
+        {
+          "foodId": "756",
+          "foodName": "Citronskal, rå",
+          "foodEx2": "Citrus fruit peel",
+          "foodEx2Cell": "Food!G523",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "51.5",
+              "tableCell": "Data_Table!F526",
+              "normalizedCell": "Data_Normalised!H51072",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "1.5",
+              "tableCell": "Data_Table!H526",
+              "normalizedCell": "Data_Normalised!H51074",
+              "sourceIds": "1938"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "5.4",
+              "tableCell": "Data_Table!L526",
+              "normalizedCell": "Data_Normalised!H51077",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "10.6",
+              "tableCell": "Data_Table!N526",
+              "normalizedCell": "Data_Normalised!H51079",
+              "sourceIds": "1865"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0.3",
+              "tableCell": "Data_Table!O526",
+              "normalizedCell": "Data_Normalised!H51080",
+              "sourceIds": "1938"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "spinat",
+      "name": "Spinat",
+      "form": "rå",
+      "unit": "g",
+      "decision": "direct-identity",
+      "selectedCandidateFoodId": "50",
+      "reason": "Raw spinach; use cleaned edible raw grams, not frozen or cooked.",
+      "candidateFoodIds": [
+        "50"
+      ],
+      "rejected": [
+        {
+          "foodId": "843",
+          "nameDa": "Spinat, hakket, dybfrost",
+          "nameEn": "Spinach, chopped, frozen",
+          "group": "Frosne grøntsager",
+          "cell": "Food!A593"
+        },
+        {
+          "foodId": "958",
+          "nameDa": "Spinat, konserves",
+          "nameEn": "Spinach, canned",
+          "group": "Grøntsagskonserves",
+          "cell": "Food!A680"
+        },
+        {
+          "foodId": "1749",
+          "nameDa": "Spinat, helbladet, dybfrost",
+          "nameEn": "Spinach, whole leaf, frozen",
+          "group": "Frosne grøntsager",
+          "cell": "Food!A1149"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "50",
+          "foodName": "Spinat, rå",
+          "foodEx2": "Spinaches",
+          "foodEx2Cell": "Food!G43",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "24.4444444444444",
+              "tableCell": "Data_Table!F46",
+              "normalizedCell": "Data_Normalised!H4753",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "2.625",
+              "tableCell": "Data_Table!H46",
+              "normalizedCell": "Data_Normalised!H4755",
+              "sourceIds": "1073, 1825"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "1.26111111111111",
+              "tableCell": "Data_Table!L46",
+              "normalizedCell": "Data_Normalised!H4759",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "1.9",
+              "tableCell": "Data_Table!N46",
+              "normalizedCell": "Data_Normalised!H4761",
+              "sourceIds": "1825"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0.56666666666666698",
+              "tableCell": "Data_Table!O46",
+              "normalizedCell": "Data_Normalised!H4762",
+              "sourceIds": "1073, 1825"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "loeg",
+      "name": "Løg",
+      "form": "rå",
+      "unit": "g",
+      "decision": "direct-identity",
+      "selectedCandidateFoodId": "716",
+      "reason": "FoodEx2 excludes roots, tops, peel; actual stock mass may include these. Weighed trimmed grams required.",
+      "candidateFoodIds": [
+        "716"
+      ],
+      "rejected": [
+        {
+          "foodId": "114",
+          "nameDa": "Løg, ristede",
+          "nameEn": "Onions, chopped and deepfried",
+          "group": "Andre grøntsagsprodukter",
+          "cell": "Food!A87"
+        },
+        {
+          "foodId": "424",
+          "nameDa": "Løg, hakkede, dybfrost",
+          "nameEn": "Onions, chopped, frozen",
+          "group": "Rod- og knoldgrøntsager",
+          "cell": "Food!A269"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "716",
+          "foodName": "Løg, rå",
+          "foodEx2": "Onions, PART-CONSUMED-ANALYSED = W/o roots, PART-CONSUMED-ANALYSED = W/o tops, PART-CONSUMED-ANALYSED = W/o peel",
+          "foodEx2Cell": "Food!G489",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "43.193009446693701",
+              "tableCell": "Data_Table!F492",
+              "normalizedCell": "Data_Normalised!H47768",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "1.24583333333333",
+              "tableCell": "Data_Table!H492",
+              "normalizedCell": "Data_Normalised!H47770",
+              "sourceIds": "1073, 2127"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "8.4276388085598608",
+              "tableCell": "Data_Table!L492",
+              "normalizedCell": "Data_Normalised!H47774",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "1.8638461538461499",
+              "tableCell": "Data_Table!N492",
+              "normalizedCell": "Data_Normalised!H47776",
+              "sourceIds": "1305, 2127"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "8.5714285714285701E-2",
+              "tableCell": "Data_Table!O492",
+              "normalizedCell": "Data_Normalised!H47777",
+              "sourceIds": "1073, 2127"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "hvidloeg",
+      "name": "Hvidløg",
+      "form": "rå",
+      "unit": "g",
+      "decision": "direct-identity",
+      "selectedCandidateFoodId": "205",
+      "reason": "FoodEx2 excludes peel; trimmed edible raw grams required.",
+      "candidateFoodIds": [
+        "205"
+      ],
+      "rejected": [
+        {
+          "foodId": "650",
+          "nameDa": "Hvidløg, tørret, pulver",
+          "nameEn": "Garlic, dried, powder",
+          "group": "Krydderurter",
+          "cell": "Food!A432"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "205",
+          "foodName": "Hvidløg, rå",
+          "foodEx2": "Garlic, PART-CONSUMED-ANALYSED = W/o peel",
+          "foodEx2Cell": "Food!G140",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "100.5",
+              "tableCell": "Data_Table!F143",
+              "normalizedCell": "Data_Normalised!H14840",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "6.56666666666667",
+              "tableCell": "Data_Table!H143",
+              "normalizedCell": "Data_Normalised!H14842",
+              "sourceIds": "1342, 2190"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "16.433333333333302",
+              "tableCell": "Data_Table!L143",
+              "normalizedCell": "Data_Normalised!H14846",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "2",
+              "tableCell": "Data_Table!N143",
+              "normalizedCell": "Data_Normalised!H14848",
+              "sourceIds": "2190"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0.5",
+              "tableCell": "Data_Table!O143",
+              "normalizedCell": "Data_Normalised!H14849",
+              "sourceIds": "1342"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "olie",
+      "name": "Olivenolie",
+      "form": "flydende",
+      "unit": "ml",
+      "decision": "direct-identity",
+      "selectedCandidateFoodId": "1467",
+      "reason": "Olive oil identity; FAO INFOODS v2 p11 printed/PDF page14, Oil, vegetable, olive, density 0.918 g/ml, TB; reference estimate, not bottle measurement. 15 ml =13.77 g; 123.93 kcal from source 900 kcal/100 g. No runtime conversion until declared volume rule and source approval.",
+      "candidateFoodIds": [
+        "1467"
+      ],
+      "rejected": [
+        {
+          "foodId": "1412",
+          "nameDa": "Sesamolie",
+          "nameEn": "Oil, sesame",
+          "group": "Vegetabilske fedtstoffer",
+          "cell": "Food!A973"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "1467",
+          "foodName": "Olivenolie",
+          "foodEx2": "Olive oils",
+          "foodEx2Cell": "Food!G986",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "900",
+              "tableCell": "Data_Table!F989",
+              "normalizedCell": "Data_Normalised!H98163",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!H989",
+              "normalizedCell": "Data_Normalised!H98165",
+              "sourceIds": "1344"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!L989",
+              "normalizedCell": "Data_Normalised!H98169",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!N989",
+              "normalizedCell": "Data_Normalised!H98171",
+              "sourceIds": "1655"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "100",
+              "tableCell": "Data_Table!O989",
+              "normalizedCell": "Data_Normalised!H98172",
+              "sourceIds": "1818"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "parmesan",
+      "name": "Parmesan",
+      "form": "lagret",
+      "unit": "g",
+      "decision": "conditional-proxy",
+      "selectedCandidateFoodId": "309",
+      "reason": "32+ parmesan, FoodEx2 24% fat; 721 grated differs materially (427.57 vs 359.70 kcal/100g). Existing aged block grated during cooking; use explicit variant or labelled estimate.",
+      "candidateFoodIds": [
+        "309",
+        "721"
+      ],
+      "rejected": [],
+      "rawEvidence": [
+        {
+          "foodId": "309",
+          "foodName": "Parmesan, 32+",
+          "foodEx2": "Extra hard cheese (parmesan, grana type), FAT-CONTENT = 24 % fat",
+          "foodEx2Cell": "Food!G202",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "359.70277777777801",
+              "tableCell": "Data_Table!F205",
+              "normalizedCell": "Data_Normalised!H20520",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "33.597079999999998",
+              "tableCell": "Data_Table!H205",
+              "normalizedCell": "Data_Normalised!H20522",
+              "sourceIds": "1221"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "1.4790311111111101",
+              "tableCell": "Data_Table!L205",
+              "normalizedCell": "Data_Normalised!H20526",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!N205",
+              "normalizedCell": "Data_Normalised!H20528",
+              "sourceIds": "1655"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "24.377592592592599",
+              "tableCell": "Data_Table!O205",
+              "normalizedCell": "Data_Normalised!H20529",
+              "sourceIds": "1221, 2193"
+            }
+          ]
+        },
+        {
+          "foodId": "721",
+          "foodName": "Parmesan, revet",
+          "foodEx2": "Extra hard cheese (parmesan, grana type), PROCESS = Grating, FAT-CONTENT = 24 % fat",
+          "foodEx2Cell": "Food!G493",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "427.57",
+              "tableCell": "Data_Table!F496",
+              "normalizedCell": "Data_Normalised!H48091",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "38.458640000000003",
+              "tableCell": "Data_Table!H496",
+              "normalizedCell": "Data_Normalised!H48093",
+              "sourceIds": "1938"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "4.0613599999999996",
+              "tableCell": "Data_Table!L496",
+              "normalizedCell": "Data_Normalised!H48097",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!N496",
+              "normalizedCell": "Data_Normalised!H48099",
+              "sourceIds": "1655"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "28.61",
+              "tableCell": "Data_Table!O496",
+              "normalizedCell": "Data_Normalised!H48100",
+              "sourceIds": "1938"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "basilikum",
+      "name": "Basilikum",
+      "form": "frisk",
+      "unit": "g",
+      "decision": "unknown",
+      "selectedCandidateFoodId": null,
+      "reason": "No independent fresh basil source row; pesto is not a proxy.",
+      "candidateFoodIds": [],
+      "rejected": [],
+      "rawEvidence": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "squash",
+      "name": "Squash",
+      "form": "rå",
+      "unit": "g",
+      "decision": "direct-identity",
+      "selectedCandidateFoodId": "56",
+      "reason": "Courgette excludes caps/stem; 614 all types differs. Select ordinary raw courgette; actual trimmed grams required.",
+      "candidateFoodIds": [
+        "56",
+        "614"
+      ],
+      "rejected": [
+        {
+          "foodId": "1744",
+          "nameDa": "Græskar, hokkaido, dansk, rå",
+          "nameEn": "Squash, red kuri, Danish, raw",
+          "group": "Frugt-grøntsager",
+          "cell": "Food!A1145"
+        },
+        {
+          "foodId": "1745",
+          "nameDa": "Græskar, butternut squash, rå",
+          "nameEn": "Butternut squash, raw",
+          "group": "Frugt-grøntsager",
+          "cell": "Food!A1146"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "56",
+          "foodName": "Squash, rå",
+          "foodEx2": "Courgettes, PART-CONSUMED-ANALYSED = W/o caps / crown, PART-CONSUMED-ANALYSED = W/o stem",
+          "foodEx2Cell": "Food!G48",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "14.805",
+              "tableCell": "Data_Table!F51",
+              "normalizedCell": "Data_Normalised!H5299",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "1.265625",
+              "tableCell": "Data_Table!H51",
+              "normalizedCell": "Data_Normalised!H5301",
+              "sourceIds": "2127"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "1.610625",
+              "tableCell": "Data_Table!L51",
+              "normalizedCell": "Data_Normalised!H5305",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "1.2",
+              "tableCell": "Data_Table!N51",
+              "normalizedCell": "Data_Normalised!H5307",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0.1",
+              "tableCell": "Data_Table!O51",
+              "normalizedCell": "Data_Normalised!H5308",
+              "sourceIds": "2127"
+            }
+          ]
+        },
+        {
+          "foodId": "614",
+          "foodName": "Squash, alle typer, rå",
+          "foodEx2": "Courgettes, PART-CONSUMED-ANALYSED = W/o caps / crown, PART-CONSUMED-ANALYSED = W/o stem",
+          "foodEx2Cell": "Food!G405",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "16.600000000000001",
+              "tableCell": "Data_Table!F408",
+              "normalizedCell": "Data_Normalised!H39308",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "1.61354166666667",
+              "tableCell": "Data_Table!H408",
+              "normalizedCell": "Data_Normalised!H39310",
+              "sourceIds": "1342, 1825"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "1.4864583333333301",
+              "tableCell": "Data_Table!L408",
+              "normalizedCell": "Data_Normalised!H39314",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "1.2",
+              "tableCell": "Data_Table!N408",
+              "normalizedCell": "Data_Normalised!H39316",
+              "sourceIds": "1825"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0.2",
+              "tableCell": "Data_Table!O408",
+              "normalizedCell": "Data_Normalised!H39317",
+              "sourceIds": "1825"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "pita",
+      "name": "Pitabrød",
+      "form": "bagt",
+      "unit": "g",
+      "decision": "hold",
+      "selectedCandidateFoodId": null,
+      "reason": "1704 fine white and 1705 coarse wheat; select actual bread type. Similar kcal not interchangeable fiber values.",
+      "candidateFoodIds": [
+        "1704",
+        "1705"
+      ],
+      "rejected": [],
+      "rawEvidence": [
+        {
+          "foodId": "1704",
+          "foodName": "Hvedebrød, pitabrød, fint",
+          "foodEx2": "Pita bread, INGREDIENT = Wheat flour white",
+          "foodEx2Cell": "Food!G1119",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "250.5",
+              "tableCell": "Data_Table!F1122",
+              "normalizedCell": "Data_Normalised!H111472",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "7.5620000000000003",
+              "tableCell": "Data_Table!H1122",
+              "normalizedCell": "Data_Normalised!H111474",
+              "sourceIds": "1257"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "50.287999999999997",
+              "tableCell": "Data_Table!L1122",
+              "normalizedCell": "Data_Normalised!H111478",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "2.5",
+              "tableCell": "Data_Table!N1122",
+              "normalizedCell": "Data_Normalised!H111480",
+              "sourceIds": "1257"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "1.56666666666667",
+              "tableCell": "Data_Table!O1122",
+              "normalizedCell": "Data_Normalised!H111481",
+              "sourceIds": "1257"
+            }
+          ]
+        },
+        {
+          "foodId": "1705",
+          "foodName": "Hvedebrød, pitabrød, groft",
+          "foodEx2": "Pita bread, INGREDIENT = Wheat flour, brown",
+          "foodEx2Cell": "Food!G1120",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "250.23333333333301",
+              "tableCell": "Data_Table!F1123",
+              "normalizedCell": "Data_Normalised!H111588",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "8.4930000000000003",
+              "tableCell": "Data_Table!H1123",
+              "normalizedCell": "Data_Normalised!H111590",
+              "sourceIds": "1257"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "47.840333333333298",
+              "tableCell": "Data_Table!L1123",
+              "normalizedCell": "Data_Normalised!H111594",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "4.2",
+              "tableCell": "Data_Table!N1123",
+              "normalizedCell": "Data_Normalised!H111596",
+              "sourceIds": "1257"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "1.8333333333333299",
+              "tableCell": "Data_Table!O1123",
+              "normalizedCell": "Data_Normalised!H111597",
+              "sourceIds": "1257"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "spidskommen",
+      "name": "Stødt spidskommen",
+      "form": "stødt",
+      "unit": "g",
+      "decision": "hold",
+      "selectedCandidateFoodId": null,
+      "reason": "1698 Cumin seed raw, source does not establish ground dried form; no automatic equivalence.",
+      "candidateFoodIds": [
+        "1698"
+      ],
+      "rejected": [],
+      "rawEvidence": [
+        {
+          "foodId": "1698",
+          "foodName": "Spidskommen, rå",
+          "foodEx2": "Cumin seed",
+          "foodEx2Cell": "Food!G1113",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "427.63",
+              "tableCell": "Data_Table!F1116",
+              "normalizedCell": "Data_Normalised!H110828",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "17.808",
+              "tableCell": "Data_Table!H1116",
+              "normalizedCell": "Data_Normalised!H110830",
+              "sourceIds": "2098"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "33.741999999999997",
+              "tableCell": "Data_Table!L1116",
+              "normalizedCell": "Data_Normalised!H110833",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "10.5",
+              "tableCell": "Data_Table!N1116",
+              "normalizedCell": "Data_Normalised!H110835",
+              "sourceIds": "2098"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "22.27",
+              "tableCell": "Data_Table!O1116",
+              "normalizedCell": "Data_Normalised!H110836",
+              "sourceIds": "2098"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "passata",
+      "name": "Passata",
+      "form": "siet",
+      "unit": "g",
+      "decision": "hold",
+      "selectedCandidateFoodId": null,
+      "reason": "1246 thermally preserved puree vs 596 peeled tomatoes in own juice; no verified strained tomato equivalence.",
+      "candidateFoodIds": [
+        "1246",
+        "596"
+      ],
+      "rejected": [
+        {
+          "foodId": "1216",
+          "nameDa": "Tomatpure, koncentreret",
+          "nameEn": "Tomato paste, concentrated",
+          "group": "Grøntsagskonserves",
+          "cell": "Food!A882"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "1246",
+          "foodName": "Tomatpure",
+          "foodEx2": "Tomato puree, PROCESS = Thermal treatment (heating for preservation)",
+          "foodEx2Cell": "Food!G904",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "43.4",
+              "tableCell": "Data_Table!F907",
+              "normalizedCell": "Data_Normalised!H89456",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "1.6",
+              "tableCell": "Data_Table!H907",
+              "normalizedCell": "Data_Normalised!H89458",
+              "sourceIds": "1059"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "8.6",
+              "tableCell": "Data_Table!L907",
+              "normalizedCell": "Data_Normalised!H89462",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0.4",
+              "tableCell": "Data_Table!N907",
+              "normalizedCell": "Data_Normalised!H89464",
+              "sourceIds": "1346"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0.2",
+              "tableCell": "Data_Table!O907",
+              "normalizedCell": "Data_Normalised!H89465",
+              "sourceIds": "1346"
+            }
+          ]
+        },
+        {
+          "foodId": "596",
+          "foodName": "Tomat, flået, konserves",
+          "foodEx2": "Canned/jarred vegetables, SOURCE-COMMODITIES = Tomatoes, PROCESS = Statical sterilisation (in batch or package), PROCESS = Removal of external layer, SURROUNDING-MEDIUM = In own juice",
+          "foodEx2Cell": "Food!G390",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "21.3",
+              "tableCell": "Data_Table!F393",
+              "normalizedCell": "Data_Normalised!H37882",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "1.13333333333333",
+              "tableCell": "Data_Table!H393",
+              "normalizedCell": "Data_Normalised!H37884",
+              "sourceIds": "1825, 1346"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "3.06666666666667",
+              "tableCell": "Data_Table!L393",
+              "normalizedCell": "Data_Normalised!H37888",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0.9",
+              "tableCell": "Data_Table!N393",
+              "normalizedCell": "Data_Normalised!H37890",
+              "sourceIds": "1825"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0.3",
+              "tableCell": "Data_Table!O393",
+              "normalizedCell": "Data_Normalised!H37891",
+              "sourceIds": "1825"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "yoghurt",
+      "name": "Græsk yoghurt",
+      "form": "fermenteret",
+      "unit": "g",
+      "decision": "hold",
+      "selectedCandidateFoodId": null,
+      "reason": "1764 10% and 1765 2% strained yoghurt; separate variants. No inferred fat percentage.",
+      "candidateFoodIds": [
+        "1764",
+        "1765"
+      ],
+      "rejected": [
+        {
+          "foodId": "12",
+          "nameDa": "Yoghurt naturel, sødmælk",
+          "nameEn": "Yogurt plain, whole milk",
+          "group": "Syrnede mælkeprodukter",
+          "cell": "Food!A11"
+        },
+        {
+          "foodId": "1597",
+          "nameDa": "Yoghurt naturel, 1.5 % fedt",
+          "nameEn": "Yogurt plain, low fat, 1.5 % fat",
+          "group": "Syrnede mælkeprodukter",
+          "cell": "Food!A1022"
+        },
+        {
+          "foodId": "1598",
+          "nameDa": "Yoghurt naturel, 0.1 % fedt",
+          "nameEn": "Yogurt low fat, 0.1 % fat",
+          "group": "Syrnede mælkeprodukter",
+          "cell": "Food!A1023"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "1764",
+          "foodName": "Flødeyoghurt naturel, 10% fedt (Græsk og Tyrkisk stil)",
+          "foodEx2": "Strained yoghurt, FAT-CONTENT = 10 % fat",
+          "foodEx2Cell": "Food!G1163",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "120.55249999999999",
+              "tableCell": "Data_Table!F1166",
+              "normalizedCell": "Data_Normalised!H116839",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "5.0146800000000002",
+              "tableCell": "Data_Table!H1166",
+              "normalizedCell": "Data_Normalised!H116841",
+              "sourceIds": "2092"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "5.6103199999999998",
+              "tableCell": "Data_Table!L1166",
+              "normalizedCell": "Data_Normalised!H116845",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!N1166",
+              "normalizedCell": "Data_Normalised!H116847",
+              "sourceIds": "1655"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "8.6724999999999994",
+              "tableCell": "Data_Table!O1166",
+              "normalizedCell": "Data_Normalised!H116848",
+              "sourceIds": "2092, 2193"
+            }
+          ]
+        },
+        {
+          "foodId": "1765",
+          "foodName": "Flødeyoghurt naturel, 2% fedt (Græsk og Tyrkisk stil)",
+          "foodEx2": "Strained yoghurt, FAT-CONTENT = 2 % fat",
+          "foodEx2Cell": "Food!G1164",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "71",
+              "tableCell": "Data_Table!F1167",
+              "normalizedCell": "Data_Normalised!H116961",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "9.1521100000000004",
+              "tableCell": "Data_Table!H1167",
+              "normalizedCell": "Data_Normalised!H116963",
+              "sourceIds": "2092"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "3.7828900000000001",
+              "tableCell": "Data_Table!L1167",
+              "normalizedCell": "Data_Normalised!H116967",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!N1167",
+              "normalizedCell": "Data_Normalised!H116969",
+              "sourceIds": "1655"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "2.14",
+              "tableCell": "Data_Table!O1167",
+              "normalizedCell": "Data_Normalised!H116970",
+              "sourceIds": "2092"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "svamp",
+      "name": "Champignon",
+      "form": "rå",
+      "unit": "g",
+      "decision": "direct-identity",
+      "selectedCandidateFoodId": "961",
+      "reason": "Common raw mushroom; clean edible raw grams.",
+      "candidateFoodIds": [
+        "961"
+      ],
+      "rejected": [
+        {
+          "foodId": "927",
+          "nameDa": "Champignon, konserves",
+          "nameEn": "Mushroom, canned",
+          "group": "Grøntsagskonserves",
+          "cell": "Food!A657"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "961",
+          "foodName": "Champignon, rå",
+          "foodEx2": "Common mushrooms",
+          "foodEx2Cell": "Food!G683",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "22.967500000000001",
+              "tableCell": "Data_Table!F686",
+              "normalizedCell": "Data_Normalised!H66786",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "2.3359375",
+              "tableCell": "Data_Table!H686",
+              "normalizedCell": "Data_Normalised!H66788",
+              "sourceIds": "2127"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "2.7240625000000001",
+              "tableCell": "Data_Table!L686",
+              "normalizedCell": "Data_Normalised!H66792",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0.80125000000000002",
+              "tableCell": "Data_Table!N686",
+              "normalizedCell": "Data_Normalised!H66794",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0.125",
+              "tableCell": "Data_Table!O686",
+              "normalizedCell": "Data_Normalised!H66795",
+              "sourceIds": "2127"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "miso",
+      "name": "Lys miso",
+      "form": "pasta",
+      "unit": "g",
+      "decision": "conditional-proxy",
+      "selectedCandidateFoodId": "679",
+      "reason": "Generic fermented soy paste; no light miso specificity. Only clearly labelled estimate pending variant evidence.",
+      "candidateFoodIds": [
+        "679"
+      ],
+      "rejected": [],
+      "rawEvidence": [
+        {
+          "foodId": "679",
+          "foodName": "Miso, sojapasta",
+          "foodEx2": "Soyabeans (without pods), PROCESS = Steaming, PROCESS = Fermentation, PHYSICAL-STATE = Semisolid-semiliquid",
+          "foodEx2Cell": "Food!G459",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "166.6",
+              "tableCell": "Data_Table!F462",
+              "normalizedCell": "Data_Normalised!H44740",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "10.5",
+              "tableCell": "Data_Table!H462",
+              "normalizedCell": "Data_Normalised!H44742",
+              "sourceIds": "1347"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "18.100000000000001",
+              "tableCell": "Data_Table!L462",
+              "normalizedCell": "Data_Normalised!H44745",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "5.4",
+              "tableCell": "Data_Table!N462",
+              "normalizedCell": "Data_Normalised!H44747",
+              "sourceIds": "1865"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "4.5999999999999996",
+              "tableCell": "Data_Table!O462",
+              "normalizedCell": "Data_Normalised!H44748",
+              "sourceIds": "1347"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "sesam",
+      "name": "Sesamfrø",
+      "form": "tør",
+      "unit": "g",
+      "decision": "hold",
+      "selectedCandidateFoodId": null,
+      "reason": "370 whole and 471 hulled have same FoodEx2 external-layer-removal code despite differing names; reconcile source ambiguity before choosing.",
+      "candidateFoodIds": [
+        "370",
+        "471"
+      ],
+      "rejected": [],
+      "rawEvidence": [
+        {
+          "foodId": "370",
+          "foodName": "Sesamfrø, hele",
+          "foodEx2": "Sesame seeds, PROCESS = Removal of external layer, PROCESS = Drying (dehydration)",
+          "foodEx2Cell": "Food!G232",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "604.94000000000005",
+              "tableCell": "Data_Table!F235",
+              "normalizedCell": "Data_Normalised!H23465",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "19.583500000000001",
+              "tableCell": "Data_Table!H235",
+              "normalizedCell": "Data_Normalised!H23467",
+              "sourceIds": "2128"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "3.9514999999999998",
+              "tableCell": "Data_Table!L235",
+              "normalizedCell": "Data_Normalised!H23471",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "13.3",
+              "tableCell": "Data_Table!N235",
+              "normalizedCell": "Data_Normalised!H23473",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "53.8",
+              "tableCell": "Data_Table!O235",
+              "normalizedCell": "Data_Normalised!H23474",
+              "sourceIds": "2128"
+            }
+          ]
+        },
+        {
+          "foodId": "471",
+          "foodName": "Sesamfrø, afskallede",
+          "foodEx2": "Sesame seeds, PROCESS = Removal of external layer, PROCESS = Drying (dehydration)",
+          "foodEx2Cell": "Food!G298",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "643.16999999999996",
+              "tableCell": "Data_Table!F301",
+              "normalizedCell": "Data_Normalised!H29532",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "22.736999999999998",
+              "tableCell": "Data_Table!H301",
+              "normalizedCell": "Data_Normalised!H29534",
+              "sourceIds": "2128"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "4.593",
+              "tableCell": "Data_Table!L301",
+              "normalizedCell": "Data_Normalised!H29538",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "8.85",
+              "tableCell": "Data_Table!N301",
+              "normalizedCell": "Data_Normalised!H29540",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "57.35",
+              "tableCell": "Data_Table!O301",
+              "normalizedCell": "Data_Normalised!H29541",
+              "sourceIds": "2128"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "id": "salt",
+      "name": "Fint salt",
+      "form": "tør",
+      "unit": "g",
+      "decision": "hold",
+      "selectedCandidateFoodId": null,
+      "reason": "417 iodised table salt vs 556 sea salt; raw zeros confirmed but variant unresolved; no inference for sodium/iodine.",
+      "candidateFoodIds": [
+        "417",
+        "556"
+      ],
+      "rejected": [
+        {
+          "foodId": "1007",
+          "nameDa": "Salt, stensalt, køkkensalt",
+          "nameEn": "Salt, block",
+          "group": "Salt",
+          "cell": "Food!A718"
+        }
+      ],
+      "rawEvidence": [
+        {
+          "foodId": "417",
+          "foodName": "Salt, bordsalt (jodberiget)",
+          "foodEx2": "Salt, iodised",
+          "foodEx2Cell": "Food!G263",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "0",
+              "tableCell": "Data_Table!F266",
+              "normalizedCell": "Data_Normalised!H26275",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!H266",
+              "normalizedCell": "Data_Normalised!H26277",
+              "sourceIds": "1655"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!L266",
+              "normalizedCell": "Data_Normalised!H26281",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!N266",
+              "normalizedCell": "Data_Normalised!H26283",
+              "sourceIds": "1655"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!O266",
+              "normalizedCell": "Data_Normalised!H26284",
+              "sourceIds": "1655"
+            }
+          ]
+        },
+        {
+          "foodId": "556",
+          "foodName": "Salt, havsalt (ikke jodberiget)",
+          "foodEx2": "Sea salt",
+          "foodEx2Cell": "Food!G358",
+          "nutrients": [
+            {
+              "parameterId": "356",
+              "nutrient": "kcal",
+              "sourceUnit": "kcal/100 g",
+              "raw": "0",
+              "tableCell": "Data_Table!F361",
+              "normalizedCell": "Data_Normalised!H34754",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "218",
+              "nutrient": "protein",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!H361",
+              "normalizedCell": "Data_Normalised!H34756",
+              "sourceIds": "1655"
+            },
+            {
+              "parameterId": "172",
+              "nutrient": "availableCarbs",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!L361",
+              "normalizedCell": "Data_Normalised!H34760",
+              "sourceIds": "1003"
+            },
+            {
+              "parameterId": "168",
+              "nutrient": "fiber",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!N361",
+              "normalizedCell": "Data_Normalised!H34762",
+              "sourceIds": "1655"
+            },
+            {
+              "parameterId": "141",
+              "nutrient": "fat",
+              "sourceUnit": "g/100g",
+              "raw": "0",
+              "tableCell": "Data_Table!O361",
+              "normalizedCell": "Data_Normalised!H34763",
+              "sourceIds": "1655"
+            }
+          ]
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    }
+  ]
+}
