@@ -1,0 +1,358 @@
+{
+  "release": "madlab-season-candidate-v1",
+  "status": "changes-required-publication-hold",
+  "review": "https://github.com/pdamkier-del/madlab/pull/27#issuecomment-7617012117",
+  "runtimePublicationApproved": false,
+  "variantScope": "group estimates only; generic-to-specific evidence not yet accepted",
+  "sourceCommit": "99297b90d4fa4799e96403337a686b5dea296c1d",
+  "sourceBlob": "422c1660d22a8410b0ed4e315fec84d4c6f0e4cb",
+  "sha256": "7d0f919a71795160a803976b9cc880518e6957ec4fa01707e7a939b08b3431d9",
+  "catalogRelease": "madlab-catalog-2026-12-10-v1",
+  "profiles": 44,
+  "mapped": 49,
+  "matches": [
+    {
+      "id": "ing-asparges-groen",
+      "profile": "asparges",
+      "family": "fam-asparges",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-asparges-hvid",
+      "profile": "asparges",
+      "family": "fam-asparges",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-gulerod",
+      "profile": "gulerod",
+      "family": "fam-ing-gulerod",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-groenkaal",
+      "profile": "groenkaal",
+      "family": "fam-groenkaal",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-porre",
+      "profile": "porre",
+      "family": "fam-ing-porre",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "tomat",
+      "profile": "tomat",
+      "family": "fam-tomat",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-tomat-almindelig",
+      "profile": "tomat",
+      "family": "fam-tomat",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "squash",
+      "profile": "squash",
+      "family": "fam-squash",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "spinat",
+      "profile": "spinat",
+      "family": "fam-spinat",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "loeg",
+      "profile": "loeg",
+      "family": "fam-loeg",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-hvidkaal",
+      "profile": "hvidkaal",
+      "family": "fam-kaal-hoved",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-rosenkaal",
+      "profile": "rosenkaal",
+      "family": "fam-ing-rosenkaal",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-kartoffel",
+      "profile": "kartoffel",
+      "family": "fam-ing-kartoffel",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-pastinak",
+      "profile": "pastinak",
+      "family": "fam-ing-pastinak",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-persillerod",
+      "profile": "persillerod",
+      "family": "fam-ing-persillerod",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-jordskok",
+      "profile": "jordskok",
+      "family": "fam-ing-jordskok",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-roedbede",
+      "profile": "roedbede",
+      "family": "fam-bede",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-knoldselleri",
+      "profile": "knoldselleri",
+      "family": "fam-ing-knoldselleri",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-broccoli",
+      "profile": "broccoli",
+      "family": "fam-broccoli",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-blomkaal",
+      "profile": "blomkaal",
+      "family": "fam-blomkaal",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-spidskaal",
+      "profile": "spidskaal",
+      "family": "fam-kaal-hoved",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-radise",
+      "profile": "radise",
+      "family": "fam-ing-radise",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-agurk",
+      "profile": "agurk",
+      "family": "fam-agurk",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-peberfrugt-roed",
+      "profile": "peberfrugt",
+      "family": "fam-peberfrugt",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-peberfrugt-groen",
+      "profile": "peberfrugt",
+      "family": "fam-peberfrugt",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-peberfrugt-gul",
+      "profile": "peberfrugt",
+      "family": "fam-peberfrugt",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-aerter-friske",
+      "profile": "aert",
+      "family": "fam-aert",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-boenner-groenne",
+      "profile": "groenne-boenner",
+      "family": "fam-groen-boenne",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "hvidloeg",
+      "profile": "hvidloeg",
+      "family": "fam-hvidloeg",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-roedkaal",
+      "profile": "roedkaal",
+      "family": "fam-kaal-hoved",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-hokkaido",
+      "profile": "hokkaido",
+      "family": "fam-graeskar",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-majs-kolbe",
+      "profile": "majs",
+      "family": "fam-majs",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-rucola",
+      "profile": "rucola",
+      "family": "fam-ing-rucola",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-aeble",
+      "profile": "aeble",
+      "family": "fam-aeble",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-paere",
+      "profile": "paere",
+      "family": "fam-ing-paere",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-blomme",
+      "profile": "blomme",
+      "family": "fam-blomme",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-kirsebaer",
+      "profile": "kirsebaer",
+      "family": "fam-ing-kirsebaer",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-jordbaer",
+      "profile": "jordbaer",
+      "family": "fam-jordbaer",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-hindbaer",
+      "profile": "hindbaer",
+      "family": "fam-hindbaer",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-blaabaer",
+      "profile": "blaabaer",
+      "family": "fam-blaabaer",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-brombaer",
+      "profile": "brombaer",
+      "family": "fam-ing-brombaer",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-ribs",
+      "profile": "ribs",
+      "family": "fam-ing-ribs",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-solbaer",
+      "profile": "solbaer",
+      "family": "fam-ing-solbaer",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-rabarber",
+      "profile": "rabarber",
+      "family": "fam-ing-rabarber",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-dild",
+      "profile": "dild",
+      "family": "fam-dild",
+      "form": "frisk",
+      "treatment": "fresh_unspecified"
+    },
+    {
+      "id": "ing-purloeg",
+      "profile": "purloeg",
+      "family": "fam-ing-purloeg",
+      "form": "rå",
+      "treatment": "raw"
+    },
+    {
+      "id": "ing-persille-bredbladet",
+      "profile": "persille",
+      "family": "fam-persille",
+      "form": "frisk",
+      "treatment": "fresh_unspecified"
+    },
+    {
+      "id": "ing-persille-kruset",
+      "profile": "persille",
+      "family": "fam-persille",
+      "form": "frisk",
+      "treatment": "fresh_unspecified"
+    },
+    {
+      "id": "ing-koriander-frisk",
+      "profile": "koriander",
+      "family": "fam-koriander",
+      "form": "frisk",
+      "treatment": "fresh_unspecified"
+    }
+  ]
+}

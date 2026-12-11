@@ -3,7 +3,10 @@ const http=require('node:http');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const {chromium}=require('playwright');
+const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
+const previousRef=process.env.MADLAB_PREVIOUS_REF;
+if(previousRef&&previousRef!=='a91617eeb14c43726799fd6d948113148367c373')throw Error('Upgrade baseline must be the pinned deployed synthetic source');
 let revision='v4',broken=false;
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 const server=http.createServer(async(req,res)=>{
@@ -14,7 +17,7 @@ const server=http.createServer(async(req,res)=>{
     const relative=decodeURIComponent(url.pathname.slice('/madlab/'.length)) || 'index.html';
     const filename=path.resolve(root,relative);
     if (!filename.startsWith(root+path.sep) || (broken && relative==='assets/icon-512.png')) {res.writeHead(404).end();return;}
-    let data=await fs.readFile(filename);
+    let data=previousRef&&revision==='v4'?execFileSync('git',['show',previousRef+':'+relative],{cwd:root,maxBuffer:5000000}):await fs.readFile(filename);
     if (relative==='sw.js') data=Buffer.from(data.toString().replace('madlab-shell-v4','madlab-shell-'+revision));
     res.writeHead(200,{'Content-Type':mime[path.extname(filename)]??'application/octet-stream','Cache-Control':'no-store'});res.end(data);
   } catch {res.writeHead(404).end();}
@@ -83,6 +86,13 @@ const server=http.createServer(async(req,res)=>{
     assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),original);
     assert.equal(await second.locator('#settings [name=notes]').inputValue(),'unsaved-form');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    if(previousRef){
+      await page.goto(url+'#koekken');await page.locator('#season-calendar').waitFor();
+      await context.setOffline(true);await page.reload();await page.locator('#season-calendar').waitFor();
+      await page.locator('#season-calendar > summary').click();await page.getByRole('button',{name:'Næste måned',exact:true}).click();
+      assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),original);
+      console.log('Pinned deployed a916 source -> season candidate upgrade and new modules offline passed');
+    }
     await context.close();console.log('PWA project path, icons, offline, private-cache exclusion, failed install and two-tab update preservation passed');
   } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;server.close();});

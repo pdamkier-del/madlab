@@ -1,3 +1,15 @@
+# MADLAB-033 · teknisk reviewrettelse klar; publicering fortsat blokeret
+
+Review7617012117's Hurtig lagerstatus-fejl er reproduceret med en ny browsertest, der fejler på9dc639ab. Rettet: samme matchende parti skal opfylde sæson/zone/query/status samlet; eksplicit status kan ikke skabe en ekstra vej for frossen-only eller blandede partier. Status-only har ukendt faktisk form/opbevaring, udelades ved valgt zone/dokumenteret sæson og mærkes tydeligt. Mobil390/desktop1440-regression kontrollerer nu både hurtige statusrækker og faktiske partier, inkl. eksplicit status, mixed zones/forms og uændret persistens.
+
+Faktisk nyt:86Node+3Python består; shopping/inventory/catalog/season-browser390/1440 består; præcis tidligere deployed a916-kilde -> kandidat lokal PWA-upgrade, mislykket installation, to-faners ugemte formular og nye moduler offline består. Statisk build og kildefingerprintcheck består (kandidat39ab5cf0). Sæsoncompiler generation/--check består efter genskabelse af manglende pinned checkout; første forsøg manglede sourcecwd, ikke gyldig reproduktionskontrol. Ingen faktisk hosted033HTTPS, nyEdge eller koordinations-release påstås: eksisterende a916/backend18/301a0927 er uændret.
+
+Manifest/docs markerer changes-required/publication-hold og runtimePublicationApproved=false. Rettigheder til44strukturerede profiler og generiske->specifikke gruppebindinger (fx Hokkaido) er ikke accepteret; ingen juridisk konklusion. Intet merge/deploy. ChatGPT skal re-reviewe rettelsen; kompatible kilder/tilladelse/originalt selvstændigt reviewet grundlag eller link-only skal afklares før offentlig runtime.037-gate bevares. Planvalideringsfejlen er rettet af ChatGPT; oprindelig033claim blev genoptaget, ingen anden reservation overtaget.
+
+Checkpoint 2026-12-11 10:19:19 UTC: nyt observeret vindue10:13:08–nu=371s, kumulativt målt minimum58353s. Pausen08:52:04–10:13:08 er udeladt. Inkluderer implementering/test/rework/toolventetid, ingen separat CPU-/tastaturmåling. M01 teknisk rest4–10aktive timer med lav sikkerhed plus review/privat auth-cache-origin-recovery/fysisk021/accept. Næste er snæver ejerbestilt035kildeassistance, derefter frisk prioriteret klar opgave; ingen042claim endnu.
+
+---
+
 # MADLAB-033 · uafhængigt ChatGPT-review: rettelser kræves · 2026-12-11
 
 PR27@9dc639ab7a9524248355178b3601ca03ba00ccb5 er gennemgået, ikke accepteret. [Review med reproducerbart kodefund og publiceringsgate](https://github.com/pdamkier-del/madlab/pull/27#issuecomment-7617012117). GitHub afviser formel REQUEST_CHANGES på egen PR (422); substansen er registreret som kommentar. Eksakt CI48748489337 test success, build/deploy skipped. Genereret JSON er identisk med pinned editorial source bortset fra bindings/release; 44 profiler, 49/141 katalog-ID'er (34,8%). Spotcheck af Tænk/Grøntsager.dk støtter metode og flere månedseksempler, ikke fuld genverifikation.

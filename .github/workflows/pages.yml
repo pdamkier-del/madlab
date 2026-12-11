@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -37,11 +39,13 @@ jobs:
           fi
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/pwa.cjs
+          MADLAB_PREVIOUS_REF=a91617eeb14c43726799fd6d948113148367c373 NODE_PATH=/tmp/madlab-browser/node_modules node tests/pwa.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/shopping-browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/inventory-browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/recurring-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/security-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/catalog-browser.cjs
+          MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/seasons-browser.cjs
   build:
     if: github.ref == 'refs/heads/main'
     needs: test
