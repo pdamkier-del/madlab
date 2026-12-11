@@ -1,3 +1,13 @@
+# MADLAB-033 · uafhængigt ChatGPT-review: rettelser kræves · 2026-12-11
+
+PR27@9dc639ab7a9524248355178b3601ca03ba00ccb5 er gennemgået, ikke accepteret. [Review med reproducerbart kodefund og publiceringsgate](https://github.com/pdamkier-del/madlab/pull/27#issuecomment-7617012117). GitHub afviser formel REQUEST_CHANGES på egen PR (422); substansen er registreret som kommentar. Eksakt CI48748489337 test success, build/deploy skipped. Genereret JSON er identisk med pinned editorial source bortset fra bindings/release; 44 profiler, 49/141 katalog-ID'er (34,8%). Spotcheck af Tænk/Grøntsager.dk støtter metode og flere månedseksempler, ikke fuld genverifikation.
+
+Blokering: Hurtig lagerstatus kan omgå samtidig sæson-/zone-/partifilter via status-ID'er uden lot. Kræv målrettede browserregressioner (frossen-only med eksplicit status, blandede partier/zoner), ingen datamutation. Publiceringsrettigheder ikke dokumenteret: alle 44 profiler refererer Tænk, 29 Grøntsager.dk; ingen åben licens etableret. Afklar tilladelse/kompatible kilder eller hold konkrete kalenderdata ude af offentlig runtime; ingen juridisk krænkelseskonklusion. Dokumentér variantgrupper, opdatér manifest og verificér frontend/backend-fingerprint og PWA-opgradering før deployment. 037 forbliver separat. Ingen merge/deploy eller private data. Hosted app kunne ikke tilgås via ChatGPTs weblæser, så ingen ny live-verifikation.
+
+Projektoverblik main 71d4a7f780c589c1758ae11bb053f7ad2c014542 normaliserer 035 claim til tekst uden status-/ejerskabsændring; hele 232-task plan kontrolleret mod engine.js-regler (separat JS-kontrol, ikke lokal Node-test). 035 forbliver blocked på 30-ID kildeudtræk. Ingen ændring af arbejdstidsmålinger.
+
+---
+
 # MADLAB-033 · eksakt CI består; planrettelse er næste gate
 
 PR27@9dc639ab7a9524248355178b3601ca03ba00ccb5: Actions48748489337 er completed/success. Det er den faktiske eksterne test-CI, ikke deployment. Uafhængig ChatGPT-publicerings-/datareview og validerbar fælles plan er fortsat påkrævet. Intet merge/deploy eller ny reservation. Portfolio er ikke ændret, fordi frisk validering fejler på035's eksisterende claimrepræsentation; ejer/planlægger skal rette den uden ejerskabsoverdragelse.
