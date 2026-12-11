@@ -1,3 +1,9 @@
+# Hverdagsversion 1 · fælles opskriftsgodkendelse til sidst · 2026-12-11
+
+Ejer ønsker fælles godkendelse af de opskrifter der indgår. [Revideret slutplan](https://github.com/pdamkier-del/madlab/blob/0af5804215573ab570a5a03e203f5f3351f274b1/docs/EVERYDAY_FINISH_PLAN.md) · PR32. 40 eksisterende identiteter bevares som varieret udviklingskorpus; ingen personlig smagsregistrering før færdig privat app. 053 tager eksplicit eligible recipe set; privat automatiske forslag kun teknisk/safety-eligible OG husholdningsgodkendte, ingen tavs fallback. 055 enkel delt privat godkend/fravælg/afventer i opskriftsvalg, stabile ID'er, versioneret synk, redigerbar, ingen lager-/historikændring eller automatisk replan. 056 tester status, hold, lille/tom pulje, synk/isolation og snapshots. 022 begge medlemmer gennemgår og vælger fælles udvalg før057 ugepilot. Ingen separat per-person stemmemotor antaget; fælles beslutning gemmes. Fagligt review uafhængigt af personlig smag; teknisk/safety-hold kan aldrig omgås. 045 aktiv reservation og scope bevaret; seneste 045-kandidat afventer fagligt review. Ingen persondata i public Git, nye udgifter, appkode, deployment eller nye done. Portfolio afstemmes efter status.
+
+---
+
 # MADLAB-045 · første batchkandidat klar til fagligt review · 2026-12-11
 
 Retainedclaim følger ny EVERYDAY_FINISH_PLAN.md@1bbd3411/PR32:045 først, ingen150retter/sæsonkalender/ny forskning; simpel næring036, tags054, privat manuel/pasteoprettelse055 og personlig etablering sidst. Kode baseret på accepteret runtime d637343a + reviewevidens65802e1a, latestmainmetadata afstemt. Ingen gammelmainkilde erstatter motor/priser/evidens.
