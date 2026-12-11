@@ -1,3 +1,4 @@
+import {manualPack} from './pricing.js';
 import {reserveRoutines} from './recurring.js';
 import {allocationEligible,micros,subtractQuantity,volumeAt} from './inventory.js';
 import {catalog,recipes} from './data.js';
@@ -66,6 +67,7 @@ export function take(lots, need, date) {
   return {lots:next.filter(lot => lot.quantity > 0),missing,value,unknownValue,allocations};
 }
 export function packFor(item, state, date) {
+  const explicit=manualPack(state,item,date);if(explicit.selected)return explicit.pack;
   const manual = state.offers.find(offer => offer.item === item && offer.from <= date && date <= offer.to
     && (!offer.member || state.member));
   const product = (state.custom ?? {})[item] ?? catalog[item];
@@ -75,7 +77,7 @@ export function packFor(item, state, date) {
 export function basketLots(basket, date) {
   return basket.map((entry,index) => ({
     id:'basket-' + index,item:entry.item,quantity:entry.pack * entry.count,
-    zone:catalog[entry.item]?.zone ?? 'skab',acquired:date,unitPrice:entry.price / entry.pack,
+    zone:catalog[entry.item]?.zone ?? 'skab',acquired:date,unitPrice:entry.price==null?null:entry.price / entry.pack,
     litresPerUnit:entry.litresPerUnit ?? null,useBy:entry.useBy ?? ''
   }));
 }
@@ -124,7 +126,7 @@ function sizedBasket(state, meals, start) {
   }
   return basket;
 }
-export const cash = basket => Math.round(basket.reduce((sum,line) => sum + line.count * line.price,0)*100)/100;
+export const cash = basket => basket.some(line=>line.price==null)?null:Math.round(basket.reduce((sum,line) => sum + line.count * line.price,0)*100)/100;
 
 function combinations(values,n,from=0,picked=[]) {
   if (!n) return [picked];
@@ -157,19 +159,19 @@ export function plan(state,{count,portions,start=today(),budget=Infinity,locked=
       const meals = selection.map(meal => ({...meal,date:locked.find(entry => entry.id === meal.id)?.date ?? freeDates.shift()}))
         .sort((a,b) => a.date.localeCompare(b.date));
       const basket = sizedBasket(state,meals,start);
-      if (!basket || cash(basket) > budget) return [];
+      if (!basket || cash(basket)===null&&Number.isFinite(budget) || cash(basket) > budget) return [];
       const check = validatePlan(state,meals,basket,start);
       return check.ok ? [{meals,basket,check,key:selection.map(meal => meal.id).join('/'),start}] : [];
-    }).sort((a,b) => cash(a.basket)-cash(b.basket));
+    }).sort((a,b) => (cash(a.basket)??Infinity)-(cash(b.basket)??Infinity));
   if (!same) return [...new Map(alternatives.slice().reverse().map(entry => [entry.key,entry])).values()]
-    .sort((a,b) => cash(a.basket)-cash(b.basket)).slice(0,5);
+    .sort((a,b) => (cash(a.basket)??Infinity)-(cash(b.basket)??Infinity)).slice(0,5);
   let winner;
   for (const [i,a] of alternatives.entries()) {
     for (const b of alternatives.slice(i+1)) {
       if (a.key === b.key) continue;
       const basket = mergeBaskets(a.basket,b.basket);
       const cost = cash(basket);
-      if (cost > budget || (winner && cost >= winner.cost)) continue;
+      if (cost===null&&Number.isFinite(budget) || cost > budget || (winner && (cost??Infinity) >= (winner.cost??Infinity))) continue;
       const first = validatePlan(state,a.meals,basket,start);
       const second = validatePlan(state,b.meals,basket,start);
       if (first.ok && second.ok) winner = {cost,options:[{...a,basket,check:first},{...b,basket,check:second}]};
