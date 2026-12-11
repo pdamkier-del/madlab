@@ -1,3 +1,9 @@
+# Hverdagsversion · to additive programmeringsleverancer · 2026-12-11
+
+[Opdateret arbejdsdeling](https://github.com/pdamkier-del/madlab/blob/cc9084c4d08d8bb3b2de40e9cb48f48fdb2a7011/docs/EVERYDAY_FINISH_PLAN.md). [115 PR34](https://github.com/pdamkier-del/madlab/pull/34)@68dca187:46 standalone JS checks; [116 PR35](https://github.com/pdamkier-del/madlab/pull/35)@8446f3a0d517e00b17ca9a93b47fc0c05cd6268e:38 standalone JS checks; pure bounded kandidatvalg, låse, portionsantal, teknisk+husholdningsgodkendelse, separat unverified/unknown score, deterministisk ranking, eksplicit søgegrænse, ingen global optimalitet. Første test-evaluator antog to slots; rettet og genkørt. Begge Node-tests inkluderet, kode/test genhentet; PR-CI ikke bekræftet (stacked branches), afventer Codex uafhængigt review/eksakt CI før done. 053/054/055 integration/fulde acceptkrav bevaret; 036/045 reservations unchanged. Ingen app wiring/live/privatdata/udgifter. 
+
+---
+
 # Hverdagsversion · ejer godkendt parallel programmering · 2026-12-11
 
 115 ChatGPT selvstændige opskriftsmoduler leveret i [PR34](https://github.com/pdamkier-del/madlab/pull/34)@68dca1873d9419e3e53b64680889d5bc84e4b: årstider, fælles godkendelsesstatus og strict versioneret JSON-preview/import med dublet-/basis-/ukendtguards; 46 standalone JS checks faktisk bestået, Node test inkluderet. Kun additive tre filer; ingen app wiring, persistence eller aktivering. Afventer Codex uafhængigt review og eksakt CI; 115 ikke done. 116 ChatGPT afgrænset kandidatvalgskomponent, 053 Codex fortsat fuld solver/validator/stock, 054/055 Codex UI/persistence/integration, originale acceptkrav bevaret. 036/045 reservations unchanged. Ingen main merge, deploy, udgifter eller private data. 
