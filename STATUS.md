@@ -1,10 +1,46 @@
+# MADLAB-033 · teknisk reviewrettelse klar; publicering fortsat blokeret
+
+Review7617012117's Hurtig lagerstatus-fejl er reproduceret med en ny browsertest, der fejler på9dc639ab. Rettet: samme matchende parti skal opfylde sæson/zone/query/status samlet; eksplicit status kan ikke skabe en ekstra vej for frossen-only eller blandede partier. Status-only har ukendt faktisk form/opbevaring, udelades ved valgt zone/dokumenteret sæson og mærkes tydeligt. Mobil390/desktop1440-regression kontrollerer nu både hurtige statusrækker og faktiske partier, inkl. eksplicit status, mixed zones/forms og uændret persistens.
+
+Faktisk nyt:86Node+3Python består; shopping/inventory/catalog/season-browser390/1440 består; præcis tidligere deployed a916-kilde -> kandidat lokal PWA-upgrade, mislykket installation, to-faners ugemte formular og nye moduler offline består. Statisk build og kildefingerprintcheck består (kandidat39ab5cf0). Sæsoncompiler generation/--check består efter genskabelse af manglende pinned checkout; første forsøg manglede sourcecwd, ikke gyldig reproduktionskontrol. Ingen faktisk hosted033HTTPS, nyEdge eller koordinations-release påstås: eksisterende a916/backend18/301a0927 er uændret.
+
+Manifest/docs markerer changes-required/publication-hold og runtimePublicationApproved=false. Rettigheder til44strukturerede profiler og generiske->specifikke gruppebindinger (fx Hokkaido) er ikke accepteret; ingen juridisk konklusion. Intet merge/deploy. ChatGPT skal re-reviewe rettelsen; kompatible kilder/tilladelse/originalt selvstændigt reviewet grundlag eller link-only skal afklares før offentlig runtime.037-gate bevares. Planvalideringsfejlen er rettet af ChatGPT; oprindelig033claim blev genoptaget, ingen anden reservation overtaget.
+
+Checkpoint 2026-12-11 10:19:19 UTC: nyt observeret vindue10:13:08–nu=371s, kumulativt målt minimum58353s. Pausen08:52:04–10:13:08 er udeladt. Inkluderer implementering/test/rework/toolventetid, ingen separat CPU-/tastaturmåling. M01 teknisk rest4–10aktive timer med lav sikkerhed plus review/privat auth-cache-origin-recovery/fysisk021/accept. Næste er snæver ejerbestilt035kildeassistance, derefter frisk prioriteret klar opgave; ingen042claim endnu.
+
+---
+
+# MADLAB-033 · uafhængigt ChatGPT-review: rettelser kræves · 2026-12-11
+
+PR27@9dc639ab7a9524248355178b3601ca03ba00ccb5 er gennemgået, ikke accepteret. [Review med reproducerbart kodefund og publiceringsgate](https://github.com/pdamkier-del/madlab/pull/27#issuecomment-7617012117). GitHub afviser formel REQUEST_CHANGES på egen PR (422); substansen er registreret som kommentar. Eksakt CI48748489337 test success, build/deploy skipped. Genereret JSON er identisk med pinned editorial source bortset fra bindings/release; 44 profiler, 49/141 katalog-ID'er (34,8%). Spotcheck af Tænk/Grøntsager.dk støtter metode og flere månedseksempler, ikke fuld genverifikation.
+
+Blokering: Hurtig lagerstatus kan omgå samtidig sæson-/zone-/partifilter via status-ID'er uden lot. Kræv målrettede browserregressioner (frossen-only med eksplicit status, blandede partier/zoner), ingen datamutation. Publiceringsrettigheder ikke dokumenteret: alle 44 profiler refererer Tænk, 29 Grøntsager.dk; ingen åben licens etableret. Afklar tilladelse/kompatible kilder eller hold konkrete kalenderdata ude af offentlig runtime; ingen juridisk krænkelseskonklusion. Dokumentér variantgrupper, opdatér manifest og verificér frontend/backend-fingerprint og PWA-opgradering før deployment. 037 forbliver separat. Ingen merge/deploy eller private data. Hosted app kunne ikke tilgås via ChatGPTs weblæser, så ingen ny live-verifikation.
+
+Projektoverblik main 71d4a7f780c589c1758ae11bb053f7ad2c014542 normaliserer 035 claim til tekst uden status-/ejerskabsændring; hele 232-task plan kontrolleret mod engine.js-regler (separat JS-kontrol, ikke lokal Node-test). 035 forbliver blocked på 30-ID kildeudtræk. Ingen ændring af arbejdstidsmålinger.
+
+---
+
+# MADLAB-033 · eksakt CI består; planrettelse er næste gate
+
+PR27@9dc639ab7a9524248355178b3601ca03ba00ccb5: Actions48748489337 er completed/success. Det er den faktiske eksterne test-CI, ikke deployment. Uafhængig ChatGPT-publicerings-/datareview og validerbar fælles plan er fortsat påkrævet. Intet merge/deploy eller ny reservation. Portfolio er ikke ændret, fordi frisk validering fejler på035's eksisterende claimrepræsentation; ejer/planlægger skal rette den uden ejerskabsoverdragelse.
+
+Slutcheckpoint 2026-12-11 08:52:04 UTC: dagens observerede vindue08:11:41–nu=2423s; kumulativt målt minimum57982s. Erstatter57828s-checkpoint, ikke tillæg. Inkluderer udvikling/test/rework/koordinering/toolventetid, udelader tidligere natteafbrydelse. Ingen separat produktiv tastatur-/CPU-tid. M01 teknisk rest4–10aktive timer med lav sikkerhed plus review/adgang/fysisk/privatacceptgates.
+
+---
+
+# Koordineringsgate efter sæsonhandoff · 2026-12-11
+
+Frisk private portfolio validerer ikke: `I gang kræver reservation: MADLAB-035`.035 er genoptaget af eksisterende ChatGPT-ejer med claim som objekt, mens engine.js kræver en ikke-tom streng ved in_progress. Claim/ejerskab/status er ikke ændret eller overtaget af Codex. Forsøget på at registrere033 som reviewblocked blev stoppet før portfolio-write.033 står derfor fortsat med sin eksisterende in_progress-claim i planen; PR27/STATUS dokumenterer faktisk teknisk kandidat og reviewgate. Planlægger skal levere validerbar plan/reservationsrepræsentation, før ny reservation eller kodearbejde, jf. Projektoverblik AGENTS. Ingen øvrige opgaver er startet. PR27kommentar7615190566 overdrager faglig review; CI48748489337 var endnu i gang ved seneste kontrol. Dagens målte checkpoint08:49:30/57828s er minimum; efterfølgende koordinering er ikke særskilt sluttidsmålt her.
+
+---
+
 # MADLAB-033 · teknisk sæsonkandidat, afventer uafhængig publiceringsreview
 
 44 redaktionelle profiler / 49 eksplicitte ID-, familie-, form- og behandlingsbindinger er kompileret fra fastlåst032-kilde. Sekundær kalender i Mit køkken med I dag, måneds-/årsskifte og uafhængigt sæsonfilter. Friskhøst, lager og drivhus holdes adskilt; null er ukendt. Ingen faktisk oprindelse, pris, sikkerhed eller sæsonscore udledes. Frosne/optøede/forarbejdede varer, egne shadows og nye familiemedlemmer arver ikke friske profiler. Ingen lager-, plan-, private data- eller databaseskemaændring.
 
 Faktisk lokalt: 86 Node + 3 Python består; nye fem domænetests og sæsonbrowser ved390/1440 dækker måned/år, rå/frossen/ukendt, filtrering plus zone, uændret persistens og offline. Eksisterende M01/shopping/inventory/security/catalog/recurring/PWA-browserpakker består. Katalogcompiler --check kan nu reproduceres fra præcis ren99297b9-checkout:628valg/18batches/21hold. Sæsoncompiler generation/--check, fingerprintcheck og statisk build består. En udvidet browserfixture manglede først tomme acquired/useBy-felter; normal backupvalidering afviste den korrekt. Rettet fixture valideres før lagring, og fuldt nyt run består. Ingen validering svækket.
 
-Se docs/SEASON_CALENDAR.md og research/releases/season-candidate.manifest.json. Datakilden har ikke åben fulddatasætlicens; original kilde/evidens/rettighedsforbehold bevares. Kandidaten må ikke merge/deployes før ChatGPTs uafhængige publicerings-/datareview. Ingen faktisk033-hostedHTTPS/SQL/physicaltest påstås. Den eksisterende a916/frontend/backend18-testapp er bevaret. Nye src-moduler kræver kun regenereret kildefingerprint i kandidat, ingen ny deployment er udført.
+Draft PR27@9dc639ab7a9524248355178b3601ca03ba00ccb5. Eksakt CI48748489337 kører; endnu ingen CI-succespåstand. Se docs/SEASON_CALENDAR.md og research/releases/season-candidate.manifest.json. Datakilden har ikke åben fulddatasætlicens; original kilde/evidens/rettighedsforbehold bevares. Kandidaten må ikke merge/deployes før ChatGPTs uafhængige publicerings-/datareview. Ingen faktisk033-hostedHTTPS/SQL/physicaltest påstås. Den eksisterende a916/frontend/backend18-testapp er bevaret. Nye src-moduler kræver kun regenereret kildefingerprint i kandidat, ingen ny deployment er udført.
 
 Målt checkpoint 2026-12-11 08:49:30 UTC:11Dec08:11:41–08:49:30=2269s, kumulativt målt minimum57828s; erstatter08:33-checkpoint.033-claim08:34:25–08:49:30=905s inklusive implementering/test/rework/toolventetid. Den tidligere uobserverede natteafbrydelse forbliver udeladt. M01 teknisk rest4–10aktive timer med lav sikkerhed plus uafhængig review, privat auth/cache/recovery/origin/onboarding og fysisk021. Ingen udgift/private produktionsdata.
 

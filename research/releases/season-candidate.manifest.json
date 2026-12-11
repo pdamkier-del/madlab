@@ -1,6 +1,9 @@
 {
   "release": "madlab-season-candidate-v1",
-  "status": "awaiting-independent-publication-review",
+  "status": "changes-required-publication-hold",
+  "review": "https://github.com/pdamkier-del/madlab/pull/27#issuecomment-7617012117",
+  "runtimePublicationApproved": false,
+  "variantScope": "group estimates only; generic-to-specific evidence not yet accepted",
   "sourceCommit": "99297b90d4fa4799e96403337a686b5dea296c1d",
   "sourceBlob": "422c1660d22a8410b0ed4e315fec84d4c6f0e4cb",
   "sha256": "7d0f919a71795160a803976b9cc880518e6957ec4fa01707e7a939b08b3431d9",

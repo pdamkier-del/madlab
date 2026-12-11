@@ -1,3 +1,30 @@
+# Review correction · 2026-12-11
+
+ChatGPT review7617012117 requires changes and holds publication; it is not acceptance.
+Quick status now uses the SAME matching lot for simultaneous season/zone/query/status
+predicates. An explicit stock status cannot bypass a frozen or mixed-lot mismatch.
+Status-only items have unknown actual form/storage, never inherit documented seasonal
+potential, and are excluded by a selected storage zone. Their unknown form is visible.
+New browser regressions assert both quick rows and actual lot rows for explicit status,
+frozen-only, mixed fresh/frozen, joint zones, status-only and unchanged stored JSON.
+The regression fails on9dc639ab before the fix and passes after it at390/1440.
+
+Publication remains BLOCKED: all44 profiles cite Tænk and29 use Grøntsager.dk; no
+compatible redistribution basis is established. Generic-to-specific bindings such
+as Hokkaido remain unaccepted group estimates, not variant evidence. No legal
+infringement finding or rights acceptance is claimed. Keep draft/no deployment until
+permission/compatible sources or an independently accepted original dataset exists;
+alternatively use link-only public runtime.037 remains a separate data-quality gate.
+
+Actual local pinned-source a91617ee -> candidate PWA upgrade, failed-install recovery,
+two-tab unsaved-form preservation and new seasonal modules offline pass. This uses a
+local synthetic HTTP harness with exact old Git bytes, NOT a new actual HTTPS release.
+The candidate source fingerprint is39ab5cf0; hosted frontend/backend18/301a0927 stays
+unchanged. Coordinated actual frontend/backend fingerprint validation is still required
+if this candidate is ever approved for deployment.
+
+---
+
 # MADLAB-033 · season calendar candidate
 
 ## Behavior
