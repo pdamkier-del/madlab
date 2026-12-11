@@ -52,6 +52,7 @@ try{
  if(process.env.MADLAB_TEST_INVENTORY){const {inventoryApi}=await import('./inventory-api.mjs');await inventoryApi({edge,a,b,c,check});}
  if(process.env.MADLAB_TEST_RECURRING){const {recurringApi}=await import('./recurring-api.mjs');await recurringApi({edge,a,b,c,check});}
  if(process.env.MADLAB_TEST_CATALOG){const {catalogApi}=await import('./catalog-api.mjs');await catalogApi({edge,a,b,c,check});}
+ if(process.env.MADLAB_TEST_PRICING){const {pricingApi}=await import('./pricing-api.mjs');await pricingApi({edge,a,b,c,check});}
  const slots=recipes.slice(0,2).map((r,i)=>({id:r.id,portions:i+2,instanceId:randomUUID()}));
  const unsafePlan=command(read.data.state,'plan-confirm',{slots:[{...slots[0],instanceId:'x" onclick=alert(1)'}]});const unsafePlanResult=await edge(a,{action:'command',householdId:hid,command:unsafePlan});check('R01 executable meal identity rejected by actual API',()=>assert.equal(unsafePlanResult.status,400));
  const forgedMeal=command(read.data.state,'plan-confirm',{slots:[{...slots[0],name:'injected',need:{}}]});assert.equal((await edge(a,{action:'command',householdId:hid,command:forgedMeal})).status,400);check('R01 arbitrary meal metadata rejected by actual API',()=>assert.ok(true));
@@ -116,6 +117,7 @@ try{
    if(process.env.MADLAB_TEST_SHARED_UI){const {sharedUi}=await import('./shared-ui.mjs');await sharedUi({pageA,pageB,contextA,contextB,read:async()=>(await edge(a,{action:'read',householdId:joinedValue})).data.state,check,connect,a,b});}
    if(process.env.MADLAB_TEST_RECURRING){const {recurringUi}=await import('./recurring-ui.mjs');await recurringUi({pageA,pageB,read:async()=>(await edge(a,{action:'read',householdId:joinedValue})).data.state,check});}
    if(process.env.MADLAB_TEST_CATALOG){const {catalogUi}=await import('./catalog-ui.mjs');await catalogUi({pageA,pageB,read:async()=>(await edge(a,{action:'read',householdId:joinedValue})).data.state,check});}
+   if(process.env.MADLAB_TEST_PRICING){const {pricingUi}=await import('./pricing-ui.mjs');await pricingUi({pageA,pageB,read:async()=>(await edge(a,{action:'read',householdId:joinedValue})).data.state,check});}
    await pageA.selectOption('#auth-household',{label:'Synthetic browser household · Ejer'});
    // Refresh the member list by selecting another household, then the browser household.
    const options=await pageA.locator('#auth-household option').evaluateAll(nodes=>nodes.map(n=>({value:n.value,text:n.textContent})));
