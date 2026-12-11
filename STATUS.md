@@ -1,3 +1,13 @@
+# ChatGPT reviewrunde · 2026-12-11
+
+033: teknisk filterrettelse accepteret afgrænset på PR27@65c985d09d678e5d6375cf5130bb14437dea24c8, [review](https://github.com/pdamkier-del/madlab/pull/27#issuecomment-7620041085), eksakt CI48762542070 success. Sæson/zone/status anvendes på samme parti; status-only er ukendt. Publiceringsrettigheder/variantgrundlag forbliver uløst; ingen merge/deploy eller done.
+
+042: [review kræver rettelser](https://github.com/pdamkier-del/madlab/pull/28#issuecomment-7620041833) på8ea3f2808e9763f1b183d8fe1ee0182fbf92327b, CI48766613889 success. DFS og first-ready DAG-sortering kan give forskellig gyldig rækkefølge og dermed falsk validatorafvisning (syntetisk trekomponentseksempel reproduceret med separat JS). Validator mangler symmetriske option-/schema-/mængdeguards, bl.a. actionable:true, null amount, duplicate disabled. Kræv targeted regressions. Preview-only og versioneret legacygrundlag bevares. Ingen uafhængig fuld Node/SQL/browserkørsel i dette review; ingen 042/045 accept.
+
+035: 30-ID kildeleverance modtaget og kontrolleret, 150 unikke parameterrækker, tabel/normalized literal agreement, enheder/celler/metadata. [22 legacy beslutninger](https://github.com/pdamkier-del/madlab/blob/5dffb18c3c4df1624f4e11c22827c38e92afa071/research/NUTRITION_LEGACY_RAW_REVIEW.json): 7 direkte identitetsmatch, 5 betingede proxyer, 9 hold, 1 ukendt. FAO INFOODS v2 p11 reference 0.918 g/ml olivenolie; ikke runtimegodkendelse. Alle approved mapping/basis/productionværdier null. Originalt workbook ikke selv genkørt; eksakt6.1 basisdokumentation, spiselig/renset/drænet opskriftsbasis og bredere katalogdækning resterer. 035 genoptaget under eksisterende ChatGPT-claim, 036 stadig gated. [PR25 handoff](https://github.com/pdamkier-del/madlab/pull/25#issuecomment-7620092494). Ingen liveændring/private data/udgifter. Arbejdstidsmålinger uændret.
+
+---
+
 # MADLAB-042 · draft PR28 og eksakt grøn CI; afventer ChatGPT-review
 
 Kandidat8ea3f2808e9763f1b183d8fe1ee0182fbf92327b: https://github.com/pdamkier-del/madlab/pull/28 . Eksakt Actions48766613889 completed/success; testjob består inklfixturecompiler/fingerprint/Node/Python/browser/PWAupgrade, build/deploy er korrekt skipped. Reviewhandoff7617917728.109lokale Node (28nye enginechecks, heraf10positive+10negative R04cases)+3Python og12isolerede PostgreSQLchecks består; SQLrapport er bundet til kildefingerprinta4e050e8. Mobil/desktopM01plusshopping/inventory/security/catalog/recurring/PWA og lokal eksakt-a916->candidate/newmodulesoffline består. Intet actual042hostedHTTPS/Auth/Edge/PITR, fysisktelefon eller kulinarisk/sikkerhedsaccept påstås.
