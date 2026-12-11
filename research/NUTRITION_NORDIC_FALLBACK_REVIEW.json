@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "status": "source-specific identity evidence only, not numeric or runtime approval",
+  "source": {
+    "name": "Livsmedelsverkets Livsmedelsdatabas",
+    "release": "2026-07-01",
+    "attribution": "Livsmedelsverkets Livsmedelsdatabas version 2026-07-01",
+    "license": "CC BY 4.0",
+    "licenseAndApiSchema": "https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/",
+    "swagger": "https://dataportal.livsmedelsverket.se/livsmedel/swagger/index.html",
+    "basis": "API documentation specifies 100 g edible part; retains EuroFIR component/unit/value type/acquisition/method/publication metadata.",
+    "publicDisplayNotice": "Public viewer says retain source data unchanged; keep raw immutable and explicitly mark Madlab-derived calculations as such. API reuse page explicitly allows processing under CC BY 4.0; do not modify source records."
+  },
+  "primaryCatalogBlob": "573eddc00dc016438b88926c58a1d79665d729fe",
+  "counts": {
+    "rows": 7,
+    "identityCandidates": 6,
+    "conditionalProxies": 1,
+    "previousUnknown": 3,
+    "previousHold": 2,
+    "previousProxy": 2,
+    "approvedMappings": 0
+  },
+  "rows": [
+    {
+      "catalogId": "basilikum",
+      "catalogName": "Basilikum",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "priorFCDBDecision": "unknown",
+      "priorFCDBSourceIds": [],
+      "sourceFoodId": "379",
+      "sourceName": "Basilika färsk",
+      "sourceMetadataUrl": "https://soknaringsinnehall.livsmedelsverket.se/Home/FoodDetailsMeta/379",
+      "decision": "candidate",
+      "reason": "Ocimum basilicum; fresh raw plant/herb, not dried or pesto. Analysed part described as whole/most parts; weigh edible material.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-gurkemeje-stoedt",
+      "catalogName": "Gurkemeje, stødt",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "priorFCDBDecision": "unknown",
+      "priorFCDBSourceIds": [],
+      "sourceFoodId": "7198",
+      "sourceName": "Gurkmeja torkad",
+      "sourceMetadataUrl": "https://soknaringsinnehall.livsmedelsverket.se/Home/FoodDetailsMeta/7198",
+      "decision": "candidate",
+      "reason": "Root, finely ground, dried; borrowed values project 2024. Review per-nutrient acquisition/source before any approval.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kokosmaelk-konserves",
+      "catalogName": "Kokosmælk, konserves",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "priorFCDBDecision": "unknown",
+      "priorFCDBSourceIds": [],
+      "sourceFoodId": "1590",
+      "sourceName": "Kokosmjölk fett ca 24%",
+      "sourceMetadataUrl": "https://soknaringsinnehall.livsmedelsverket.se/Home/FoodDetailsMeta/1590",
+      "decision": "conditional-proxy",
+      "reason": "Heat processed, hermetically sealed metal can; specifically approximately 24% fat. Do not assign to light or other fat variants; verify exact product fat and retained liquid.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kyllingebryst",
+      "catalogName": "Kyllingebryst",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "priorFCDBDecision": "hold",
+      "priorFCDBSourceIds": [
+        "907",
+        "795"
+      ],
+      "sourceFoodId": "1173",
+      "sourceName": "Kyckling bröstfilé rå u. skinn",
+      "sourceMetadataUrl": "https://soknaringsinnehall.livsmedelsverket.se/Home/FoodDetailsMeta/1173",
+      "decision": "candidate",
+      "reason": "Raw breast, boneless and skinless; Swedish reference origin, not actual lot origin. Explicitly require skinless fillet and weighed edible grams. Do not overwrite FCDB skin-on lead.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-tofu-fast",
+      "catalogName": "Tofu, fast",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "priorFCDBDecision": "hold",
+      "priorFCDBSourceIds": [
+        "272"
+      ],
+      "sourceFoodId": "905",
+      "sourceName": "Tofu fast",
+      "sourceMetadataUrl": "https://soknaringsinnehall.livsmedelsverket.se/Home/FoodDetailsMeta/905",
+      "decision": "candidate",
+      "reason": "Firm tofu, industrial soy product, source classification fat below 15%; borrowed values project 2020. Confirm product moisture and composition; not silken or smoked.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-basmatiris",
+      "catalogName": "Basmatiris",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "priorFCDBDecision": "proxy",
+      "priorFCDBSourceIds": [
+        "1252"
+      ],
+      "sourceFoodId": "2475",
+      "sourceName": "Ris basmati okokt",
+      "sourceMetadataUrl": "https://soknaringsinnehall.livsmedelsverket.se/Home/FoodDetailsMeta/2475",
+      "decision": "candidate",
+      "reason": "Uncooked basmati, endosperm with bran and germ removed; more specific than FCDB generic polished rice. Dry edible input, no cooked weight.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-jasminris",
+      "catalogName": "Jasminris",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "priorFCDBDecision": "proxy",
+      "priorFCDBSourceIds": [
+        "1252"
+      ],
+      "sourceFoodId": "2477",
+      "sourceName": "Ris jasmin okokt",
+      "sourceMetadataUrl": "https://soknaringsinnehall.livsmedelsverket.se/Home/FoodDetailsMeta/2477",
+      "decision": "candidate",
+      "reason": "Uncooked jasmine rice, polished endosperm; 2007 rice project. Dry edible input, not a current product measurement.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    }
+  ],
+  "sourceRetrieval": {
+    "attemptedApi": [
+      "https://dataportal.livsmedelsverket.se/livsmedel/api/info",
+      "https://dataportal.livsmedelsverket.se/livsmedel/api/v1/livsmedel/379",
+      "https://dataportal.livsmedelsverket.se/livsmedel/api/v1/livsmedel/379/naringsvarden"
+    ],
+    "result": "web reader inaccessible; not a claim API itself down. Seven official metadata records readable; actual numeric values not obtained.",
+    "next": "Retrieve API info/release, raw nutrient rows and qualifiers for these seven IDs via documented API or official workbook when available. Preserve source, acquisition and borrowed-data references, exact nutrient crosswalk and raw cells. No new Codex reservation."
+  },
+  "harmonization": [
+    "Match ENERC kcal (not kJ), protein, total fat, available carbohydrate and fibre by exact release codes/units and denominator; verify crosswalk from actual raw response, do not infer IDs beyond documentation.",
+    "Values qualified below detection/trace/missing must not become exact zero; preserve original value and qualifiers.",
+    "Source edible basis does not establish household gross-to-edible conversion. No changed actual stock basis or automatic per-ml conversion.",
+    "Official FAO directory points to new DTU FCDB 6.1 search at https://fcdb.fooddata.dk/search (https://www.fao.org/food-composition/tables-and-databases/detail/denmark--2026)-the-danish-food-composition-database---version-6.1/en); web reader cannot render the new site, exact DTU documentation still pending. Swedish source cannot establish DTU basis."
+  ]
+}
