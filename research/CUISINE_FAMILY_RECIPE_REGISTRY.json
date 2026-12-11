@@ -1,0 +1,1765 @@
+{
+  "version": 1,
+  "status": "context-specific family candidate registry, not executable recipes",
+  "recipeRef": "9a348bea86a8766536cbdc0bd07477aa081cab51",
+  "contextRef": "9097b619a91034e1c327d3ce7b89ff5088a0e9be",
+  "entries": [
+    {
+      "baseIdentity": "rigatoni",
+      "label": "Rigatoni med bagte tomater",
+      "cuisine": "italian",
+      "context": "Italiensk inspireret",
+      "basePortions": 2,
+      "anchors": [
+        "tomat",
+        "hvidloeg",
+        "parmesan",
+        "basilikum"
+      ],
+      "slots": [
+        {
+          "slotId": "pasta:0",
+          "component": "pasta",
+          "index": 0,
+          "item": "pasta",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "sauce:0",
+          "component": "sauce",
+          "index": 0,
+          "item": "olie",
+          "role": "stegning/fedme",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "sauce:1",
+          "component": "sauce",
+          "index": 1,
+          "item": "salt",
+          "role": "saltbalance",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        },
+        {
+          "slotId": "sauce:2",
+          "component": "sauce",
+          "index": 2,
+          "item": "tomat",
+          "role": "tomatbase",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "sauce:3",
+          "component": "sauce",
+          "index": 3,
+          "item": "hvidloeg",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "finish:0",
+          "component": "finish",
+          "index": 0,
+          "item": "parmesan",
+          "role": "umami/fedme",
+          "form": "lagret",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        },
+        {
+          "slotId": "finish:1",
+          "component": "finish",
+          "index": 1,
+          "item": "basilikum",
+          "role": "frisk aroma",
+          "form": "frisk",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        }
+      ],
+      "flexible": [
+        {
+          "slotId": "pasta:0",
+          "family": "dry-pasta",
+          "role": "stivelsesbase",
+          "method": "kogning",
+          "choices": [
+            "pasta",
+            "ing-penne",
+            "ing-spaghetti"
+          ],
+          "note": "Follow the chosen pasta package; title reflects actual shape.",
+          "review": "candidate-only"
+        }
+      ],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret.",
+        "Ordinary cooking; no food-safety claim from season."
+      ],
+      "componentSteps": [
+        {
+          "id": "pasta",
+          "steps": [
+            "Kog pasta efter pakningen; gem eventuelt lidt kogevand."
+          ]
+        },
+        {
+          "id": "sauce",
+          "steps": [
+            "Ovnbag tomater, hvidløg, olie og salt til blød konsistens."
+          ]
+        },
+        {
+          "id": "finish",
+          "steps": [
+            "Vend sauce og pasta; tilsæt parmesan, justér med kogevand og afslut med basilikum."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 3
+    },
+    {
+      "baseIdentity": "misoris",
+      "label": "Misoris med gyldne svampe",
+      "cuisine": "japanese",
+      "context": "Japansk inspireret",
+      "basePortions": 2,
+      "anchors": [
+        "miso",
+        "sesam"
+      ],
+      "slots": [
+        {
+          "slotId": "rice:0",
+          "component": "rice",
+          "index": 0,
+          "item": "ris",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "mushroom:0",
+          "component": "mushroom",
+          "index": 0,
+          "item": "olie",
+          "role": "stegning/fedme",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "mushroom:1",
+          "component": "mushroom",
+          "index": 1,
+          "item": "salt",
+          "role": "saltbalance",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        },
+        {
+          "slotId": "mushroom:2",
+          "component": "mushroom",
+          "index": 2,
+          "item": "svamp",
+          "role": "umami/tekstur",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:0",
+          "component": "vegetables",
+          "index": 0,
+          "item": "spinat",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g",
+          "amount": 75,
+          "optional": false
+        },
+        {
+          "slotId": "finish:0",
+          "component": "finish",
+          "index": 0,
+          "item": "miso",
+          "role": "salt/umami",
+          "form": "pasta",
+          "unit": "g",
+          "amount": 24,
+          "optional": false
+        },
+        {
+          "slotId": "finish:1",
+          "component": "finish",
+          "index": 1,
+          "item": "sesam",
+          "role": "tekstur/aroma",
+          "form": "tør",
+          "unit": "g",
+          "amount": 10,
+          "optional": false
+        }
+      ],
+      "flexible": [
+        {
+          "slotId": "rice:0",
+          "family": "dry-rice",
+          "role": "stivelsesbase",
+          "method": "kogning",
+          "choices": [
+            "ris",
+            "ing-basmatiris",
+            "ing-jasminris"
+          ],
+          "note": "Follow chosen rice package.",
+          "review": "candidate-only"
+        },
+        {
+          "slotId": "mushroom:2",
+          "family": "mushroom",
+          "role": "svampefyld",
+          "method": "stegning",
+          "choices": [
+            "svamp",
+            "ing-portobello"
+          ],
+          "note": "Adjust mushroom cut and browning.",
+          "review": "candidate-only"
+        }
+      ],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Ordinary cooking; rice handling and leftovers require separate safety rules."
+      ],
+      "componentSteps": [
+        {
+          "id": "rice",
+          "steps": [
+            "Kog ris efter pakningen."
+          ]
+        },
+        {
+          "id": "mushroom",
+          "steps": [
+            "Brun de skiveskårne svampe."
+          ]
+        },
+        {
+          "id": "vegetables",
+          "steps": [
+            "Vend spinat i mod slutningen."
+          ]
+        },
+        {
+          "id": "finish",
+          "steps": [
+            "Rør miso ud i lidt varmt vand og saml med ris, grønt og svampe; afslut med sesam."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 6
+    },
+    {
+      "baseIdentity": "draft-gochujang-bowl",
+      "label": "Gochujang-kylling med ris og sommergrønt",
+      "cuisine": "korean",
+      "context": "Koreansk inspireret fusion",
+      "basePortions": 2,
+      "anchors": [
+        "ing-gochujang",
+        "ing-sojasauce-lys",
+        "ing-ingefaer",
+        "hvidloeg"
+      ],
+      "slots": [
+        {
+          "slotId": "rice:0",
+          "component": "rice",
+          "index": 0,
+          "item": "ris",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:0",
+          "component": "chicken",
+          "index": 0,
+          "item": "ing-kyllingebryst",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:1",
+          "component": "chicken",
+          "index": 1,
+          "item": "olie",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:2",
+          "component": "chicken",
+          "index": 2,
+          "item": "ing-gochujang",
+          "role": "krydret fermenteret sauce",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:3",
+          "component": "chicken",
+          "index": 3,
+          "item": "ing-sojasauce-lys",
+          "role": "salt/umami",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:4",
+          "component": "chicken",
+          "index": 4,
+          "item": "ing-ingefaer",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:5",
+          "component": "chicken",
+          "index": 5,
+          "item": "hvidloeg",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 6,
+          "optional": false
+        },
+        {
+          "slotId": "chicken:6",
+          "component": "chicken",
+          "index": 6,
+          "item": "ing-lime",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:0",
+          "component": "vegetables",
+          "index": 0,
+          "item": "ing-agurk",
+          "role": "frisk sprødhed",
+          "form": "rå",
+          "unit": "g",
+          "amount": 120,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:1",
+          "component": "vegetables",
+          "index": 1,
+          "item": "squash",
+          "role": "varmt grønt",
+          "form": "rå",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:2",
+          "component": "vegetables",
+          "index": 2,
+          "item": "olie",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 5,
+          "optional": false
+        },
+        {
+          "slotId": "finish:0",
+          "component": "finish",
+          "index": 0,
+          "item": "sesam",
+          "role": "topping",
+          "form": "tør",
+          "unit": "g",
+          "amount": 8,
+          "optional": true
+        }
+      ],
+      "flexible": [
+        {
+          "slotId": "rice:0",
+          "family": "dry-rice",
+          "role": "stivelsesbase",
+          "method": "kogning",
+          "choices": [
+            "ris",
+            "ing-basmatiris",
+            "ing-jasminris"
+          ],
+          "note": "Follow chosen rice package; unchanged verified poultry procedure required.",
+          "review": "candidate-only"
+        }
+      ],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Hvis råt kød/fisk indgår: gennemtilbered helt, adskil rå redskaber; hakkebøf mindst 75 °C i kernen. Ingen rå/lavtemperaturvariant. Konkret procedure skal gennemgås før aktivering.",
+        "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret.",
+        "Safety-gated: poultry; no automated instructions or time-temperature schedule until reviewed."
+      ],
+      "componentSteps": [
+        {
+          "id": "rice",
+          "steps": [
+            "Kog ris efter pakningen."
+          ]
+        },
+        {
+          "id": "chicken",
+          "steps": [
+            "Hold rå kylling og serveringskomponenter adskilt. Tilbered kylling efter verificeret, gældende sikker procedure; saml med frisktilberedt glaze. Rå kontaktmarinade genbruges ikke som ubehandlet sauce."
+          ]
+        },
+        {
+          "id": "vegetables",
+          "steps": [
+            "Steg squash separat og servér agurk frisk."
+          ]
+        },
+        {
+          "id": "finish",
+          "steps": [
+            "Servér komponenterne sammen; sesam er valgfrit og kræver allergen-/præferencekontrol."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 3
+    },
+    {
+      "baseIdentity": "draft-tofu-curry",
+      "label": "Thai-inspireret rød karry med tofu og broccoli",
+      "cuisine": "thai",
+      "context": "Thai-inspireret tilpasning",
+      "basePortions": 2,
+      "anchors": [
+        "ing-karrypasta-roed",
+        "ing-kokosmaelk-konserves",
+        "ing-lime"
+      ],
+      "slots": [
+        {
+          "slotId": "rice:0",
+          "component": "rice",
+          "index": 0,
+          "item": "ing-basmatiris",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "curry:0",
+          "component": "curry",
+          "index": 0,
+          "item": "ing-tofu-fast",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "curry:1",
+          "component": "curry",
+          "index": 1,
+          "item": "ing-kokosmaelk-konserves",
+          "role": "væskebase/fedme",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "curry:2",
+          "component": "curry",
+          "index": 2,
+          "item": "ing-karrypasta-roed",
+          "role": "aroma/styrke",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "curry:3",
+          "component": "curry",
+          "index": 3,
+          "item": "olie",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "curry:4",
+          "component": "curry",
+          "index": 4,
+          "item": "ing-lime",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:0",
+          "component": "vegetables",
+          "index": 0,
+          "item": "ing-broccoli",
+          "role": "grøntsagskomponent",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "finish:0",
+          "component": "finish",
+          "index": 0,
+          "item": "ing-koriander-frisk",
+          "role": "frisk aroma",
+          "form": "frisk",
+          "unit": "g",
+          "amount": 8,
+          "optional": true
+        }
+      ],
+      "flexible": [
+        {
+          "slotId": "rice:0",
+          "family": "dry-rice",
+          "role": "stivelsesbase",
+          "method": "kogning",
+          "choices": [
+            "ris",
+            "ing-basmatiris",
+            "ing-jasminris"
+          ],
+          "note": "Follow chosen rice package; verify curry product.",
+          "review": "candidate-only"
+        }
+      ],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret.",
+        "Review prepared tofu and product composition; no safety claim."
+      ],
+      "componentSteps": [
+        {
+          "id": "rice",
+          "steps": [
+            "Kog ris efter pakningen."
+          ]
+        },
+        {
+          "id": "curry",
+          "steps": [
+            "Rør karrypasta i saucen og tilbered tofu efter pakningen; produktets styrke og allergener skal være kendt. Afslut med lime."
+          ]
+        },
+        {
+          "id": "vegetables",
+          "steps": [
+            "Del broccoli i buketter og lad den blive mør i saucen."
+          ]
+        },
+        {
+          "id": "finish",
+          "steps": [
+            "Servér med ris og eventuelt koriander."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 3
+    },
+    {
+      "baseIdentity": "ml-dal-carrot",
+      "label": "Rød linsegryde med gulerod og basmatiris",
+      "cuisine": "indian",
+      "context": "Indisk-inspireret dal",
+      "basePortions": 2,
+      "anchors": [
+        "ing-gurkemeje-stoedt",
+        "spidskommen",
+        "ing-ingefaer",
+        "hvidloeg"
+      ],
+      "slots": [
+        {
+          "slotId": "meal:0",
+          "component": "meal",
+          "index": 0,
+          "item": "linser",
+          "role": "bælgfrugt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "component": "meal",
+          "index": 1,
+          "item": "ing-basmatiris",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g",
+          "amount": 130,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "component": "meal",
+          "index": 2,
+          "item": "ing-gulerod",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "component": "meal",
+          "index": 3,
+          "item": "loeg",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "component": "meal",
+          "index": 4,
+          "item": "ing-ingefaer",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "component": "meal",
+          "index": 5,
+          "item": "hvidloeg",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "component": "meal",
+          "index": 6,
+          "item": "ing-gurkemeje-stoedt",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "component": "meal",
+          "index": 7,
+          "item": "spidskommen",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "component": "meal",
+          "index": 8,
+          "item": "olie",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:9",
+          "component": "meal",
+          "index": 9,
+          "item": "citron",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        },
+        {
+          "slotId": "meal:10",
+          "component": "meal",
+          "index": 10,
+          "item": "salt",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "flexible": [
+        {
+          "slotId": "meal:1",
+          "family": "dry-rice",
+          "role": "stivelsesbase",
+          "method": "kogning",
+          "choices": [
+            "ris",
+            "ing-basmatiris",
+            "ing-jasminris"
+          ],
+          "note": "Rice is a separate side; package instructions.",
+          "review": "candidate-only"
+        },
+        {
+          "slotId": "meal:3",
+          "family": "bulb-onion",
+          "role": "aromatisk-base",
+          "method": "sautering",
+          "choices": [
+            "loeg",
+            "ing-roedloeg",
+            "ing-skalotteloeg"
+          ],
+          "note": "Chop and sauté chosen onion; retain lentil cooking procedure.",
+          "review": "candidate-only"
+        }
+      ],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Kun verificeret færdigkogte drænede dåse-/kartonbælgfrugter; tørre linser koges tilstrækkeligt ved mindst 100 °C efter konkret pakning/myndighedens typebestemte kogetid. Ingen tør-til-drænet substitution."
+      ],
+      "componentSteps": [
+        {
+          "id": "meal",
+          "steps": [
+            "Kog ris.",
+            "Svits aromater og krydderier, tilsæt gulerod, linser og ca. 500 ml vand.",
+            "Kog linserne korrekt til møre og afslut med citron."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 9
+    },
+    {
+      "baseIdentity": "ml-chana-spinach",
+      "label": "Kikærter med tomat, spinat og naan",
+      "cuisine": "indian",
+      "context": "Nordindisk inspiration",
+      "basePortions": 2,
+      "anchors": [
+        "ing-garam-masala",
+        "ing-ingefaer",
+        "hvidloeg",
+        "passata"
+      ],
+      "slots": [
+        {
+          "slotId": "meal:0",
+          "component": "meal",
+          "index": 0,
+          "item": "kikaert",
+          "role": "protein",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "component": "meal",
+          "index": 1,
+          "item": "passata",
+          "role": "sauce",
+          "form": "siet",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "component": "meal",
+          "index": 2,
+          "item": "spinat",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g",
+          "amount": 120,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "component": "meal",
+          "index": 3,
+          "item": "loeg",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "component": "meal",
+          "index": 4,
+          "item": "hvidloeg",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 8,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "component": "meal",
+          "index": 5,
+          "item": "ing-ingefaer",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "component": "meal",
+          "index": 6,
+          "item": "ing-garam-masala",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g",
+          "amount": 4,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "component": "meal",
+          "index": 7,
+          "item": "olie",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "component": "meal",
+          "index": 8,
+          "item": "ing-naan",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:9",
+          "component": "meal",
+          "index": 9,
+          "item": "citron",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "meal:10",
+          "component": "meal",
+          "index": 10,
+          "item": "salt",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "flexible": [
+        {
+          "slotId": "meal:3",
+          "family": "bulb-onion",
+          "role": "aromatisk-base",
+          "method": "sautering",
+          "choices": [
+            "loeg",
+            "ing-roedloeg",
+            "ing-skalotteloeg"
+          ],
+          "note": "Chop and sauté chosen onion.",
+          "review": "candidate-only"
+        },
+        {
+          "slotId": "meal:0",
+          "family": "drained-legumes",
+          "role": "bælgfrugtfyld",
+          "method": "simring",
+          "choices": [
+            "kikaert",
+            "boenne",
+            "ing-sorte-boenner-draenet",
+            "ing-kidneyboenner-draenet"
+          ],
+          "note": "Only verified fully prepared drained products; recheck name and whole-dish identity.",
+          "review": "candidate-only"
+        }
+      ],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Kun verificeret færdigkogte drænede dåse-/kartonbælgfrugter; tørre linser koges tilstrækkeligt ved mindst 100 °C efter konkret pakning/myndighedens typebestemte kogetid. Ingen tør-til-drænet substitution."
+      ],
+      "componentSteps": [
+        {
+          "id": "meal",
+          "steps": [
+            "Svits aromater, tilsæt garam masala og passata.",
+            "Simr saucen, tilsæt kogte kikærter, varm igennem; vend spinat i sent.",
+            "Lun naan og afslut med citron."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 12
+    },
+    {
+      "baseIdentity": "ml-green-chicken-curry",
+      "label": "Grøn karry med kylling, aubergine og jasminris",
+      "cuisine": "thai",
+      "context": "Thai-inspiration",
+      "basePortions": 2,
+      "anchors": [
+        "ing-karrypasta-groen",
+        "ing-kokosmaelk-konserves",
+        "ing-lime"
+      ],
+      "slots": [
+        {
+          "slotId": "meal:0",
+          "component": "meal",
+          "index": 0,
+          "item": "ing-kyllingebryst",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "component": "meal",
+          "index": 1,
+          "item": "ing-jasminris",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "component": "meal",
+          "index": 2,
+          "item": "ing-aubergine",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "component": "meal",
+          "index": 3,
+          "item": "ing-kokosmaelk-konserves",
+          "role": "sauce",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 350,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "component": "meal",
+          "index": 4,
+          "item": "ing-karrypasta-groen",
+          "role": "aroma",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 25,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "component": "meal",
+          "index": 5,
+          "item": "ing-lime",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "component": "meal",
+          "index": 6,
+          "item": "olie",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 10,
+          "optional": false
+        }
+      ],
+      "flexible": [
+        {
+          "slotId": "meal:1",
+          "family": "dry-rice",
+          "role": "stivelsesbase",
+          "method": "kogning",
+          "choices": [
+            "ris",
+            "ing-basmatiris",
+            "ing-jasminris"
+          ],
+          "note": "Rice prepared separately according to package.",
+          "review": "candidate-only"
+        }
+      ],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Hvis råt kød/fisk indgår: gennemtilbered helt, adskil rå redskaber; hakkebøf mindst 75 °C i kernen. Ingen rå/lavtemperaturvariant. Konkret procedure skal gennemgås før aktivering.",
+        "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret."
+      ],
+      "componentSteps": [
+        {
+          "id": "meal",
+          "steps": [
+            "Kog ris.",
+            "Steg karrypasta kort, tilsæt kokosmælk og aubergine.",
+            "Gennemtilbered kylling i saucen; kontrollér rå håndtering og gennemstegning; afslut med lime."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 3
+    },
+    {
+      "baseIdentity": "ml-black-bean-tacos",
+      "label": "Tacos med sorte bønner, majs og avocado",
+      "cuisine": "mexican",
+      "context": "Mexicansk inspiration",
+      "basePortions": 2,
+      "anchors": [
+        "ing-majstortilla",
+        "ing-lime",
+        "spidskommen"
+      ],
+      "slots": [
+        {
+          "slotId": "meal:0",
+          "component": "meal",
+          "index": 0,
+          "item": "ing-sorte-boenner-draenet",
+          "role": "protein",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "component": "meal",
+          "index": 1,
+          "item": "ing-majstortilla",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "component": "meal",
+          "index": 2,
+          "item": "ing-majs-frossen",
+          "role": "grønt",
+          "form": "frossen",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "component": "meal",
+          "index": 3,
+          "item": "ing-avocado",
+          "role": "fedme",
+          "form": "rå",
+          "unit": "g",
+          "amount": 130,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "component": "meal",
+          "index": 4,
+          "item": "ing-roedloeg",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 60,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "component": "meal",
+          "index": 5,
+          "item": "ing-lime",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "component": "meal",
+          "index": 6,
+          "item": "spidskommen",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "component": "meal",
+          "index": 7,
+          "item": "olie",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 10,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "component": "meal",
+          "index": 8,
+          "item": "salt",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "flexible": [
+        {
+          "slotId": "meal:4",
+          "family": "bulb-onion",
+          "role": "aromatisk-base",
+          "method": "sautering",
+          "choices": [
+            "loeg",
+            "ing-roedloeg",
+            "ing-skalotteloeg"
+          ],
+          "note": "Chop and cook chosen onion; keep beans and maize in filling.",
+          "review": "candidate-only"
+        }
+      ],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Kun verificeret færdigkogte drænede dåse-/kartonbælgfrugter; tørre linser koges tilstrækkeligt ved mindst 100 °C efter konkret pakning/myndighedens typebestemte kogetid. Ingen tør-til-drænet substitution."
+      ],
+      "componentSteps": [
+        {
+          "id": "meal",
+          "steps": [
+            "Steg rødløg og spidskommen, tilsæt kogte sorte bønner og majs til gennemvarmt efter pakning.",
+            "Mos avocado med lime og salt.",
+            "Lun tortillas og fyld med bønne-majsblanding."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 3
+    },
+    {
+      "baseIdentity": "draft-chickpea-salad",
+      "label": "Græsk inspireret kikærtesalat",
+      "cuisine": "greek",
+      "context": "Græsk inspireret tilpasning",
+      "basePortions": 2,
+      "anchors": [
+        "ing-feta",
+        "citron",
+        "olie"
+      ],
+      "slots": [
+        {
+          "slotId": "protein:0",
+          "component": "protein",
+          "index": 0,
+          "item": "kikaert",
+          "role": "bælgfrugt",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 240,
+          "optional": false
+        },
+        {
+          "slotId": "protein:1",
+          "component": "protein",
+          "index": 1,
+          "item": "ing-feta",
+          "role": "salt/fedme",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 80,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:0",
+          "component": "vegetables",
+          "index": 0,
+          "item": "ing-agurk",
+          "role": "sprødhed",
+          "form": "rå",
+          "unit": "g",
+          "amount": 180,
+          "optional": false
+        },
+        {
+          "slotId": "vegetables:1",
+          "component": "vegetables",
+          "index": 1,
+          "item": "tomat",
+          "role": "saft/syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "dressing:0",
+          "component": "dressing",
+          "index": 0,
+          "item": "citron",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "dressing:1",
+          "component": "dressing",
+          "index": 1,
+          "item": "olie",
+          "role": "fedme",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "finish:0",
+          "component": "finish",
+          "index": 0,
+          "item": "ing-persille-bredbladet",
+          "role": "aroma",
+          "form": "frisk",
+          "unit": "g",
+          "amount": 10,
+          "optional": true
+        }
+      ],
+      "flexible": [],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Kun verificeret færdigkogte drænede dåse-/kartonbælgfrugter; tørre linser koges tilstrækkeligt ved mindst 100 °C efter konkret pakning/myndighedens typebestemte kogetid. Ingen tør-til-drænet substitution.",
+        "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret.",
+        "Ordinary hygiene and prepared product checks required."
+      ],
+      "componentSteps": [
+        {
+          "id": "protein",
+          "steps": [
+            "Brug færdigtilberedte drænede kikærter og feta."
+          ]
+        },
+        {
+          "id": "vegetables",
+          "steps": [
+            "Skær grønt."
+          ]
+        },
+        {
+          "id": "dressing",
+          "steps": [
+            "Vend citron og olie med grøntsager."
+          ]
+        },
+        {
+          "id": "finish",
+          "steps": [
+            "Bland med kikærter og feta; persille er valgfri."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 1
+    },
+    {
+      "baseIdentity": "ml-beet-barley",
+      "label": "Perlebyg med bagte rødbeder, feta og persille",
+      "cuisine": "nordic",
+      "context": "Nordisk",
+      "basePortions": 2,
+      "anchors": [
+        "ing-roedbede",
+        "ing-perlebyg",
+        "ing-persille-bredbladet"
+      ],
+      "slots": [
+        {
+          "slotId": "meal:0",
+          "component": "meal",
+          "index": 0,
+          "item": "ing-perlebyg",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "component": "meal",
+          "index": 1,
+          "item": "ing-roedbede",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g",
+          "amount": 350,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "component": "meal",
+          "index": 2,
+          "item": "ing-feta",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 100,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "component": "meal",
+          "index": 3,
+          "item": "ing-persille-bredbladet",
+          "role": "aroma",
+          "form": "frisk",
+          "unit": "g",
+          "amount": 12,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "component": "meal",
+          "index": 4,
+          "item": "ing-valnoedder",
+          "role": "tekstur",
+          "form": "tør",
+          "unit": "g",
+          "amount": 30,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "component": "meal",
+          "index": 5,
+          "item": "olie",
+          "role": "fedme",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "component": "meal",
+          "index": 6,
+          "item": "citron",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 35,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "component": "meal",
+          "index": 7,
+          "item": "salt",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 1,
+          "optional": false
+        }
+      ],
+      "flexible": [],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret."
+      ],
+      "componentSteps": [
+        {
+          "id": "meal",
+          "steps": [
+            "Kog perlebyg efter pakning.",
+            "Bag små rødbedetern med en del af olien til møre.",
+            "Vend byg og rødbede med citron og resten af olien; top med feta, persille, valnødder."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 1
+    },
+    {
+      "baseIdentity": "ml-lemon-chicken-bulgur",
+      "label": "Citronkylling med bulgur og bagt peberfrugt",
+      "cuisine": "levantine",
+      "context": "Levantinsk inspiration",
+      "basePortions": 2,
+      "anchors": [
+        "citron",
+        "spidskommen",
+        "yoghurt"
+      ],
+      "slots": [
+        {
+          "slotId": "meal:0",
+          "component": "meal",
+          "index": 0,
+          "item": "ing-kyllingebryst",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "component": "meal",
+          "index": 1,
+          "item": "ing-bulgur",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "component": "meal",
+          "index": 2,
+          "item": "ing-peberfrugt-roed",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "component": "meal",
+          "index": 3,
+          "item": "loeg",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g",
+          "amount": 80,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "component": "meal",
+          "index": 4,
+          "item": "citron",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 40,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "component": "meal",
+          "index": 5,
+          "item": "olie",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 18,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "component": "meal",
+          "index": 6,
+          "item": "spidskommen",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g",
+          "amount": 3,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "component": "meal",
+          "index": 7,
+          "item": "yoghurt",
+          "role": "sauce",
+          "form": "fermenteret",
+          "unit": "g",
+          "amount": 80,
+          "optional": false
+        },
+        {
+          "slotId": "meal:8",
+          "component": "meal",
+          "index": 8,
+          "item": "salt",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "flexible": [],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Hvis råt kød/fisk indgår: gennemtilbered helt, adskil rå redskaber; hakkebøf mindst 75 °C i kernen. Ingen rå/lavtemperaturvariant. Konkret procedure skal gennemgås før aktivering."
+      ],
+      "componentSteps": [
+        {
+          "id": "meal",
+          "steps": [
+            "Bag peberfrugt og løg med en del af olien.",
+            "Kog bulgur; krydr kylling og gennemsteg separat.",
+            "Servér med citron og yoghurt."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 1
+    },
+    {
+      "baseIdentity": "ml-mustard-chicken",
+      "label": "Sennepskylling med porre og kartofler",
+      "cuisine": "french",
+      "context": "Fransk inspiration",
+      "basePortions": 2,
+      "anchors": [
+        "ing-dijonsennep",
+        "ing-madlavningsfloede",
+        "ing-porre"
+      ],
+      "slots": [
+        {
+          "slotId": "meal:0",
+          "component": "meal",
+          "index": 0,
+          "item": "ing-kyllingebryst",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g",
+          "amount": 300,
+          "optional": false
+        },
+        {
+          "slotId": "meal:1",
+          "component": "meal",
+          "index": 1,
+          "item": "ing-kartoffel",
+          "role": "stivelse",
+          "form": "rå",
+          "unit": "g",
+          "amount": 450,
+          "optional": false
+        },
+        {
+          "slotId": "meal:2",
+          "component": "meal",
+          "index": 2,
+          "item": "ing-porre",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g",
+          "amount": 200,
+          "optional": false
+        },
+        {
+          "slotId": "meal:3",
+          "component": "meal",
+          "index": 3,
+          "item": "ing-dijonsennep",
+          "role": "smag",
+          "form": "forarbejdet",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:4",
+          "component": "meal",
+          "index": 4,
+          "item": "ing-madlavningsfloede",
+          "role": "sauce",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 120,
+          "optional": false
+        },
+        {
+          "slotId": "meal:5",
+          "component": "meal",
+          "index": 5,
+          "item": "olie",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15,
+          "optional": false
+        },
+        {
+          "slotId": "meal:6",
+          "component": "meal",
+          "index": 6,
+          "item": "citron",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g",
+          "amount": 20,
+          "optional": false
+        },
+        {
+          "slotId": "meal:7",
+          "component": "meal",
+          "index": 7,
+          "item": "salt",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2,
+          "optional": false
+        }
+      ],
+      "flexible": [],
+      "safety": [
+        "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+        "Hvis råt kød/fisk indgår: gennemtilbered helt, adskil rå redskaber; hakkebøf mindst 75 °C i kernen. Ingen rå/lavtemperaturvariant. Konkret procedure skal gennemgås før aktivering."
+      ],
+      "componentSteps": [
+        {
+          "id": "meal",
+          "steps": [
+            "Kog kartofler.",
+            "Gennemsteg kylling separat; sautér porre i ren pande.",
+            "Tilsæt fløde og sennep, lad saucen samle sig, afslut med citron."
+          ]
+        }
+      ],
+      "review": "preview-only",
+      "rawCombinationCount": 1
+    }
+  ],
+  "limitations": [
+    "Existing base recipe identity retained; all fixed slots including quantities and optional flags retained.",
+    "Anchors are editorial choices for these exact recipes, not universal cuisine rules.",
+    "Flexible slots are only candidate pools; step text not rewritten and quantities not approved for replacements. Must validate materialized basis, food safety, allergens, equipment, technique, whole dish and title before activation.",
+    "No new authentic recipes, sensory validation or production approvals."
+  ]
+}
