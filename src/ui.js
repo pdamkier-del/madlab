@@ -13,7 +13,9 @@ import {today,dateOffset,dish,zones,take,plan,cash,basketLots,validatePlan} from
 import {load,save,parseBackup,serializeBackup} from './storage.js';
 import {availableLots,confirmLotQuantity,stockStatuses,shoppingRows,setStockStatus,setManual,removeShopping,checkShopping} from './shopping.js';
 import {sources,evidence,rules,techniques,datasets} from './research.js';
-import {estimateNutrition,nutritionIndex} from './nutrition.js';
+import {renderNutrition} from './nutrition-ui.js';
+let nutritionSelections = {};
+let nutritionSignature = '';
 
 const main = document.querySelector('main');
 let state = load();
@@ -95,7 +97,8 @@ function recipePage(id,givenSwap,givenPortions) {
   }
   const meal = dish(id,portions,swap);
   const favorite = state.favorites.includes(id);
-  const nutrition = estimateNutrition(meal,nutritionIndex);
+  const signature=JSON.stringify([meal.baseIdentity,meal.variant,meal.portions,meal.inputs]);
+  if(nutritionSignature!==signature){nutritionSelections={};nutritionSignature=signature;}
   const reserve = take(take(availableLots(state),state.staples,dateOffset(today(),6)).lots,meal.need,today());
   return page(esc(meal.name),meal.description,`
     <p class="meta">${meal.label} · ${meal.time} min. · Original Madlab-opskrift${swap?' · Tilpasset variant':''}</p>
@@ -105,7 +108,7 @@ function recipePage(id,givenSwap,givenPortions) {
     <button>Tilpas opskrift</button>${action('favorite',favorite?'Fjern favorit':'Gem favorit',id,'secondary')}</form>
     <section class="recipe-grid"><div><h2>Ingredienser</h2><ul>${Object.entries(meal.need).map(([ingredient,q])=>'<li>'+amount(ingredient,q)+' '+product(ingredient).name.toLowerCase()+'</li>').join('')}</ul></div>
     <div><h2>Sådan gør du</h2><ol>${meal.steps.map(step=>'<li>'+esc(step)+'</li>').join('')}</ol></div></section>
-    <details class="panel"><summary>Lager og næring</summary><p>${Object.keys(reserve.missing).length ? 'Mangler på lageret: '+Object.entries(reserve.missing).map(([item,q])=>amount(item,q)+' '+product(item).name.toLowerCase()).join(', ') : 'Der er registreret nok til retten efter reservation af faste varer.'}</p><p>${nutrition.perServing.kcal==null?'Der mangler verificerede næringsdata til en beregning.':fmt.format(nutrition.perServing.kcal)+' kcal pr. portion (estimat).'}</p></details>
+    <details class="panel"><summary>Lager og næring</summary><p>${Object.keys(reserve.missing).length ? 'Mangler på lageret: '+Object.entries(reserve.missing).map(([item,q])=>amount(item,q)+' '+product(item).name.toLowerCase()).join(', ') : 'Der er registreret nok til retten efter reservation af faste varer.'}</p>${renderNutrition(meal,nutritionSelections,products())}</details>
     ${meal.researchRule?'<details class="panel"><summary>Hvorfor passer udskiftningen her?</summary>'+explainRule(meal.researchRule)+'</details>':''}
     <section>${activeMeals(state).filter(m=>m.id===id && m.portions===portions && m.variant===swap).map(m=>link('#maaltid/'+encodeURIComponent(m.instanceId),'Retten er lavet')).join('') || link('#madplan','Vælg retten i en ugeplan')}</section>`);
 }
@@ -364,6 +367,7 @@ main.addEventListener('submit',async e=>{
         break;
       }
       case 'search': filter=str('query'); break;
+      case 'nutrition-reference': nutritionSelections=Object.fromEntries(data); break;
       case 'recipe': portions=num('portions'); swap=str('swap'); break;
       case 'container': {
         await command('container-set',{id:str('containerId')||crypto.randomUUID(),label:str('label'),zone:str('zone'),litres:str('litres')?num('litres'):null,source:str('source')});notify('Beholderen er gemt. Eventuelle flyttede partier afventer vurdering.');break;

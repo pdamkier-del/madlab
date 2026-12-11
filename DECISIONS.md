@@ -116,3 +116,6 @@ Ny migration20261210160000 bevarer historiske migrationsfiler og afviser project
 ## 2026-12-11 · Hosted response hardening
 
 Existing Render site now serves current meta-CSP plus header-only frame-ancestors none, X-Frame-OptionsDENY and Referrer-Policyno-referrer on/*, configured through normal UI after existing owner login. Actual response values and fresh94 authenticated HTTPS checks pass. Preserve remaining private cache/auth/origin/physical/long-term gates; no private-release inference. Exact configuration and reversible rollback: docs/HTTP_HEADERS.md.
+# 2026-12-11 — bounded nutrition references (MADLAB-036 candidate)
+
+Keep the legacy Frida API compatible. Add a pinned, immutable multi-source composition reference and a separate explicit edible-input declaration API. Use the existing materialized slot quantities; never silently equate unknown stock mass with edible mass. Conditional choices use a small typed formulation/processing registry; unknown conversions stay null. Current recipe UI declarations are view-only, reset on materialized input/portion changes, and never write inventory or household data. Full totals require all nonzero inputs; incomplete known subtotals are separately labelled. See docs/NUTRITION_IMPORT.md for source/license/fixture evidence. Independent review precedes acceptance; no deployment from this decision.
