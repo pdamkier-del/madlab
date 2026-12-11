@@ -1,0 +1,2028 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "task": "MADLAB-035",
+  "status": "Research reference review only; no runtime activation",
+  "source": {
+    "name": "Matvaretabellen 2026",
+    "attribution": "The Norwegian Food Composition Table 2026. The Norwegian Food Safety Authority. www.matvaretabellen.no",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://mattilsynet.no/mat-og-drikke/matvaretabellen/opphavsrett",
+    "releaseAndEnglishTerms": "https://mattilsynet.no/en/food-and-beverages/matvaretabellen/download-the-norwegian-food-composition-table",
+    "api": "https://matvaretabellen.mattilsynet.io/en/api/",
+    "retrieved": "2026-12-11",
+    "method": "Read public food-specific nutrition and classification displays, retaining food IDs, source codes, rounded 100g values, FoodEx2 classifications; no raw unrounded API retrieval. API is unversioned; pin downloaded workbook/hash or raw records before reproducible bulk import. Provider release January 2026, license reviewed October 2026. Dietary fibre separate from available carbohydrate. Source codes preserve upstream provenance; do not imply independent laboratory replication across countries."
+  },
+  "sourceBlobs": {
+    "research/NUTRITION_EDIBLE_REFERENCE_INDEX.json": "dba9f6d7529244e3c9f5c93a77f326da4ce6ee18",
+    "research/NUTRITION_NORDIC_DISPLAY_REFERENCES.json": "bc4bd521566da1cdd8cd2dd3202e82c68f0f0b24",
+    "research/NUTRITION_PRIORITY_REFERENCE_ADDENDUM.json": "aa95c2273e6764ea3cd7a16cd747b4d2995191fb",
+    "research/NUTRITION_CORPUS_40_COVERAGE.json": "ebe7542908425c8cd6209ee5a023161984d6d705",
+    "research/NUTRITION_CATALOG_TRIAGE_INDEX.json": "573eddc00dc016438b88926c58a1d79665d729fe"
+  },
+  "rows": [
+    {
+      "catalogId": "ing-basmatiris",
+      "catalogName": "Basmatiris",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "sourceFoodId": "05.305",
+      "sourceName": "Rice, Basmati, uncooked",
+      "sourceUrl": "https://www.matvaretabellen.no/en/rice-basmati-uncooked/",
+      "foodEx2": "A003D",
+      "referenceValues": {
+        "kcal": 354,
+        "protein": 9.2,
+        "availableCarbs": 76.8,
+        "fat": 1.1,
+        "fiber": 0.5
+      },
+      "displayedRaw": {
+        "kcal": "354",
+        "protein": "9.2",
+        "availableCarbs": "76.8",
+        "fat": "1.1",
+        "fiber": "0.5"
+      },
+      "sourceCodes": {
+        "kcal": "display energy; no direct code shown",
+        "protein": "209",
+        "availableCarbs": "MI0181",
+        "fat": "209",
+        "fiber": "209"
+      },
+      "qualifiers": {
+        "kcal": "source display, not recalculated",
+        "availableCarbs": "calculated from sugars + starch (MI0181)",
+        "protein": "analytical average",
+        "fat": "source209",
+        "fiber": "source209"
+      },
+      "basis": "100 g edible portion, rounded public display",
+      "sourceEdiblePartPercent": 100,
+      "decision": "edible-profile-accepted",
+      "condition": "Polished white dry basmati; explicitly weighed dry edible g, not cooked, brown or parboiled.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "stockToEdibleFraction": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "catalogId": "ing-timian-toerret",
+      "catalogName": "Timian, tørret",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "sourceFoodId": "06.172",
+      "sourceName": "Thyme, dried",
+      "sourceUrl": "https://www.matvaretabellen.no/en/thyme-dried/",
+      "foodEx2": "A017Q",
+      "referenceValues": {
+        "kcal": 285,
+        "protein": 9.1,
+        "availableCarbs": 26.9,
+        "fat": 7.4,
+        "fiber": 37
+      },
+      "displayedRaw": {
+        "kcal": "285",
+        "protein": "9.1",
+        "availableCarbs": "26.9",
+        "fat": "7.4",
+        "fiber": "37"
+      },
+      "sourceCodes": {
+        "kcal": "display energy; no direct code shown",
+        "protein": "460f",
+        "availableCarbs": "MI0181",
+        "fat": "460f",
+        "fiber": "460f"
+      },
+      "qualifiers": {
+        "kcal": "source display, not recalculated",
+        "availableCarbs": "calculated from sugars + starch (MI0181)"
+      },
+      "basis": "100 g edible portion, rounded public display",
+      "sourceEdiblePartPercent": 100,
+      "decision": "edible-profile-accepted",
+      "condition": "Dried edible thyme leaves, pure herb, not fresh or twig weight.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "stockToEdibleFraction": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "catalogId": "ing-kokosmaelk-konserves",
+      "catalogName": "Kokosmælk, konserves",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "sourceFoodId": "06.701",
+      "sourceName": "Coconut milk, canned",
+      "sourceUrl": "https://www.matvaretabellen.no/en/coconut-milk-canned/",
+      "foodEx2": "A01BK",
+      "referenceValues": {
+        "kcal": 209,
+        "protein": 2,
+        "availableCarbs": 1.5,
+        "fat": 21.3,
+        "fiber": 2
+      },
+      "displayedRaw": {
+        "kcal": "209",
+        "protein": "2",
+        "availableCarbs": "1.5",
+        "fat": "21.3",
+        "fiber": "2"
+      },
+      "sourceCodes": {
+        "kcal": "display energy; no direct code shown",
+        "protein": "460b",
+        "availableCarbs": "MI0181",
+        "fat": "460b",
+        "fiber": "400e"
+      },
+      "qualifiers": {
+        "kcal": "source display, not recalculated",
+        "availableCarbs": "calculated from sugars + starch (MI0181)"
+      },
+      "basis": "100 g edible portion, rounded public display",
+      "sourceEdiblePartPercent": 100,
+      "decision": "conditional-reference",
+      "condition": "Select regular full-fat canned coconut milk profile explicitly; whole homogenized edible contents, not coconut cream, beverage, or separated fat only. No mass/volume equivalence.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "stockToEdibleFraction": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "catalogId": "ing-kokosmaelk-konserves",
+      "catalogName": "Kokosmælk, konserves",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "sourceFoodId": "06.780",
+      "sourceName": "Coconut milk, light, canned",
+      "sourceUrl": "https://www.matvaretabellen.no/en/coconut-milk-light-canned/",
+      "foodEx2": "A01BK; A0CRG; A0BYP",
+      "referenceValues": {
+        "kcal": 72,
+        "protein": 0.6,
+        "availableCarbs": 0.8,
+        "fat": 7.1,
+        "fiber": 1
+      },
+      "displayedRaw": {
+        "kcal": "72",
+        "protein": "0.6",
+        "availableCarbs": "0.8",
+        "fat": "7.1",
+        "fiber": "1"
+      },
+      "sourceCodes": {
+        "kcal": "display energy; no direct code shown",
+        "protein": "400c",
+        "availableCarbs": "MI0181",
+        "fat": "400c",
+        "fiber": "400c"
+      },
+      "qualifiers": {
+        "kcal": "source display, not recalculated",
+        "availableCarbs": "calculated from sugars + starch (MI0181)"
+      },
+      "basis": "100 g edible portion, rounded public display",
+      "sourceEdiblePartPercent": 100,
+      "decision": "conditional-reference",
+      "condition": "Select reduced-fat canned coconut milk profile explicitly; never average with 06.701 or treat both as one recipe input. Whole homogenized edible contents in grams.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "stockToEdibleFraction": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "catalogId": "ing-tahini",
+      "catalogName": "Tahini",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "sourceFoodId": "06.702",
+      "sourceName": "Sesame paste, tahini",
+      "sourceUrl": "https://www.matvaretabellen.no/en/sesame-paste-tahini/",
+      "foodEx2": "A01BM; A075C",
+      "referenceValues": {
+        "kcal": 626,
+        "protein": 18.5,
+        "availableCarbs": 0.8,
+        "fat": 58.9,
+        "fiber": 9
+      },
+      "displayedRaw": {
+        "kcal": "626",
+        "protein": "18.5",
+        "availableCarbs": "0.8",
+        "fat": "58.9",
+        "fiber": "9"
+      },
+      "sourceCodes": {
+        "kcal": "display energy; no direct code shown",
+        "protein": "450a",
+        "availableCarbs": "MI0181",
+        "fat": "450a",
+        "fiber": "460e"
+      },
+      "qualifiers": {
+        "kcal": "source display, not recalculated",
+        "availableCarbs": "calculated from sugars + starch (MI0181)"
+      },
+      "basis": "100 g edible portion, rounded public display",
+      "sourceEdiblePartPercent": 100,
+      "decision": "conditional-reference",
+      "condition": "Plain sesame paste matching approx 59% fat reference; mix separated oil before weighing; no tahini dressing or diluted sauce. No inferred product label.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "stockToEdibleFraction": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "catalogId": "pita",
+      "catalogName": "Pitabrød",
+      "form": "bagt",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "sourceFoodId": "05.188",
+      "sourceName": "Pita bread, white, industrially made",
+      "sourceUrl": "https://www.matvaretabellen.no/en/pita-bread-white-industrially-made/",
+      "foodEx2": "A006S; A07XK; A07SH",
+      "referenceValues": {
+        "kcal": 228,
+        "protein": 7.7,
+        "availableCarbs": 45.3,
+        "fat": 1,
+        "fiber": 4
+      },
+      "displayedRaw": {
+        "kcal": "228",
+        "protein": "7.7",
+        "availableCarbs": "45.3",
+        "fat": "1",
+        "fiber": "4"
+      },
+      "sourceCodes": {
+        "kcal": "display energy; no direct code shown",
+        "protein": "MI0002",
+        "availableCarbs": "MI0181",
+        "fat": "MI0002",
+        "fiber": "MI0002"
+      },
+      "qualifiers": {
+        "kcal": "source display, not recalculated",
+        "availableCarbs": "calculated from sugars + starch (MI0181)"
+      },
+      "basis": "100 g edible portion, rounded public display",
+      "sourceEdiblePartPercent": 100,
+      "decision": "conditional-reference",
+      "condition": "Explicit industrial white/refined pita variant (source wheat with rye added), not wholegrain or assumed homemade recipe. Weigh bread in grams.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "stockToEdibleFraction": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "catalogId": "ing-feta",
+      "catalogName": "Feta",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "sourceFoodId": "01.188",
+      "sourceName": "Cheese, goat milk, Feta",
+      "sourceUrl": "https://www.matvaretabellen.no/en/cheese-goat-milk-feta/",
+      "foodEx2": "A02RC",
+      "referenceValues": {
+        "kcal": 260,
+        "protein": 18.1,
+        "availableCarbs": 0.2,
+        "fat": 20.8,
+        "fiber": 0
+      },
+      "displayedRaw": {
+        "kcal": "260",
+        "protein": "18.1",
+        "availableCarbs": "0.2",
+        "fat": "20.8",
+        "fiber": "0"
+      },
+      "sourceCodes": {
+        "kcal": "display energy; no direct code shown",
+        "protein": "620",
+        "availableCarbs": "MI0181",
+        "fat": "620",
+        "fiber": "50"
+      },
+      "qualifiers": {
+        "kcal": "source display, not recalculated",
+        "availableCarbs": "calculated from sugars + starch (MI0181)",
+        "fiber": "logical zero per source code50; not measured"
+      },
+      "basis": "100 g edible portion, rounded public display",
+      "sourceEdiblePartPercent": 100,
+      "decision": "conditional-reference",
+      "condition": "Only matching source-named goat-milk feta reference; do not infer milk species or apply to generic salad cheese or feta of unconfirmed composition.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "stockToEdibleFraction": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "catalogId": "ing-sojasauce-lys",
+      "catalogName": "Sojasauce, lys",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "sourceFoodId": "10.126",
+      "sourceName": "Soy sauce",
+      "sourceUrl": "https://www.matvaretabellen.no/en/soy-sauce/",
+      "foodEx2": "A044R",
+      "referenceValues": {
+        "kcal": 84,
+        "protein": 3,
+        "availableCarbs": 17.9,
+        "fat": 0,
+        "fiber": 0
+      },
+      "displayedRaw": {
+        "kcal": "84",
+        "protein": "3",
+        "availableCarbs": "17.9",
+        "fat": "0",
+        "fiber": "0"
+      },
+      "sourceCodes": {
+        "kcal": "display energy; no direct code shown",
+        "protein": "450c",
+        "availableCarbs": "MI0181",
+        "fat": "60a",
+        "fiber": "60a"
+      },
+      "qualifiers": {
+        "kcal": "source display, not recalculated",
+        "availableCarbs": "calculated from sugars + starch (MI0181)",
+        "fat": "below quantification limit estimated zero, source60a",
+        "fiber": "below quantification limit estimated zero, source60a"
+      },
+      "basis": "100 g edible portion, rounded public display",
+      "sourceEdiblePartPercent": 100,
+      "decision": "alternative-only-hold",
+      "condition": "Generic fermented soy sauce with wheat/salt; no confirmation of light soy sauce identity; 17.9 g available carbohydrate and ml input make unqualified mapping inappropriate. Density unknown. Preserve FCDB92 lead.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "stockToEdibleFraction": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "catalogId": "ing-sorte-boenner-draenet",
+      "catalogName": "Sorte bønner, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "quantityBasis": "drained_mass",
+      "sourceFoodId": "06.132",
+      "sourceName": "Beans, black, canned",
+      "sourceUrl": "https://www.matvaretabellen.no/en/beans-black-canned/",
+      "foodEx2": "A01BB; A166Z",
+      "referenceValues": {
+        "kcal": 70,
+        "protein": 6.6,
+        "availableCarbs": 4.3,
+        "fat": 1,
+        "fiber": 9
+      },
+      "displayedRaw": {
+        "kcal": "70",
+        "protein": "6.6",
+        "availableCarbs": "4.3",
+        "fat": "1",
+        "fiber": "9"
+      },
+      "sourceCodes": {
+        "kcal": "display energy; no direct code shown",
+        "protein": "616",
+        "availableCarbs": "MI0181",
+        "fat": "400c",
+        "fiber": "420i"
+      },
+      "qualifiers": {
+        "kcal": "source display, not recalculated",
+        "availableCarbs": "calculated from sugars + starch (MI0181)"
+      },
+      "basis": "100 g edible portion, rounded public display",
+      "sourceEdiblePartPercent": 100,
+      "decision": "alternative-only-hold",
+      "condition": "Black canned beans identity but packing medium unknown (K0001); edible part100% does not establish drained sample. No drained mass conversion or mapping. Preserve FCDB1814 lead.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null,
+      "stockToEdibleFraction": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    }
+  ],
+  "summary": {
+    "sourceFoodRecords": 9,
+    "newCatalogueDirect": 2,
+    "newCatalogueConditional": 4,
+    "alternativeOnly": 2,
+    "combinedReferenceCount": 93,
+    "combinedDirect": 75,
+    "combinedConditional": 18,
+    "corpusReferenceCount": 47,
+    "graphsAllRequiredReferences": [
+      [
+        "rigatoni",
+        "base"
+      ],
+      [
+        "misoris",
+        "base"
+      ]
+    ],
+    "runtimeApproved": 0
+  },
+  "recipeCoverage": [
+    {
+      "recipeId": "rigatoni",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [],
+      "conditional": [
+        "parmesan",
+        "pasta",
+        "salt",
+        "tomat"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "rigatoni",
+      "kind": "adapted",
+      "variantId": "rigatoni-passata",
+      "unresolved": [
+        "passata"
+      ],
+      "conditional": [
+        "parmesan",
+        "pasta",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "linser",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "yoghurt"
+      ],
+      "conditional": [
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "linser",
+      "kind": "adapted",
+      "variantId": "linser-groenkaal",
+      "unresolved": [
+        "citron",
+        "yoghurt"
+      ],
+      "conditional": [
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "pita",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "yoghurt"
+      ],
+      "conditional": [
+        "kikaert",
+        "pita",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "pita",
+      "kind": "adapted",
+      "variantId": "pita-boenne",
+      "unresolved": [
+        "boenne",
+        "citron",
+        "yoghurt"
+      ],
+      "conditional": [
+        "pita",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "misoris",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [],
+      "conditional": [
+        "miso",
+        "ris",
+        "salt",
+        "sesam"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "misoris",
+      "kind": "adapted",
+      "variantId": "misoris-asparges",
+      "unresolved": [
+        "ing-asparges-groen"
+      ],
+      "conditional": [
+        "miso",
+        "ris",
+        "salt",
+        "sesam"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ris",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "passata"
+      ],
+      "conditional": [
+        "kikaert",
+        "ris",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ris",
+      "kind": "adapted",
+      "variantId": "ris-kidneyboenne",
+      "unresolved": [
+        "citron",
+        "ing-kidneyboenner-draenet",
+        "passata"
+      ],
+      "conditional": [
+        "ris",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "boenner",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "boenne",
+        "passata"
+      ],
+      "conditional": [
+        "pita",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "boenner",
+      "kind": "adapted",
+      "variantId": "boenner-hokkaido",
+      "unresolved": [
+        "boenne",
+        "passata"
+      ],
+      "conditional": [
+        "ing-hokkaido",
+        "pita",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "draft-gochujang-bowl",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-gochujang",
+        "ing-sojasauce-lys"
+      ],
+      "conditional": [
+        "ing-kyllingebryst",
+        "ris"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "draft-gochujang-bowl",
+      "kind": "adapted",
+      "variantId": "bowl-winter",
+      "unresolved": [
+        "ing-gochujang",
+        "ing-sojasauce-lys"
+      ],
+      "conditional": [
+        "ing-kyllingebryst",
+        "ris"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "draft-chickpea-salad",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron"
+      ],
+      "conditional": [
+        "ing-feta",
+        "kikaert",
+        "tomat"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "draft-chickpea-salad",
+      "kind": "adapted",
+      "variantId": "salad-winter",
+      "unresolved": [
+        "citron"
+      ],
+      "conditional": [
+        "ing-feta",
+        "kikaert"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "draft-tofu-curry",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-karrypasta-roed"
+      ],
+      "conditional": [
+        "ing-kokosmaelk-konserves",
+        "ing-tofu-fast"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "draft-tofu-curry",
+      "kind": "adapted",
+      "variantId": "tofu-curry-blomkaal",
+      "unresolved": [
+        "ing-karrypasta-roed"
+      ],
+      "conditional": [
+        "ing-kokosmaelk-konserves",
+        "ing-tofu-fast"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "draft-salmon-potato",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-asparges-groen",
+        "ing-laks-filet"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "draft-salmon-potato",
+      "kind": "adapted",
+      "variantId": "salmon-porre",
+      "unresolved": [
+        "citron",
+        "ing-laks-filet"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-potato-leek",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "boenne",
+        "citron"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-potato-leek",
+      "kind": "adapted",
+      "variantId": "ml-potato-leek-v1",
+      "unresolved": [
+        "boenne",
+        "citron",
+        "ing-knoldselleri"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-root-chicken",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "yoghurt"
+      ],
+      "conditional": [
+        "ing-kyllingebryst",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-root-chicken",
+      "kind": "adapted",
+      "variantId": "ml-root-chicken-v1",
+      "unresolved": [
+        "citron",
+        "yoghurt"
+      ],
+      "conditional": [
+        "ing-kyllingebryst",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-cod-mash",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-aerter-frosne",
+        "ing-letmaelk",
+        "ing-smoer-usaltet",
+        "ing-torsk-filet"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-cod-mash",
+      "kind": "adapted",
+      "variantId": "ml-cod-mash-v1",
+      "unresolved": [
+        "citron",
+        "ing-letmaelk",
+        "ing-smoer-usaltet",
+        "ing-torsk-filet"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-cabbage-hash",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-paprika-roeget",
+        "ing-sorte-boenner-draenet"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-cabbage-hash",
+      "kind": "adapted",
+      "variantId": "ml-cabbage-hash-v1",
+      "unresolved": [
+        "citron",
+        "ing-paprika-roeget",
+        "ing-sorte-boenner-draenet"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-beet-barley",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-perlebyg",
+        "ing-persille-bredbladet",
+        "ing-valnoedder"
+      ],
+      "conditional": [
+        "ing-feta",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-beet-barley",
+      "kind": "adapted",
+      "variantId": "ml-beet-barley-v1",
+      "unresolved": [
+        "citron",
+        "ing-perlebyg",
+        "ing-persille-bredbladet",
+        "ing-valnoedder"
+      ],
+      "conditional": [
+        "ing-feta",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-mackerel-rye",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-dild",
+        "ing-makrel-i-tomat",
+        "ing-rugbroed",
+        "yoghurt"
+      ],
+      "conditional": [],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-mackerel-rye",
+      "kind": "adapted",
+      "variantId": "ml-mackerel-rye-v1",
+      "unresolved": [
+        "citron",
+        "ing-dild",
+        "ing-makrel-i-tomat",
+        "ing-rugbroed",
+        "yoghurt"
+      ],
+      "conditional": [],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-beef-patties",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-dijonsennep",
+        "ing-hakket-oksekoed-8-12",
+        "yoghurt"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-beef-patties",
+      "kind": "adapted",
+      "variantId": "ml-beef-patties-v1",
+      "unresolved": [
+        "ing-dijonsennep",
+        "ing-hakket-oksekoed-8-12",
+        "yoghurt"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-mushroom-barley",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-perlebyg"
+      ],
+      "conditional": [
+        "parmesan",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-mushroom-barley",
+      "kind": "adapted",
+      "variantId": "ml-mushroom-barley-v1",
+      "unresolved": [
+        "citron",
+        "ing-perlebyg"
+      ],
+      "conditional": [
+        "parmesan",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-bulgur",
+        "yoghurt"
+      ],
+      "conditional": [
+        "ing-kyllingebryst",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "kind": "adapted",
+      "variantId": "ml-lemon-chicken-bulgur-v1",
+      "unresolved": [
+        "citron",
+        "ing-bulgur",
+        "yoghurt"
+      ],
+      "conditional": [
+        "ing-kyllingebryst",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-halloumi-pita",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-halloumi"
+      ],
+      "conditional": [
+        "ing-tahini",
+        "pita",
+        "tomat"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-halloumi-pita",
+      "kind": "adapted",
+      "variantId": "ml-halloumi-pita-v1",
+      "unresolved": [
+        "citron",
+        "ing-halloumi"
+      ],
+      "conditional": [
+        "ing-tahini",
+        "pita"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-aubergine-chickpea",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-couscous",
+        "passata"
+      ],
+      "conditional": [
+        "kikaert",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-aubergine-chickpea",
+      "kind": "adapted",
+      "variantId": "ml-aubergine-chickpea-v1",
+      "unresolved": [
+        "citron",
+        "ing-couscous",
+        "passata"
+      ],
+      "conditional": [
+        "ing-hokkaido",
+        "kikaert",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-chickpea-patties",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-havregryn"
+      ],
+      "conditional": [
+        "ing-tahini",
+        "kikaert",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-chickpea-patties",
+      "kind": "adapted",
+      "variantId": "ml-chickpea-patties-v1",
+      "unresolved": [
+        "citron",
+        "ing-havregryn"
+      ],
+      "conditional": [
+        "ing-tahini",
+        "kikaert",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-korean-tofu",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-gochujang",
+        "ing-sesamolie-ristet",
+        "ing-sojasauce-lys"
+      ],
+      "conditional": [
+        "ing-tofu-fast",
+        "ris"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-korean-tofu",
+      "kind": "adapted",
+      "variantId": "ml-korean-tofu-v1",
+      "unresolved": [
+        "citron",
+        "ing-gochujang",
+        "ing-sesamolie-ristet",
+        "ing-sojasauce-lys"
+      ],
+      "conditional": [
+        "ing-tofu-fast",
+        "ris"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-soba-tofu",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-asparges-groen",
+        "ing-riseddike",
+        "ing-sesamolie-ristet",
+        "ing-soba-toerre",
+        "ing-sojasauce-lys"
+      ],
+      "conditional": [
+        "ing-tofu-fast",
+        "sesam"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-soba-tofu",
+      "kind": "adapted",
+      "variantId": "ml-soba-tofu-v1",
+      "unresolved": [
+        "ing-riseddike",
+        "ing-sesamolie-ristet",
+        "ing-soba-toerre",
+        "ing-sojasauce-lys"
+      ],
+      "conditional": [
+        "ing-tofu-fast",
+        "sesam"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-pork-noodles",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-aegnudler-toerre",
+        "ing-riseddike",
+        "ing-sojasauce-lys",
+        "ing-svinefars"
+      ],
+      "conditional": [],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-pork-noodles",
+      "kind": "adapted",
+      "variantId": "ml-pork-noodles-v1",
+      "unresolved": [
+        "ing-aegnudler-toerre",
+        "ing-riseddike",
+        "ing-sojasauce-lys",
+        "ing-svinefars"
+      ],
+      "conditional": [],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-beef-broccoli",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-flanksteak",
+        "ing-majsstivelse",
+        "ing-riseddike",
+        "ing-sojasauce-lys"
+      ],
+      "conditional": [
+        "ris"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-beef-broccoli",
+      "kind": "adapted",
+      "variantId": "ml-beef-broccoli-v1",
+      "unresolved": [
+        "ing-flanksteak",
+        "ing-majsstivelse",
+        "ing-riseddike",
+        "ing-sojasauce-lys"
+      ],
+      "conditional": [
+        "ris"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-dal-carrot",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron"
+      ],
+      "conditional": [
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-dal-carrot",
+      "kind": "adapted",
+      "variantId": "ml-dal-carrot-v1",
+      "unresolved": [
+        "citron"
+      ],
+      "conditional": [
+        "ing-hokkaido",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-chana-spinach",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-garam-masala",
+        "ing-naan",
+        "passata"
+      ],
+      "conditional": [
+        "kikaert",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-chana-spinach",
+      "kind": "adapted",
+      "variantId": "ml-chana-spinach-v1",
+      "unresolved": [
+        "citron",
+        "ing-garam-masala",
+        "ing-naan",
+        "passata"
+      ],
+      "conditional": [
+        "kikaert",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-paneer-pepper",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-garam-masala",
+        "ing-paneer",
+        "passata"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-paneer-pepper",
+      "kind": "adapted",
+      "variantId": "ml-paneer-pepper-v1",
+      "unresolved": [
+        "citron",
+        "ing-garam-masala",
+        "ing-paneer",
+        "passata"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-green-chicken-curry",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-karrypasta-groen"
+      ],
+      "conditional": [
+        "ing-kokosmaelk-konserves",
+        "ing-kyllingebryst"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-green-chicken-curry",
+      "kind": "adapted",
+      "variantId": "ml-green-chicken-curry-v1",
+      "unresolved": [
+        "ing-karrypasta-groen"
+      ],
+      "conditional": [
+        "ing-kokosmaelk-konserves",
+        "ing-kyllingebryst"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-peanut-rice",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-peanutbutter",
+        "ing-sojasauce-lys"
+      ],
+      "conditional": [
+        "ing-tofu-fast"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-peanut-rice",
+      "kind": "adapted",
+      "variantId": "ml-peanut-rice-v1",
+      "unresolved": [
+        "ing-peanutbutter",
+        "ing-sojasauce-lys"
+      ],
+      "conditional": [
+        "ing-tofu-fast"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-black-bean-tacos",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-majs-frossen",
+        "ing-majstortilla",
+        "ing-roedloeg",
+        "ing-sorte-boenner-draenet"
+      ],
+      "conditional": [
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-black-bean-tacos",
+      "kind": "adapted",
+      "variantId": "ml-black-bean-tacos-v1",
+      "unresolved": [
+        "ing-majstortilla",
+        "ing-roedloeg",
+        "ing-sorte-boenner-draenet"
+      ],
+      "conditional": [
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-beef-chili",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-hakket-oksekoed-8-12",
+        "ing-kidneyboenner-draenet",
+        "ing-paprika-roeget",
+        "passata"
+      ],
+      "conditional": [
+        "ris",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-beef-chili",
+      "kind": "adapted",
+      "variantId": "ml-beef-chili-v1",
+      "unresolved": [
+        "ing-hakket-oksekoed-8-12",
+        "ing-kidneyboenner-draenet",
+        "ing-paprika-roeget",
+        "passata"
+      ],
+      "conditional": [
+        "ris",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-cod-tacos",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-majstortilla",
+        "ing-paprika-soed",
+        "ing-torsk-filet",
+        "yoghurt"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-cod-tacos",
+      "kind": "adapted",
+      "variantId": "ml-cod-tacos-v1",
+      "unresolved": [
+        "ing-majstortilla",
+        "ing-paprika-soed",
+        "ing-torsk-filet",
+        "yoghurt"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-ricotta-pasta",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-penne",
+        "ing-ricotta"
+      ],
+      "conditional": [
+        "parmesan",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-ricotta-pasta",
+      "kind": "adapted",
+      "variantId": "ml-ricotta-pasta-v1",
+      "unresolved": [
+        "citron",
+        "ing-penne",
+        "ing-ricotta"
+      ],
+      "conditional": [
+        "parmesan",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-lentil-spaghetti",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-oregano-toerret",
+        "ing-spaghetti",
+        "passata"
+      ],
+      "conditional": [
+        "parmesan",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-lentil-spaghetti",
+      "kind": "adapted",
+      "variantId": "ml-lentil-spaghetti-v1",
+      "unresolved": [
+        "ing-oregano-toerret",
+        "ing-spaghetti",
+        "passata"
+      ],
+      "conditional": [
+        "parmesan",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-ratatouille-beans",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "boenne",
+        "ing-surdejsbroed",
+        "passata"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-ratatouille-beans",
+      "kind": "adapted",
+      "variantId": "ml-ratatouille-beans-v1",
+      "unresolved": [
+        "boenne",
+        "ing-surdejsbroed",
+        "passata"
+      ],
+      "conditional": [
+        "ing-hokkaido",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-mustard-chicken",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-dijonsennep",
+        "ing-madlavningsfloede"
+      ],
+      "conditional": [
+        "ing-kyllingebryst",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-mustard-chicken",
+      "kind": "adapted",
+      "variantId": "ml-mustard-chicken-v1",
+      "unresolved": [
+        "citron",
+        "ing-dijonsennep",
+        "ing-madlavningsfloede"
+      ],
+      "conditional": [
+        "ing-kyllingebryst",
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-berbere-lentils",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "citron",
+        "ing-berbere",
+        "ing-lavash",
+        "passata"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-berbere-lentils",
+      "kind": "adapted",
+      "variantId": "ml-berbere-lentils-v1",
+      "unresolved": [
+        "citron",
+        "ing-berbere",
+        "ing-lavash",
+        "passata"
+      ],
+      "conditional": [
+        "salt"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-peru-chicken",
+      "kind": "base",
+      "variantId": null,
+      "unresolved": [
+        "ing-koriander-frisk",
+        "ing-majs-frossen",
+        "yoghurt"
+      ],
+      "conditional": [
+        "ing-kyllingebryst",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    },
+    {
+      "recipeId": "ml-peru-chicken",
+      "kind": "adapted",
+      "variantId": "ml-peru-chicken-v1",
+      "unresolved": [
+        "ing-koriander-frisk",
+        "yoghurt"
+      ],
+      "conditional": [
+        "ing-kyllingebryst",
+        "salt",
+        "spidskommen"
+      ],
+      "completeRuntime": false
+    }
+  ],
+  "remainingRanked": [
+    {
+      "id": "citron",
+      "graphs": 46
+    },
+    {
+      "id": "passata",
+      "graphs": 19
+    },
+    {
+      "id": "yoghurt",
+      "graphs": 16
+    },
+    {
+      "id": "ing-sojasauce-lys",
+      "graphs": 12
+    },
+    {
+      "id": "boenne",
+      "graphs": 7
+    },
+    {
+      "id": "ing-riseddike",
+      "graphs": 6
+    },
+    {
+      "id": "ing-gochujang",
+      "graphs": 4
+    },
+    {
+      "id": "ing-torsk-filet",
+      "graphs": 4
+    },
+    {
+      "id": "ing-paprika-roeget",
+      "graphs": 4
+    },
+    {
+      "id": "ing-sorte-boenner-draenet",
+      "graphs": 4
+    },
+    {
+      "id": "ing-perlebyg",
+      "graphs": 4
+    },
+    {
+      "id": "ing-dijonsennep",
+      "graphs": 4
+    },
+    {
+      "id": "ing-hakket-oksekoed-8-12",
+      "graphs": 4
+    },
+    {
+      "id": "ing-sesamolie-ristet",
+      "graphs": 4
+    },
+    {
+      "id": "ing-garam-masala",
+      "graphs": 4
+    },
+    {
+      "id": "ing-majstortilla",
+      "graphs": 4
+    },
+    {
+      "id": "ing-asparges-groen",
+      "graphs": 3
+    },
+    {
+      "id": "ing-kidneyboenner-draenet",
+      "graphs": 3
+    },
+    {
+      "id": "ing-karrypasta-roed",
+      "graphs": 2
+    },
+    {
+      "id": "ing-laks-filet",
+      "graphs": 2
+    },
+    {
+      "id": "ing-letmaelk",
+      "graphs": 2
+    },
+    {
+      "id": "ing-smoer-usaltet",
+      "graphs": 2
+    },
+    {
+      "id": "ing-persille-bredbladet",
+      "graphs": 2
+    },
+    {
+      "id": "ing-valnoedder",
+      "graphs": 2
+    },
+    {
+      "id": "ing-dild",
+      "graphs": 2
+    },
+    {
+      "id": "ing-makrel-i-tomat",
+      "graphs": 2
+    },
+    {
+      "id": "ing-rugbroed",
+      "graphs": 2
+    },
+    {
+      "id": "ing-bulgur",
+      "graphs": 2
+    },
+    {
+      "id": "ing-halloumi",
+      "graphs": 2
+    },
+    {
+      "id": "ing-couscous",
+      "graphs": 2
+    },
+    {
+      "id": "ing-havregryn",
+      "graphs": 2
+    },
+    {
+      "id": "ing-soba-toerre",
+      "graphs": 2
+    },
+    {
+      "id": "ing-aegnudler-toerre",
+      "graphs": 2
+    },
+    {
+      "id": "ing-svinefars",
+      "graphs": 2
+    },
+    {
+      "id": "ing-flanksteak",
+      "graphs": 2
+    },
+    {
+      "id": "ing-majsstivelse",
+      "graphs": 2
+    },
+    {
+      "id": "ing-naan",
+      "graphs": 2
+    },
+    {
+      "id": "ing-paneer",
+      "graphs": 2
+    },
+    {
+      "id": "ing-karrypasta-groen",
+      "graphs": 2
+    },
+    {
+      "id": "ing-peanutbutter",
+      "graphs": 2
+    },
+    {
+      "id": "ing-majs-frossen",
+      "graphs": 2
+    },
+    {
+      "id": "ing-roedloeg",
+      "graphs": 2
+    },
+    {
+      "id": "ing-paprika-soed",
+      "graphs": 2
+    },
+    {
+      "id": "ing-penne",
+      "graphs": 2
+    },
+    {
+      "id": "ing-ricotta",
+      "graphs": 2
+    },
+    {
+      "id": "ing-oregano-toerret",
+      "graphs": 2
+    },
+    {
+      "id": "ing-spaghetti",
+      "graphs": 2
+    },
+    {
+      "id": "ing-surdejsbroed",
+      "graphs": 2
+    },
+    {
+      "id": "ing-madlavningsfloede",
+      "graphs": 2
+    },
+    {
+      "id": "ing-berbere",
+      "graphs": 2
+    },
+    {
+      "id": "ing-lavash",
+      "graphs": 2
+    },
+    {
+      "id": "ing-koriander-frisk",
+      "graphs": 2
+    },
+    {
+      "id": "ing-knoldselleri",
+      "graphs": 1
+    },
+    {
+      "id": "ing-aerter-frosne",
+      "graphs": 1
+    }
+  ],
+  "variantIllustration": {
+    "massG": 200,
+    "portions": 2,
+    "regular": 209,
+    "light": 72,
+    "deltaKcalPerPortion": 137,
+    "description": "Synthetic 200 g canned coconut milk split over two portions; difference due solely to regular/light reference selection, not full recipe."
+  },
+  "checks": [
+    {
+      "name": "prior combined count matches",
+      "pass": true
+    },
+    {
+      "name": "prior corpus count matches",
+      "pass": true
+    },
+    {
+      "name": "unique source food IDs",
+      "pass": true
+    },
+    {
+      "name": "new coverage IDs previously unresolved",
+      "pass": true
+    },
+    {
+      "name": "05.305 numeric five fields",
+      "pass": true
+    },
+    {
+      "name": "05.305 macro mass <=100 g",
+      "pass": true
+    },
+    {
+      "name": "05.305 all approval/conversion fields null",
+      "pass": true
+    },
+    {
+      "name": "06.172 numeric five fields",
+      "pass": true
+    },
+    {
+      "name": "06.172 macro mass <=100 g",
+      "pass": true
+    },
+    {
+      "name": "06.172 all approval/conversion fields null",
+      "pass": true
+    },
+    {
+      "name": "06.701 numeric five fields",
+      "pass": true
+    },
+    {
+      "name": "06.701 macro mass <=100 g",
+      "pass": true
+    },
+    {
+      "name": "06.701 all approval/conversion fields null",
+      "pass": true
+    },
+    {
+      "name": "06.780 numeric five fields",
+      "pass": true
+    },
+    {
+      "name": "06.780 macro mass <=100 g",
+      "pass": true
+    },
+    {
+      "name": "06.780 all approval/conversion fields null",
+      "pass": true
+    },
+    {
+      "name": "06.702 numeric five fields",
+      "pass": true
+    },
+    {
+      "name": "06.702 macro mass <=100 g",
+      "pass": true
+    },
+    {
+      "name": "06.702 all approval/conversion fields null",
+      "pass": true
+    },
+    {
+      "name": "05.188 numeric five fields",
+      "pass": true
+    },
+    {
+      "name": "05.188 macro mass <=100 g",
+      "pass": true
+    },
+    {
+      "name": "05.188 all approval/conversion fields null",
+      "pass": true
+    },
+    {
+      "name": "01.188 numeric five fields",
+      "pass": true
+    },
+    {
+      "name": "01.188 macro mass <=100 g",
+      "pass": true
+    },
+    {
+      "name": "01.188 all approval/conversion fields null",
+      "pass": true
+    },
+    {
+      "name": "10.126 numeric five fields",
+      "pass": true
+    },
+    {
+      "name": "10.126 macro mass <=100 g",
+      "pass": true
+    },
+    {
+      "name": "10.126 all approval/conversion fields null",
+      "pass": true
+    },
+    {
+      "name": "06.132 numeric five fields",
+      "pass": true
+    },
+    {
+      "name": "06.132 macro mass <=100 g",
+      "pass": true
+    },
+    {
+      "name": "06.132 all approval/conversion fields null",
+      "pass": true
+    },
+    {
+      "name": "no direct/conditional overlap",
+      "pass": true
+    },
+    {
+      "name": "light coconut milk no duplicate coverage",
+      "pass": true
+    },
+    {
+      "name": "soy and black bean not promoted",
+      "pass": true
+    },
+    {
+      "name": "all 80 graphs retained",
+      "pass": true
+    },
+    {
+      "name": "no runtime-complete graph",
+      "pass": true
+    },
+    {
+      "name": "coconut variant example delta 137 kcal/portion",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "No runtime approval; no actual mass conversions or new recipe input declarations.",
+    "Multiple profiles for one catalogue identity require explicit variant match; coverage counts distinct catalogue IDs, not source records.",
+    "Public display only; no source workbook checksum, no raw precision, no app/CI tests.",
+    "No automatic cross-country averaging or source ID collision; preserve DTU/SLV records and provenance.",
+    "Generic citron, passata, yoghurt, light soy and drained bean holds remain."
+  ]
+}
