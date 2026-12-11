@@ -1,0 +1,346 @@
+foodId	foodName	parameterId	parameter	tableRaw	tableCell	normalizedRaw	normalizedCell	rawSourceIds	sourceFood	unitRaw
+1	Jordbær, rå	356	kcal	38.457948717948703	Data_Table!F5	38.457948717948703	Data_Normalised!H4	1003	NULL	kcal/100 g
+1	Jordbær, rå	218	protein	0.65985576923076905	Data_Table!H5	0.65985576923076905	Data_Normalised!H6	1073, 1825, 2179	NULL	g/100g
+1	Jordbær, rå	172	availableCarbs	6.8619391025640999	Data_Table!L5	6.8619391025640999	Data_Normalised!H10	1003	NULL	g/100g
+1	Jordbær, rå	168	fiber	1.48538461538462	Data_Table!N5	1.48538461538462	Data_Normalised!H12	1305, 2179	NULL	g/100g
+1	Jordbær, rå	141	fat	0.6	Data_Table!O5	0.6	Data_Normalised!H13	1073, 1825	NULL	g/100g
+10	Rabarber, rå	356	kcal	25.9	Data_Table!F12	25.9	Data_Normalised!H855	1003	NULL	kcal/100 g
+10	Rabarber, rå	218	protein	0.9	Data_Table!H12	0.9	Data_Normalised!H857	1825	NULL	g/100g
+10	Rabarber, rå	172	availableCarbs	3	Data_Table!L12	3	Data_Normalised!H861	1003	NULL	g/100g
+10	Rabarber, rå	168	fiber	3.8	Data_Table!N12	3.8	Data_Normalised!H863	1825	NULL	g/100g
+10	Rabarber, rå	141	fat	0.3	Data_Table!O12	0.3	Data_Normalised!H864	1825	NULL	g/100g
+1055	Passionsfrugt, rå	356	kcal	103.88	Data_Table!F759	103.88	Data_Normalised!H74285	1003	NULL	kcal/100 g
+1055	Passionsfrugt, rå	218	protein	2.7749999999999999	Data_Table!H759	2.7749999999999999	Data_Normalised!H74287	1801	NULL	g/100g
+1055	Passionsfrugt, rå	172	availableCarbs	15.192500000000001	Data_Table!L759	15.192500000000001	Data_Normalised!H74290	1003	NULL	g/100g
+1055	Passionsfrugt, rå	168	fiber	7.95	Data_Table!N759	7.95	Data_Normalised!H74292	1801	NULL	g/100g
+1055	Passionsfrugt, rå	141	fat	1.79	Data_Table!O759	1.79	Data_Normalised!H74293	1801	NULL	g/100g
+11	Solbær, rå	356	kcal	75.009761904761902	Data_Table!F13	75.009761904761902	Data_Normalised!H963	1003	NULL	kcal/100 g
+11	Solbær, rå	218	protein	1.52	Data_Table!H13	1.52	Data_Normalised!H965	1073, 1825	NULL	g/100g
+11	Solbær, rå	172	availableCarbs	11.351190476190499	Data_Table!L13	11.351190476190499	Data_Normalised!H968	1003	NULL	g/100g
+11	Solbær, rå	168	fiber	5.8	Data_Table!N13	5.8	Data_Normalised!H970	1825	NULL	g/100g
+11	Solbær, rå	141	fat	1.325	Data_Table!O13	1.325	Data_Normalised!H971	1073, 1825	NULL	g/100g
+13	Bladselleri, rå	356	kcal	23.34	Data_Table!F15	23.34	Data_Normalised!H1190	1003	NULL	kcal/100 g
+13	Bladselleri, rå	218	protein	0.74666666666666703	Data_Table!H15	0.74666666666666703	Data_Normalised!H1192	1073, 1825	NULL	g/100g
+13	Bladselleri, rå	172	availableCarbs	3.91333333333333	Data_Table!L15	3.91333333333333	Data_Normalised!H1196	1003	NULL	g/100g
+13	Bladselleri, rå	168	fiber	1.6	Data_Table!N15	1.6	Data_Normalised!H1198	1825	NULL	g/100g
+13	Bladselleri, rå	141	fat	0.16666666666666699	Data_Table!O15	0.16666666666666699	Data_Normalised!H1199	1073, 1825	NULL	g/100g
+14	Blomkål, uspecificeret, rå	356	kcal	27.7704519480519	Data_Table!F16	27.7704519480519	Data_Normalised!H1307	1003	NULL	kcal/100 g
+14	Blomkål, uspecificeret, rå	218	protein	2.4303278688524599	Data_Table!H16	2.4303278688524599	Data_Normalised!H1309	1068, 1842, 1859	NULL	g/100g
+14	Blomkål, uspecificeret, rå	172	availableCarbs	2.51788511816053	Data_Table!L16	2.51788511816053	Data_Normalised!H1313	1003	NULL	g/100g
+14	Blomkål, uspecificeret, rå	168	fiber	2.1888000000000001	Data_Table!N16	2.1888000000000001	Data_Normalised!H1315	1305, 1842, 1859	NULL	g/100g
+14	Blomkål, uspecificeret, rå	141	fat	0.4	Data_Table!O16	0.4	Data_Normalised!H1316	1068	NULL	g/100g
+1492	Rucola, rå	356	kcal	21.355	Data_Table!F992	21.355	Data_Normalised!H98508	1003	NULL	kcal/100 g
+1492	Rucola, rå	218	protein	3.265625	Data_Table!H992	3.265625	Data_Normalised!H98510	2127	NULL	g/100g
+1492	Rucola, rå	172	availableCarbs	9.81249999999982E-2	Data_Table!L992	9.81249999999982E-2	Data_Normalised!H98514	1003	NULL	g/100g
+1492	Rucola, rå	168	fiber	2.375	Data_Table!N992	2.375	Data_Normalised!H98516	1003	NULL	g/100g
+1492	Rucola, rå	141	fat	0.35	Data_Table!O992	0.35	Data_Normalised!H98517	2127	NULL	g/100g
+1585	Pomelo, rå	356	kcal	57.468333333333298	Data_Table!F1015	57.468333333333298	Data_Normalised!H100929	1003	NULL	kcal/100 g
+1585	Pomelo, rå	218	protein	1.034375	Data_Table!H1015	1.034375	Data_Normalised!H100931	1801	NULL	g/100g
+1585	Pomelo, rå	172	availableCarbs	10.156458333333299	Data_Table!L1015	10.156458333333299	Data_Normalised!H100934	1003	NULL	g/100g
+1585	Pomelo, rå	168	fiber	3.3374999999999999	Data_Table!N1015	3.3374999999999999	Data_Normalised!H100936	1801	NULL	g/100g
+1585	Pomelo, rå	141	fat	0.67	Data_Table!O1015	0.67	Data_Normalised!H100937	1801	NULL	g/100g
+17	Broccoli, rå	356	kcal	35.191315789473698	Data_Table!F17	35.191315789473698	Data_Normalised!H1418	1003	NULL	kcal/100 g
+17	Broccoli, rå	218	protein	3.5546875	Data_Table!H17	3.5546875	Data_Normalised!H1420	2127	NULL	g/100g
+17	Broccoli, rå	172	availableCarbs	3.08314144736842	Data_Table!L17	3.08314144736842	Data_Normalised!H1423	1003	NULL	g/100g
+17	Broccoli, rå	168	fiber	3.24	Data_Table!N17	3.24	Data_Normalised!H1425	1305, 2127	NULL	g/100g
+17	Broccoli, rå	141	fat	0.24	Data_Table!O17	0.24	Data_Normalised!H1426	1073, 2127	NULL	g/100g
+1708	Havtorn, rå	356	kcal	75.400000000000006	Data_Table!F1125	75.400000000000006	Data_Normalised!H111771	1003	NULL	kcal/100 g
+1708	Havtorn, rå	218	protein	0.7	Data_Table!H1125	0.7	Data_Normalised!H111773	2126	NULL	g/100g
+1708	Havtorn, rå	172	availableCarbs	3.9	Data_Table!L1125	3.9	Data_Normalised!H111776	1003	NULL	g/100g
+1708	Havtorn, rå	168	fiber	6	Data_Table!N1125	6	Data_Normalised!H111778	2126	NULL	g/100g
+1708	Havtorn, rå	141	fat	5	Data_Table!O1125	5	Data_Normalised!H111779	2126	NULL	g/100g
+1744	Græskar, hokkaido, dansk, rå	356	kcal	33.575000000000003	Data_Table!F1148	33.575000000000003	Data_Normalised!H114859	1003	NULL	kcal/100 g
+1744	Græskar, hokkaido, dansk, rå	218	protein	1.1953125	Data_Table!H1148	1.1953125	Data_Normalised!H114861	2127	NULL	g/100g
+1744	Græskar, hokkaido, dansk, rå	172	availableCarbs	5.1609375000000002	Data_Table!L1148	5.1609375000000002	Data_Normalised!H114865	1003	NULL	g/100g
+1744	Græskar, hokkaido, dansk, rå	168	fiber	3.0625	Data_Table!N1148	3.0625	Data_Normalised!H114867	1003	NULL	g/100g
+1744	Græskar, hokkaido, dansk, rå	141	fat	0.22500000000000001	Data_Table!O1148	0.22500000000000001	Data_Normalised!H114868	2127	NULL	g/100g
+1848	Blåbær, rå	356	kcal	54.192500000000003	Data_Table!F1250	54.192500000000003	Data_Normalised!H126770	1003	NULL	kcal/100 g
+1848	Blåbær, rå	218	protein	0.4921875	Data_Table!H1250	0.4921875	Data_Normalised!H126772	2179	NULL	g/100g
+1848	Blåbær, rå	172	availableCarbs	11.190312499999999	Data_Table!L1250	11.190312499999999	Data_Normalised!H126776	1003	NULL	g/100g
+1848	Blåbær, rå	168	fiber	2.6625000000000001	Data_Table!N1250	2.6625000000000001	Data_Normalised!H126778	1003	NULL	g/100g
+1848	Blåbær, rå	141	fat	0.23749999999999999	Data_Table!O1250	0.23749999999999999	Data_Normalised!H126779	2179	NULL	g/100g
+1849	Brombær, rå	356	kcal	35.18	Data_Table!F1251	35.18	Data_Normalised!H126869	1003	NULL	kcal/100 g
+1849	Brombær, rå	218	protein	1.3125	Data_Table!H1251	1.3125	Data_Normalised!H126871	2179	NULL	g/100g
+1849	Brombær, rå	172	availableCarbs	3.77	Data_Table!L1251	3.77	Data_Normalised!H126875	1003	NULL	g/100g
+1849	Brombær, rå	168	fiber	5.2874999999999996	Data_Table!N1251	5.2874999999999996	Data_Normalised!H126877	1003	NULL	g/100g
+1849	Brombær, rå	141	fat	0.47499999999999998	Data_Table!O1251	0.47499999999999998	Data_Normalised!H126878	2179	NULL	g/100g
+1850	Hindbær, rå	356	kcal	40.722499999999997	Data_Table!F1252	40.722499999999997	Data_Normalised!H126968	1003	NULL	kcal/100 g
+1850	Hindbær, rå	218	protein	1.0390625	Data_Table!H1252	1.0390625	Data_Normalised!H126970	2179	NULL	g/100g
+1850	Hindbær, rå	172	availableCarbs	6.5384374999999997	Data_Table!L1252	6.5384374999999997	Data_Normalised!H126974	1003	NULL	g/100g
+1850	Hindbær, rå	168	fiber	4.0250000000000004	Data_Table!N1252	4.0250000000000004	Data_Normalised!H126976	1003	NULL	g/100g
+1850	Hindbær, rå	141	fat	0.26250000000000001	Data_Table!O1252	0.26250000000000001	Data_Normalised!H126977	2179	NULL	g/100g
+1851	Abrikos, rå	356	kcal	37.340000000000003	Data_Table!F1253	37.340000000000003	Data_Normalised!H127067	1003	NULL	kcal/100 g
+1851	Abrikos, rå	218	protein	0.75	Data_Table!H1253	0.75	Data_Normalised!H127069	2179	NULL	g/100g
+1851	Abrikos, rå	172	availableCarbs	7.5350000000000001	Data_Table!L1253	7.5350000000000001	Data_Normalised!H127073	1003	NULL	g/100g
+1851	Abrikos, rå	168	fiber	2.1	Data_Table!N1253	2.1	Data_Normalised!H127075	1003	NULL	g/100g
+1851	Abrikos, rå	141	fat	0	Data_Table!O1253	0	Data_Normalised!H127076	2179	NULL	g/100g
+1852	Blomme, rå	356	kcal	46.134999999999998	Data_Table!F1254	46.134999999999998	Data_Normalised!H127166	1003	NULL	kcal/100 g
+1852	Blomme, rå	218	protein	0.2734375	Data_Table!H1254	0.2734375	Data_Normalised!H127168	2179	NULL	g/100g
+1852	Blomme, rå	172	availableCarbs	10.2478125	Data_Table!L1254	10.2478125	Data_Normalised!H127172	1003	NULL	g/100g
+1852	Blomme, rå	168	fiber	2.0249999999999999	Data_Table!N1254	2.0249999999999999	Data_Normalised!H127174	1003	NULL	g/100g
+1852	Blomme, rå	141	fat	0	Data_Table!O1254	0	Data_Normalised!H127175	2179	NULL	g/100g
+1853	Fersken, rå	356	kcal	41.512500000000003	Data_Table!F1255	41.512500000000003	Data_Normalised!H127265	1003	NULL	kcal/100 g
+1853	Fersken, rå	218	protein	0.6640625	Data_Table!H1255	0.6640625	Data_Normalised!H127267	2179	NULL	g/100g
+1853	Fersken, rå	172	availableCarbs	8.5171875000000004	Data_Table!L1255	8.5171875000000004	Data_Normalised!H127271	1003	NULL	g/100g
+1853	Fersken, rå	168	fiber	2.2250000000000001	Data_Table!N1255	2.2250000000000001	Data_Normalised!H127273	1003	NULL	g/100g
+1853	Fersken, rå	141	fat	3.7499999999999999E-2	Data_Table!O1255	3.7499999999999999E-2	Data_Normalised!H127274	2179	NULL	g/100g
+1854	Kirsebær, rå	356	kcal	60.94	Data_Table!F1256	60.94	Data_Normalised!H127364	1003	NULL	kcal/100 g
+1854	Kirsebær, rå	218	protein	1	Data_Table!H1256	1	Data_Normalised!H127366	2179	NULL	g/100g
+1854	Kirsebær, rå	172	availableCarbs	13.635	Data_Table!L1256	13.635	Data_Normalised!H127370	1003	NULL	g/100g
+1854	Kirsebær, rå	168	fiber	1.2	Data_Table!N1256	1.2	Data_Normalised!H127372	1003	NULL	g/100g
+1854	Kirsebær, rå	141	fat	0	Data_Table!O1256	0	Data_Normalised!H127373	2179	NULL	g/100g
+1855	Ananas, rå	356	kcal	46.37	Data_Table!F1257	46.37	Data_Normalised!H127463	1003	NULL	kcal/100 g
+1855	Ananas, rå	218	protein	7.8125E-2	Data_Table!H1257	7.8125E-2	Data_Normalised!H127465	2179	NULL	g/100g
+1855	Ananas, rå	172	availableCarbs	10.733124999999999	Data_Table!L1257	10.733124999999999	Data_Normalised!H127469	1003	NULL	g/100g
+1855	Ananas, rå	168	fiber	1.3374999999999999	Data_Table!N1257	1.3374999999999999	Data_Normalised!H127471	1003	NULL	g/100g
+1855	Ananas, rå	141	fat	0.05	Data_Table!O1257	0.05	Data_Normalised!H127472	2179	NULL	g/100g
+1856	Grapefrugt, rå	356	kcal	40.055	Data_Table!F1258	40.055	Data_Normalised!H127562	1003	NULL	kcal/100 g
+1856	Grapefrugt, rå	218	protein	0.4765625	Data_Table!H1258	0.4765625	Data_Normalised!H127564	2179	NULL	g/100g
+1856	Grapefrugt, rå	172	availableCarbs	8.6871875000000003	Data_Table!L1258	8.6871875000000003	Data_Normalised!H127568	1003	NULL	g/100g
+1856	Grapefrugt, rå	168	fiber	1.7	Data_Table!N1258	1.7	Data_Normalised!H127570	1003	NULL	g/100g
+1856	Grapefrugt, rå	141	fat	0	Data_Table!O1258	0	Data_Normalised!H127571	2179	NULL	g/100g
+1857	Honningmelon, rå	356	kcal	33.734999999999999	Data_Table!F1259	33.734999999999999	Data_Normalised!H127661	1003	NULL	kcal/100 g
+1857	Honningmelon, rå	218	protein	0.1640625	Data_Table!H1259	0.1640625	Data_Normalised!H127663	2179	NULL	g/100g
+1857	Honningmelon, rå	172	availableCarbs	7.9446874999999997	Data_Table!L1259	7.9446874999999997	Data_Normalised!H127667	1003	NULL	g/100g
+1857	Honningmelon, rå	168	fiber	0.65	Data_Table!N1259	0.65	Data_Normalised!H127669	1003	NULL	g/100g
+1857	Honningmelon, rå	141	fat	0	Data_Table!O1259	0	Data_Normalised!H127670	2179	NULL	g/100g
+1858	Kiwi, rå	356	kcal	51.917499999999997	Data_Table!F1260	51.917499999999997	Data_Normalised!H127760	1003	NULL	kcal/100 g
+1858	Kiwi, rå	218	protein	0.9140625	Data_Table!H1260	0.9140625	Data_Normalised!H127762	2179	NULL	g/100g
+1858	Kiwi, rå	172	availableCarbs	8.8059375000000006	Data_Table!L1260	8.8059375000000006	Data_Normalised!H127766	1003	NULL	g/100g
+1858	Kiwi, rå	168	fiber	3.3125	Data_Table!N1260	3.3125	Data_Normalised!H127768	1003	NULL	g/100g
+1858	Kiwi, rå	141	fat	0.71250000000000002	Data_Table!O1260	0.71250000000000002	Data_Normalised!H127769	2179	NULL	g/100g
+1859	Mango, rå	356	kcal	51.54	Data_Table!F1261	51.54	Data_Normalised!H127859	1003	NULL	kcal/100 g
+1859	Mango, rå	218	protein	0.1953125	Data_Table!H1261	0.1953125	Data_Normalised!H127861	2179	NULL	g/100g
+1859	Mango, rå	172	availableCarbs	11.670937500000001	Data_Table!L1261	11.670937500000001	Data_Normalised!H127865	1003	NULL	g/100g
+1859	Mango, rå	168	fiber	2.0375000000000001	Data_Table!N1261	2.0375000000000001	Data_Normalised!H127867	1003	NULL	g/100g
+1859	Mango, rå	141	fat	0	Data_Table!O1261	0	Data_Normalised!H127868	2179	NULL	g/100g
+2	Æble, uspec., råt	356	kcal	55.0647335074677	Data_Table!F6	55.0647335074677	Data_Normalised!H118	1003	NULL	kcal/100 g
+2	Æble, uspec., råt	218	protein	0.26935763888888897	Data_Table!H6	0.26935763888888897	Data_Normalised!H120	1068, 1842, 1859, 2179	NULL	g/100g
+2	Æble, uspec., råt	172	availableCarbs	12.0523953582312	Data_Table!L6	12.0523953582312	Data_Normalised!H124	1003	NULL	g/100g
+2	Æble, uspec., råt	168	fiber	2.2088607594936698	Data_Table!N6	2.2088607594936698	Data_Normalised!H126	1305, 1842, 1859, 2179	NULL	g/100g
+2	Æble, uspec., råt	141	fat	0.22857142857142901	Data_Table!O6	0.22857142857142901	Data_Normalised!H127	1068, 2179	NULL	g/100g
+20	Voksbønner, rå	356	kcal	35	Data_Table!F18	35	Data_Normalised!H1517	1003	NULL	kcal/100 g
+20	Voksbønner, rå	218	protein	2.1	Data_Table!H18	2.1	Data_Normalised!H1519	1073	NULL	g/100g
+20	Voksbønner, rå	172	availableCarbs	5.3	Data_Table!L18	5.3	Data_Normalised!H1523	1003	NULL	g/100g
+20	Voksbønner, rå	168	fiber	1.8	Data_Table!N18	1.8	Data_Normalised!H1525	NULL	753	g/100g
+20	Voksbønner, rå	141	fat	0.2	Data_Table!O18	0.2	Data_Normalised!H1526	1073	NULL	g/100g
+23	Grønkål, rå	356	kcal	60.3188888888889	Data_Table!F21	60.3188888888889	Data_Normalised!H1803	1003	NULL	kcal/100 g
+23	Grønkål, rå	218	protein	4.6555555555555603	Data_Table!H21	4.6555555555555603	Data_Normalised!H1805	1073, 1825	NULL	g/100g
+23	Grønkål, rå	172	availableCarbs	4.7366666666666699	Data_Table!L21	4.7366666666666699	Data_Normalised!H1809	1003	NULL	g/100g
+23	Grønkål, rå	168	fiber	6.2	Data_Table!N21	6.2	Data_Normalised!H1811	1825	NULL	g/100g
+23	Grønkål, rå	141	fat	1.1499999999999999	Data_Table!O21	1.1499999999999999	Data_Normalised!H1812	1073, 1825	NULL	g/100g
+24	Gulerod, uspec., rå	356	kcal	36.125834367245702	Data_Table!F22	36.125834367245702	Data_Normalised!H1907	1003	NULL	kcal/100 g
+24	Gulerod, uspec., rå	218	protein	0.68701923076923099	Data_Table!H22	0.68701923076923099	Data_Normalised!H1909	1825, 1842	NULL	g/100g
+24	Gulerod, uspec., rå	172	availableCarbs	6.0107296836228299	Data_Table!L22	6.0107296836228299	Data_Normalised!H1913	1003	NULL	g/100g
+24	Gulerod, uspec., rå	168	fiber	2.8674193548387099	Data_Table!N22	2.8674193548387099	Data_Normalised!H1915	1068, 1305, 1842	NULL	g/100g
+24	Gulerod, uspec., rå	141	fat	0.4	Data_Table!O22	0.4	Data_Normalised!H1916	1068, 1825	NULL	g/100g
+26	Hvidkål, rå	356	kcal	31.566945412311298	Data_Table!F24	31.566945412311298	Data_Normalised!H2142	1003	NULL	kcal/100 g
+26	Hvidkål, rå	218	protein	1.2250000000000001	Data_Table!H24	1.2250000000000001	Data_Normalised!H2144	1825, 1842, 1859	NULL	g/100g
+26	Hvidkål, rå	172	availableCarbs	5.0884030197444803	Data_Table!L24	5.0884030197444803	Data_Normalised!H2148	1003	NULL	g/100g
+26	Hvidkål, rå	168	fiber	2.2566666666666699	Data_Table!N24	2.2566666666666699	Data_Normalised!H2150	1305, 1842, 1859	NULL	g/100g
+26	Hvidkål, rå	141	fat	0.2	Data_Table!O24	0.2	Data_Normalised!H2151	1068, 1825	NULL	g/100g
+28	Hyldebær, rå	356	kcal	67.14	Data_Table!F26	67.14	Data_Normalised!H2321	1003	NULL	kcal/100 g
+28	Hyldebær, rå	218	protein	0.66249999999999998	Data_Table!H26	0.66249999999999998	Data_Normalised!H2323	1938	NULL	g/100g
+28	Hyldebær, rå	172	availableCarbs	11.5975	Data_Table!L26	11.5975	Data_Normalised!H2327	1003	NULL	g/100g
+28	Hyldebær, rå	168	fiber	6.8	Data_Table!N26	6.8	Data_Normalised!H2329	1343	NULL	g/100g
+28	Hyldebær, rå	141	fat	0.5	Data_Table!O26	0.5	Data_Normalised!H2330	1938	NULL	g/100g
+3	Banan, rå	356	kcal	93.475466089466096	Data_Table!F7	93.475466089466096	Data_Normalised!H236	1003	NULL	kcal/100 g
+3	Banan, rå	218	protein	1.140625	Data_Table!H7	1.140625	Data_Normalised!H238	2179	NULL	g/100g
+3	Banan, rå	172	availableCarbs	20.955092171717201	Data_Table!L7	20.955092171717201	Data_Normalised!H242	1003	NULL	g/100g
+3	Banan, rå	168	fiber	1.6327272727272699	Data_Table!N7	1.6327272727272699	Data_Normalised!H244	1305, 2179	NULL	g/100g
+3	Banan, rå	141	fat	0.20555555555555599	Data_Table!O7	0.20555555555555599	Data_Normalised!H245	1818, 1825, 2179	NULL	g/100g
+36	Vandmelon, rå	356	kcal	33.033333333333303	Data_Table!F33	33.033333333333303	Data_Normalised!H3244	1003	NULL	kcal/100 g
+36	Vandmelon, rå	218	protein	0.8	Data_Table!H33	0.8	Data_Normalised!H3246	1825	NULL	g/100g
+36	Vandmelon, rå	172	availableCarbs	6.9833333333333396	Data_Table!L33	6.9833333333333396	Data_Normalised!H3250	1003	NULL	g/100g
+36	Vandmelon, rå	168	fiber	0.5	Data_Table!N33	0.5	Data_Normalised!H3252	1825	NULL	g/100g
+36	Vandmelon, rå	141	fat	0.1	Data_Table!O33	0.1	Data_Normalised!H3253	1825	NULL	g/100g
+364	Kvæde, rå	356	kcal	59.9	Data_Table!F231	59.9	Data_Normalised!H23083	1003	NULL	kcal/100 g
+364	Kvæde, rå	218	protein	0.4	Data_Table!H231	0.4	Data_Normalised!H23085	1938	NULL	g/100g
+364	Kvæde, rå	172	availableCarbs	13.4	Data_Table!L231	13.4	Data_Normalised!H23088	1003	NULL	g/100g
+364	Kvæde, rå	168	fiber	1.9	Data_Table!N231	1.9	Data_Normalised!H23090	1938	NULL	g/100g
+364	Kvæde, rå	141	fat	0.1	Data_Table!O231	0.1	Data_Normalised!H23091	1938	NULL	g/100g
+368	Kinaradise, japanræddike, rå	356	kcal	16.979520000000001	Data_Table!F234	16.979520000000001	Data_Normalised!H23362	1003	NULL	kcal/100 g
+368	Kinaradise, japanræddike, rå	218	protein	0.6	Data_Table!H234	0.6	Data_Normalised!H23364	1938	NULL	g/100g
+368	Kinaradise, japanræddike, rå	172	availableCarbs	2.6195200000000001	Data_Table!L234	2.6195200000000001	Data_Normalised!H23368	1003	NULL	g/100g
+368	Kinaradise, japanræddike, rå	168	fiber	1.6	Data_Table!N234	1.6	Data_Normalised!H23370	1938	NULL	g/100g
+368	Kinaradise, japanræddike, rå	141	fat	0.1	Data_Table!O234	0.1	Data_Normalised!H23371	1938	NULL	g/100g
+381	Majroe, rå	356	kcal	26.1	Data_Table!F242	26.1	Data_Normalised!H24192	1003	NULL	kcal/100 g
+381	Majroe, rå	218	protein	0.6	Data_Table!H242	0.6	Data_Normalised!H24194	1825	NULL	g/100g
+381	Majroe, rå	172	availableCarbs	4.7	Data_Table!L242	4.7	Data_Normalised!H24197	1003	NULL	g/100g
+381	Majroe, rå	168	fiber	2	Data_Table!N242	2	Data_Normalised!H24199	1825	NULL	g/100g
+381	Majroe, rå	141	fat	0.1	Data_Table!O242	0.1	Data_Normalised!H24200	1825	NULL	g/100g
+388	Agurk, rå	356	kcal	11.853028919330299	Data_Table!F248	11.853028919330299	Data_Normalised!H24634	1003	NULL	kcal/100 g
+388	Agurk, rå	218	protein	0.72055288461538403	Data_Table!H248	0.72055288461538403	Data_Normalised!H24636	1068, 1825, 1842, 1859, 2127	NULL	g/100g
+388	Agurk, rå	172	availableCarbs	1.8002043452171901	Data_Table!L248	1.8002043452171901	Data_Normalised!H24640	1003	NULL	g/100g
+388	Agurk, rå	168	fiber	0.77249999999999996	Data_Table!N248	0.77249999999999996	Data_Normalised!H24642	1305, 1842, 1859, 2127	NULL	g/100g
+388	Agurk, rå	141	fat	2.5000000000000001E-2	Data_Table!O248	2.5000000000000001E-2	Data_Normalised!H24643	1068, 2127	NULL	g/100g
+39	Radise, rå	356	kcal	11.5	Data_Table!F36	11.5	Data_Normalised!H3584	1003	NULL	kcal/100 g
+39	Radise, rå	218	protein	0.8	Data_Table!H36	0.8	Data_Normalised!H3586	1825	NULL	g/100g
+39	Radise, rå	172	availableCarbs	1.2	Data_Table!L36	1.2	Data_Normalised!H3590	1003	NULL	g/100g
+39	Radise, rå	168	fiber	1.3	Data_Table!N36	1.3	Data_Normalised!H3592	1825	NULL	g/100g
+39	Radise, rå	141	fat	0.1	Data_Table!O36	0.1	Data_Normalised!H3593	1825	NULL	g/100g
+4	Kartoffel, uspec., rå	356	kcal	77.039895187265003	Data_Table!F8	77.039895187265003	Data_Normalised!H376	1003	NULL	kcal/100 g
+4	Kartoffel, uspec., rå	218	protein	2.0268895348837201	Data_Table!H8	2.0268895348837201	Data_Normalised!H378	1073, 1825, 1842, 1859	NULL	g/100g
+4	Kartoffel, uspec., rå	172	availableCarbs	15.8590490114687	Data_Table!L8	15.8590490114687	Data_Normalised!H382	1003	NULL	g/100g
+4	Kartoffel, uspec., rå	168	fiber	1.4389795918367301	Data_Table!N8	1.4389795918367301	Data_Normalised!H384	1305, 1842, 1859	NULL	g/100g
+4	Kartoffel, uspec., rå	141	fat	0.29090909090909101	Data_Table!O8	0.29090909090909101	Data_Normalised!H385	1073, 1825	NULL	g/100g
+40	Ribs, rå	356	kcal	63.242857142857098	Data_Table!F37	63.242857142857098	Data_Normalised!H3693	1003	NULL	kcal/100 g
+40	Ribs, rå	218	protein	1.31578947368421	Data_Table!H37	1.31578947368421	Data_Normalised!H3695	1073, 1825	NULL	g/100g
+40	Ribs, rå	172	availableCarbs	8.5699248120300808	Data_Table!L37	8.5699248120300808	Data_Normalised!H3698	1003	NULL	g/100g
+40	Ribs, rå	168	fiber	4.2	Data_Table!N37	4.2	Data_Normalised!H3700	1825	NULL	g/100g
+40	Ribs, rå	141	fat	1.7	Data_Table!O37	1.7	Data_Normalised!H3701	1825	NULL	g/100g
+41	Rosenkål, uspec., rå	356	kcal	53.085555555555501	Data_Table!F38	53.085555555555501	Data_Normalised!H3787	1003	NULL	kcal/100 g
+41	Rosenkål, uspec., rå	218	protein	4.5374999999999996	Data_Table!H38	4.5374999999999996	Data_Normalised!H3789	1825, 1073	NULL	g/100g
+41	Rosenkål, uspec., rå	172	availableCarbs	5.5213888888888896	Data_Table!L38	5.5213888888888896	Data_Normalised!H3793	1003	NULL	g/100g
+41	Rosenkål, uspec., rå	168	fiber	4.0999999999999996	Data_Table!N38	4.0999999999999996	Data_Normalised!H3795	1825	NULL	g/100g
+41	Rosenkål, uspec., rå	141	fat	0.51666666666666705	Data_Table!O38	0.51666666666666705	Data_Normalised!H3796	1073, 1825	NULL	g/100g
+43	Rødbede, rå	356	kcal	52.043650793650798	Data_Table!F39	52.043650793650798	Data_Normalised!H3897	1003	NULL	kcal/100 g
+43	Rødbede, rå	218	protein	1.68888888888889	Data_Table!H39	1.68888888888889	Data_Normalised!H3899	1073, 1825	NULL	g/100g
+43	Rødbede, rå	172	availableCarbs	9.6095238095238091	Data_Table!L39	9.6095238095238091	Data_Normalised!H3903	1003	NULL	g/100g
+43	Rødbede, rå	168	fiber	2.2999999999999998	Data_Table!N39	2.2999999999999998	Data_Normalised!H3905	1825	NULL	g/100g
+43	Rødbede, rå	141	fat	0.25	Data_Table!O39	0.25	Data_Normalised!H3906	1073, 1825	NULL	g/100g
+44	Rødkål, rå	356	kcal	31.577777777777801	Data_Table!F40	31.577777777777801	Data_Normalised!H4009	1003	NULL	kcal/100 g
+44	Rødkål, rå	218	protein	1.51111111111111	Data_Table!H40	1.51111111111111	Data_Normalised!H4011	1073, 1825	NULL	g/100g
+44	Rødkål, rå	172	availableCarbs	4.93333333333333	Data_Table!L40	4.93333333333333	Data_Normalised!H4015	1003	NULL	g/100g
+44	Rødkål, rå	168	fiber	2	Data_Table!N40	2	Data_Normalised!H4017	1825	NULL	g/100g
+44	Rødkål, rå	141	fat	0.2	Data_Table!O40	0.2	Data_Normalised!H4018	1073, 1825	NULL	g/100g
+464	Lime, rå	356	kcal	36.58	Data_Table!F295	36.58	Data_Normalised!H29019	1003	NULL	kcal/100 g
+464	Lime, rå	218	protein	0.7	Data_Table!H295	0.7	Data_Normalised!H29021	1938	NULL	g/100g
+464	Lime, rå	172	availableCarbs	3.16	Data_Table!L295	3.16	Data_Normalised!H29024	1003	NULL	g/100g
+464	Lime, rå	168	fiber	2.8	Data_Table!N295	2.8	Data_Normalised!H29026	1938	NULL	g/100g
+464	Lime, rå	141	fat	0.2	Data_Table!O295	0.2	Data_Normalised!H29027	1938	NULL	g/100g
+49	Spidskål, rå	356	kcal	26.641666666666701	Data_Table!F45	26.641666666666701	Data_Normalised!H4660	1003	NULL	kcal/100 g
+49	Spidskål, rå	218	protein	2.0499999999999998	Data_Table!H45	2.0499999999999998	Data_Normalised!H4662	1073, 1825	NULL	g/100g
+49	Spidskål, rå	172	availableCarbs	3.0416666666666701	Data_Table!L45	3.0416666666666701	Data_Normalised!H4666	1003	NULL	g/100g
+49	Spidskål, rå	168	fiber	1.9	Data_Table!N45	1.9	Data_Normalised!H4668	1825	NULL	g/100g
+49	Spidskål, rå	141	fat	0.27500000000000002	Data_Table!O45	0.27500000000000002	Data_Normalised!H4669	1073, 1825	NULL	g/100g
+496	Peberrod, rå	356	kcal	104.1	Data_Table!F321	104.1	Data_Normalised!H31310	1003	NULL	kcal/100 g
+496	Peberrod, rå	218	protein	7.7	Data_Table!H321	7.7	Data_Normalised!H31312	1825	NULL	g/100g
+496	Peberrod, rå	172	availableCarbs	13	Data_Table!L321	13	Data_Normalised!H31316	1003	NULL	g/100g
+496	Peberrod, rå	168	fiber	7.5	Data_Table!N321	7.5	Data_Normalised!H31318	1825	NULL	g/100g
+496	Peberrod, rå	141	fat	0.7	Data_Table!O321	0.7	Data_Normalised!H31319	1825	NULL	g/100g
+51	Stikkelsbær, rå	356	kcal	44.11	Data_Table!F47	44.11	Data_Normalised!H4868	1003	NULL	kcal/100 g
+51	Stikkelsbær, rå	218	protein	0.9	Data_Table!H47	0.9	Data_Normalised!H4870	1073, 1825	NULL	g/100g
+51	Stikkelsbær, rå	172	availableCarbs	7.29	Data_Table!L47	7.29	Data_Normalised!H4873	1003	NULL	g/100g
+51	Stikkelsbær, rå	168	fiber	3.2	Data_Table!N47	3.2	Data_Normalised!H4875	1825	NULL	g/100g
+51	Stikkelsbær, rå	141	fat	0.55000000000000004	Data_Table!O47	0.55000000000000004	Data_Normalised!H4876	1073, 1825	NULL	g/100g
+510	Papaya, rå	356	kcal	46.667499999999997	Data_Table!F331	46.667499999999997	Data_Normalised!H31994	1003	NULL	kcal/100 g
+510	Papaya, rå	218	protein	0.67500000000000004	Data_Table!H331	0.67500000000000004	Data_Normalised!H31996	1801	NULL	g/100g
+510	Papaya, rå	172	availableCarbs	9.3524999999999991	Data_Table!L331	9.3524999999999991	Data_Normalised!H31999	1003	NULL	g/100g
+510	Papaya, rå	168	fiber	2.0750000000000002	Data_Table!N331	2.0750000000000002	Data_Normalised!H32001	1801	NULL	g/100g
+510	Papaya, rå	141	fat	0.26750000000000002	Data_Table!O331	0.26750000000000002	Data_Normalised!H32002	1801	NULL	g/100g
+560	Mandarin, rå	356	kcal	47.383529411764698	Data_Table!F364	47.383529411764698	Data_Normalised!H35098	1003	NULL	kcal/100 g
+560	Mandarin, rå	218	protein	0.79791666666666705	Data_Table!H364	0.79791666666666705	Data_Normalised!H35100	2179	NULL	g/100g
+560	Mandarin, rå	172	availableCarbs	10.3368545751634	Data_Table!L364	10.3368545751634	Data_Normalised!H35104	1003	NULL	g/100g
+560	Mandarin, rå	168	fiber	1.4222222222222201	Data_Table!N364	1.4222222222222201	Data_Normalised!H35106	2179	NULL	g/100g
+560	Mandarin, rå	141	fat	0	Data_Table!O364	0	Data_Normalised!H35107	2179	NULL	g/100g
+57	Artiskok, rå	356	kcal	45.67	Data_Table!F52	45.67	Data_Normalised!H5425	1003	NULL	kcal/100 g
+57	Artiskok, rå	218	protein	3.2687499999999998	Data_Table!H52	3.2687499999999998	Data_Normalised!H5427	1938	NULL	g/100g
+57	Artiskok, rå	172	availableCarbs	5.1112500000000001	Data_Table!L52	5.1112500000000001	Data_Normalised!H5430	1003	NULL	g/100g
+57	Artiskok, rå	168	fiber	5.4	Data_Table!N52	5.4	Data_Normalised!H5432	2140	NULL	g/100g
+57	Artiskok, rå	141	fat	0.15	Data_Table!O52	0.15	Data_Normalised!H5433	1938	NULL	g/100g
+573	Kinakål, rå	356	kcal	16.933333333333302	Data_Table!F373	16.933333333333302	Data_Normalised!H35976	1003	NULL	kcal/100 g
+573	Kinakål, rå	218	protein	1.2578947368421101	Data_Table!H373	1.2578947368421101	Data_Normalised!H35978	1073, 1825	NULL	g/100g
+573	Kinakål, rå	172	availableCarbs	2.0004385964912301	Data_Table!L373	2.0004385964912301	Data_Normalised!H35982	1003	NULL	g/100g
+573	Kinakål, rå	168	fiber	1.2	Data_Table!N373	1.2	Data_Normalised!H35984	1825	NULL	g/100g
+573	Kinakål, rå	141	fat	0.16666666666666699	Data_Table!O373	0.16666666666666699	Data_Normalised!H35985	1073, 1825	NULL	g/100g
+610	Nektarin, rå	356	kcal	41.874700854700897	Data_Table!F405	41.874700854700897	Data_Normalised!H39067	1003	NULL	kcal/100 g
+610	Nektarin, rå	218	protein	0.79652777777777795	Data_Table!H405	0.79652777777777795	Data_Normalised!H39069	2179	NULL	g/100g
+610	Nektarin, rå	172	availableCarbs	9.1004807692307708	Data_Table!L405	9.1004807692307708	Data_Normalised!H39073	1003	NULL	g/100g
+610	Nektarin, rå	168	fiber	1.5233333333333301	Data_Table!N405	1.5233333333333301	Data_Normalised!H39075	2179	NULL	g/100g
+610	Nektarin, rå	141	fat	0	Data_Table!O405	0	Data_Normalised!H39076	2179	NULL	g/100g
+616	Avocado, rå	356	kcal	155.00749999999999	Data_Table!F410	155.00749999999999	Data_Normalised!H39489	1003	NULL	kcal/100 g
+616	Avocado, rå	218	protein	1.6171875	Data_Table!H410	1.6171875	Data_Normalised!H39491	2127	NULL	g/100g
+616	Avocado, rå	172	availableCarbs	0.50031250000000305	Data_Table!L410	0.50031250000000305	Data_Normalised!H39495	1003	NULL	g/100g
+616	Avocado, rå	168	fiber	5.4874999999999998	Data_Table!N410	5.4874999999999998	Data_Normalised!H39497	1003	NULL	g/100g
+616	Avocado, rå	141	fat	15.0625	Data_Table!O410	15.0625	Data_Normalised!H39498	2127	NULL	g/100g
+62	Ingefær, rod, rå	356	kcal	48.92	Data_Table!F57	48.92	Data_Normalised!H6016	1003	NULL	kcal/100 g
+62	Ingefær, rod, rå	218	protein	1.8187500000000001	Data_Table!H57	1.8187500000000001	Data_Normalised!H6018	1938	NULL	g/100g
+62	Ingefær, rod, rå	172	availableCarbs	7.6112500000000001	Data_Table!L57	7.6112500000000001	Data_Normalised!H6022	1003	NULL	g/100g
+62	Ingefær, rod, rå	168	fiber	2	Data_Table!N57	2	Data_Normalised!H6024	2190	NULL	g/100g
+62	Ingefær, rod, rå	141	fat	0.8	Data_Table!O57	0.8	Data_Normalised!H6025	2190	NULL	g/100g
+63	Okra, rå	356	kcal	29.019950000000001	Data_Table!F58	29.019950000000001	Data_Normalised!H6116	1003	NULL	kcal/100 g
+63	Okra, rå	218	protein	2	Data_Table!H58	2	Data_Normalised!H6118	1938	NULL	g/100g
+63	Okra, rå	172	availableCarbs	3.0299499999999999	Data_Table!L58	3.0299499999999999	Data_Normalised!H6122	1003	NULL	g/100g
+63	Okra, rå	168	fiber	4	Data_Table!N58	4	Data_Normalised!H6124	2141	NULL	g/100g
+63	Okra, rå	141	fat	0.1	Data_Table!O58	0.1	Data_Normalised!H6125	1938	NULL	g/100g
+632	Granatæble, rå	356	kcal	67.180000000000007	Data_Table!F422	67.180000000000007	Data_Normalised!H40704	1003	NULL	kcal/100 g
+632	Granatæble, rå	218	protein	0.95	Data_Table!H422	0.95	Data_Normalised!H40706	1938	NULL	g/100g
+632	Granatæble, rå	172	availableCarbs	13.17	Data_Table!L422	13.17	Data_Normalised!H40709	1003	NULL	g/100g
+632	Granatæble, rå	168	fiber	4	Data_Table!N422	4	Data_Normalised!H40711	2132	NULL	g/100g
+632	Granatæble, rå	141	fat	0.3	Data_Table!O422	0.3	Data_Normalised!H40712	1938	NULL	g/100g
+65	Fennikel, knold, rå	356	kcal	22.642499999999998	Data_Table!F60	22.642499999999998	Data_Normalised!H6303	1003	NULL	kcal/100 g
+65	Fennikel, knold, rå	218	protein	1.35842	Data_Table!H60	1.35842	Data_Normalised!H6305	1801	NULL	g/100g
+65	Fennikel, knold, rå	172	availableCarbs	2.8990800000000001	Data_Table!L60	2.8990800000000001	Data_Normalised!H6308	1003	NULL	g/100g
+65	Fennikel, knold, rå	168	fiber	1.9624999999999999	Data_Table!N60	1.9624999999999999	Data_Normalised!H6310	1801	NULL	g/100g
+65	Fennikel, knold, rå	141	fat	0.1875	Data_Table!O60	0.1875	Data_Normalised!H6311	1801	NULL	g/100g
+685	Brøndkarse, rå	356	kcal	18.599689999999999	Data_Table!F467	18.599689999999999	Data_Normalised!H45167	1003	NULL	kcal/100 g
+685	Brøndkarse, rå	218	protein	2	Data_Table!H467	2	Data_Normalised!H45169	1825, 1342	NULL	g/100g
+685	Brøndkarse, rå	172	availableCarbs	1.5996900000000001	Data_Table!L467	1.5996900000000001	Data_Normalised!H45173	1003	NULL	g/100g
+685	Brøndkarse, rå	168	fiber	1.2	Data_Table!N467	1.2	Data_Normalised!H45175	1825	NULL	g/100g
+685	Brøndkarse, rå	141	fat	0.2	Data_Table!O467	0.2	Data_Normalised!H45176	1825	NULL	g/100g
+69	Aubergine, rå	356	kcal	17.254999999999999	Data_Table!F63	17.254999999999999	Data_Normalised!H6624	1003	NULL	kcal/100 g
+69	Aubergine, rå	218	protein	0.8828125	Data_Table!H63	0.8828125	Data_Normalised!H6626	2127	NULL	g/100g
+69	Aubergine, rå	172	availableCarbs	2.3184374999999999	Data_Table!L63	2.3184374999999999	Data_Normalised!H6630	1003	NULL	g/100g
+69	Aubergine, rå	168	fiber	2.2250000000000001	Data_Table!N63	2.2250000000000001	Data_Normalised!H6632	1003	NULL	g/100g
+69	Aubergine, rå	141	fat	0	Data_Table!O63	0	Data_Normalised!H6633	2127	NULL	g/100g
+70	Appelsin, rå	356	kcal	48.560155583764598	Data_Table!F64	48.560155583764598	Data_Normalised!H6731	1003	NULL	kcal/100 g
+70	Appelsin, rå	218	protein	0.88579545454545405	Data_Table!H64	0.88579545454545405	Data_Normalised!H6733	1842, 1859, 2179	NULL	g/100g
+70	Appelsin, rå	172	availableCarbs	9.3223046658854898	Data_Table!L64	9.3223046658854898	Data_Normalised!H6737	1003	NULL	g/100g
+70	Appelsin, rå	168	fiber	1.9738775510204101	Data_Table!N64	1.9738775510204101	Data_Normalised!H6739	1305, 1842, 1859, 2179	NULL	g/100g
+70	Appelsin, rå	141	fat	0.116666666666667	Data_Table!O64	0.116666666666667	Data_Normalised!H6740	1068, 2179	NULL	g/100g
+714	Batat, sød kartoffel, rå	356	kcal	71.5625	Data_Table!F490	71.5625	Data_Normalised!H47579	1003	NULL	kcal/100 g
+714	Batat, sød kartoffel, rå	218	protein	1.3031250000000001	Data_Table!H490	1.3031250000000001	Data_Normalised!H47581	1801	NULL	g/100g
+714	Batat, sød kartoffel, rå	172	availableCarbs	14.514374999999999	Data_Table!L490	14.514374999999999	Data_Normalised!H47585	1003	NULL	g/100g
+714	Batat, sød kartoffel, rå	168	fiber	2.7174999999999998	Data_Table!N490	2.7174999999999998	Data_Normalised!H47587	1801	NULL	g/100g
+714	Batat, sød kartoffel, rå	141	fat	0.3175	Data_Table!O490	0.3175	Data_Normalised!H47588	1801	NULL	g/100g
+740	Forårsløg, rå	356	kcal	33.189950000000003	Data_Table!F512	33.189950000000003	Data_Normalised!H49600	1003	NULL	kcal/100 g
+740	Forårsløg, rå	218	protein	1.83125	Data_Table!H512	1.83125	Data_Normalised!H49602	1938	NULL	g/100g
+740	Forårsløg, rå	172	availableCarbs	4.7386999999999997	Data_Table!L512	4.7386999999999997	Data_Normalised!H49605	1003	NULL	g/100g
+740	Forårsløg, rå	168	fiber	2.6	Data_Table!N512	2.6	Data_Normalised!H49607	1938	NULL	g/100g
+740	Forårsløg, rå	141	fat	0.19	Data_Table!O512	0.19	Data_Normalised!H49608	1938	NULL	g/100g
+752	Savoykål, rå	356	kcal	27.099900000000002	Data_Table!F523	27.099900000000002	Data_Normalised!H50765	1003	NULL	kcal/100 g
+752	Savoykål, rå	218	protein	2	Data_Table!H523	2	Data_Normalised!H50767	1938	NULL	g/100g
+752	Savoykål, rå	172	availableCarbs	2.9998999999999998	Data_Table!L523	2.9998999999999998	Data_Normalised!H50771	1003	NULL	g/100g
+752	Savoykål, rå	168	fiber	3.1	Data_Table!N523	3.1	Data_Normalised!H50773	1938	NULL	g/100g
+752	Savoykål, rå	141	fat	0.1	Data_Table!O523	0.1	Data_Normalised!H50774	1938	NULL	g/100g
+824	Porre, rå	356	kcal	34.857773982773999	Data_Table!F580	34.857773982773999	Data_Normalised!H56515	1003	NULL	kcal/100 g
+824	Porre, rå	218	protein	1.95120192307692	Data_Table!H580	1.95120192307692	Data_Normalised!H56517	1073, 2127	NULL	g/100g
+824	Porre, rå	172	availableCarbs	4.6677058583308604	Data_Table!L580	4.6677058583308604	Data_Normalised!H56521	1003	NULL	g/100g
+824	Porre, rå	168	fiber	3.1625000000000001	Data_Table!N580	3.1625000000000001	Data_Normalised!H56523	2127	NULL	g/100g
+824	Porre, rå	141	fat	0.22857142857142901	Data_Table!O580	0.22857142857142901	Data_Normalised!H56524	1073, 2127	NULL	g/100g
+88	Kokosnød, rå	356	kcal	385.03333333333302	Data_Table!F76	385.03333333333302	Data_Normalised!H8063	1003	NULL	kcal/100 g
+88	Kokosnød, rå	218	protein	3.9997333333333298	Data_Table!H76	3.9997333333333298	Data_Normalised!H8065	1825, 1344	NULL	g/100g
+88	Kokosnød, rå	172	availableCarbs	3.0735999999999999	Data_Table!L76	3.0735999999999999	Data_Normalised!H8069	1003	NULL	g/100g
+88	Kokosnød, rå	168	fiber	14	Data_Table!N76	14	Data_Normalised!H8071	1825	NULL	g/100g
+88	Kokosnød, rå	141	fat	36.526666666666699	Data_Table!O76	36.526666666666699	Data_Normalised!H8072	1818, 1825	NULL	g/100g
+9	Pære, rå	356	kcal	49.215523360287499	Data_Table!F11	49.215523360287499	Data_Normalised!H741	1003	NULL	kcal/100 g
+9	Pære, rå	218	protein	0.30694444444444402	Data_Table!H11	0.30694444444444402	Data_Normalised!H743	1073, 1825, 2179	NULL	g/100g
+9	Pære, rå	172	availableCarbs	11.1312221099131	Data_Table!L11	11.1312221099131	Data_Normalised!H747	1003	NULL	g/100g
+9	Pære, rå	168	fiber	3.2214285714285702	Data_Table!N11	3.2214285714285702	Data_Normalised!H749	1305, 2179	NULL	g/100g
+9	Pære, rå	141	fat	6.6666666666666693E-2	Data_Table!O11	6.6666666666666693E-2	Data_Normalised!H750	1825, 2179	NULL	g/100g
+930	Purløg, rå	356	kcal	25.6	Data_Table!F662	25.6	Data_Normalised!H64421	1003	NULL	kcal/100 g
+930	Purløg, rå	218	protein	2.4	Data_Table!H662	2.4	Data_Normalised!H64423	1825	NULL	g/100g
+930	Purløg, rå	172	availableCarbs	1.45	Data_Table!L662	1.45	Data_Normalised!H64427	1003	NULL	g/100g
+930	Purløg, rå	168	fiber	2.4	Data_Table!N662	2.4	Data_Normalised!H64429	1825	NULL	g/100g
+930	Purløg, rå	141	fat	0.6	Data_Table!O662	0.6	Data_Normalised!H64430	1825	NULL	g/100g
+937	Pastinak, rå	356	kcal	62.7	Data_Table!F667	62.7	Data_Normalised!H64883	1003	NULL	kcal/100 g
+937	Pastinak, rå	218	protein	1.9750000000000001	Data_Table!H667	1.9750000000000001	Data_Normalised!H64885	1825, 1040	NULL	g/100g
+937	Pastinak, rå	172	availableCarbs	10.324999999999999	Data_Table!L667	10.324999999999999	Data_Normalised!H64889	1003	NULL	g/100g
+937	Pastinak, rå	168	fiber	4.5	Data_Table!N667	4.5	Data_Normalised!H64891	1825	NULL	g/100g
+937	Pastinak, rå	141	fat	0.5	Data_Table!O667	0.5	Data_Normalised!H64892	1825	NULL	g/100g
+950	Jordskok, rå	356	kcal	79.266666666666694	Data_Table!F678	79.266666666666694	Data_Normalised!H65963	1003	NULL	kcal/100 g
+950	Jordskok, rå	218	protein	2.1	Data_Table!H678	2.1	Data_Normalised!H65965	1825	NULL	g/100g
+950	Jordskok, rå	172	availableCarbs	15.0666666666667	Data_Table!L678	15.0666666666667	Data_Normalised!H65968	1003	NULL	g/100g
+950	Jordskok, rå	168	fiber	2.6	Data_Table!N678	2.6	Data_Normalised!H65970	1825	NULL	g/100g
+950	Jordskok, rå	141	fat	0.6	Data_Table!O678	0.6	Data_Normalised!H65971	1825	NULL	g/100g
+976	Persillerod, rå	356	kcal	55.2	Data_Table!F696	55.2	Data_Normalised!H67716	1003	NULL	kcal/100 g
+976	Persillerod, rå	218	protein	2.2999999999999998	Data_Table!H696	2.2999999999999998	Data_Normalised!H67718	1040	NULL	g/100g
+976	Persillerod, rå	172	availableCarbs	8	Data_Table!L696	8	Data_Normalised!H67722	1003	NULL	g/100g
+976	Persillerod, rå	168	fiber	4.3	Data_Table!N696	4.3	Data_Normalised!H67724	1001	NULL	g/100g
+976	Persillerod, rå	141	fat	0.6	Data_Table!O696	0.6	Data_Normalised!H67725	1003	NULL	g/100g
+978	Bønnespirer, uspec., rå	356	kcal	37.086013986014002	Data_Table!F698	37.086013986014002	Data_Normalised!H67905	1003	NULL	kcal/100 g
+978	Bønnespirer, uspec., rå	218	protein	2.9909090909090899	Data_Table!H698	2.9909090909090899	Data_Normalised!H67907	1073, 1825	NULL	g/100g
+978	Bønnespirer, uspec., rå	172	availableCarbs	5.0874125874125902	Data_Table!L698	5.0874125874125902	Data_Normalised!H67910	1003	NULL	g/100g
+978	Bønnespirer, uspec., rå	168	fiber	1.2	Data_Table!N698	1.2	Data_Normalised!H67912	1825	NULL	g/100g
+978	Bønnespirer, uspec., rå	141	fat	0.263636363636364	Data_Table!O698	0.263636363636364	Data_Normalised!H67913	1073, 1825	NULL	g/100g
