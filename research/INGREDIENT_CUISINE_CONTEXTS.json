@@ -1,0 +1,5652 @@
+{
+  "version": 1,
+  "status": "context index for everyday recipes; not a cuisine atlas or production approval",
+  "recipeRef": "9a348bea86a8766536cbdc0bd07477aa081cab51",
+  "catalogRef": "99297b90d4fa4799e96403337a686b5dea296c1d",
+  "cuisineRecipeGroups": {
+    "italian": "rigatoni boenner ml-ricotta-pasta ml-lentil-spaghetti",
+    "levantine": "linser pita ris ml-lemon-chicken-bulgur ml-aubergine-chickpea ml-chickpea-patties",
+    "japanese": "misoris ml-soba-tofu",
+    "korean": "draft-gochujang-bowl ml-korean-tofu",
+    "greek": "draft-chickpea-salad",
+    "thai": "draft-tofu-curry ml-green-chicken-curry ml-peanut-rice",
+    "nordic": "draft-salmon-potato ml-potato-leek ml-root-chicken ml-cod-mash ml-cabbage-hash ml-beet-barley ml-mackerel-rye ml-beef-patties",
+    "east_mediterranean": "ml-halloumi-pita",
+    "chinese": "ml-pork-noodles ml-beef-broccoli",
+    "indian": "ml-dal-carrot ml-chana-spinach ml-paneer-pepper",
+    "mexican": "ml-black-bean-tacos ml-cod-tacos",
+    "tex_mex": "ml-beef-chili",
+    "french": "ml-ratatouille-beans ml-mustard-chicken",
+    "ethiopian": "ml-berbere-lentils",
+    "peruvian": "ml-peru-chicken",
+    "fusion": "ml-mushroom-barley"
+  },
+  "observations": [
+    {
+      "item": "pasta",
+      "cuisine": "italian",
+      "recipeId": "rigatoni",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "pasta",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "italian",
+      "recipeId": "rigatoni",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "sauce",
+          "role": "stegning/fedme",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "italian",
+      "recipeId": "rigatoni",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "sauce",
+          "role": "saltbalance",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "tomat",
+      "cuisine": "italian",
+      "recipeId": "rigatoni",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "sauce",
+          "role": "tomatbase",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "italian",
+      "recipeId": "rigatoni",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "sauce",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "parmesan",
+      "cuisine": "italian",
+      "recipeId": "rigatoni",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "umami/fedme",
+          "form": "lagret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "basilikum",
+      "cuisine": "italian",
+      "recipeId": "rigatoni",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "frisk aroma",
+          "form": "frisk",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "levantine",
+      "recipeId": "linser",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "stew",
+          "role": "stegning/fedme",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "levantine",
+      "recipeId": "linser",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "stew",
+          "role": "saltbalance",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "linser",
+      "cuisine": "levantine",
+      "recipeId": "linser",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "stew",
+          "role": "bælgfrugt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "levantine",
+      "recipeId": "linser",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "stew",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spidskommen",
+      "cuisine": "levantine",
+      "recipeId": "linser",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "stew",
+          "role": "krydderi",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spinat",
+      "cuisine": "levantine",
+      "recipeId": "linser",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "greens",
+          "role": "bladgrønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "levantine",
+      "recipeId": "linser",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "yoghurt",
+      "cuisine": "levantine",
+      "recipeId": "linser",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "fedme",
+          "form": "fermenteret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "levantine",
+      "recipeId": "pita",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "filling",
+          "role": "stegning/fedme",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "levantine",
+      "recipeId": "pita",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "filling",
+          "role": "saltbalance",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "kikaert",
+      "cuisine": "levantine",
+      "recipeId": "pita",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "filling",
+          "role": "bælgfrugtfyld",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spidskommen",
+      "cuisine": "levantine",
+      "recipeId": "pita",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "filling",
+          "role": "krydderi",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "pita",
+      "cuisine": "levantine",
+      "recipeId": "pita",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "bread",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "levantine",
+      "recipeId": "pita",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "sauce",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "yoghurt",
+      "cuisine": "levantine",
+      "recipeId": "pita",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "sauce",
+          "role": "fedme",
+          "form": "fermenteret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spinat",
+      "cuisine": "levantine",
+      "recipeId": "pita",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "assembly",
+          "role": "frisk bladgrønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ris",
+      "cuisine": "japanese",
+      "recipeId": "misoris",
+      "context": "Japansk inspireret",
+      "uses": [
+        {
+          "component": "rice",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "japanese",
+      "recipeId": "misoris",
+      "context": "Japansk inspireret",
+      "uses": [
+        {
+          "component": "mushroom",
+          "role": "stegning/fedme",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "japanese",
+      "recipeId": "misoris",
+      "context": "Japansk inspireret",
+      "uses": [
+        {
+          "component": "mushroom",
+          "role": "saltbalance",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "svamp",
+      "cuisine": "japanese",
+      "recipeId": "misoris",
+      "context": "Japansk inspireret",
+      "uses": [
+        {
+          "component": "mushroom",
+          "role": "umami/tekstur",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spinat",
+      "cuisine": "japanese",
+      "recipeId": "misoris",
+      "context": "Japansk inspireret",
+      "uses": [
+        {
+          "component": "vegetables",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "miso",
+      "cuisine": "japanese",
+      "recipeId": "misoris",
+      "context": "Japansk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "salt/umami",
+          "form": "pasta",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "sesam",
+      "cuisine": "japanese",
+      "recipeId": "misoris",
+      "context": "Japansk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "tekstur/aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "levantine",
+      "recipeId": "ris",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "rice-sauce",
+          "role": "stegning/fedme",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "levantine",
+      "recipeId": "ris",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "rice-sauce",
+          "role": "saltbalance",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ris",
+      "cuisine": "levantine",
+      "recipeId": "ris",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "rice-sauce",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "passata",
+      "cuisine": "levantine",
+      "recipeId": "ris",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "rice-sauce",
+          "role": "tomatbase",
+          "form": "siet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "levantine",
+      "recipeId": "ris",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "rice-sauce",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spidskommen",
+      "cuisine": "levantine",
+      "recipeId": "ris",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "rice-sauce",
+          "role": "krydderi",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "kikaert",
+      "cuisine": "levantine",
+      "recipeId": "ris",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "legumes",
+          "role": "bælgfrugt",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "levantine",
+      "recipeId": "ris",
+      "context": "Levantinsk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "italian",
+      "recipeId": "boenner",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "vegetables",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "squash",
+      "cuisine": "italian",
+      "recipeId": "boenner",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "vegetables",
+          "role": "grøntsagskomponent",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "boenne",
+      "cuisine": "italian",
+      "recipeId": "boenner",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "stew",
+          "role": "bælgfrugt",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "passata",
+      "cuisine": "italian",
+      "recipeId": "boenner",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "stew",
+          "role": "tomatbase",
+          "form": "siet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "italian",
+      "recipeId": "boenner",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "stew",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "italian",
+      "recipeId": "boenner",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "stew",
+          "role": "saltbalance",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "basilikum",
+      "cuisine": "italian",
+      "recipeId": "boenner",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "frisk aroma",
+          "form": "frisk",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "pita",
+      "cuisine": "italian",
+      "recipeId": "boenner",
+      "context": "Italiensk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ris",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "rice",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kyllingebryst",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "chicken",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "chicken",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        },
+        {
+          "component": "vegetables",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gochujang",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "chicken",
+          "role": "krydret fermenteret sauce",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-sojasauce-lys",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "chicken",
+          "role": "salt/umami",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-ingefaer",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "chicken",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "chicken",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-lime",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "chicken",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-agurk",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "vegetables",
+          "role": "frisk sprødhed",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "squash",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "vegetables",
+          "role": "varmt grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "sesam",
+      "cuisine": "korean",
+      "recipeId": "draft-gochujang-bowl",
+      "context": "Koreansk inspireret fusion",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "topping",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "kikaert",
+      "cuisine": "greek",
+      "recipeId": "draft-chickpea-salad",
+      "context": "Græsk inspireret tilpasning",
+      "uses": [
+        {
+          "component": "protein",
+          "role": "bælgfrugt",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-feta",
+      "cuisine": "greek",
+      "recipeId": "draft-chickpea-salad",
+      "context": "Græsk inspireret tilpasning",
+      "uses": [
+        {
+          "component": "protein",
+          "role": "salt/fedme",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-agurk",
+      "cuisine": "greek",
+      "recipeId": "draft-chickpea-salad",
+      "context": "Græsk inspireret tilpasning",
+      "uses": [
+        {
+          "component": "vegetables",
+          "role": "sprødhed",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "tomat",
+      "cuisine": "greek",
+      "recipeId": "draft-chickpea-salad",
+      "context": "Græsk inspireret tilpasning",
+      "uses": [
+        {
+          "component": "vegetables",
+          "role": "saft/syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "greek",
+      "recipeId": "draft-chickpea-salad",
+      "context": "Græsk inspireret tilpasning",
+      "uses": [
+        {
+          "component": "dressing",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "greek",
+      "recipeId": "draft-chickpea-salad",
+      "context": "Græsk inspireret tilpasning",
+      "uses": [
+        {
+          "component": "dressing",
+          "role": "fedme",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-persille-bredbladet",
+      "cuisine": "greek",
+      "recipeId": "draft-chickpea-salad",
+      "context": "Græsk inspireret tilpasning",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "aroma",
+          "form": "frisk",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-basmatiris",
+      "cuisine": "thai",
+      "recipeId": "draft-tofu-curry",
+      "context": "Thai-inspireret tilpasning",
+      "uses": [
+        {
+          "component": "rice",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-tofu-fast",
+      "cuisine": "thai",
+      "recipeId": "draft-tofu-curry",
+      "context": "Thai-inspireret tilpasning",
+      "uses": [
+        {
+          "component": "curry",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kokosmaelk-konserves",
+      "cuisine": "thai",
+      "recipeId": "draft-tofu-curry",
+      "context": "Thai-inspireret tilpasning",
+      "uses": [
+        {
+          "component": "curry",
+          "role": "væskebase/fedme",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-karrypasta-roed",
+      "cuisine": "thai",
+      "recipeId": "draft-tofu-curry",
+      "context": "Thai-inspireret tilpasning",
+      "uses": [
+        {
+          "component": "curry",
+          "role": "aroma/styrke",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "thai",
+      "recipeId": "draft-tofu-curry",
+      "context": "Thai-inspireret tilpasning",
+      "uses": [
+        {
+          "component": "curry",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-lime",
+      "cuisine": "thai",
+      "recipeId": "draft-tofu-curry",
+      "context": "Thai-inspireret tilpasning",
+      "uses": [
+        {
+          "component": "curry",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-broccoli",
+      "cuisine": "thai",
+      "recipeId": "draft-tofu-curry",
+      "context": "Thai-inspireret tilpasning",
+      "uses": [
+        {
+          "component": "vegetables",
+          "role": "grøntsagskomponent",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-koriander-frisk",
+      "cuisine": "thai",
+      "recipeId": "draft-tofu-curry",
+      "context": "Thai-inspireret tilpasning",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "frisk aroma",
+          "form": "frisk",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kartoffel",
+      "cuisine": "nordic",
+      "recipeId": "draft-salmon-potato",
+      "context": "Nordisk inspireret",
+      "uses": [
+        {
+          "component": "potatoes",
+          "role": "stivelsesbase",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "nordic",
+      "recipeId": "draft-salmon-potato",
+      "context": "Nordisk inspireret",
+      "uses": [
+        {
+          "component": "potatoes",
+          "role": "saltbalance",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-laks-filet",
+      "cuisine": "nordic",
+      "recipeId": "draft-salmon-potato",
+      "context": "Nordisk inspireret",
+      "uses": [
+        {
+          "component": "fish",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "nordic",
+      "recipeId": "draft-salmon-potato",
+      "context": "Nordisk inspireret",
+      "uses": [
+        {
+          "component": "fish",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        },
+        {
+          "component": "vegetables",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-asparges-groen",
+      "cuisine": "nordic",
+      "recipeId": "draft-salmon-potato",
+      "context": "Nordisk inspireret",
+      "uses": [
+        {
+          "component": "vegetables",
+          "role": "grøntsagskomponent",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "nordic",
+      "recipeId": "draft-salmon-potato",
+      "context": "Nordisk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-dild",
+      "cuisine": "nordic",
+      "recipeId": "draft-salmon-potato",
+      "context": "Nordisk inspireret",
+      "uses": [
+        {
+          "component": "finish",
+          "role": "aroma",
+          "form": "frisk",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kartoffel",
+      "cuisine": "nordic",
+      "recipeId": "ml-potato-leek",
+      "context": "Dansk/nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-porre",
+      "cuisine": "nordic",
+      "recipeId": "ml-potato-leek",
+      "context": "Dansk/nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "boenne",
+      "cuisine": "nordic",
+      "recipeId": "ml-potato-leek",
+      "context": "Dansk/nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "bælgfrugt",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "nordic",
+      "recipeId": "ml-potato-leek",
+      "context": "Dansk/nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-timian-toerret",
+      "cuisine": "nordic",
+      "recipeId": "ml-potato-leek",
+      "context": "Dansk/nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "nordic",
+      "recipeId": "ml-potato-leek",
+      "context": "Dansk/nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "nordic",
+      "recipeId": "ml-potato-leek",
+      "context": "Dansk/nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kyllingebryst",
+      "cuisine": "nordic",
+      "recipeId": "ml-root-chicken",
+      "context": "Dansk vinter",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kartoffel",
+      "cuisine": "nordic",
+      "recipeId": "ml-root-chicken",
+      "context": "Dansk vinter",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gulerod",
+      "cuisine": "nordic",
+      "recipeId": "ml-root-chicken",
+      "context": "Dansk vinter",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-pastinak",
+      "cuisine": "nordic",
+      "recipeId": "ml-root-chicken",
+      "context": "Dansk vinter",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "nordic",
+      "recipeId": "ml-root-chicken",
+      "context": "Dansk vinter",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-timian-toerret",
+      "cuisine": "nordic",
+      "recipeId": "ml-root-chicken",
+      "context": "Dansk vinter",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "nordic",
+      "recipeId": "ml-root-chicken",
+      "context": "Dansk vinter",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "yoghurt",
+      "cuisine": "nordic",
+      "recipeId": "ml-root-chicken",
+      "context": "Dansk vinter",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "fermenteret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "nordic",
+      "recipeId": "ml-root-chicken",
+      "context": "Dansk vinter",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-torsk-filet",
+      "cuisine": "nordic",
+      "recipeId": "ml-cod-mash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kartoffel",
+      "cuisine": "nordic",
+      "recipeId": "ml-cod-mash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-letmaelk",
+      "cuisine": "nordic",
+      "recipeId": "ml-cod-mash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "væske",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-smoer-usaltet",
+      "cuisine": "nordic",
+      "recipeId": "ml-cod-mash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "fedme",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-aerter-frosne",
+      "cuisine": "nordic",
+      "recipeId": "ml-cod-mash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "frossen",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "nordic",
+      "recipeId": "ml-cod-mash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "nordic",
+      "recipeId": "ml-cod-mash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "nordic",
+      "recipeId": "ml-cod-mash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kartoffel",
+      "cuisine": "nordic",
+      "recipeId": "ml-cabbage-hash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-hvidkaal",
+      "cuisine": "nordic",
+      "recipeId": "ml-cabbage-hash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-sorte-boenner-draenet",
+      "cuisine": "nordic",
+      "recipeId": "ml-cabbage-hash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "nordic",
+      "recipeId": "ml-cabbage-hash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "nordic",
+      "recipeId": "ml-cabbage-hash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-paprika-roeget",
+      "cuisine": "nordic",
+      "recipeId": "ml-cabbage-hash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "nordic",
+      "recipeId": "ml-cabbage-hash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "nordic",
+      "recipeId": "ml-cabbage-hash",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-perlebyg",
+      "cuisine": "nordic",
+      "recipeId": "ml-beet-barley",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-roedbede",
+      "cuisine": "nordic",
+      "recipeId": "ml-beet-barley",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-feta",
+      "cuisine": "nordic",
+      "recipeId": "ml-beet-barley",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-persille-bredbladet",
+      "cuisine": "nordic",
+      "recipeId": "ml-beet-barley",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "frisk",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-valnoedder",
+      "cuisine": "nordic",
+      "recipeId": "ml-beet-barley",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "tekstur",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "nordic",
+      "recipeId": "ml-beet-barley",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "fedme",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "nordic",
+      "recipeId": "ml-beet-barley",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "nordic",
+      "recipeId": "ml-beet-barley",
+      "context": "Nordisk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-rugbroed",
+      "cuisine": "nordic",
+      "recipeId": "ml-mackerel-rye",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-makrel-i-tomat",
+      "cuisine": "nordic",
+      "recipeId": "ml-mackerel-rye",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-agurk",
+      "cuisine": "nordic",
+      "recipeId": "ml-mackerel-rye",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sprødhed",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-radise",
+      "cuisine": "nordic",
+      "recipeId": "ml-mackerel-rye",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sprødhed",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "yoghurt",
+      "cuisine": "nordic",
+      "recipeId": "ml-mackerel-rye",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "fermenteret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-dild",
+      "cuisine": "nordic",
+      "recipeId": "ml-mackerel-rye",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "frisk",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "nordic",
+      "recipeId": "ml-mackerel-rye",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-hakket-oksekoed-8-12",
+      "cuisine": "nordic",
+      "recipeId": "ml-beef-patties",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kartoffel",
+      "cuisine": "nordic",
+      "recipeId": "ml-beef-patties",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "nordic",
+      "recipeId": "ml-beef-patties",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "nordic",
+      "recipeId": "ml-beef-patties",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-dijonsennep",
+      "cuisine": "nordic",
+      "recipeId": "ml-beef-patties",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "smag",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "yoghurt",
+      "cuisine": "nordic",
+      "recipeId": "ml-beef-patties",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "fermenteret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "nordic",
+      "recipeId": "ml-beef-patties",
+      "context": "Dansk",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-perlebyg",
+      "cuisine": "fusion",
+      "recipeId": "ml-mushroom-barley",
+      "context": "Nordisk/italiensk fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "svamp",
+      "cuisine": "fusion",
+      "recipeId": "ml-mushroom-barley",
+      "context": "Nordisk/italiensk fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "umami",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-groenkaal",
+      "cuisine": "fusion",
+      "recipeId": "ml-mushroom-barley",
+      "context": "Nordisk/italiensk fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "fusion",
+      "recipeId": "ml-mushroom-barley",
+      "context": "Nordisk/italiensk fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "fusion",
+      "recipeId": "ml-mushroom-barley",
+      "context": "Nordisk/italiensk fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "parmesan",
+      "cuisine": "fusion",
+      "recipeId": "ml-mushroom-barley",
+      "context": "Nordisk/italiensk fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "umami",
+          "form": "lagret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "fusion",
+      "recipeId": "ml-mushroom-barley",
+      "context": "Nordisk/italiensk fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "fusion",
+      "recipeId": "ml-mushroom-barley",
+      "context": "Nordisk/italiensk fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "fusion",
+      "recipeId": "ml-mushroom-barley",
+      "context": "Nordisk/italiensk fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kyllingebryst",
+      "cuisine": "levantine",
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-bulgur",
+      "cuisine": "levantine",
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-peberfrugt-roed",
+      "cuisine": "levantine",
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "levantine",
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "levantine",
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "levantine",
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spidskommen",
+      "cuisine": "levantine",
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "yoghurt",
+      "cuisine": "levantine",
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "fermenteret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "levantine",
+      "recipeId": "ml-lemon-chicken-bulgur",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-halloumi",
+      "cuisine": "east_mediterranean",
+      "recipeId": "ml-halloumi-pita",
+      "context": "Østmiddelhavsinspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "pita",
+      "cuisine": "east_mediterranean",
+      "recipeId": "ml-halloumi-pita",
+      "context": "Østmiddelhavsinspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-agurk",
+      "cuisine": "east_mediterranean",
+      "recipeId": "ml-halloumi-pita",
+      "context": "Østmiddelhavsinspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "tomat",
+      "cuisine": "east_mediterranean",
+      "recipeId": "ml-halloumi-pita",
+      "context": "Østmiddelhavsinspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-tahini",
+      "cuisine": "east_mediterranean",
+      "recipeId": "ml-halloumi-pita",
+      "context": "Østmiddelhavsinspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "fedme",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "east_mediterranean",
+      "recipeId": "ml-halloumi-pita",
+      "context": "Østmiddelhavsinspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "east_mediterranean",
+      "recipeId": "ml-halloumi-pita",
+      "context": "Østmiddelhavsinspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-aubergine",
+      "cuisine": "levantine",
+      "recipeId": "ml-aubergine-chickpea",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "kikaert",
+      "cuisine": "levantine",
+      "recipeId": "ml-aubergine-chickpea",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "passata",
+      "cuisine": "levantine",
+      "recipeId": "ml-aubergine-chickpea",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "siet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-couscous",
+      "cuisine": "levantine",
+      "recipeId": "ml-aubergine-chickpea",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "levantine",
+      "recipeId": "ml-aubergine-chickpea",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "levantine",
+      "recipeId": "ml-aubergine-chickpea",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spidskommen",
+      "cuisine": "levantine",
+      "recipeId": "ml-aubergine-chickpea",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "levantine",
+      "recipeId": "ml-aubergine-chickpea",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "levantine",
+      "recipeId": "ml-aubergine-chickpea",
+      "context": "Levantinsk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "kikaert",
+      "cuisine": "levantine",
+      "recipeId": "ml-chickpea-patties",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-havregryn",
+      "cuisine": "levantine",
+      "recipeId": "ml-chickpea-patties",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "binding",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "levantine",
+      "recipeId": "ml-chickpea-patties",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spidskommen",
+      "cuisine": "levantine",
+      "recipeId": "ml-chickpea-patties",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "levantine",
+      "recipeId": "ml-chickpea-patties",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-hvidkaal",
+      "cuisine": "levantine",
+      "recipeId": "ml-chickpea-patties",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gulerod",
+      "cuisine": "levantine",
+      "recipeId": "ml-chickpea-patties",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-tahini",
+      "cuisine": "levantine",
+      "recipeId": "ml-chickpea-patties",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "fedme",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "levantine",
+      "recipeId": "ml-chickpea-patties",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "levantine",
+      "recipeId": "ml-chickpea-patties",
+      "context": "Levantinsk inspiration, ikke traditionel falafel",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-tofu-fast",
+      "cuisine": "korean",
+      "recipeId": "ml-korean-tofu",
+      "context": "Koreansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ris",
+      "cuisine": "korean",
+      "recipeId": "ml-korean-tofu",
+      "context": "Koreansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-hvidkaal",
+      "cuisine": "korean",
+      "recipeId": "ml-korean-tofu",
+      "context": "Koreansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gulerod",
+      "cuisine": "korean",
+      "recipeId": "ml-korean-tofu",
+      "context": "Koreansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gochujang",
+      "cuisine": "korean",
+      "recipeId": "ml-korean-tofu",
+      "context": "Koreansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-sojasauce-lys",
+      "cuisine": "korean",
+      "recipeId": "ml-korean-tofu",
+      "context": "Koreansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-sesamolie-ristet",
+      "cuisine": "korean",
+      "recipeId": "ml-korean-tofu",
+      "context": "Koreansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "korean",
+      "recipeId": "ml-korean-tofu",
+      "context": "Koreansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-ingefaer",
+      "cuisine": "korean",
+      "recipeId": "ml-korean-tofu",
+      "context": "Koreansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "korean",
+      "recipeId": "ml-korean-tofu",
+      "context": "Koreansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-soba-toerre",
+      "cuisine": "japanese",
+      "recipeId": "ml-soba-tofu",
+      "context": "Japansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-tofu-fast",
+      "cuisine": "japanese",
+      "recipeId": "ml-soba-tofu",
+      "context": "Japansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-asparges-groen",
+      "cuisine": "japanese",
+      "recipeId": "ml-soba-tofu",
+      "context": "Japansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-sojasauce-lys",
+      "cuisine": "japanese",
+      "recipeId": "ml-soba-tofu",
+      "context": "Japansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-sesamolie-ristet",
+      "cuisine": "japanese",
+      "recipeId": "ml-soba-tofu",
+      "context": "Japansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-riseddike",
+      "cuisine": "japanese",
+      "recipeId": "ml-soba-tofu",
+      "context": "Japansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-ingefaer",
+      "cuisine": "japanese",
+      "recipeId": "ml-soba-tofu",
+      "context": "Japansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "sesam",
+      "cuisine": "japanese",
+      "recipeId": "ml-soba-tofu",
+      "context": "Japansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "topping",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "japanese",
+      "recipeId": "ml-soba-tofu",
+      "context": "Japansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-aegnudler-toerre",
+      "cuisine": "chinese",
+      "recipeId": "ml-pork-noodles",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-svinefars",
+      "cuisine": "chinese",
+      "recipeId": "ml-pork-noodles",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-hvidkaal",
+      "cuisine": "chinese",
+      "recipeId": "ml-pork-noodles",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gulerod",
+      "cuisine": "chinese",
+      "recipeId": "ml-pork-noodles",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-sojasauce-lys",
+      "cuisine": "chinese",
+      "recipeId": "ml-pork-noodles",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-ingefaer",
+      "cuisine": "chinese",
+      "recipeId": "ml-pork-noodles",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "chinese",
+      "recipeId": "ml-pork-noodles",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "chinese",
+      "recipeId": "ml-pork-noodles",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-riseddike",
+      "cuisine": "chinese",
+      "recipeId": "ml-pork-noodles",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-flanksteak",
+      "cuisine": "chinese",
+      "recipeId": "ml-beef-broccoli",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ris",
+      "cuisine": "chinese",
+      "recipeId": "ml-beef-broccoli",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-broccoli",
+      "cuisine": "chinese",
+      "recipeId": "ml-beef-broccoli",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-sojasauce-lys",
+      "cuisine": "chinese",
+      "recipeId": "ml-beef-broccoli",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-ingefaer",
+      "cuisine": "chinese",
+      "recipeId": "ml-beef-broccoli",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "chinese",
+      "recipeId": "ml-beef-broccoli",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "chinese",
+      "recipeId": "ml-beef-broccoli",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-majsstivelse",
+      "cuisine": "chinese",
+      "recipeId": "ml-beef-broccoli",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "jævning",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-riseddike",
+      "cuisine": "chinese",
+      "recipeId": "ml-beef-broccoli",
+      "context": "Kinesisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "linser",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "bælgfrugt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-basmatiris",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gulerod",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-ingefaer",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gurkemeje-stoedt",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spidskommen",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "indian",
+      "recipeId": "ml-dal-carrot",
+      "context": "Indisk-inspireret dal",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "kikaert",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "passata",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "siet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spinat",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-ingefaer",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-garam-masala",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-naan",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "indian",
+      "recipeId": "ml-chana-spinach",
+      "context": "Nordindisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-paneer",
+      "cuisine": "indian",
+      "recipeId": "ml-paneer-pepper",
+      "context": "Indisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-basmatiris",
+      "cuisine": "indian",
+      "recipeId": "ml-paneer-pepper",
+      "context": "Indisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-peberfrugt-roed",
+      "cuisine": "indian",
+      "recipeId": "ml-paneer-pepper",
+      "context": "Indisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "indian",
+      "recipeId": "ml-paneer-pepper",
+      "context": "Indisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "passata",
+      "cuisine": "indian",
+      "recipeId": "ml-paneer-pepper",
+      "context": "Indisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "siet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-garam-masala",
+      "cuisine": "indian",
+      "recipeId": "ml-paneer-pepper",
+      "context": "Indisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-ingefaer",
+      "cuisine": "indian",
+      "recipeId": "ml-paneer-pepper",
+      "context": "Indisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "indian",
+      "recipeId": "ml-paneer-pepper",
+      "context": "Indisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "indian",
+      "recipeId": "ml-paneer-pepper",
+      "context": "Indisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "indian",
+      "recipeId": "ml-paneer-pepper",
+      "context": "Indisk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kyllingebryst",
+      "cuisine": "thai",
+      "recipeId": "ml-green-chicken-curry",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-jasminris",
+      "cuisine": "thai",
+      "recipeId": "ml-green-chicken-curry",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-aubergine",
+      "cuisine": "thai",
+      "recipeId": "ml-green-chicken-curry",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kokosmaelk-konserves",
+      "cuisine": "thai",
+      "recipeId": "ml-green-chicken-curry",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-karrypasta-groen",
+      "cuisine": "thai",
+      "recipeId": "ml-green-chicken-curry",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-lime",
+      "cuisine": "thai",
+      "recipeId": "ml-green-chicken-curry",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "thai",
+      "recipeId": "ml-green-chicken-curry",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-jasminris",
+      "cuisine": "thai",
+      "recipeId": "ml-peanut-rice",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-tofu-fast",
+      "cuisine": "thai",
+      "recipeId": "ml-peanut-rice",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gulerod",
+      "cuisine": "thai",
+      "recipeId": "ml-peanut-rice",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-agurk",
+      "cuisine": "thai",
+      "recipeId": "ml-peanut-rice",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sprødhed",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-peanutbutter",
+      "cuisine": "thai",
+      "recipeId": "ml-peanut-rice",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "fedme",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-lime",
+      "cuisine": "thai",
+      "recipeId": "ml-peanut-rice",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-sojasauce-lys",
+      "cuisine": "thai",
+      "recipeId": "ml-peanut-rice",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-ingefaer",
+      "cuisine": "thai",
+      "recipeId": "ml-peanut-rice",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "thai",
+      "recipeId": "ml-peanut-rice",
+      "context": "Thai-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-sorte-boenner-draenet",
+      "cuisine": "mexican",
+      "recipeId": "ml-black-bean-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-majstortilla",
+      "cuisine": "mexican",
+      "recipeId": "ml-black-bean-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-majs-frossen",
+      "cuisine": "mexican",
+      "recipeId": "ml-black-bean-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "frossen",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-avocado",
+      "cuisine": "mexican",
+      "recipeId": "ml-black-bean-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "fedme",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-roedloeg",
+      "cuisine": "mexican",
+      "recipeId": "ml-black-bean-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-lime",
+      "cuisine": "mexican",
+      "recipeId": "ml-black-bean-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spidskommen",
+      "cuisine": "mexican",
+      "recipeId": "ml-black-bean-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "mexican",
+      "recipeId": "ml-black-bean-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "mexican",
+      "recipeId": "ml-black-bean-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-hakket-oksekoed-8-12",
+      "cuisine": "tex_mex",
+      "recipeId": "ml-beef-chili",
+      "context": "Tex-Mex-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kidneyboenner-draenet",
+      "cuisine": "tex_mex",
+      "recipeId": "ml-beef-chili",
+      "context": "Tex-Mex-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "passata",
+      "cuisine": "tex_mex",
+      "recipeId": "ml-beef-chili",
+      "context": "Tex-Mex-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "siet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "tex_mex",
+      "recipeId": "ml-beef-chili",
+      "context": "Tex-Mex-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-peberfrugt-roed",
+      "cuisine": "tex_mex",
+      "recipeId": "ml-beef-chili",
+      "context": "Tex-Mex-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ris",
+      "cuisine": "tex_mex",
+      "recipeId": "ml-beef-chili",
+      "context": "Tex-Mex-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spidskommen",
+      "cuisine": "tex_mex",
+      "recipeId": "ml-beef-chili",
+      "context": "Tex-Mex-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-paprika-roeget",
+      "cuisine": "tex_mex",
+      "recipeId": "ml-beef-chili",
+      "context": "Tex-Mex-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "tex_mex",
+      "recipeId": "ml-beef-chili",
+      "context": "Tex-Mex-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "tex_mex",
+      "recipeId": "ml-beef-chili",
+      "context": "Tex-Mex-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-torsk-filet",
+      "cuisine": "mexican",
+      "recipeId": "ml-cod-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-majstortilla",
+      "cuisine": "mexican",
+      "recipeId": "ml-cod-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-hvidkaal",
+      "cuisine": "mexican",
+      "recipeId": "ml-cod-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sprødhed",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gulerod",
+      "cuisine": "mexican",
+      "recipeId": "ml-cod-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sprødhed",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "yoghurt",
+      "cuisine": "mexican",
+      "recipeId": "ml-cod-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "fermenteret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-lime",
+      "cuisine": "mexican",
+      "recipeId": "ml-cod-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-paprika-soed",
+      "cuisine": "mexican",
+      "recipeId": "ml-cod-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "mexican",
+      "recipeId": "ml-cod-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "mexican",
+      "recipeId": "ml-cod-tacos",
+      "context": "Mexicansk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-penne",
+      "cuisine": "italian",
+      "recipeId": "ml-ricotta-pasta",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-ricotta",
+      "cuisine": "italian",
+      "recipeId": "ml-ricotta-pasta",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spinat",
+      "cuisine": "italian",
+      "recipeId": "ml-ricotta-pasta",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "italian",
+      "recipeId": "ml-ricotta-pasta",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "italian",
+      "recipeId": "ml-ricotta-pasta",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "italian",
+      "recipeId": "ml-ricotta-pasta",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "parmesan",
+      "cuisine": "italian",
+      "recipeId": "ml-ricotta-pasta",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "umami",
+          "form": "lagret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "italian",
+      "recipeId": "ml-ricotta-pasta",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-spaghetti",
+      "cuisine": "italian",
+      "recipeId": "ml-lentil-spaghetti",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "linser",
+      "cuisine": "italian",
+      "recipeId": "ml-lentil-spaghetti",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "bælgfrugt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "passata",
+      "cuisine": "italian",
+      "recipeId": "ml-lentil-spaghetti",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "siet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "italian",
+      "recipeId": "ml-lentil-spaghetti",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-gulerod",
+      "cuisine": "italian",
+      "recipeId": "ml-lentil-spaghetti",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "italian",
+      "recipeId": "ml-lentil-spaghetti",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "italian",
+      "recipeId": "ml-lentil-spaghetti",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-oregano-toerret",
+      "cuisine": "italian",
+      "recipeId": "ml-lentil-spaghetti",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "parmesan",
+      "cuisine": "italian",
+      "recipeId": "ml-lentil-spaghetti",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "umami",
+          "form": "lagret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "italian",
+      "recipeId": "ml-lentil-spaghetti",
+      "context": "Italiensk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-aubergine",
+      "cuisine": "french",
+      "recipeId": "ml-ratatouille-beans",
+      "context": "Sydfransk ratatouille-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "squash",
+      "cuisine": "french",
+      "recipeId": "ml-ratatouille-beans",
+      "context": "Sydfransk ratatouille-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-peberfrugt-roed",
+      "cuisine": "french",
+      "recipeId": "ml-ratatouille-beans",
+      "context": "Sydfransk ratatouille-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "passata",
+      "cuisine": "french",
+      "recipeId": "ml-ratatouille-beans",
+      "context": "Sydfransk ratatouille-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "siet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "boenne",
+      "cuisine": "french",
+      "recipeId": "ml-ratatouille-beans",
+      "context": "Sydfransk ratatouille-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "drænet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "hvidloeg",
+      "cuisine": "french",
+      "recipeId": "ml-ratatouille-beans",
+      "context": "Sydfransk ratatouille-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "french",
+      "recipeId": "ml-ratatouille-beans",
+      "context": "Sydfransk ratatouille-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-timian-toerret",
+      "cuisine": "french",
+      "recipeId": "ml-ratatouille-beans",
+      "context": "Sydfransk ratatouille-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-surdejsbroed",
+      "cuisine": "french",
+      "recipeId": "ml-ratatouille-beans",
+      "context": "Sydfransk ratatouille-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "french",
+      "recipeId": "ml-ratatouille-beans",
+      "context": "Sydfransk ratatouille-inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kyllingebryst",
+      "cuisine": "french",
+      "recipeId": "ml-mustard-chicken",
+      "context": "Fransk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kartoffel",
+      "cuisine": "french",
+      "recipeId": "ml-mustard-chicken",
+      "context": "Fransk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-porre",
+      "cuisine": "french",
+      "recipeId": "ml-mustard-chicken",
+      "context": "Fransk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-dijonsennep",
+      "cuisine": "french",
+      "recipeId": "ml-mustard-chicken",
+      "context": "Fransk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "smag",
+          "form": "forarbejdet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-madlavningsfloede",
+      "cuisine": "french",
+      "recipeId": "ml-mustard-chicken",
+      "context": "Fransk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "french",
+      "recipeId": "ml-mustard-chicken",
+      "context": "Fransk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "french",
+      "recipeId": "ml-mustard-chicken",
+      "context": "Fransk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "french",
+      "recipeId": "ml-mustard-chicken",
+      "context": "Fransk inspiration",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "linser",
+      "cuisine": "ethiopian",
+      "recipeId": "ml-berbere-lentils",
+      "context": "Etiopisk inspiration, ikke traditionel misir wat eller injera",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "loeg",
+      "cuisine": "ethiopian",
+      "recipeId": "ml-berbere-lentils",
+      "context": "Etiopisk inspiration, ikke traditionel misir wat eller injera",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "passata",
+      "cuisine": "ethiopian",
+      "recipeId": "ml-berbere-lentils",
+      "context": "Etiopisk inspiration, ikke traditionel misir wat eller injera",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "siet",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-berbere",
+      "cuisine": "ethiopian",
+      "recipeId": "ml-berbere-lentils",
+      "context": "Etiopisk inspiration, ikke traditionel misir wat eller injera",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "ethiopian",
+      "recipeId": "ml-berbere-lentils",
+      "context": "Etiopisk inspiration, ikke traditionel misir wat eller injera",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-hvidkaal",
+      "cuisine": "ethiopian",
+      "recipeId": "ml-berbere-lentils",
+      "context": "Etiopisk inspiration, ikke traditionel misir wat eller injera",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "citron",
+      "cuisine": "ethiopian",
+      "recipeId": "ml-berbere-lentils",
+      "context": "Etiopisk inspiration, ikke traditionel misir wat eller injera",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-lavash",
+      "cuisine": "ethiopian",
+      "recipeId": "ml-berbere-lentils",
+      "context": "Etiopisk inspiration, ikke traditionel misir wat eller injera",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "brød",
+          "form": "bagt",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "ethiopian",
+      "recipeId": "ml-berbere-lentils",
+      "context": "Etiopisk inspiration, ikke traditionel misir wat eller injera",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kyllingebryst",
+      "cuisine": "peruvian",
+      "recipeId": "ml-peru-chicken",
+      "context": "Peruviansk inspiration, fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "protein",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-kartoffel",
+      "cuisine": "peruvian",
+      "recipeId": "ml-peru-chicken",
+      "context": "Peruviansk inspiration, fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stivelse",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-majs-frossen",
+      "cuisine": "peruvian",
+      "recipeId": "ml-peru-chicken",
+      "context": "Peruviansk inspiration, fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "grønt",
+          "form": "frossen",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-lime",
+      "cuisine": "peruvian",
+      "recipeId": "ml-peru-chicken",
+      "context": "Peruviansk inspiration, fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "syre",
+          "form": "rå",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "ing-koriander-frisk",
+      "cuisine": "peruvian",
+      "recipeId": "ml-peru-chicken",
+      "context": "Peruviansk inspiration, fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "frisk",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "yoghurt",
+      "cuisine": "peruvian",
+      "recipeId": "ml-peru-chicken",
+      "context": "Peruviansk inspiration, fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "sauce",
+          "form": "fermenteret",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "spidskommen",
+      "cuisine": "peruvian",
+      "recipeId": "ml-peru-chicken",
+      "context": "Peruviansk inspiration, fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "aroma",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "olie",
+      "cuisine": "peruvian",
+      "recipeId": "ml-peru-chicken",
+      "context": "Peruviansk inspiration, fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "stegning",
+          "form": "flydende",
+          "unit": "ml"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    },
+    {
+      "item": "salt",
+      "cuisine": "peruvian",
+      "recipeId": "ml-peru-chicken",
+      "context": "Peruviansk inspiration, fusion",
+      "uses": [
+        {
+          "component": "meal",
+          "role": "salt",
+          "form": "tør",
+          "unit": "g"
+        }
+      ],
+      "evidence": "madlab-inspired-example",
+      "authenticity": "not-established"
+    }
+  ],
+  "externalExamples": [
+    {
+      "id": "parsley-tabbouleh-lebanon",
+      "cuisine": "levantine",
+      "region": "Lebanon",
+      "ingredient": "ing-persille-bredbladet",
+      "role": "salatens bærende urt",
+      "method": "finthakket, kold salat",
+      "partners": [
+        "ing-mynte",
+        "ing-tomat-almindelig",
+        "ing-bulgur",
+        "citron",
+        "olie"
+      ],
+      "mappingCaveat": "citron bruges som saft; generisk tomat og mynte er katalogkandidater, ikke præcis produktspecifikation",
+      "source": "https://mamaslebanesekitchen.com/salads/authentic-lebanese-tabbouleh-recipe/",
+      "locator": "Ingredients; description of parsley-rich salad; instructions and notes",
+      "evidence": "published-recipe-example",
+      "review": "candidate-context-only",
+      "checkedOn": "2026-12-11",
+      "frequency": null
+    },
+    {
+      "id": "parsley-danish-sauce-curly",
+      "cuisine": "nordic",
+      "region": "Denmark",
+      "ingredient": "ing-persille-kruset",
+      "role": "urt i opbagt mælkesovs",
+      "method": "hakket urt tilsættes til sidst",
+      "partners": [
+        "ing-hvedemel",
+        "ing-letmaelk",
+        "ing-smoer-usaltet"
+      ],
+      "mappingCaveat": "smørtype ikke præciseret; letmælk er kun en del af kildens mælkeblanding",
+      "source": "https://www.danishcrown.com/da-dk/opskrifter/persillesovs/",
+      "locator": "Ingredienser; Tilberedning; Variationer; Serveringsforslag",
+      "evidence": "published-recipe-example",
+      "review": "candidate-context-only",
+      "checkedOn": "2026-12-11",
+      "frequency": null
+    },
+    {
+      "id": "parsley-danish-sauce-flat",
+      "cuisine": "nordic",
+      "region": "Denmark",
+      "ingredient": "ing-persille-bredbladet",
+      "role": "alternativ frisk urt i opbagt sovs",
+      "method": "hakket, tilsættes til sidst",
+      "partners": [
+        "ing-hvedemel",
+        "ing-letmaelk",
+        "ing-smoer-usaltet"
+      ],
+      "mappingCaveat": "kilden angiver bredbladet som alternativ, ikke den primære klassiske variant; smørtype og mælkeblanding som ovenfor",
+      "source": "https://www.danishcrown.com/da-dk/opskrifter/persillesovs/",
+      "locator": "Variationer; Ingredienser; Serveringsforslag",
+      "evidence": "published-recipe-alternative",
+      "review": "candidate-context-only",
+      "checkedOn": "2026-12-11",
+      "frequency": null
+    },
+    {
+      "id": "parsley-gremolata",
+      "cuisine": "italian",
+      "region": "Italy",
+      "ingredient": "ing-persille-bredbladet",
+      "role": "frisk aromatisk afslutning",
+      "method": "finthakket med citrus og hvidløg",
+      "partners": [
+        "citron",
+        "hvidloeg"
+      ],
+      "mappingCaveat": "citron betyder skal, ikke saft eller hel frugtmængde; kilden foretrækker bredbladet persille",
+      "source": "https://www.thekitchn.com/how-to-make-gremolata-cooking-lessons-from-the-kitchn-193008",
+      "locator": "What Is Gremolata?; Key Ingredients; Helpful Swaps",
+      "evidence": "published-recipe-example",
+      "review": "candidate-context-only",
+      "checkedOn": "2026-12-11",
+      "frequency": null
+    },
+    {
+      "id": "parsley-persillade-carrot",
+      "cuisine": "french",
+      "region": "France (French-inspired published Canadian adaptation)",
+      "ingredient": "ing-persille-bredbladet",
+      "role": "urte-hvidløgsafslutning til grøntsager",
+      "method": "kort opvarmet i fedt",
+      "partners": [
+        "hvidloeg",
+        "ing-smoer-usaltet",
+        "ing-skalotteloeg",
+        "ing-gulerod"
+      ],
+      "mappingCaveat": "kilden specificerer frisk persille, ikke bladtype; bredbladet er kun kandidatmapping, smørtype ikke specificeret",
+      "source": "https://www.canadianliving.com/food/recipe/carrots-persillade",
+      "locator": "Introduction; Ingredients; Method",
+      "evidence": "published-recipe-example-generic-variant",
+      "review": "candidate-context-only",
+      "checkedOn": "2026-12-11",
+      "frequency": null
+    }
+  ],
+  "limitations": [
+    "Observed usage in Madlab's authored recipes is not population frequency, authenticity or exclusivity.",
+    "Fusion is kept separate; broad cuisine families are planning labels, not homogeneous traditions. Unknown remains unknown.",
+    "External examples document particular uses only; no copied recipe quantities or instructions. Candidate catalog mappings are not substitutions.",
+    "Cuisine context does not override ingredient form, role, safety, allergens, stock or whole-dish validation."
+  ]
+}
