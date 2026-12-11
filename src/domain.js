@@ -1,3 +1,4 @@
+import {isEligibleBatch,eligibleBatchDish} from './recipe-eligibility.js';
 import {materializeInputs} from './recipe-engine.js';
 import {manualPack} from './pricing.js';
 import {reserveRoutines} from './recurring.js';
@@ -14,7 +15,8 @@ export function dateOffset(date, days) {
 export function today(now=new Date()) {
   return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Copenhagen',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
 }
-export function dish(id, portions = 2, swap = '') {
+export function dish(id, portions = 2, swap = '', sourceVersion) {
+  if(isEligibleBatch(id,swap))return eligibleBatchDish(id,portions,swap,sourceVersion);
   const template = recipes.find(recipe => recipe.id === id);
   if (!template || !Number.isInteger(portions) || portions < 1 || portions > 20) throw Error('Ukendt ret eller portionsantal.');
   const need = {...template.need};

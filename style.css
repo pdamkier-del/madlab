@@ -15,3 +15,11 @@ fieldset{border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-width
 #price-sku,[data-price-sku]{min-width:0;overflow-wrap:anywhere}
 #price-sku label,[data-price-observation] label{min-width:0;max-width:100%}
 #price-sku select{min-width:0;max-width:100%}
+
+/* Long editorial variant labels must fit narrow phones. */
+#batch-preview > label {min-width:0;max-width:100%;}
+#batch-preview select {width:100%;min-width:0;max-width:100%;}
+
+[data-nutrition] select { width:100%; min-width:0; max-width:100%; box-sizing:border-box; }
+[data-nutrition] label { min-width:0; }
+[data-nutrition] p, [data-nutrition] a { overflow-wrap:anywhere; }

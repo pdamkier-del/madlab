@@ -5,7 +5,7 @@ const path=require('node:path');
 const {chromium}=require('playwright');
 const {execFileSync}=require('node:child_process');
 const previousRef=process.env.MADLAB_PREVIOUS_REF;
-if(previousRef&&previousRef!=='a91617eeb14c43726799fd6d948113148367c373')throw Error('Upgrade baseline must be pinned deployed source');
+if(previousRef&&!['a91617eeb14c43726799fd6d948113148367c373','d637343a9bccb20043d65f83f628e2fff760c3fb'].includes(previousRef))throw Error('Upgrade baseline must be pinned deployed source');
 const root=path.resolve(__dirname,'..');
 let revision='v4',broken=false;
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
@@ -86,7 +86,7 @@ const server=http.createServer(async(req,res)=>{
     assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),original);
     assert.equal(await second.locator('#settings [name=notes]').inputValue(),'unsaved-form');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-    if(previousRef){await context.setOffline(true);await page.reload();await page.getByRole('heading',{name:'Ugeplan',exact:true}).waitFor();assert.equal(await page.evaluate(async()=>typeof(await import('./src/recipe-engine.js')).materializeInputs),'function');assert.equal(await page.evaluate(async()=>typeof(await import('./src/pricing.js')).manualPack),'function');assert.equal(await page.evaluate(async()=>typeof(await import('./src/pricing-ui.js')).renderPriceBook),'function');assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),original);console.log('Pinned deployed a916 -> recipe candidate upgrade and new modules offline passed');}
+    if(previousRef){await context.setOffline(true);await page.reload();await page.getByRole('heading',{name:'Ugeplan',exact:true}).waitFor();assert.equal(await page.evaluate(async()=>typeof(await import('./src/recipe-engine.js')).materializeInputs),'function');assert.equal(await page.evaluate(async()=>typeof(await import('./src/pricing.js')).manualPack),'function');assert.equal(await page.evaluate(async()=>typeof(await import('./src/pricing-ui.js')).renderPriceBook),'function');assert.equal(await page.evaluate(async()=>typeof(await import('./src/nutrition-reference.js')).estimateReferenceNutrition),'function');assert.equal(await page.evaluate(async()=>(await import('./src/recipe-eligibility.js')).eligibleBatchIds.length),3);assert.equal(await page.evaluate(async()=>(await import('./src/recipe-batch.js')).recipeBatch.templates.length),40);assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),original);console.log('Pinned deployed '+previousRef.slice(0,7)+' -> batch candidate upgrade and new modules offline passed');}
     await context.close();console.log('PWA project path, icons, offline, private-cache exclusion, failed install and two-tab update preservation passed');
   } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;server.close();});

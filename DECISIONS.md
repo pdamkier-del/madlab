@@ -1,3 +1,14 @@
+# 2026-12-11 - First40 recipe integration remains held pending batch review
+
+Compile pinned original editorial data through explicit adapters; validate all80
+component graphs before emitting runtime data. Preserve quantities/unknown yield,
+source forms and all review holds. Merge library identities with the existing six,
+allow favorite/detail/filter/variant previews, but reject held drafts in plan/cook.
+Do not turn structural validation or flavor similarity into safety/activation.
+Use existing primary navigation and command/backup flow. Details: docs/RECIPE_BATCH.md.
+
+---
+
 # 2026-12-11 · Deterministic component ordering and independent guards
 
 Use the smallest ready component ID in code-unit order to break topological ties.
@@ -116,3 +127,7 @@ Ny migration20261210160000 bevarer historiske migrationsfiler og afviser project
 ## 2026-12-11 · Hosted response hardening
 
 Existing Render site now serves current meta-CSP plus header-only frame-ancestors none, X-Frame-OptionsDENY and Referrer-Policyno-referrer on/*, configured through normal UI after existing owner login. Actual response values and fresh94 authenticated HTTPS checks pass. Preserve remaining private cache/auth/origin/physical/long-term gates; no private-release inference. Exact configuration and reversible rollback: docs/HTTP_HEADERS.md.
+
+## 2026-12-11 — immutable bounded base eligibility
+
+Keep raw80 previews held and separate a three-ID ordinary-base-v1 registry after pinned whole-dish review. Reuse dish/materialized snapshots through manual plan, purchase, cook, undo/history/backup; require actual equipment and raw/drained stock basis confirmation. Pin revised procedure metadata and retain old materializers for future versions. Integrate accepted036 with a small explicit scaled edible-reference preset subset; unknown full totals stay null. Exact40 source membership/provenance replaces structural-only release claims. No new automatic solver, production safety certification or deployment. See docs/RECIPE_ELIGIBILITY.md.

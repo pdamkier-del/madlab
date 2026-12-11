@@ -1,3 +1,4 @@
+import {hasBatchRecipe} from './recipe-batch.js';
 import {validatePriceHistory} from './pricing.js';
 import {validateRoutines} from './recurring.js';
 import {validateInventory} from './inventory.js';
@@ -36,7 +37,7 @@ export function parseBackup(text) {
     && positive(offer.pack) && money(offer.price) && offer.from && offer.to && date(offer.from) && date(offer.to)
     && offer.from <= offer.to && typeof offer.store === 'string')) throw Error('Ugyldige tilbud.');
   if (!Array.isArray(state.events) || !Array.isArray(state.equipment) || !Array.isArray(state.favorites)
-    || !state.favorites.every(id => recipes.some(recipe => recipe.id === id)) || typeof state.notes !== 'string'
+    || !state.favorites.every(id => hasBatchRecipe(id)) || typeof state.notes !== 'string'
     || typeof state.member !== 'boolean') throw Error('Ugyldige husstandsdata.');
   // Migrate the first shopping schema conservatively: old depleted lots need reconciliation.
   if (record(state.shopping) && !Object.hasOwn(state.shopping,'unconfirmedLots')) {
