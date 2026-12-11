@@ -1,0 +1,40 @@
+{
+  "verifiedAt": "2026-12-11T08:20:16.664734+00:00",
+  "sourceRelease": "DTU FCDB 6.1, May 2026",
+  "doi": "https://doi.org/10.11583/DTU.32312844.v1",
+  "license": {
+    "dataset": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026). The Danish Food Composition Database, version 6.1, May 2026. National Food Institute, Technical University of Denmark.",
+    "changes": "Schema/parameter metadata extracted without altering the source workbook; no catalog mappings or nutrient values activated."
+  },
+  "sourceSha256": "aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09",
+  "sourceBytes": 12591387,
+  "sourceMd5": "22b8de62c580f9384901a8fafd6e41f5",
+  "extractorSourceCommit": "b2e9132251a29dec6408534ae5268fae42a4ef4d",
+  "extractorGitBlob": "c3dd6de3d199fce4ab766ef3a019b4817fba67c8",
+  "indexFoods": 1390,
+  "uniqueFoodIds": 1390,
+  "selectedFoodIds": [
+    "305",
+    "377",
+    "1296"
+  ],
+  "selectionMeaning": "Lexical pasta names for independent reviewer comparison; no approved catalogue match or conversion",
+  "formulaOrSchemaMismatch": false,
+  "productionActivated": false,
+  "outputs": {
+    "fcdb-food-index.json": {
+      "bytes": 330812,
+      "sha256": "bed7d5b2713effde11b4b7947389122ad12f249379ba992ff1ac997b77d006be"
+    },
+    "fcdb-food-index.tsv": {
+      "bytes": 119588,
+      "sha256": "bc93f88dcf7c1abeaa1f5c5a7127b3079b17329ea0f85284b5f195b4ef6e6f08"
+    },
+    "fcdb-pasta-candidates.json": {
+      "bytes": 20780,
+      "sha256": "910e0cf4bc451f6dc6ccee4a9132f8d293e75a1615be68c730ff3e5a56c84264"
+    }
+  }
+}

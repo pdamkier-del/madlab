@@ -1,0 +1,1391 @@
+foodId	nameDa	nameEn	groupDa	foodRow
+1	Jordbær, rå	Strawberry, raw	Bærfrugt	Food!A2
+2	Æble, uspec., råt	Apple, raw, all varieties	Kernefrugt	Food!A3
+3	Banan, rå	Banana, raw	Sydfrugt	Food!A4
+4	Kartoffel, uspec., rå	Potato, raw	Rod- og knoldgrøntsager	Food!A5
+6	Sødmælk, konventionel (ikke-økologisk)	Milk, whole, konventional (not organic), 3.5 % fat	Usyrnede mælkeprodukter	Food!A6
+8	Persille, rå	Parsley, raw	Krydderurter	Food!A7
+9	Pære, rå	Pear, raw	Kernefrugt	Food!A8
+10	Rabarber, rå	Rhubarb, raw	Blad- og stængelgrøntsager	Food!A9
+11	Solbær, rå	Currant, black, raw	Bærfrugt	Food!A10
+12	Yoghurt naturel, sødmælk	Yogurt plain, whole milk	Syrnede mælkeprodukter	Food!A11
+13	Bladselleri, rå	Celery, raw	Blad- og stængelgrøntsager	Food!A12
+14	Blomkål, uspecificeret, rå	Cauliflower, all varieties, raw	Blad- og stængelgrøntsager	Food!A13
+17	Broccoli, rå	Broccoli, raw	Blad- og stængelgrøntsager	Food!A14
+20	Voksbønner, rå	Beans, wax, raw	Friske bælgplanter	Food!A15
+21	Citron, rå	Lemon, raw	Sydfrugt	Food!A16
+22	Dild, rå	Dill, raw	Krydderurter	Food!A17
+23	Grønkål, rå	Kale, raw	Blad- og stængelgrøntsager	Food!A18
+24	Gulerod, uspec., rå	Carrot, raw	Rod- og knoldgrøntsager	Food!A19
+25	Hornfisk, rå	Garfish, raw	Mellemfed fisk	Food!A20
+26	Hvidkål, rå	Cabbage, white, raw	Blad- og stængelgrøntsager	Food!A21
+27	Hyben, rå	Rose hip, raw	Bærfrugt	Food!A22
+28	Hyldebær, rå	Elderberry, raw	Bærfrugt	Food!A23
+30	Laks, atlantisk, vild, rå	Salmon, Atlantic, wild, raw	Fed fisk	Food!A24
+31	Majskolbe, rå	Sweetcorn, on-the-cob, raw	Frugt-grøntsager	Food!A25
+32	Kærnemælk	Milk, buttermilk	Syrnede mælkeprodukter	Food!A26
+33	Letmælk, konventionel (ikke-økologisk)	Milk, partly skimmed, konventional (not organic), 1.5 % fat	Usyrnede mælkeprodukter	Food!A27
+34	Makrel, rå	Mackerel, raw	Fed fisk	Food!A28
+35	Mandel, rå	Almond, raw	Nødder	Food!A29
+36	Vandmelon, rå	Watermelon, raw	Sydfrugt	Food!A30
+37	Peberfrugt, grøn, rå	Pepper, sweet, green, raw	Frugt-grøntsager	Food!A31
+38	Peberfrugt, rød, rå	Pepper, sweet, red, raw	Frugt-grøntsager	Food!A32
+39	Radise, rå	Radish, raw	Rod- og knoldgrøntsager	Food!A33
+40	Ribs, rå	Currant, red, raw	Bærfrugt	Food!A34
+41	Rosenkål, uspec., rå	Brussels sprouts, raw	Blad- og stængelgrøntsager	Food!A35
+43	Rødbede, rå	Beet, red, raw	Rod- og knoldgrøntsager	Food!A36
+44	Rødkål, rå	Cabbage, red, raw	Blad- og stængelgrøntsager	Food!A37
+45	Rødspætte, rå	Plaice, raw	Mager fisk	Food!A38
+46	Selleri, rod, rå	Celeriac, celery root, raw	Rod- og knoldgrøntsager	Food!A39
+47	Sild, marineret	Herring, pickled, canned	Fiskeprodukter	Food!A40
+48	Sild, rå	Herring, raw	Fed fisk	Food!A41
+49	Spidskål, rå	Cabbage, pointed, raw	Blad- og stængelgrøntsager	Food!A42
+50	Spinat, rå	Spinach, raw	Blad- og stængelgrøntsager	Food!A43
+51	Stikkelsbær, rå	Gooseberry, raw	Bærfrugt	Food!A44
+52	Tomat, uspec., rå	Tomato, ripe, raw, origin unknown	Frugt-grøntsager	Food!A45
+54	Vindrue, rå	Grape, raw	Kernefrugt	Food!A46
+55	Grønne ærter, rå	Peas, green, raw	Friske bælgplanter	Food!A47
+56	Squash, rå	Squash, raw	Frugt-grøntsager	Food!A48
+57	Artiskok, rå	Artichoke, raw	Blad- og stængelgrøntsager	Food!A49
+58	Mungbønner, tørrede, rå	Beans, mung, dried, raw	Tørrede bælgplanter	Food!A50
+59	Havregryn, uspec.	Oats, rolled, average values	Korn og gryn	Food!A51
+60	Rugmel, groft, fuldkornsrugmel	Rye flour, dark, wholemeal	Mel og klid	Food!A52
+61	Grahamsmel, fuldkornshvedemel	Wheat, flour, wholemeal	Mel og klid	Food!A53
+62	Ingefær, rod, rå	Ginger root, raw	Rod- og knoldgrøntsager	Food!A54
+63	Okra, rå	Okra, raw	Frugt-grøntsager	Food!A55
+64	Asparges, grønne, rå	Asparagus, green, raw	Blad- og stængelgrøntsager	Food!A56
+65	Fennikel, knold, rå	Fennel, bulb, raw	Rod- og knoldgrøntsager	Food!A57
+66	Mørksej, rå	Saithe, raw	Mager fisk	Food!A58
+67	Boghvede, hel, rå	Buckwheat, whole, raw	Korn og gryn	Food!A59
+69	Aubergine, rå	Aubergine, raw	Frugt-grøntsager	Food!A60
+70	Appelsin, rå	Orange, raw	Sydfrugt	Food!A61
+71	Lammekød, kølle, uspec., rå	Lamb, leg, unspecified , raw	Fåre- og lammekød	Food!A62
+72	Torsk, filet, rå	Cod, fillet, raw	Mager fisk	Food!A63
+73	Feta, 40+	Cheese, semihard, Feta, 40 % fidm	Halvfast løbeost	Food!A64
+74	Grisekød, nakkekam med svær, rå	Pork, collar with rind, raw	Grisekød (Svinekød)	Food!A65
+76	Risengryn, grødris, brune, rå	Rice groats, brown, raw	Korn og gryn	Food!A66
+77	Sukker, stødt melis (sakkarose)	Sugar, sucrose, white	Sukker	Food!A67
+78	Grisefedt, afsmeltet, Raffinol	Lard, pork, refined, Raffinol	Animalske fedtstoffer	Food!A68
+79	Grisefedt, afsmeltet	Lard, pork	Animalske fedtstoffer	Food!A69
+81	Mineralvand, dansk vand o.lign.	Water, bottled, carbonated	Vand og mineralvand	Food!A70
+85	Fiskeolie, hydrogeneret	Fish oil, hydrogenated	Animalske fedtstoffer	Food!A71
+87	Gås, kød og skind, rå	Goose, flesh and skin, raw	And og gås	Food!A72
+88	Kokosnød, rå	Nut, coco, raw	Nødder	Food!A73
+89	Snacks, ekspanderet, kartoffelbasis	Snacks, expanded, potatobasis	Chips og snacks	Food!A74
+90	Salat, mayonnaise-, makrel-	Mackerel mayonnaise salad	Pålægssalater	Food!A75
+92	Soja sauce	Soya sauce	Bouillon, ekstrakter o.l.	Food!A76
+94	Ost, fast, 40+, alle typer	Cheese, firm, 40 % fidm., all varieties	Fast løbeost	Food!A77
+95	Ylette naturel	Ymer, low fat	Syrnede mælkeprodukter	Food!A78
+97	Mozzarella, 45+	Cheese, semihard, Mozzarella, 45 % fidm.	Fast løbeost	Food!A79
+98	Smelteost, 45+	Cheese, processed, 45 % fidm.	Smelteost	Food!A80
+101	And, kød og skind, rå	Duck, flesh and skin, raw	And og gås	Food!A81
+102	Sigtemel	Rye-flour, wheat-flour, bolted	Mel og klid	Food!A82
+103	Buddingpulver	Pudding powder	Desserter	Food!A83
+108	Havarti, 30+	Cheese, semihard, Havarti, 30 % fidm.	Fast løbeost	Food!A84
+109	Danbo, 45+	Cheese, firm, Danbo, 45 % fidm.	Fast løbeost	Food!A85
+110	Rullepølse, lammekød, pålæg	Lamb, flank, spiced, cooked	Pålægsvarer	Food!A86
+114	Løg, ristede	Onions, chopped and deepfried	Andre grøntsagsprodukter	Food!A87
+115	Te, drikkeklar, uspec.	Tea, ready-to-drink	Kaffe, te og kakao	Food!A88
+116	Kastanje, ægte, rå	Chestnut, raw	Nødder	Food!A89
+117	Kaffe, instant, drikkeklar	Coffee, instant, prepared with water	Kaffe, te og kakao	Food!A90
+118	Esrom, 45+	Cheese, semihard, Esrom, 45 % fidm.	Fast løbeost	Food!A91
+131	Elbo, 40+	Cheese, firm, Elbo, 40 % fidm.	Fast løbeost	Food!A92
+132	Kartoffelchips, grove	Potato crisps, coarse	Chips og snacks	Food!A93
+136	Roquefort, 50+	Cheese, Roquefort, Danish, 50 % fidm.	Halvfast løbeost	Food!A94
+137	Kaffe, instant, decaffeinated, drikkeklar	Coffee, instant, decaffeinated, prepared with water	Kaffe, te og kakao	Food!A95
+138	Danablu 50+	Cheese, Danish Blue, 50 % fidm.	Halvfast løbeost	Food!A96
+139	Brie, 60+	Cheese, Brie, 60 % fidm.	Blød løbeost	Food!A97
+141	Bacon, kogestykke, rå	Bacon, stewing, raw	Kogt, røget, saltet eller tørret kød	Food!A98
+142	Kaffe, drikkeklar	Coffee, beverage	Kaffe, te og kakao	Food!A99
+143	Rugkerner, hele/knækkede	Rye kernels, whole/cracked	Mel og klid	Food!A100
+144	Leverpølse, pålæg	Sausage, liver sausage	Pålægsvarer	Food!A101
+146	Creme fraiche 50 %	Sour cream, 50 % fat	Syrnede mælkeprodukter	Food!A102
+148	Ost, fast, 45+, alle typer	Cheese, firm, 45 % fidm., all varieties	Fast løbeost	Food!A103
+149	Hørfrø, rå	Linseeds, raw	Fedtrige frø	Food!A104
+150	Jordnød, tørret	Peanut, dried	Nødder	Food!A105
+152	Fløde 50 %	Double Cream, 50 % fat	Usyrnede mælkeprodukter	Food!A106
+153	Peber, hvid	Pepper, white	Krydderier	Food!A107
+154	Sojamel	Soya flour, full fat	Andre produkter af bælgplanter	Food!A108
+156	Ris, brune, rå	Rice, brown, raw	Korn og gryn	Food!A109
+158	Skummetmælkspulver	Milk, dry, skimmed, powder	Mælkekonserves og andre mælkeprodukter	Food!A110
+161	Havarti, 45+	Cheese, semihard, Havarti, 45 % fidm.	Fast løbeost	Food!A111
+162	Hyben pulver, tørret	Rose hip, dried, powder	Tørrede frugt og bær produkter	Food!A112
+163	Østers, rå	Oyster, raw	Bløddyr og produkter heraf	Food!A113
+164	Hvidvin, tør	Wine, white, dry	Vine	Food!A114
+165	Fiskeboller, konserves	Fish balls, canned	Fiskeprodukter	Food!A115
+166	Rugbrød, revet, med brunt sukker, uspec.	Rye bread crumbs with brown sugar, average values	Morgenprodukter	Food!A116
+167	Hvidvin, uspec.	Wine, white, average values	Vine	Food!A117
+168	Hvidvin, Rhinskvin	Wine, white, Rhine wine	Vine	Food!A118
+169	Tomat, soltørret	Tomato, sun-dried	Frugt-grøntsager	Food!A119
+170	Ymer naturel	Ymer	Syrnede mælkeprodukter	Food!A120
+171	Rødvin, rosévin, uden alkohol	Wine, red, rosé, non-alcoholic	Vine	Food!A121
+173	Hvidvin, medium	Wine, white, medium	Vine	Food!A122
+174	Småkage, finsk brød	Biscuit, sweet, 'Finnish'	Kiks og småkager	Food!A123
+175	Hvidvin, uden alkohol	Wine, white, non-alcoholic	Vine	Food!A124
+176	Byggryn, rå	Barley groats, raw	Korn og gryn	Food!A125
+179	Risstivelse	Rice starch	Stivelsesprodukter	Food!A126
+180	Lakridskonfekt	Liquorice allsorts	Slik	Food!A127
+181	Wienerbrød, spandauer	Danish pastry, square	Kager	Food!A128
+182	Dressing, fransk	Salad dressing, French	Dressings	Food!A129
+183	Danablu 60+	Cheese, Danish Blue, 60 % fidm.	Halvfast løbeost	Food!A130
+184	Fynbo, 45+	Cheese, firm, Fynbo, 45 % fidm.	Fast løbeost	Food!A131
+187	Æg, høne, æggehvide, pasteuriseret	Eggs, chicken, egg white, pasteurized	Flydende æg	Food!A132
+188	Stenbider, røget	Lumpsucker, smoked	Fiskeprodukter	Food!A133
+189	Hvedekerner, hele/knækkede	Wheat, kernels, whole/cracked	Mel og klid	Food!A134
+192	Rasp	Bread-crumbs	Brød	Food!A135
+194	Æblemost, uspec.	Apple juice, canned or bottled	Frugtjuice, frugtsaft og smoothies	Food!A136
+199	Sagogryn (kartoffelstivelse)	Pearl-sago (potato starch)	Stivelsesprodukter	Food!A137
+203	Maribo, 45+	Cheese, firm, Maribo, 45 % fidm.	Fast løbeost	Food!A138
+204	Sennep, brun, færdiglavet	Mustard, brown, ready made	Sennep, ketchup, pesto o.l.	Food!A139
+205	Hvidløg, rå	Garlic, raw	Krydderurter	Food!A140
+206	Rosévin	Wine, rosé	Vine	Food!A141
+208	Millionbøf, uspec.	Minced meat in gravy, average values	Færdigretter	Food!A142
+209	Samsø, 45+	Cheese, firm, Samsoe, 45 % fidm.	Fast løbeost	Food!A143
+211	Spædbørnsmad, modermælkserstatning, lavt jernindhold, pulver	Baby food, infant formula, low iron content, powder	Spædbørnsmad	Food!A144
+212	Sherry, medium	Sherry, medium	Hedvine	Food!A145
+213	Rødvin, uspec.	Wine, red	Vine	Food!A146
+214	Cheshire, 50+	Cheese, hard, Cheshire, 50 % fidm.	Fast løbeost	Food!A147
+215	Æg, høne, æggehvide, rå	Eggs, chicken, egg white, raw	Friske æg	Food!A148
+216	Bacon, stegestykke, rå	Bacon, frying, raw	Kogt, røget, saltet eller tørret kød	Food!A149
+217	Vermouth, tør	Vermouth, dry	Hedvine	Food!A150
+220	Vermouth, sød	Vermouth, sweet	Hedvine	Food!A151
+221	Sveske, rå	Prune, dried plum	Tørrede frugt og bær produkter	Food!A152
+222	Tamarind, rå	Tamarind, Indian date, raw	Sydfrugt	Food!A153
+223	Croissant	Pastry, croissant	Brød	Food!A154
+225	Æg, høne, æggehvide, tørret	Eggs, chicken, egg white, dried	Tørrede æg	Food!A155
+226	Eddike	Vinegar	Eddike	Food!A156
+228	Madeira	Madeira	Hedvine	Food!A157
+229	Campari	Campari	Hedvine	Food!A158
+230	Tebirkes	Pastry with poppy seeds	Brød	Food!A159
+231	Ost, blå- og hvidskimmel, 70+	Cheese, Blue and white mould, 70 % fidm.	Blød løbeost	Food!A160
+232	Hvidvin, sød	Wine, white, sweet	Vine	Food!A161
+235	Bitter, uspec.	BITTER, all types, average values	Spiritus	Food!A162
+236	Peber, sort	Pepper, black	Krydderier	Food!A163
+240	Bitter, Gammel Dansk Bitter Dram	BITTER, Gammel Dansk Bitter Dram	Spiritus	Food!A164
+245	Cognac	Brandy, cognac	Spiritus	Food!A165
+246	Hvidvin, mousserende, champagne	Wine, white, sparkling, champagne	Vine	Food!A166
+248	Svenbo, 45+	Cheese, firm, Svenbo, 45 % fidm.	Fast løbeost	Food!A167
+249	Snaps, krydder-, uspec.	Aquavit, spiced, average values	Spiritus	Food!A168
+250	Sherry, tør	Sherry, dry	Hedvine	Food!A169
+251	Oliven, sorte, uden sten, i saltlage	Olives, black, without stones, in brine	Konserves og syltet bær og frugt	Food!A170
+257	Spirituosa, gennemsnitlige værdier	Spirits, 70 % proof	Spiritus	Food!A171
+258	Vodka	Vodka	Spiritus	Food!A172
+259	Skærekage, citronkage	Plain cake, lemon cake	Kager	Food!A173
+260	Bitter, krabask bitter	BITTER, Krabask Bitter	Spiritus	Food!A174
+261	Emmentaler, 45+	Cheese, hard, Emmentaler, 45 % fidm.	Fast løbeost	Food!A175
+263	Morgenmadsprodukt, Rice Krispies	Breakfast cereal, Rice Krispies	Morgenprodukter	Food!A176
+264	Snaps, 40 % vol., uspec.	Aquavit, 40 % vol., average values	Spiritus	Food!A177
+266	Ispind, jordbær	Ice cream, dairy, popsickle, strawberry	Fløde- og mælkeis	Food!A178
+268	Citronsaft, friskpresset	Lemon juice, fresh	Sydfrugt	Food!A179
+270	Esrom, 60+	Cheese, semihard, Esrom, 60 % fidm.	Fast løbeost	Food!A180
+271	Flødeyoghurt med frugt, 9 % fedt	Cream yoghurt, 9 % fat, with fruit	Syrnede mælkeprodukter	Food!A181
+272	Tofu, sojabønneost	Tofu, soy bean curd	Andre produkter af bælgplanter	Food!A182
+273	Portvin	Port	Hedvine	Food!A183
+276	Skærekage, chokoladekage/-pie	Plain cake, chocolate cake	Kager	Food!A184
+277	Bouillon, hønsekød, spiseklar	Bouillon, chicken, prepared	Bouillon, ekstrakter o.l.	Food!A185
+279	Wienerbrød, kanelsnegl	Danish pastry, cinnamon roll	Kager	Food!A186
+280	Wienerbrød, uspec.	Danish pastry, average values	Kager	Food!A187
+281	Skærekage, formkage, uspec.	Plain cake, average values	Kager	Food!A188
+282	Pop corn, traditionelle	Pop corn, oil and salt added, traditional	Chips og snacks	Food!A189
+283	Bulgur, parboiled, rå	Bulgur, parboiled, raw	Korn og gryn	Food!A190
+285	Linsespirer, rå	Lentils, sprouted, raw	Friske bælgplanter	Food!A191
+286	Whisky	Whisky	Spiritus	Food!A192
+287	Spegepølse, oksekød	Sausage, beef salami	Pålægsvarer	Food!A193
+291	Havarti, 60+	Cheese, semihard, Havarti, 60 % fidm.	Fast løbeost	Food!A194
+300	Syrnet fløde 9 % (Fraiche 9%)	Cream, cultured, 9 % fat  (Fraiche 9%)	Syrnede mælkeprodukter	Food!A195
+301	Pølse, tepølse	Pork/beef sausage, teewurst	Pålægsvarer	Food!A196
+302	Hasselnød, tørret	Hazelnut, dried	Nødder	Food!A197
+303	Fløde 9 %	Cream, 9 % fat	Usyrnede mælkeprodukter	Food!A198
+305	Pasta, rå	Pasta, raw	Pastaprodukter	Food!A199
+307	Kvark, 5+	Cheese, Quark, 5 % fidm.	Blød surmælksost	Food!A200
+308	Grana, 32+	Cheese, hard, Grana, 32 % fidm.	Fast løbeost	Food!A201
+309	Parmesan, 32+	Cheese, hard, Parmesan, 32 % fidm.	Fast løbeost	Food!A202
+313	Gin	Gin	Spiritus	Food!A203
+317	Agurk, syltet, uden tilsat sukker	Gherkin, pickled, no sugar added	Grøntsagskonserves	Food!A204
+319	Bagegær, presset, rå	Yeast, baker`s, compressed	Gær og hævemiddel	Food!A205
+320	Småkage, vanillekranse	Biscuit, sweet, vanilla flavoured	Kiks og småkager	Food!A206
+321	Cheddar, 50+	Cheese, hard, Cheddar, Danish	Fast løbeost	Food!A207
+324	Fiskefars, rå	Fish cake, raw	Fiskeprodukter	Food!A208
+325	Rom	Rum	Spiritus	Food!A209
+328	Pistacienød, tørret	Pistachio nuts, dried	Nødder	Food!A210
+330	Flødeboller, skumboller	Whipped egg white and sugar with chocolate covering	Slik	Food!A211
+331	Hirseflager	Millet, flakes	Korn og gryn	Food!A212
+333	Rygeost, 1 % fedt	Cheese, unripened, smoked, 1 % fat	Blød surmælksost	Food!A213
+335	Torsk, lever, konserves	Cod, liver, canned	Fiskeindmad og rogn	Food!A214
+337	Snacks, ekspanderet, majsbasis	Snacks, expanded, cornbased	Chips og snacks	Food!A215
+340	Myseost, 33+	Cheese, whey, Myseost, 33 % fidm.	Valleost	Food!A216
+341	Gruyere, 45+	Cheese, hard, Gruyere, 45 % fidm.	Fast løbeost	Food!A217
+342	Rødkål, konserves, uden tilsat sukker	Cabbage, red, canned, no sugar added	Grøntsagskonserves	Food!A218
+343	Wienerbrød, kringle/stang	Danish pastry, kringle/bar	Kager	Food!A219
+344	Sherry, sød	Sherry, sweet	Hedvine	Food!A220
+348	Figen, tørret	Fig, dried	Tørrede frugt og bær produkter	Food!A221
+350	Tranebær, rå	Cranberry, raw	Bærfrugt	Food!A222
+351	Tørkage, linse	Pastry, 'linse'	Kager	Food!A223
+352	Pop Corn (poppede majskærner)	Pop corn, oil and salt added	Chips og snacks	Food!A224
+356	Wienerbrød, julekage	Danish pastry, christmas cake	Kager	Food!A225
+358	Spegepølse	Sausage, salami	Pålægsvarer	Food!A226
+359	Skærekage, sandkage	Pound cake	Kager	Food!A227
+364	Kvæde, rå	Quinces, raw	Kernefrugt	Food!A228
+366	Græskar, rå	Pumpkin, raw	Frugt-grøntsager	Food!A229
+367	Dressing, blue cheese	Salad dressing, blue cheese	Dressings	Food!A230
+368	Kinaradise, japanræddike, rå	Radishes, oriental, daikon, Japanese radish, raw	Rod- og knoldgrøntsager	Food!A231
+370	Sesamfrø, hele	Sesame seeds, whole	Fedtrige frø	Food!A232
+371	Oliven, grønne, marinerede, konserves	Olives, green, pickled, canned	Konserves og syltet bær og frugt	Food!A233
+372	Tang, agar, tørret	Seaweed, agar, dried	Tang og tangprodukter	Food!A234
+375	Knækbrød, rug-, groft	Crispbread, knackebrot, rye, coarse	Brød	Food!A235
+377	Makaroni, spaghetti, fuldkorns-, rå	Macaroni, spaghetti, whole meal, raw	Pastaprodukter	Food!A236
+379	Rugbrød, fuldkorn, importeret	Rye bread, dark, wholemeal, imported	Brød	Food!A237
+380	Pære, konserves	Pear, canned	Konserves og syltet bær og frugt	Food!A238
+381	Majroe, rå	Turnip, raw	Rod- og knoldgrøntsager	Food!A239
+383	Bitter, sød, uspec.	BITTER, sweet, all types, average values	Spiritus	Food!A240
+384	Bønnespirer, adzuki, rå	Bean, adzuki, sprouted, raw	Friske bælgplanter	Food!A241
+385	Hirse, hele korn	Millet, whole-grain	Korn og gryn	Food!A242
+386	Pop corn, mikroovn	Pop corn, microwave oven	Chips og snacks	Food!A243
+387	Musling, rå	Mussel, raw	Bløddyr og produkter heraf	Food!A244
+388	Agurk, rå	Cucumber, raw	Frugt-grøntsager	Food!A245
+389	Loquat, japansk mispel, rå	Loquat, raw	Sydfrugt	Food!A246
+390	Cashewnød, olieristet	Cashew nuts, oil roasted	Nødder	Food!A247
+392	Wienerbrød, smørkrans	Danish pastry, butter ring	Kager	Food!A248
+393	Nøddepasta med cacao, smørepålæg	Nut paste with cacao, spreads	Nøddeprodukter	Food!A249
+395	Cornflakes, uspec.	Corn flakes, average values	Morgenprodukter	Food!A250
+396	Müsli, uspec.	Breakfast cereal, müsli, average values	Morgenprodukter	Food!A251
+398	Forloren skildpadde, uspec.	Mock turtle ragout, average values	Færdigretter	Food!A252
+403	Abrikos, konserves, let sukkerlage	Apricot, canned, light syrup pack	Konserves og syltet bær og frugt	Food!A253
+404	Agurk, syltet	Gherkin, pickled	Grøntsagskonserves	Food!A254
+406	Kødpølse, fedtreduceret, pålæg	Pork sausage, saveloy type, low fat	Pålægsvarer	Food!A255
+407	Druesaft	Grape juice	Bærjuice og bærsaft	Food!A256
+408	Krebs, rå	Crayfish, raw	Skaldyr og produkter heraf	Food!A257
+409	Majsstivelse	Corn starch	Stivelsesprodukter	Food!A258
+410	Gulerod, konserves	Carrot, canned	Grøntsagskonserves	Food!A259
+412	Kartoffelmos, pulver med tørmælk	Potatoes, mashed, instant powder with dry milk	Andre grøntsagsprodukter	Food!A260
+413	Rugbrød, lyst	Rye bread, light	Brød	Food!A261
+416	Bitter, jägermeister	Bitter, Jägermeister	Spiritus	Food!A262
+417	Salt, bordsalt (jodberiget)	Salt, table	Salt	Food!A263
+418	Pumpernikkel	Rye bread, dark, pumpernickel	Brød	Food!A264
+419	Forårsrulle, dybfrost	Spring roll, frozen	Færdigretter	Food!A265
+421	Abrikos, konserves, uden tilsat sukker	Apricot, canned, no sugar added	Konserves og syltet bær og frugt	Food!A266
+422	Græskar, konserves	Pumpkin, canned	Grøntsagskonserves	Food!A267
+423	Ananas, konserves	Pineapple, canned	Konserves og syltet bær og frugt	Food!A268
+424	Løg, hakkede, dybfrost	Onions, chopped, frozen	Rod- og knoldgrøntsager	Food!A269
+425	Flødeskumskage, lagkagesnitte	Cream pastry, layer cake	Kager	Food!A270
+426	Krydder	Wheat rusk	Brød	Food!A271
+427	Tvebakker	Wheat rusk	Brød	Food!A272
+428	Cayote, Kayote, rå	Chayote fruit, raw	Frugt-grøntsager	Food!A273
+432	Knækbrød, rug-, fint	Crispbread, knackebrot, rye, fine	Brød	Food!A274
+433	Sennep, gul, færdiglavet	Mustard, yellow, ready made	Sennep, ketchup, pesto o.l.	Food!A275
+434	Fersken, konserves	Peach, canned	Konserves og syltet bær og frugt	Food!A276
+435	Likør, uspec.	Liqueur, average values	Likør	Food!A277
+436	Cornflakes, frosted	Corn flakes, frosted	Morgenprodukter	Food!A278
+438	Solsikkefrø, afskallede, tørrede	Sunflower seeds, decorticated, dried	Fedtrige frø	Food!A279
+439	Sauce, gravad laks	Sauce gravad lax	Sennep, ketchup, pesto o.l.	Food!A280
+443	Snacks, ekstruderet, majsbasis	Snacks, extruded, cornbased	Chips og snacks	Food!A281
+444	Havregryn, beriget	Oats, rolled, enriched	Korn og gryn	Food!A282
+447	Netmelon, rå	Muskmelon, raw	Sydfrugt	Food!A283
+451	Tomat, dansk, rå	Tomato, Danish, ripe, raw	Frugt-grøntsager	Food!A284
+452	Mandarin, konserves	Tangerine, canned	Konserves og syltet bær og frugt	Food!A285
+454	Rødspætte, filet, paneret, dybfrost	Plaice, fillet, breaded, frozen	Fiskeprodukter	Food!A286
+458	Abrikos, tørret	Apricot, dried	Tørrede frugt og bær produkter	Food!A287
+459	Sauce, barbeque	Sauce, barbeque	Saucer og sovsepulver	Food!A288
+460	Müsli med tilsat sukker.	Breakfast cereal, Müsli with added sugar	Morgenprodukter	Food!A289
+461	Müsli uden tilsat sukker.	Breakfast cereal, Müsli, no sugar added	Morgenprodukter	Food!A290
+462	Bondebrød, industrifremstillet	Rye bread, fine with wheat flour, industrially produced	Brød	Food!A291
+464	Lime, rå	Lime, raw	Sydfrugt	Food!A292
+465	Paradisæble, rå	Crab apple, raw	Kernefrugt	Food!A293
+467	Hyldebærsaft, sur, koncentreret	Elderberry, juice, concentrated, sugar not added	Bærjuice og bærsaft	Food!A294
+468	Fløde 13 % (UHT)	Cream, 13 % fat (UHT)	Usyrnede mælkeprodukter	Food!A295
+469	Frølår, dybfrost	Frog legs, frozen	Andre produkter af vandlevende dyr	Food!A296
+470	Peber, chili, konserves	Pepper, hot chili, canned	Grøntsagskonserves	Food!A297
+471	Sesamfrø, afskallede	Sesame seed, decorticated	Fedtrige frø	Food!A298
+472	Jordbærsaft, sur, koncentreret	Strawberry juice, concentrated, sugar not added	Bærjuice og bærsaft	Food!A299
+473	Hindbærsaft, sur, koncentreret	Raspberry juice, concentrated, sugar not added	Bærjuice og bærsaft	Food!A300
+474	Knude, rå	Burbot, raw	Mager fisk	Food!A301
+475	Kulmule, rå	Hake, raw	Mager fisk	Food!A302
+476	Flødeskumskage, jordbærkage	Cream pastry, strawberry cake	Kager	Food!A303
+477	Dressing, mayonnaise, kalorielet	Salad dressing, mayonnaise, low calorie	Dressings	Food!A304
+478	Likør, Curacao	Liqueur, Curacao	Likør	Food!A305
+479	Salat, Iceberg, rå	Lettuce, iceberg (incl. crisphead types), raw	Blad- og stængelgrøntsager	Food!A306
+480	Havregryn, ikke beriget	Oats, rolled, not enriched	Korn og gryn	Food!A307
+481	Ribssaft, sur, koncentreret	Currant, red, juice, concentrated, sugar not added	Bærjuice og bærsaft	Food!A308
+482	Jordbær, dybfrost, sukrede	Strawberries, frozen, sweetened, whole	Frossen frugt og bær	Food!A309
+483	Fløde 13 %	Cream, 13 % fat	Usyrnede mælkeprodukter	Food!A310
+486	Sakkarin	Saccharin	Andre sukkervarer	Food!A311
+489	Salami	Sausage, salami	Pålægsvarer	Food!A312
+490	Ræddike, rå	Radish, white, raw	Rod- og knoldgrøntsager	Food!A313
+491	Cantaloupe (melon), rå	Melon, cantaloup, raw	Sydfrugt	Food!A314
+492	Rødbede, konserves, uden tilsat sukker	Beet, red, canned, no sugar added	Grøntsagskonserves	Food!A315
+493	Kødboller, konserves	Meat balls, canned	Andre sammensatte fødevarer	Food!A316
+495	Blæksprutte, rå	Octopus, raw	Bløddyr og produkter heraf	Food!A317
+496	Peberrod, rå	Horse-radish, raw	Rod- og knoldgrøntsager	Food!A318
+497	Jordbær i sukkerlage, konserves	Strawberries, canned	Konserves og syltet bær og frugt	Food!A319
+498	Grisekød i karrysovs, dybfrost	Pork in curry sauce, frozen	Færdigretter	Food!A320
+500	Solbærsaft, sur, koncentreret	Currant, black, juice, concentrated, sugar not added	Bærjuice og bærsaft	Food!A321
+501	Vinbjergssnegle, rå	Snail, edible, raw	Bløddyr og produkter heraf	Food!A322
+502	Gulerod, dybfrost	Carrot, frozen	Rod- og knoldgrøntsager	Food!A323
+503	Peberfrugt, konserves	Pepper, sweet, canned	Grøntsagskonserves	Food!A324
+504	Tørkage, kokosmakroner	Pastry, coco macaroon	Kager	Food!A325
+505	Ispind, vanille	Ice cream, dairy, popsickle, vanilla	Fløde- og mælkeis	Food!A326
+508	Vindrue, grønne, rå	Grape, green, raw	Kernefrugt	Food!A327
+510	Papaya, rå	Papaya, raw	Sydfrugt	Food!A328
+511	Sødmælkspulver	Milk, dry, whole, powder	Mælkekonserves og andre mælkeprodukter	Food!A329
+512	Pizza romana, dybfrost	Pizza Romana, frozen	Pizza	Food!A330
+513	Kirsebærsaft, sur, koncentreret	Cherry juice, concentrated, sugar not added	Bærjuice og bærsaft	Food!A331
+514	Tyttebær, syltede	Lingonberry, jam	Konserves og syltet bær og frugt	Food!A332
+515	Pecannød, tørret	Pecans, dried	Nødder	Food!A333
+517	Hytteost, 20+	Cheese, cottage, 20 % fidm.	Blød surmælksost	Food!A334
+518	Reje, dybvands-, kogt, dybfrost	Shrimp, boiled, shell removed	Skaldyr og produkter heraf	Food!A335
+519	Kålrabi (kålroe), rå	Swede, raw	Blad- og stængelgrøntsager	Food!A336
+520	Frugtkvark	Quark with fruit	Blød surmælksost	Food!A337
+525	Torsk, rogn, konserves	Cod, roe, canned	Fiskeindmad og rogn	Food!A338
+526	Valle	Whey, sweet, fluid	Valle og lactose	Food!A339
+527	Reje, dybvands-, konserves	Shrimp, canned	Skaldyr og produkter heraf	Food!A340
+529	Hybensaft, sød, koncentreret	Rose hip syrup	Bærjuice og bærsaft	Food!A341
+533	Daddel, tørret	Date, dried	Tørrede frugt og bær produkter	Food!A342
+534	Bouillon, oksekød, terning, spiseklar	Bouillon, beef, cube, prepared	Bouillon, ekstrakter o.l.	Food!A343
+535	Is, tre-farvet	Ice cream, dairy, three coloured	Fløde- og mælkeis	Food!A344
+537	Te, blade	Tea, leaves	Kaffe, te og kakao	Food!A345
+538	Rabarber, dybfrost	Rhubarb, frozen	Blad- og stængelgrøntsager	Food!A346
+540	Drueagurk (sylteagurk), rå	Gherkin cucumber, raw	Frugt-grøntsager	Food!A347
+541	Rødtunge, rå	Lemon sole, raw	Mager fisk	Food!A348
+542	Asier, syltede	Cucumber, large, pickled	Grøntsagskonserves	Food!A349
+544	Julesalat, rå	Chicory, raw	Blad- og stængelgrøntsager	Food!A350
+546	Ising, rå	Dab, raw	Mager fisk	Food!A351
+547	Nyre, kalv, rå	Kidney, calf, raw	Indmad og andre organer	Food!A352
+548	Torsk, filet, paneret, rå	Cod, fillet, breaded, raw	Fiskeprodukter	Food!A353
+549	Sortmund, blåhvilling, filet, rå	Blue whiting, fillet, raw	Mager fisk	Food!A354
+550	Lever, gris, i flødesovs, dybfrost	Liver, pig, in cream sauce, frozen	Færdigretter	Food!A355
+551	Tørkage, uspec.	Pastry, average values	Kager	Food!A356
+553	Hvilling, rå	Whiting, raw	Mager fisk	Food!A357
+556	Salt, havsalt (ikke jodberiget)	Salt, sea salt (no iodine fortification)	Salt	Food!A358
+558	Havreklid, dansk	Oat Bran, Danish	Mel og klid	Food!A359
+559	Gulerod, dansk, rå	Carrot, raw	Rod- og knoldgrøntsager	Food!A360
+560	Mandarin, rå	Mandarin orange, raw	Sydfrugt	Food!A361
+561	Aborre, rå	Perch, raw	Mager fisk	Food!A362
+562	Torsk, filet, kogt	Cod, fillet, boiled	Fiskeprodukter	Food!A363
+564	Havkat, rå	Wolffish (catfish), raw	Mellemfed fisk	Food!A364
+566	Hjerte, kalv, råt	Heart, veal, raw	Indmad og andre organer	Food!A365
+569	Nyre, okse, rå	Kidney, ox, raw	Indmad og andre organer	Food!A366
+570	Brosme, rå	Torsk, tusk, raw	Mager fisk	Food!A367
+571	Torsk, filet, røget, med skind	Cod, fillet, smoked, with skin	Fiskeprodukter	Food!A368
+572	Kaktusfigen, rå	Prickly pear, Indian fig, raw	Sydfrugt	Food!A369
+573	Kinakål, rå	Cabbage, Chinese, raw	Blad- og stængelgrøntsager	Food!A370
+574	Nyre, gris, rå	Kidney, pig, raw	Indmad og andre organer	Food!A371
+575	Sperling, kød, rå	Norway pout, flesh, raw	Mager fisk	Food!A372
+577	Tørkage, mazariner	Pastry, frangipani pastry	Kager	Food!A373
+578	Figen, rå	Figs, raw	Sydfrugt	Food!A374
+579	Stjernefrugt, rå	Carambola, raw	Sydfrugt	Food!A375
+581	Pighvarre, rå	Turbot, raw	Mager fisk	Food!A376
+582	Kuller, rå	Haddock, raw	Mager fisk	Food!A377
+583	Leverpostej, fedtreduceret	Pork, liver paste, Danish, low fat	Pålægsvarer	Food!A378
+584	Skrubbe, rå	Flounder, raw	Mager fisk	Food!A379
+585	Salat, endivie, bredbladet (escarole), rå	Endive (escarole), raw	Blad- og stængelgrøntsager	Food!A380
+587	Lyssej, rå	Pollack, raw	Mager fisk	Food!A381
+588	Skærekage, mazarinkage	Plain cake, frangipani cake	Kager	Food!A382
+589	Kaviar, uægte (stenbiderrogn)	Caviar, Danish (roe, lump-sucker)	Fiskeindmad og rogn	Food!A383
+590	Pizza napolitana, dybfrost	Pizza Napolitana, frozen	Pizza	Food!A384
+591	Salat, egeløv, rå	Lettuce, looseleaf, raw	Blad- og stængelgrøntsager	Food!A385
+592	Gule ærter (flækærter), rå	Split peas, dry, raw	Tørrede bælgplanter	Food!A386
+593	Kakifrugt (Sharon), rå	Persimmon, kaki fruit, raw	Sydfrugt	Food!A387
+594	Lange, filet, rå	Ling, fillet, raw	Mager fisk	Food!A388
+595	Søtunge, rå	Sole, raw	Mager fisk	Food!A389
+596	Tomat, flået, konserves	Tomato, peeled, canned	Grøntsagskonserves	Food!A390
+597	Kødboller, uspec.	Meat balls, average values	Supper og suppeprodukter	Food!A391
+598	Fiskefrikadelle	Fish balls, fried	Fiskeprodukter	Food!A392
+599	Salat, endivie, kruset (frisee), rå	Endive (frisee), raw	Blad- og stængelgrøntsager	Food!A393
+600	Salat, Romaine, romersk, rå	Lettuce, Cos or romaine, raw	Blad- og stængelgrøntsager	Food!A394
+601	Sandart, rå	Pikeperch, raw	Mager fisk	Food!A395
+602	Kartoffelmos, pulver uden tørmælk	Potatoes, mashed, instant powder without dry milk	Andre grøntsagsprodukter	Food!A396
+603	Rødfisk, rå	Redfish, ocean perch, raw	Mager fisk	Food!A397
+604	Forårsrulle med hakket oksekød og hvidkål, friturestegt, fastfood	Spring roll with minced beef and white cabbage, deepfried, fast food	Færdigretter	Food!A398
+606	Gulerod, importeret, rå	Carrot, raw	Rod- og knoldgrøntsager	Food!A399
+607	Torsk, lever, røget	Cod, liver, smoked	Fiskeindmad og rogn	Food!A400
+608	Torsk, lever, rå	Cod, liver, raw	Fiskeindmad og rogn	Food!A401
+610	Nektarin, rå	Nectarine, raw	Stenfrugt	Food!A402
+611	Gedde, rå	Pike, raw	Mager fisk	Food!A403
+612	Dressing, olie-eddike, kalorielet	Salad dressing, oil and vinegar, low calorie	Dressings	Food!A404
+614	Squash, alle typer, rå	Squash, all varieties, raw	Frugt-grøntsager	Food!A405
+615	Hvedebrød, groft, kærnebrød	Wheat bread, with whole kernels	Brød	Food!A406
+616	Avocado, rå	Avocado, raw	Stenfrugt	Food!A407
+617	Hvedeklid	Wheat bran	Mel og klid	Food!A408
+621	Rødbede, konserves	Beet, red, canned	Grøntsagskonserves	Food!A409
+622	Brune linser, tørrede, rå	Lentils, brown, dried, raw	Tørrede bælgplanter	Food!A410
+624	Tomat, importeret, rå	Tomato, imported, ripe, raw	Frugt-grøntsager	Food!A411
+625	Hummer, kogt	Lobster, boiled	Skaldyr og produkter heraf	Food!A412
+626	Hummer, konserves	Lobster, canned	Skaldyr og produkter heraf	Food!A413
+627	Salat, hovedsalat, rå	Butterhead lettuce (US), cabbage lettuce (UK), raw	Blad- og stængelgrøntsager	Food!A414
+628	Margarine, 70 %, bordbrug, blød, vegetabilsk fedt	Margarine, 70 % fat, table use, soft, vegetable fat	Margariner	Food!A415
+629	Rødkål, konserves	Cabbage, red, canned	Grøntsagskonserves	Food!A416
+630	Litchi, rå	Lychee, raw	Sydfrugt	Food!A417
+631	Pizza, dybfrost, uspec.	Pizza, frozen, average values	Pizza	Food!A418
+632	Granatæble, rå	Pomegranate, raw	Sydfrugt	Food!A419
+633	Guavafrugt, rå	Guava, common, raw	Bærfrugt	Food!A420
+634	Havkat, plettet, rå	Spotted wolffish, fillet, raw	Mellemfed fisk	Food!A421
+635	Musling, konserves	Mussels, in water, canned	Bløddyr og produkter heraf	Food!A422
+636	Ananaskirsebær, rå	Cape gooseberries, raw	Bærfrugt	Food!A423
+637	Rygeost, 10 % fedt	Cheese, unripened, smoked, 10 % fat	Blød surmælksost	Food!A424
+639	Brasen, rå	Bream, raw	Mellemfed fisk	Food!A425
+641	Hjerte, okse, råt	Heart, beef, raw	Indmad og andre organer	Food!A426
+643	Pak choi (bok choy), rå	Pak choi (bok choy), raw	Blad- og stængelgrøntsager	Food!A427
+644	Hjerte, gris, råt	Heart, pork, raw	Indmad og andre organer	Food!A428
+646	Rugbrød med fedtrige frø og kerner, industrifremstillet	Rye bread, dark with high fat seeds and whole kernels, industrially produced	Brød	Food!A429
+647	Valnød, tørret	Walnuts, dried	Nødder	Food!A430
+649	Asparges, konserves	Asparagus, canned	Grøntsagskonserves	Food!A431
+650	Hvidløg, tørret, pulver	Garlic, dried, powder	Krydderurter	Food!A432
+651	Pizza med broccoli, dybfrost	Pizza with broccoli, frozen	Pizza	Food!A433
+652	Salat, Radicchio rosso, rå	Chickory, raddichio, raw	Blad- og stængelgrøntsager	Food!A434
+653	Æg, høne, tørret	Eggs, chicken, dried	Tørrede æg	Food!A435
+654	Hummer, rå	Lobster, raw	Skaldyr og produkter heraf	Food!A436
+655	Jomfruhummer, rå	Norway lobster, raw	Skaldyr og produkter heraf	Food!A437
+656	Knækbrød, hvede-, grahamstype	Crispbread, knackebrot, wheat, coarse	Brød	Food!A438
+657	Karry, pulver	Curry powder	Krydderier	Food!A439
+658	Rødfisk, lille, filet, rå	Norway haddock, fillet, raw	Mager fisk	Food!A440
+659	Kartoffel, chips, fedtreducerede	Potato crisps, fatreduced	Chips og snacks	Food!A441
+660	Tungepølse, pålæg	Sausage, tongue sausage, saveloy type	Pålægsvarer	Food!A442
+661	Sej, filet, dybfrost	Saithe (UK), pollock (US), fillet, frozen	Mager fisk	Food!A443
+662	Fløde 18 %	Cream, 18 % fat	Usyrnede mælkeprodukter	Food!A444
+663	Voksbønner, konserves	Beans, wax, canned	Konserves af bælgplanter	Food!A445
+665	Hvedebrød, groft, fiberbrød	Wheat bread, with wheat bran	Brød	Food!A446
+666	Skinke, kogt, konserves	Pork, ham, cured, canned	Kogt, røget, saltet eller tørret kød	Food!A447
+667	Surbrød	Bread, bolted rye and wheat, sour, with caraway seeds	Brød	Food!A448
+668	Æg, høne, langæg, kogt, dybfrost	Eggs, chicken, long eggs, boiled, frozen	Ægprodukter	Food!A449
+669	Brombær, syltede	Blackberry, jam	Konserves og syltet bær og frugt	Food!A450
+670	Mangomarmelade	Marmalade, mango	Marmelade, gele o.l.	Food!A451
+671	Creme fraiche 18 %	Cream, cultured, 18 % fat	Syrnede mælkeprodukter	Food!A452
+672	Grahamsbrød	Bread, wholemeal	Brød	Food!A453
+673	Lever, gåse, rå	Liver, goose, raw	And og gås	Food!A454
+674	Salt kød, pålæg	Veal, eye of round, salted, boiled	Pålægsvarer	Food!A455
+675	Chokolade, fløde	Chocolate, milk	Chokoladevarer o.l.	Food!A456
+676	Sigtebrød	Bread, white	Brød	Food!A457
+677	Hvedebrød, italiensk, store, industrifremstillet	Wheat bread, italien type, industrially produced	Brød	Food!A458
+679	Miso, sojapasta	Miso, soy paste	Bouillon, ekstrakter o.l.	Food!A459
+680	Grønne bønner, konserves	Beans, green, canned	Konserves af bælgplanter	Food!A460
+681	Linser, tørrede, rå	Lentils, dried	Tørrede bælgplanter	Food!A461
+682	Kråse, kylling, rå	Gizzard, chicken, raw	Høns og kylling	Food!A462
+683	Knudekål, glaskål, rå	Kohlrabi, raw	Blad- og stængelgrøntsager	Food!A463
+685	Brøndkarse, rå	Watercress, raw	Krydderurter	Food!A464
+686	Dressing, creme fraiche, kalorielet	Salad dressing, soured fresh cream, low calorie	Dressings	Food!A465
+687	Æg, høne, blomme, tørret	Eggs, chicken, yolk, dried	Tørrede æg	Food!A466
+688	Flûte, fint, industrifremstillet	Baguette, wheat, fine, industrially produced	Brød	Food!A467
+691	Kartoffel, konserves	Potato, canned	Grøntsagskonserves	Food!A468
+692	Paranød, tørret, rå	Brazil nuts, dried, raw	Nødder	Food!A469
+693	Skinke, kogt, skiveskåret	Pork, ham, boiled, sliced	Kogt, røget, saltet eller tørret kød	Food!A470
+694	Bækforel, rå	Charr, raw	Mellemfed fisk	Food!A471
+695	Kødboller, dybfrost	Meat balls, frozen	Supper og suppeprodukter	Food!A472
+696	Æg, høne, pasteuriseret	Eggs, chicken, pasteurized	Flydende æg	Food!A473
+698	Lever, kalv, rå	Liver, calf, raw	Indmad og andre organer	Food!A474
+699	Kalvekød, helt magert, råt	Veal, lean meat, raw	Kalvekød	Food!A475
+700	Helleflynder, røget	Halibut, atlantic, smoked	Fiskeprodukter	Food!A476
+701	Hvedebrød, toastbrød, fint, industrifremstillet	Wheat bread, for toasting, industrially produced	Brød	Food!A477
+702	Grisespæk, rygspæk, råt	Pig, fat, raw	Animalske fedtstoffer	Food!A478
+703	Brombær, dybfrost, usukrede	Blackberry, frozen, unsweetened	Frossen frugt og bær	Food!A479
+704	Kokosmel	Coconut meat, desiccated	Nøddeprodukter	Food!A480
+707	Brissel, lam, rå	Sweetbread, lamb, raw	Indmad og andre organer	Food!A481
+708	Høne, kød, rå	Chicken, hen, flesh only	Høns og kylling	Food!A482
+709	Ribsgele	Currant, red, jelly	Marmelade, gele o.l.	Food!A483
+711	Helleflynder, rå	Halibut, atlantic, raw	Mager fisk	Food!A484
+712	Lever, kylling, rå	Liver, broiler or fryer, raw	Høns og kylling	Food!A485
+713	Ørred, hav-, rå	Trout, raw	Fed fisk	Food!A486
+714	Batat, sød kartoffel, rå	Sweet potato, raw	Rod- og knoldgrøntsager	Food!A487
+715	Bladbede, sølvbede, rå	Chard, swiss, raw	Blad- og stængelgrøntsager	Food!A488
+716	Løg, rå	Onion, raw	Rod- og knoldgrøntsager	Food!A489
+718	Jordbær, syltede	Strawberry, jam	Konserves og syltet bær og frugt	Food!A490
+719	Sapodille (chiku), rå	Sapodilla, raw	Sydfrugt	Food!A491
+720	Kaffe, instant, pulver	Coffee, instant, powder	Kaffe, te og kakao	Food!A492
+721	Parmesan, revet	Cheese, hard, Parmesan, grated	Fast løbeost	Food!A493
+722	Hvedebrød, bolle, grov, industrifremstillet	Rolls, wheat with coarse meal, industrially produced	Brød	Food!A494
+724	Grisekød, skinke af inderlår, helt afpudset, rå	Pork, ham, topside (M. Semimembranosus), lean, raw	Grisekød (Svinekød)	Food!A495
+726	Kirsebær, syltede	Cherry, canned in sugar	Konserves og syltet bær og frugt	Food!A496
+727	Torsk, filet, stegt	Cod, fillet, fried	Fiskeprodukter	Food!A497
+728	And, kød, rå	Duck, flesh only, raw	And og gås	Food!A498
+729	Kalkun, bryst (filet), kogt/røget, pålæg	Turkey, breast, boiled/smoked, sliced	Kalkun	Food!A499
+730	Pizza med tunfisk, dybfrost	Pizza with tuna, frozen	Pizza	Food!A500
+731	Flødeskumskage, kartoffelkage	Cream pastry, marzipan- and cocoa-covered	Kager	Food!A501
+732	Kalkun, kød, rå	Turkey, flesh only, raw	Kalkun	Food!A502
+734	Grisekød, skinkemignon af lårtunge, helt afpudset, rå	Pork, ham, silverside (M. Semitendinosus), lean, raw	Grisekød (Svinekød)	Food!A503
+735	Loganbær, frosne	Loganberries, frozen	Frossen frugt og bær	Food!A504
+736	Rugbrød, med sigtet mel (soft) og fedtrige frø, industrifremstillet	Rye bread, with siftings (soft) and high fat seeds, industrially produced	Brød	Food!A505
+737	Stenbider, rå	Lump, lumpsucker, raw	Fed fisk	Food!A506
+738	And, brystkød, rå	Duck, breast, flesh only, raw	And og gås	Food!A507
+739	Grisekød, filet, helt afpudset, rå	Pork, loin, lean, raw	Grisekød (Svinekød)	Food!A508
+740	Forårsløg, rå	Onions, spring, raw	Rod- og knoldgrøntsager	Food!A509
+742	Lever, okse, rå	Liver, ox, raw	Indmad og andre organer	Food!A510
+743	Grisefilet, røget, pålæg	Pork, loin fillet, smoked	Pålægsvarer	Food!A511
+744	Tørkage, napoleonshatte	Pastry, napoleon hat	Kager	Food!A512
+745	Hvedebrød, toastbrød, groft, industrifremstillet	Wheat bread, with coarse meal, for toasting, industrially produced	Brød	Food!A513
+746	Grisekød, skinke af yderlår, helt afpudset, råt	Pork, ham, silverside (M. Biceps Femoris), lean, raw	Grisekød (Svinekød)	Food!A514
+747	Lever, ande, rå	Liver, duck, raw	And og gås	Food!A515
+748	Marcipanprodukt, m/chokolade, uspec.	Marzipanproduct, chocolatecover, average values	Chokoladevarer o.l.	Food!A516
+749	Hamburgerryg, røget	Pork, saddle, smoked, raw	Pålægsvarer	Food!A517
+750	Hamburgerryg, kogt	Pork, saddle, smoked, boiled	Pålægsvarer	Food!A518
+751	Tun i tomat, konserves	Tuna, in tomato sauce, canned	Fiskeprodukter	Food!A519
+752	Savoykål, rå	Cabbage, savoy, raw	Blad- og stængelgrøntsager	Food!A520
+753	Asparges, uspec., rå	Asparagus, all types, raw	Blad- og stængelgrøntsager	Food!A521
+754	Kylling, bryst (filet), kogt, pålæg	Chicken, breast, boiled, sliced	Høns og kylling	Food!A522
+756	Citronskal, rå	Lemon peel, raw	Sydfrugt	Food!A523
+757	Pistacienød, tørristet med salt	Pistachio nuts, dry roasted with salt	Nødder	Food!A524
+760	Kirsebærsaft, sød, koncentreret	Cherry juice, concentrated, sugar added	Bærjuice og bærsaft	Food!A525
+761	Ribssaft, sød, koncentreret	Currant, red, juice, concentrated, sugar added	Bærjuice og bærsaft	Food!A526
+762	Hindbærsaft, sød, koncentreret	Raspberry juice, concentrated, sugar added	Bærjuice og bærsaft	Food!A527
+763	Jordbærsaft, sød, koncentreret	Strawberry juice, concentrated, sugar added	Bærjuice og bærsaft	Food!A528
+764	Grønne bønner, rå	Beans, green, raw	Friske bælgplanter	Food!A529
+765	Dild, tørret	Dill weed, dried	Krydderurter	Food!A530
+766	Pølsebrød	Bread, white, for sausages	Brød	Food!A531
+767	Selleri, blade, rå	Celeriac, celery leaves, raw	Blad- og stængelgrøntsager	Food!A532
+768	Helt, rå	Whitefish, raw	Mellemfed fisk	Food!A533
+769	Tyttebær, rå	Lingonberry, raw	Bærfrugt	Food!A534
+770	Oksekød, inderlår uden kappe, rå	Beef, topside, cap off, raw	Oksekød	Food!A535
+771	Grisekød, mørbrad, afpudset, rå	Pork, tenderloin, trimmed, raw	Grisekød (Svinekød)	Food!A536
+772	Knækbrød, hvede-, fint	Crispbread, knackebrot, wheat, fine	Brød	Food!A537
+773	Harekød, uspec., råt	Hare, raw	Vildt	Food!A538
+774	Ørred, regnbue-, rå	Rainbow trout, raw	Fed fisk	Food!A539
+775	Koriander, frø	Coriander seed	Krydderier	Food!A540
+776	Hjerte, høne (kylling), råt	Heart, chicken, raw	Høns og kylling	Food!A541
+777	Grisekød, uspec., magert, råt	Pork, meat, lean, approx. 3 % fat, raw	Grisekød (Svinekød)	Food!A542
+778	Torsk, rogn, rå	Cod, roe, raw	Fiskeindmad og rogn	Food!A543
+781	Lever, gris, rå	Liver, pig, raw	Indmad og andre organer	Food!A544
+783	Krabbekløer, rå	Crab claws, meat, raw	Skaldyr og produkter heraf	Food!A545
+784	Krabbekløer, konserves	Crab claws, meat, canned	Skaldyr og produkter heraf	Food!A546
+785	Kalkun, kød og skind, rå	Turkey, flesh and skin, raw	Kalkun	Food!A547
+786	Grovfranskbrød	Bread, white, coarse grain	Brød	Food!A548
+787	Marcipan	Marzipan	Nøddeprodukter	Food!A549
+789	Grisekød, bov, helt afpudset, rå	Pork, hand, lean, raw	Grisekød (Svinekød)	Food!A550
+790	Hvedebrød, kastanjebrød	Wheat bread, white, with cracked chestnuts	Brød	Food!A551
+791	Hyldebærsaft, sød, koncentreret	Elderberry, juice, concentrated, sugar added	Bærjuice og bærsaft	Food!A552
+793	Fennikel, frø	Fennel seed	Krydderier	Food!A553
+794	Marmelade, engelsk type	Marmalade, English type	Marmelade, gele o.l.	Food!A554
+795	Kylling, kød, rå	Chicken, flesh only, raw	Høns og kylling	Food!A555
+796	Lammekød, kølle, afpudset, rå	Lamb, leg, trimmed, raw	Fåre- og lammekød	Food!A556
+797	Hvalkød, råt	Whale meat, raw	Havpattedyr	Food!A557
+798	Kalvekød, magert, råt	Veal, thin fat, raw	Kalvekød	Food!A558
+799	Blomkål, dansk, rå	Cauliflower, Danish, raw	Blad- og stængelgrøntsager	Food!A559
+800	Krabbe, kogt	Crab, boiled	Skaldyr og produkter heraf	Food!A560
+801	Kartoffel, kogt	Potato, boiled	Rod- og knoldgrøntsager	Food!A561
+802	Rype, kød, rå	Ptarmigan, flesh, raw	Fuglevildt	Food!A562
+803	Abrikosmarmelade	Marmalade, apricot	Marmelade, gele o.l.	Food!A563
+804	Chokolade, fløde, med nødder	Chocolate, milk, with nuts	Chokoladevarer o.l.	Food!A564
+805	Oksekød, tykstegsfilet uden kappe, rå	Beef, rumpsteak, cap off, raw	Oksekød	Food!A565
+806	Pinjekerner, tørret	Pine nuts, dried	Nødder	Food!A566
+807	Kaninkød, uspec., råt	Rabbit, flesh only, raw	Vildt	Food!A567
+808	Peber, chili, rå	Pepper, hot chili, raw	Frugt-grøntsager	Food!A568
+812	Sælkød, råt	Seal meat, loin, raw	Havpattedyr	Food!A569
+813	Flûte, groft, industrifremstillet	Baguette, with rye, industrially produced	Brød	Food!A570
+815	Cashewnød, tørristet	Cashew nuts, dry roasted	Nødder	Food!A571
+816	Hvedebrød, bolle, italiensk type, industrifremstillet	Rolls, italien type, industrially produced	Brød	Food!A572
+818	Oksekød, uspec., helt magert, råt	Beef, meat, lean (<5 % fat), raw	Oksekød	Food!A573
+819	Oksekød, klump uden kappe, rå	Beef, thick flank (top rump), cap off, raw	Oksekød	Food!A574
+821	Kaviar, uægte (lodderogn)	Caviar, made from capelin roe	Fiskeindmad og rogn	Food!A575
+823	Morgenmadsprodukt, Guldkorn	Breakfast cereal, Guldkorn	Morgenprodukter	Food!A576
+824	Porre, rå	Leek, raw	Blad- og stængelgrøntsager	Food!A577
+825	Tun i vand, konserves	Tuna, in water, canned	Fiskeprodukter	Food!A578
+827	Flødeskumskage, walesbolle/-kringle	Cream pastry, cream puff	Kager	Food!A579
+828	Roastbeef, pålæg	Roastbeef, sliced	Pålægsvarer	Food!A580
+830	Flødeskumskage, uspec.	Cream pastry, average values	Kager	Food!A581
+831	Oksekød, mørbrad, afpudset, rå	Beef, tenderloin, defatted, raw	Oksekød	Food!A582
+832	Fårekød, kølle, rå	Mutton, round, raw	Fåre- og lammekød	Food!A583
+833	Frugtpålæg, figen	Dried fig spread	Tørrede frugt og bær produkter	Food!A584
+835	Koriander, blade, tørrede	Coriander, leaf, dried	Krydderier	Food!A585
+836	Hvedebrød, trekornsbrød	Wheat bread, with whole kernels	Brød	Food!A586
+837	Bondebrød med fedtrige frø, industrifremstillet	Rye bread, fine with wheat flour and high fat seeds, industrially produced	Brød	Food!A587
+838	Hvedebrød, bolle, fin, industrifremstillet	Rolls, white, industrially produced	Brød	Food!A588
+839	Kartoffel, chips (franske kartofler)	Potato crisps	Chips og snacks	Food!A589
+840	Appelsinmarmelade	Marmalade, orange	Marmelade, gele o.l.	Food!A590
+841	Grisekød, bagskank uden svær, rå	Pork, hind leg without rind, raw	Grisekød (Svinekød)	Food!A591
+842	Ørred, dam-, sø-, rå	Lake trout, raw	Fed fisk	Food!A592
+843	Spinat, hakket, dybfrost	Spinach, chopped, frozen	Frosne grøntsager	Food!A593
+844	Fasan, kød, rå	Pheasant, flesh only, raw	Fuglevildt	Food!A594
+845	Yams, rå	Yam, raw	Rod- og knoldgrøntsager	Food!A595
+846	Kartoffel, ny (maj til september), rå	Potato, new (May to September), raw	Rod- og knoldgrøntsager	Food!A596
+847	Bøfsandwich med salat og dressing, fastfood	Hamburger sandwich with salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A597
+848	Æg, and, rå	Egg, duck, whole, raw	Friske æg	Food!A598
+854	Grisekød, tunge, rå	Tongue, pig, raw	Grisekød (Svinekød)	Food!A599
+855	Kiwimarmelade	Marmalade, kiwi	Marmelade, gele o.l.	Food!A600
+856	Tunge, gris, saltet	Tongue, pig, cured	Kogt, røget, saltet eller tørret kød	Food!A601
+859	Frugtpålæg, uspec.	Dried fruits spread, average values	Tørrede frugt og bær produkter	Food!A602
+860	Due, vildt, kød, rå	Squab (pigeon), flesh, raw	Fuglevildt	Food!A603
+861	Franskbrød	Bread, white	Brød	Food!A604
+862	Solbærsaft, sød, koncentreret	Currant, black, juice, concentrated, sugar added	Bærjuice og bærsaft	Food!A605
+863	Hvedebrød, valnøddebrød	Wheat bread, white, with walnuts	Brød	Food!A606
+864	Peanuts, (jordnød, ristet og saltet)	Nut, pea, oilroasted and salted	Nødder	Food!A607
+866	Brisling, rå	Sprat, raw	Fed fisk	Food!A608
+867	Koriander, blade, friske	Coriander, leaf, raw	Krydderurter	Food!A609
+868	Bambusskud, konserves, saltet	Bamboo shoots, canned, salted	Grøntsagskonserves	Food!A610
+869	Bambusskud, konserves, usaltet	Bamboo shoots, canned, nonsalted	Grøntsagskonserves	Food!A611
+870	Oksekød, skank (osso buco), rå	Beef, shin + leg (shank), raw	Oksekød	Food!A612
+871	Oksekød, højrebsfilet, afpudset, rå	"Beef, striploin ""cap off"", raw"	Oksekød	Food!A613
+872	Syre (krydderplante), rå	Dock (US), sorrel (UK), raw	Krydderurter	Food!A614
+874	Kvark, 45+	Cheese, Quarg, 45 % fidm.	Blød surmælksost	Food!A615
+875	Æg, gås, rå	Egg, goose, whole, raw	Friske æg	Food!A616
+876	Sukker, brun farin	Sugar, brown	Sukker	Food!A617
+877	Kaffe, instant, decaffeinated, pulver	Coffee, instant, decaffeinated, powder	Kaffe, te og kakao	Food!A618
+878	Asparges, hvide, rå	Asparagus, white, raw	Blad- og stængelgrøntsager	Food!A619
+879	Oksekød, yderlår, råt	Beef, outside, round, raw	Oksekød	Food!A620
+880	Rosin uden kerner	Raisin , seedless	Tørrede frugt og bær produkter	Food!A621
+881	Solbær, syltede	Currant, black, jam	Konserves og syltet bær og frugt	Food!A622
+882	Kylling, ben, kød og skind, rå	Chicken, leg, flesh and skin, raw	Høns og kylling	Food!A623
+884	Solbærmarmelade	Marmalade, black currant	Marmelade, gele o.l.	Food!A624
+886	Kylling, lår, kød og skind, rå	Chicken, drumstick, flesh and skin, raw	Høns og kylling	Food!A625
+887	Flûte med fedtrige frø, industrifremstillet	Baguette, wheat with rye, high fat seeds, industrially produced	Brød	Food!A626
+888	Grønkål, frossent	Kale, frozen	Blad- og stængelgrøntsager	Food!A627
+889	Kørvel, hakket, dybfrost	Chervil, chopped, frozen	Frosne grøntsager	Food!A628
+891	Oksekød, lårtunge, rå	Beef, eye of round, raw	Oksekød	Food!A629
+892	Melbanan, plantain, rå	Cooking banana, Plantain, raw	Sydfrugt	Food!A630
+894	Tyggegummi, med sukker, uspec.	Chewing gum, sugar added, all types	Slik	Food!A631
+895	Cherimoya, rå	Cherimoya, raw	Sydfrugt	Food!A632
+896	Hellefisk, gravad	Halibut, greenland, gravad	Fiskeprodukter	Food!A633
+897	Hellefisk, rå	Halibut, greenland, raw	Fed fisk	Food!A634
+898	Knækbrød, fladbrød	Crispbread, wheat	Brød	Food!A635
+899	Hvedebrød, sandwich/toastbrød med fedtrige frø, industrifremstillet	Wheat bread, sandwich/toast type, high fat seeds, industrially produced	Brød	Food!A636
+900	Wienerpølse, konserves	Pork, sausage, frankfurter, canned	Kogt, røget, saltet eller tørret kød	Food!A637
+902	Kongeål (pighaj), rå	Dogfish, piked, raw	Fed fisk	Food!A638
+903	Bolcher, blandede	Sweets, boiled	Slik	Food!A639
+904	Tun, rå	Tuna, raw	Mager fisk	Food!A640
+905	Kalkunkød, hakket, 0-5% fedt, råt	Turkey, mince, 0-5% fat, raw	Kalkun	Food!A641
+906	Likør, kaffe med fløde	Liqueur, coffee with cream	Likør	Food!A642
+907	Kylling, bryst, kød og skind, rå	Chicken, breast, flesh and skin, raw	Høns og kylling	Food!A643
+908	Nougat	Wiener nougat	Nøddeprodukter	Food!A644
+909	Oksekød, uspec., magert, råt	Beef, meat, 5-10 % fat, raw	Oksekød	Food!A645
+911	Oksekød, tunge, rå	Tongue, ox, raw	Oksekød	Food!A646
+913	Tunge, kalv, saltet	Tongue, calf, cured	Kogt, røget, saltet eller tørret kød	Food!A647
+914	Broccoli, kogt	Broccoli, boiled	Blad- og stængelgrøntsager	Food!A648
+915	Marmelade, uspec.	Marmalade, all types	Marmelade, gele o.l.	Food!A649
+916	Kirsebærmarmelade	Marmalade, cherry	Marmelade, gele o.l.	Food!A650
+917	Sild, paneret, stegt, i lage	Herring, breaded, fried, in vinegar with sugar	Fiskeprodukter	Food!A651
+921	Laks, atlantisk, vild, konserves	Salmon, Atlantic, wild, canned	Fiskeprodukter	Food!A652
+922	Tomatketchup, stærk	Tomato ketchup, hot, bottled	Sennep, ketchup, pesto o.l.	Food!A653
+923	Hestekød, råt	Horse, meat, raw	Andet kød og ferske kødprodukter	Food!A654
+924	Sardin, i tomat, konserves	Sardine, in tomato sauce, canned	Fiskeprodukter	Food!A655
+925	Kyllingepølse, pålæg	Chicken, sausage	Høns og kylling	Food!A656
+927	Champignon, konserves	Mushroom, canned	Grøntsagskonserves	Food!A657
+929	Hvedebrød, solsikkebrød	Wheat bread, white, with sunflower kernels	Brød	Food!A658
+930	Purløg, rå	Chives, raw	Krydderurter	Food!A659
+932	Kumquat, guldorange, dværgappelsin, rå	Kumquats, raw	Sydfrugt	Food!A660
+933	Kalvekød, Tunge, rå	Tongue, calf, raw	Kalvekød	Food!A661
+935	Grisekød, skinkeculotte af yderlår, ca. 2 mm spæk, rå	Pork, ham, silverside, 2 mm fat, raw	Grisekød (Svinekød)	Food!A662
+936	Krydderskinke, udbenet	Pork, ham, spiced, deboned	Kogt, røget, saltet eller tørret kød	Food!A663
+937	Pastinak, rå	Parsnip, raw	Rod- og knoldgrøntsager	Food!A664
+938	Kartoffel, efterår (oktober til januar), rå	Potato, automn (October to January), raw	Rod- og knoldgrøntsager	Food!A665
+939	Maniok, kassava, rå	Cassava, raw	Rod- og knoldgrøntsager	Food!A666
+940	Oksekød, inderlår med kappe, rå	"Beef, topside ""cap on"", raw"	Oksekød	Food!A667
+942	Oksekød, hakket, 10-15% fedt, rå	Beef, mince, 10-15% fat, raw	Oksekød	Food!A668
+943	Tyggegummi, uden sukker, uspec.	Chewing gum, no sugar added, all types	Slik	Food!A669
+944	Oksekød, mellemskært, råt	Beef, neck, raw	Oksekød	Food!A670
+945	Grisekød, hakket, 5-10% fedt, råt	Pork, mince, 5-10% fat, raw	Grisekød (Svinekød)	Food!A671
+946	Kartoffel, gammel (februar - juni), rå	Potato, old (February to June), raw	Rod- og knoldgrøntsager	Food!A672
+948	Klipfisk, rå	Bacalao, cod, split, salted and dried, raw	Fiskeprodukter	Food!A673
+949	Grisekød, nakkefilet, helt afpudset (Nakkekotelet), rå	Pork, collar, defatted, raw	Grisekød (Svinekød)	Food!A674
+950	Jordskok, rå	Jerusalem artichoke, raw	Rod- og knoldgrøntsager	Food!A675
+952	Likør, kaffe	Liqueur, coffee	Likør	Food!A676
+955	Gås, kød, rå	Goose, flesh only, raw	And og gås	Food!A677
+956	Rundstykke, spansk	Bread, white, roll	Brød	Food!A678
+957	Grønkål, konserves	Kale, canned	Grøntsagskonserves	Food!A679
+958	Spinat, konserves	Spinach, canned	Grøntsagskonserves	Food!A680
+959	Kylling, kød og skind, rå	Chicken, flesh and skin, raw	Høns og kylling	Food!A681
+960	Makrel i tomat, konserves	Mackerel, in tomato sauce, canned	Fiskeprodukter	Food!A682
+961	Champignon, rå	Mushroom, raw	Svampe	Food!A683
+962	Roulade, abrikos	Swiss roll, apricot stuffing	Kager	Food!A684
+966	Oksekød, tykstegsfilet med kappe, rå	"Beef, rumpsteak ""cap on"", raw"	Oksekød	Food!A685
+967	Kiks, Marie	Biscuit, sweet	Kiks og småkager	Food!A686
+969	Karse, frisk	Cress, garden, raw	Krydderurter	Food!A687
+970	Bønnespirer, mung, rå	Bean sprouts, mung, raw	Friske bælgplanter	Food!A688
+971	Lakrids, sød	Liquorice, sweet	Slik	Food!A689
+972	Hindbærmarmelade	Marmalade, raspberry	Marmelade, gele o.l.	Food!A690
+973	Grisekød, skinkesteg af yderlår, med svær, rå	Pork, ham, silverside with rind, raw	Grisekød (Svinekød)	Food!A691
+975	Gaffelbidder	Herring, pickled, canned	Fiskeprodukter	Food!A692
+976	Persillerod, rå	Parsley root, raw	Rod- og knoldgrøntsager	Food!A693
+977	Vallepulver, tørret	Whey, sweet, dried	Valle og lactose	Food!A694
+978	Bønnespirer, uspec., rå	Bean sprouts, average values, raw	Friske bælgplanter	Food!A695
+979	Minarine, 30 %, vegetabilsk fedt	Margarine, 30 % fat, vegetable fat	Margariner	Food!A696
+980	Oksekød, tykbov (marvpibebov), rå	Beef, shoulder, ventral part	Oksekød	Food!A697
+981	Torsk, rogn, røget	Cod, roe, smoked	Fiskeindmad og rogn	Food!A698
+982	Medisterpølse, rå	Pork, sausage, Danish, raw	Kogt, røget, saltet eller tørret kød	Food!A699
+984	Kalvekød, middelfedt, råt	Veal, medium fat, raw	Kalvekød	Food!A700
+985	Grisekød, bov med svær, rå	Pork, hand with rind, raw	Grisekød (Svinekød)	Food!A701
+986	Smørbart blandingsprodukt, 80% fedt	Blended spread, 80% fat	Smør	Food!A702
+987	Skumfiduser, uspec.	Marshmellows, unspecified	Slik	Food!A703
+988	Grisekød, uspec., ca. 10 % fedt, råt	Pork, meat, approx. 10 % fat, raw	Grisekød (Svinekød)	Food!A704
+989	Sylte	Pork, brawn, head cheese	Pålægsvarer	Food!A705
+990	Kylling, vinge, kød og skind, rå	Chicken, wing, flesh and skin, raw	Høns og kylling	Food!A706
+991	Hvedebrød med fedtrige frø, store, industrifremstillet	Wheat bread, high fat seeds, industrially produced	Brød	Food!A707
+993	Brisling (sardin), i tomat, konserves	Sprat (sardine), in tomato sauce, canned	Fiskeprodukter	Food!A708
+994	Lammekød, bov, rå	Lamb, shoulder, raw	Fåre- og lammekød	Food!A709
+995	Fasan, kød og skind, rå	Pheasant, flesh and skin, raw	Fuglevildt	Food!A710
+997	Jordbærmarmelade	Marmalade, strawberry	Marmelade, gele o.l.	Food!A711
+998	Laks, atlantisk, vild, koldrøget	Salmon, Atlantic, wild, cold smoked	Fiskeprodukter	Food!A712
+1001	Pastiller, sukkerfri, uspec.	Pastilles, sugarfree, unspecified	Slik	Food!A713
+1002	Hellefisk, røget	Halibut, greenland, smoked	Fiskeprodukter	Food!A714
+1003	Grisekød, kam uden svær, ca. 3 mm spæk, rå	Pork, loin, defatted (approx. 3 mm fat), raw	Grisekød (Svinekød)	Food!A715
+1005	Blomkål, importeret, rå	Cauliflower, imported, raw	Blad- og stængelgrøntsager	Food!A716
+1006	Fruktose	Fructose	Andre sukkervarer	Food!A717
+1007	Salt, stensalt, køkkensalt	Salt, block	Salt	Food!A718
+1008	Karameller, blandede	Toffees, mixed	Slik	Food!A719
+1010	Leverpostej	Liver pâté, pork, Danish	Pålægsvarer	Food!A720
+1011	Æblegele	Apple jelly	Marmelade, gele o.l.	Food!A721
+1013	Solbærgele	Currant, black, jelly	Marmelade, gele o.l.	Food!A722
+1014	Grovbolle	Bread, white, roll, coarse grain	Brød	Food!A723
+1015	Smør, usaltet	Butter, salt not added	Smør	Food!A724
+1016	Gåsefedt	Goose fat	Animalske fedtstoffer	Food!A725
+1017	Lammekød, kølle, med fedt, rå	Lamb, leg with fat, raw	Fåre- og lammekød	Food!A726
+1018	Plantemargarine, 80%, stege/bage	Plant margarine, 80%, fry/bake	Margariner	Food!A727
+1019	Oksekød, tykkam, rå	Beef, chuck, raw	Oksekød	Food!A728
+1020	Margarine, 80 %, bordbrug, blød, vegetabilsk fedt	Margarine, 80 % fat, table use, soft, vegetable fat	Margariner	Food!A729
+1021	Skinke, røget, kogt	Pork, ham, smoked, boiled	Kogt, røget, saltet eller tørret kød	Food!A730
+1022	Chokolade, mørk	Chocolate, bitter	Chokoladevarer o.l.	Food!A731
+1024	Sild, marineret, kryddersild	Herring, pickled, spiced, canned	Fiskeprodukter	Food!A732
+1025	Kødrand, dybfrost	Pork, minced and bound with flour and egg, boiled, frozen	Færdigretter	Food!A733
+1026	Sild, røget	Herring, smoked	Fiskeprodukter	Food!A734
+1029	Grisekød, skinkeculotte af yderlår, ca. 5 mm spæk, råt	Pork, ham, silverside (M. Biceps Femoris), 5 mm rind, raw	Grisekød (Svinekød)	Food!A735
+1031	Laks, atlantisk, vild, gravad	Salmon, Atlantic, wild, gravad	Fiskeprodukter	Food!A736
+1032	Margarine, 80 %, bordbrug, vegetabilsk fedt	Margarine, 80 % fat, table use, vegetable fat	Margariner	Food!A737
+1034	Ansjos, marineret, konserves	Anchovy, pickled, canned	Fiskeprodukter	Food!A738
+1035	Brisling (ansjovis), marineret, konserves	Sprat, pickled, canned	Fiskeprodukter	Food!A739
+1036	Margarine, 80 %, stegning/bagning, animalsk og vegetabilsk fedt	Margarine, 80 % fat, for frying/baking, animal and vegetable fat	Margariner	Food!A740
+1037	Høne, kød og skind, rå	Chicken, hen, flesh and skin, raw	Høns og kylling	Food!A741
+1038	Margarine, 80 %, bordbrug, animalsk og vegetabilsk fedt	Margarine, 80 % fat, table use, animal and vegetable fat	Margariner	Food!A742
+1040	Oksekød, spidsbryst, råt	Beef, brisket, anterior part, raw	Oksekød	Food!A743
+1041	Poulard, kød og skind, rå	Poularde, flesh and skin, raw	Høns og kylling	Food!A744
+1042	Oksekød, tyndbov + mellembov, rå	Beef, shoulder, dorsal part, raw	Oksekød	Food!A745
+1043	Skinkepølse, pålæg	Pork, ham sausage	Pålægsvarer	Food!A746
+1044	Margarine, gennemsnit	Margarine, (more than 50 % fat), average	Margariner	Food!A747
+1045	Flødeskumskage, gåsebryst	Cream pastry, with jam, marzipan-covered	Kager	Food!A748
+1047	Hvedebrød, bolle, grov, med fedtrige frø, industrifremstillet	Rolls, wheat with coarse meal, high fat seeds, industrially produced	Brød	Food!A749
+1048	Skummetmælk, økologisk	Milk, skimmed, organic	Usyrnede mælkeprodukter	Food!A750
+1049	Skummetmælk	Milk, skimmed	Usyrnede mælkeprodukter	Food!A751
+1051	Bambusskud, rå	Bamboo shoots, raw	Blad- og stængelgrøntsager	Food!A752
+1052	Smør, saltet	Butter, salt added	Smør	Food!A753
+1053	Oksekød, uspec., middelfedt, råt	Beef, meat, approx. 15 % fat, raw	Oksekød	Food!A754
+1054	Sild, marineret, i madeirasauce	Herring, pickled, in madeira sauce, canned	Fiskeprodukter	Food!A755
+1055	Passionsfrugt, rå	Passion fruit, raw	Sydfrugt	Food!A756
+1056	Pølse, bierwurst	Pork sausage, bierwurst	Pålægsvarer	Food!A757
+1057	Syltetøj, uspec.	Jam, fruit, average values	Marmelade, gele o.l.	Food!A758
+1058	Grisekød, rullesteg af slag, råt	Pork, flank, raw	Grisekød (Svinekød)	Food!A759
+1059	Roulade, hindbær	Swiss roll, raspberry stuffing	Kager	Food!A760
+1060	Bayonneskinke, udbenet	Pork, ham, bayonne style, deboned	Kogt, røget, saltet eller tørret kød	Food!A761
+1061	Sukkerært (mangetout), rå	Sugar pea (Snow pea, Mangetout) raw	Friske bælgplanter	Food!A762
+1062	Roulade, uspec.	Swiss roll, unspecified	Kager	Food!A763
+1063	Rundstykke	Bread, roll, danish	Brød	Food!A764
+1064	Oksekød, culotte, rå	Beef, top, end of rump, raw	Oksekød	Food!A765
+1065	Lakrids, uspec.	Liquorice, average values	Slik	Food!A766
+1066	Minimælk, 0.5 % fedt	Milk, skimmed, 0.5 % fat	Usyrnede mælkeprodukter	Food!A767
+1067	Oksekød, hakket, 15-20% fedt, rå	Beef, mince, 15-20% fat, raw	Oksekød	Food!A768
+1068	Kærnemælk med citronsaft	Milk, buttermilk with lemon	Syrnede mælkeprodukter	Food!A769
+1069	Oksekød, tyndsteg med mørbrad, rå	Beef, T-bone steak, raw	Oksekød	Food!A770
+1070	Kalv- og svinekød, hakket kalv og flæsk, 15-20% fedt, råt	Veal and pork, mince, 15-20% fat, raw	Andet kød og ferske kødprodukter	Food!A771
+1071	Flødeskumskage, medalje	Cream pastry, shortbread with chocolate glaze	Kager	Food!A772
+1074	Jagtpølse, pålæg	Pork sausage, jagdwurst	Pålægsvarer	Food!A773
+1075	Kaffebønne, ristet, formalet	Coffee bean, roasted, ground	Kaffe, te og kakao	Food!A774
+1076	Grisekød, hakket, 15-20% fedt, råt	Pork, mince, 15-20% fat, raw	Grisekød (Svinekød)	Food!A775
+1077	Grisekød, kogestykke af bryst uden svær, ca. 2 mm spæk, rå	Pork, thin belly, lean, approx. 2 mm rind, raw	Grisekød (Svinekød)	Food!A776
+1078	Sild, marineret, i karrysauce	Herring, pickled, in curry sauce, canned	Fiskeprodukter	Food!A777
+1079	Kakao, instant, med mælk, pulver	Cocoa, instant, med milk, powder	Kaffe, te og kakao	Food!A778
+1080	Rødspætte, filet, paneret, friturestegt	Plaice, fillet, battered, deepfried	Fiskeprodukter	Food!A779
+1081	Risklid	Rice bran	Mel og klid	Food!A780
+1082	Oksekød, tyndstegsfilet med fedtkant, rå	Beef, sirloin, raw	Oksekød	Food!A781
+1083	Tørkage, kransekage	Pastry, garland cake	Kager	Food!A782
+1084	Hvedekim, rå	Wheat germ, raw	Korn og gryn	Food!A783
+1087	Kuller, paneret, stegt	Haddock, breaded, fried	Fiskeprodukter	Food!A784
+1088	Tun i olie, konserves	Tuna, in oil, canned	Fiskeprodukter	Food!A785
+1089	Skorzonerrod, rå	Black salsify, raw	Rod- og knoldgrøntsager	Food!A786
+1090	Fårekød, bov, rå	Mutton, shoulder, raw	Fåre- og lammekød	Food!A787
+1091	Kylling, kød og skind, grillstegt	Chicken, flesh and skin, grilled	Høns og kylling	Food!A788
+1092	Chokolade, koge-	Chocolate, plain, couverture	Chokoladevarer o.l.	Food!A789
+1093	Wienerpølse, kogt, fastfood	Frankfurt sausage, boiled, fast food	Kogt, røget, saltet eller tørret kød	Food!A790
+1094	Flødeskumskage, napoleonskage	Cream pastry, puff pastry with jam	Kager	Food!A791
+1095	Mælkebøtte, blade, rå	Dandelion, leaves, raw	Blad- og stængelgrøntsager	Food!A792
+1096	Kanel, stang	Cinnamon stick	Krydderier	Food!A793
+1098	Sirup	Syrup, kitchen	Andre sukkervarer	Food!A794
+1099	Paté, pålæg	Pate, liver	Pålægsvarer	Food!A795
+1100	Kantarel, rå	Chanterelle, raw	Svampe	Food!A796
+1101	Kødpølse, pålæg	Pork sausage, saveloy type	Pålægsvarer	Food!A797
+1102	Sapote, stor sapodil, rå	Sapotes, raw	Sydfrugt	Food!A798
+1103	Flæskesvær, snacks	Pork scratchings	Chips og snacks	Food!A799
+1104	Malakoffpølse, pålæg	Pork sausage, malakoff	Pålægsvarer	Food!A800
+1105	Makrel, filet, naturel, konserves	Mackerel, filet, in natural juices, canned	Fiskeprodukter	Food!A801
+1106	Ribbensstegssandwich	Sandwich, rib roast	Sandwich, burger, hotdog, pita o.l.	Food!A802
+1107	Cacaoskummetmælk	Milk, skimmed, with chocolate	Usyrnede mælkeprodukter	Food!A803
+1108	Cacaoskummetmælk (UHT)	Milk, skimmed, with chocolate (UHT)	Usyrnede mælkeprodukter	Food!A804
+1109	Oksekød, højrebsfilet med kappe, rå	"Beef, striploin ""cap on"", raw"	Oksekød	Food!A805
+1110	Camembert, 30+	Cheese, Camembert, 30 % fidm.	Blød løbeost	Food!A806
+1111	Lucernespirer, rå	Alfalfa seeds, sprouted, raw	Friske bælgplanter	Food!A807
+1112	Grisekød, uspec., ca. 20 % fedt, råt	Pork, meat, approx. 20 % fat, raw	Grisekød (Svinekød)	Food!A808
+1114	Lakrids, salt	Liquorice, salt	Slik	Food!A809
+1115	Kiks, 20-30% fuldkorn, digestivetype	Biscuit, 20-30% wholemeal, digestive type	Kiks og småkager	Food!A810
+1117	Grisekød, mellemkam med svær, rå	Pork, loin with rind, raw	Grisekød (Svinekød)	Food!A811
+1118	Vingummi	Fruit gums	Slik	Food!A812
+1120	Brisling (sardin), i olie, konserves	Sprat (sardine), in oil, canned	Fiskeprodukter	Food!A813
+1121	Sardin, i olie, konserves	Sardine, in oil, canned	Fiskeprodukter	Food!A814
+1122	Kiks til ost, Cream Crackers	Cream Crackers	Kiks og småkager	Food!A815
+1124	Grisekød, kogestykke af bryst med svær, rå	Pork, thin belly with rind, raw	Grisekød (Svinekød)	Food!A816
+1125	Modermælk, colostrum	Human milk, colostrum	Modermælk og modermælkserstatning	Food!A817
+1126	Morgenmadsprodukt, Havrefras	Breakfast cereal, Havrefras	Morgenprodukter	Food!A818
+1128	Pølse, cervelatpølse, pålæg	Pork/beef sausage, saveloy type	Pålægsvarer	Food!A819
+1131	Mintgele	Mint jelly	Marmelade, gele o.l.	Food!A820
+1132	Sild, høstsild, fedsild, rå	Herring, autumn, raw	Fed fisk	Food!A821
+1134	Spædbørnsmad, modermælkserstatning, lavt jernindhold, drikkeklar	Baby food, infant formula, low iron content, prepared	Spædbørnsmad	Food!A822
+1135	Vekao	Vecao	Chokoladevarer o.l.	Food!A823
+1136	Medisterpølse, røget	Pork, mettwurst, smoked	Kogt, røget, saltet eller tørret kød	Food!A824
+1137	Bacon i skiver, rå	Bacon, sliced, raw	Kogt, røget, saltet eller tørret kød	Food!A825
+1138	Sandwich med skinke og ost, toasted, fastfood (Parisertoast)	Sandwich with ham and cheese, toasted, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A826
+1142	Lucerne, alfalfa, frø	Alfalfa seeds	Tørrede bælgplanter	Food!A827
+1143	Wienerpølse	Pork, sausage, frankfurter	Kogt, røget, saltet eller tørret kød	Food!A828
+1147	Dressing, mayonnaise	Salad dressing, mayonnaise	Dressings	Food!A829
+1148	Rugsigtemel (udmalingsgrad ca. 70 %)	Rye-flour, bolted (extraction rate 70 %)	Mel og klid	Food!A830
+1149	Oksekød, entrecote med kappe, rå	"Beef, entrecote ""cap on"", raw"	Oksekød	Food!A831
+1150	Kippers i olie, konserves	Kippers, in oil, canned	Fiskeprodukter	Food!A832
+1152	Spegesild	Herring, salted, ripened	Fiskeprodukter	Food!A833
+1153	Letmælkskefir	Milk, 1.5 % fat, cultured, kefir	Syrnede mælkeprodukter	Food!A834
+1154	Letmælk, økologisk	Milk, partly skimmed, organic, 1.5 % fat	Usyrnede mælkeprodukter	Food!A835
+1156	Dressing, olie-eddike	Salad dressing, oil and vinegar	Dressings	Food!A836
+1157	Muskatnød, hel	Nutmeg, whole	Krydderier	Food!A837
+1158	Rullepølse, pålæg	Pork, flank, spiced, cooked	Pålægsvarer	Food!A838
+1159	Rosenkål, vinter (januar til april), rå	Brussels sprouts, winter (January to April), raw	Blad- og stængelgrøntsager	Food!A839
+1160	Kørvel, rå	Chervil, raw	Blad- og stængelgrøntsager	Food!A840
+1161	Pølse, bratwurst, thüringer	Pork sausage, Thüringer bratwurst	Kogt, røget, saltet eller tørret kød	Food!A841
+1162	Jordnøddesmør	Peanut butter	Nøddeprodukter	Food!A842
+1163	Pølse, krakowpølse	Pork sausage, polony type	Kogt, røget, saltet eller tørret kød	Food!A843
+1164	Majs, kerner, konserves	Sweetcorn, kernels, canned	Grøntsagskonserves	Food!A844
+1166	Æble, tørret	Apple, dried	Tørrede frugt og bær produkter	Food!A845
+1167	Modermælk, overgangsmælk (10. dag efter fødslen)	Human milk, transitional (10th day post partum)	Modermælk og modermælkserstatning	Food!A846
+1169	Yoghurt, med frugt, 1.5 % fedt	Yogurt, with fruit, 1.5 % fat	Syrnede mælkeprodukter	Food!A847
+1171	Kalvekød, fedt, råt	Veal, fat, raw	Kalvekød	Food!A848
+1172	Sprængt nakke, grisekød	Pork, neck, smoked, boiled	Pålægsvarer	Food!A849
+1173	Småkage, uspec.	Biscuit, sweet	Kiks og småkager	Food!A850
+1174	Fløde 38 %, piskefløde	Cream, whipping, 38 % fat	Usyrnede mælkeprodukter	Food!A851
+1176	Honning	Honey	Honning	Food!A852
+1178	Sojadrik, kommercielt tilberedt, ikke beriget	Beverages, soy, commercially prepared, unfortified	Plantebaserede alternativer til mælkeprodukter	Food!A853
+1180	Modermælk, moden	Human milk, mature	Modermælk og modermælkserstatning	Food!A854
+1181	Creme fraiche 38 %	Cream, cultured, 38 % fat	Syrnede mælkeprodukter	Food!A855
+1182	Laks, atlantisk, vild, saltet	Salmon, Atlantic, wild, salted	Fed fisk	Food!A856
+1184	Blodpølse, kogt	Black pudding, boiled	Kogt, røget, saltet eller tørret kød	Food!A857
+1187	Æg, høne, blomme, saltet, pasteuriseret	Eggs, chicken, yolk, salted, pasteurized	Flydende æg	Food!A858
+1188	Bækforel, filet, røget	Charr, fillet, smoked	Fiskeprodukter	Food!A859
+1189	Cacaomælk (UHT)	Milk, with chocolate, partly skimmed, 1.5 % fat (UHT)	Usyrnede mælkeprodukter	Food!A860
+1190	Gelatine	Gelatin	Bouillon, ekstrakter o.l.	Food!A861
+1191	Minarine, gennemsnit	Margarine, (less than 50 % fat), average	Margariner	Food!A862
+1192	Wienerpølse, ristet, fastfood	Frankfurt sausage, fried, fast food	Kogt, røget, saltet eller tørret kød	Food!A863
+1193	Pekannød, olieristet	Pecans, oil roasted	Nødder	Food!A864
+1194	Pecannød, tørristet	Pecans, dry roasted	Nødder	Food!A865
+1195	Minarine, 40 %, vegetabilsk fedt	Margarine, 40 % fat, vegetable fat	Margariner	Food!A866
+1196	Rosenkål, efterår (oktober til december), rå	Brussels sprouts, automn (October to December), raw	Blad- og stængelgrøntsager	Food!A867
+1198	Boghvedemel	Buckwheat flour	Mel og klid	Food!A868
+1199	Gær, tørret	Yeast, dried	Gær og hævemiddel	Food!A869
+1200	Due, vildt, kød og skind, rå	Squab (pigeon), raw	Fuglevildt	Food!A870
+1201	Grisekød, stegestykke af bryst, uden svær, ca. 2 mm spæk, rå	Pork, thick belly, defatted, approx. 2 mm rind, raw	Grisekød (Svinekød)	Food!A871
+1202	Smelteost, 20+	Cheese, processed, 20 % fidm.	Smelteost	Food!A872
+1203	Danbo, 20+	Cheese, firm, Danbo, 20 % fidm.	Fast løbeost	Food!A873
+1204	Tang, kombu, tørret	Seaweed, kombu, dried	Tang og tangprodukter	Food!A874
+1205	Cacaomælk	Milk, with chocolate, partly skimmed, 1.5 % fat	Usyrnede mælkeprodukter	Food!A875
+1206	Kakao, instant, uden mælk, pulver	Cocoa, instant, without milk, powder	Kaffe, te og kakao	Food!A876
+1207	Gærekstrakt, marmite	Yeast extract, Marmite	Bouillon, ekstrakter o.l.	Food!A877
+1209	Pommes frites, friturestegt, fastfood	French fries, deepfried, fast food	Andre sammensatte fødevarer	Food!A878
+1210	Æg, blomme, tilsat sukker, pasteuriseret, dybfrost	Egg, hen, yolk, sugar added, pasteurized, frozen	Flydende æg	Food!A879
+1211	Ost, fast, 20+, alle typer	Cheese, firm, 20 % fidm., all varieties	Fast løbeost	Food!A880
+1215	Flødeost, 60+	Cheese, Cream, 60 % fidm.	Blød løbeost	Food!A881
+1216	Tomatpure, koncentreret	Tomato paste, concentrated	Grøntsagskonserves	Food!A882
+1217	Sojabønner, tørrede, rå	Beans, soy, dried, raw	Tørrede bælgplanter	Food!A883
+1218	Kødekstrakt, terning	Meat extract, cube	Bouillon, ekstrakter o.l.	Food!A884
+1220	Makrel, røget	Mackerel, smoked	Fiskeprodukter	Food!A885
+1221	Kogt oksebryst, pålæg	Beef brisket, soaked in brine	Pålægsvarer	Food!A886
+1224	Kammerjunkere	Biscuit, sweet	Kiks og småkager	Food!A887
+1225	Risengryn, grødris, polerede, rå	Rice groats, raw	Korn og gryn	Food!A888
+1226	Skinke, røget	Pork, ham, smoked	Kogt, røget, saltet eller tørret kød	Food!A889
+1227	Smelteost, 30+	Cheese, processed, 30 % fidm.	Smelteost	Food!A890
+1228	Brie, 45+	Cheese, Brie, 45 % fidm.	Blød løbeost	Food!A891
+1229	Kylling, kød og skind, paneret, friturestegt	Chicken, flesh and skin, battered, deepfried	Høns og kylling	Food!A892
+1230	Æg, høne, blomme, rå	Egg, chicken, yolk, raw	Friske æg	Food!A893
+1232	Oksekød, uspec., fedt, råt	Beef, meat, approx. 25 % fat, raw	Oksekød	Food!A894
+1233	Oksekød, tyndbryst, råt	Beef, brisket, posterior part, raw	Oksekød	Food!A895
+1234	Lammekød, uspec., råt	Lamb, meat, average values, raw	Fåre- og lammekød	Food!A896
+1235	Camembert, 45+	Cheese, Camembert, 45 % fidm.	Blød løbeost	Food!A897
+1236	Kylling, kød og skind, friturestegt	Chicken, flesh and skin, deepfried	Høns og kylling	Food!A898
+1237	Oksekød, tykbryst, råt	Beef, brisket, middle part, raw	Oksekød	Food!A899
+1238	Sildepostej	Bucklingpaté (sweet cured herring, smoked)	Fiskeprodukter	Food!A900
+1240	Boghvedegryn, rå	Buckwheat groats, raw	Korn og gryn	Food!A901
+1243	Feta, 50+	Cheese, semihard, Feta, 50 % fidm	Halvfast løbeost	Food!A902
+1244	Skummetmælksost, max. 5+	Cheese, firm, skimmed milk, max. 5 % fidm.	Fast løbeost	Food!A903
+1246	Tomatpure	Tomato puree	Grøntsagskonserves	Food!A904
+1248	Ål, rå	Eel, raw	Fed fisk	Food!A905
+1249	Grisekød, stegestykke af bryst med svær, rå	Pork, thick belly with rind, raw	Grisekød (Svinekød)	Food!A906
+1251	Oksekød, tværreb, råt	Beef, flatribs (short ribs), raw	Oksekød	Food!A907
+1252	Ris, polerede, rå	Rice, polished, raw	Korn og gryn	Food!A908
+1253	Bouillon, oksekød, koncentreret, terning	Bouillon, beef, concentrated, cube	Bouillon, ekstrakter o.l.	Food!A909
+1255	Rismel	Rice flour	Mel og klid	Food!A910
+1256	Kakao, pulver	Cocoa, powder	Kaffe, te og kakao	Food!A911
+1257	Oliven, sorte, saltede, i olie	Olives, black, salted, in oil	Konserves og syltet bær og frugt	Food!A912
+1258	Rugmel, halvsigtet (udmalingsgrad ca. 85 %)	Rye flour, bolted (extraction rate 85 %)	Mel og klid	Food!A913
+1259	Danbo, 30+	Cheese, firm, Danbo, 30 % fidm.	Fast løbeost	Food!A914
+1261	Oksekød, slag, råt	Beef, flank, raw	Oksekød	Food!A915
+1262	Tomatketchup	Tomato ketchup, bottled	Sennep, ketchup, pesto o.l.	Food!A916
+1265	Sødmælk (UHT)	Milk, whole, 3.5, (UHT), % fat	Usyrnede mælkeprodukter	Food!A917
+1266	Sødmælk, økologisk	Milk, whole, organic, 3.5 % fat	Usyrnede mælkeprodukter	Food!A918
+1268	Lammekød, rygstykke, råt	Lamb, loin, raw	Fåre- og lammekød	Food!A919
+1269	Grisekød, uspec., fedt, råt	Pork, meat, approx. 32 % fat, raw	Grisekød (Svinekød)	Food!A920
+1270	Yoghurt med jordbær	Yoghurt with strawberries	Syrnede mælkeprodukter	Food!A921
+1271	Ris, parboiled, rå	Rice, parboiled, raw	Korn og gryn	Food!A922
+1272	Kartoffelmel	Potato flour	Stivelsesprodukter	Food!A923
+1273	Yoghurt med skovbær	Yoghurt with mixed berries	Syrnede mælkeprodukter	Food!A924
+1274	Ost, fast, 30+, alle typer	Cheese, firm, 30 % fidm., all varieties	Fast løbeost	Food!A925
+1275	Spædbørnsmad, modermælkserstatning, højt jernindhold, pulver	Baby food, infant formula, high iron content, powder	Spædbørnsmad	Food!A926
+1276	Fersken, tørret	Peach, dried	Tørrede frugt og bær produkter	Food!A927
+1277	Camembert, 50+	Cheese, Camembert, 50 % fidm.	Blød løbeost	Food!A928
+1284	Yoghurt med peach melba	Yoghurt with peach melba	Syrnede mælkeprodukter	Food!A929
+1286	Yoghurt, sødmælk, med frugt	Yoghurt, whole milk, with fruit	Syrnede mælkeprodukter	Food!A930
+1288	Maribo, 30+	Cheese, firm, Maribo, 30 % fidm.	Fast løbeost	Food!A931
+1289	Yoghurt med pære og banan	Yoghurt with pear and banana	Syrnede mælkeprodukter	Food!A932
+1290	Yoghurt med kirsebær	Yoghurt with cherries	Syrnede mælkeprodukter	Food!A933
+1291	A38, acidophilus tykmælk af sødmælk, 3,5% fedt	Milk, acidophilus cultured from whole milk, 3.5% fat	Syrnede mælkeprodukter	Food!A934
+1292	Birkes, frø	Poppy seeds	Fedtrige frø	Food!A935
+1294	Bygmel	Barley flour, raw	Mel og klid	Food!A936
+1295	Pastiller, med sukker, uspec.	Pastilles, sugar added, unspecified	Slik	Food!A937
+1296	Pasta, kogt	Pasta, boiled	Pastaprodukter	Food!A938
+1297	Majsmel	Corn flour	Mel og klid	Food!A939
+1299	Mozzarella, 30+	Cheese, semihard, Mozzarella, 30 % fidm.	Fast løbeost	Food!A940
+1301	Hvedemel	Wheat flour	Mel og klid	Food!A941
+1302	Ål, røget	Eel, smoked	Fiskeprodukter	Food!A942
+1304	Flødeost, 70+	Cheese, Cream, 70 % fidm.	Blød løbeost	Food!A943
+1305	Yoghurt med müsli	Yoghurt with müsli	Syrnede mælkeprodukter	Food!A944
+1308	Hvedemel, bagerimel	Wheat flour, breadmaking (extraction rate 75%)	Mel og klid	Food!A945
+1311	Hvedegryn, mannagryn	Semolina	Korn og gryn	Food!A946
+1312	Bagepulver	Baking powder	Gær og hævemiddel	Food!A947
+1313	Brie, 50+	Cheese, Brie, 50 % fidm.	Blød løbeost	Food!A948
+1314	Grønne ærter, konserves	Peas, green, canned	Konserves af bælgplanter	Food!A949
+1315	Lammekød, slag, råt	Lamb, flank, raw	Fåre- og lammekød	Food!A950
+1316	Lammekød, bryst, råt	Lamb, breast, raw	Fåre- og lammekød	Food!A951
+1317	Bønnespirer, soja, rå	Beansprouts, soy, raw	Friske bælgplanter	Food!A952
+1318	Samsø, 30+	Cheese, firm, Samsoe, 30 % fidm.	Fast løbeost	Food!A953
+1320	Gedemælk	Goat milk	Usyrnede mælkeprodukter	Food!A954
+1323	Tidselolie	Thistle oil	Vegetabilske fedtstoffer	Food!A955
+1333	Majskimolie	Oil, corn germ	Vegetabilske fedtstoffer	Food!A956
+1334	Theboller o.l. (bløddejsboller)	Rolls, sweet dough type	Brød	Food!A957
+1335	Hvedekimolie	Wheat germ oil	Vegetabilske fedtstoffer	Food!A958
+1345	Bomuldsfrøolie	Oil, cotton seed	Vegetabilske fedtstoffer	Food!A959
+1351	Sorbitol	Sorbitol	Andre sukkervarer	Food!A960
+1355	Palmeolie	Oil, palm	Vegetabilske fedtstoffer	Food!A961
+1364	Kakaosmør	Oil, cocoa butter	Vegetabilske fedtstoffer	Food!A962
+1369	Sennep, pulver	Mustard powder	Sennep, ketchup, pesto o.l.	Food!A963
+1377	Palmekerneolie	Palm kernel oil	Vegetabilske fedtstoffer	Food!A964
+1380	Jordnøddeolie	Peanut oil	Vegetabilske fedtstoffer	Food!A965
+1382	Solsikkeolie	Sunflower oil	Vegetabilske fedtstoffer	Food!A966
+1384	Valnøddeolie	Walnut oil	Vegetabilske fedtstoffer	Food!A967
+1390	Rødbede, dansk, rå	Beet, red, danish, raw	Rod- og knoldgrøntsager	Food!A968
+1391	Grønkål, dansk, rå	Kale, Danish, raw	Blad- og stængelgrøntsager	Food!A969
+1394	Salat, Iceberg, dansk, rå	Lettuce, iceberg (incl. crisphead types), danish, raw	Blad- og stængelgrøntsager	Food!A970
+1396	Torsk, levertran	Cod liver oil	Animalske fedtstoffer	Food!A971
+1406	Melboller, dybfrost	Dumplings, frozen	Supper og suppeprodukter	Food!A972
+1412	Sesamolie	Oil, sesame	Vegetabilske fedtstoffer	Food!A973
+1413	Salat, Iceberg, importeret, rå	Lettuce, iceberg (incl. crisphead types), imported, raw	Blad- og stængelgrøntsager	Food!A974
+1414	Sukker, brunt rørsukker	Sugar, brown cane sugar	Sukker	Food!A975
+1415	Majsolie	Corn oil	Vegetabilske fedtstoffer	Food!A976
+1418	Hørfrøolie	Linseed oil	Vegetabilske fedtstoffer	Food!A977
+1420	Rugbrød, soft, uden fedtrige frø, uden kerner, industrifremstillet	Rye bread, soft, no high fat seeds, industrially produced	Brød	Food!A978
+1427	Hvedebrød, italiensk type, stort, detailbageri	Wheat bread, italien type, retail bakery	Brød	Food!A979
+1429	Vindruekerneolie	Oil, grapeseed	Vegetabilske fedtstoffer	Food!A980
+1440	Kokosolie	Oil, coconut	Vegetabilske fedtstoffer	Food!A981
+1454	Levertran (Sej)	Saithe (UK), pollock (US), liver oil	Animalske fedtstoffer	Food!A982
+1455	Oksetalg	Fat, beef tallow	Animalske fedtstoffer	Food!A983
+1461	Sojaolie	Soyabean oil, refined	Vegetabilske fedtstoffer	Food!A984
+1465	Fiskefilet, paneret, friturestegt, fastfood	Fish fillet, breaded, deepfried, fast food	Fiskeprodukter	Food!A985
+1467	Olivenolie	Olive oil	Vegetabilske fedtstoffer	Food!A986
+1483	Rapsolie	Oil, rape seed (no eruca acid)	Vegetabilske fedtstoffer	Food!A987
+1485	Selleri, rod, dansk, rå	Celeriac, celery root, danish, raw	Rod- og knoldgrøntsager	Food!A988
+1492	Rucola, rå	Arugula, rocket, raw	Blad- og stængelgrøntsager	Food!A989
+1507	Græskarkerner, tørret	Pumpkin seed, dried	Fedtrige frø	Food!A990
+1512	Hvedemel, durum	Durum wheat flour	Mel og klid	Food!A991
+1521	Hvedebrød, fint, store, industrifremstillet	Wheat bread, white, industrially produced	Brød	Food!A992
+1522	Hvedebrød, fint, store, detailbageri	Bread, white, large, retail bakery	Brød	Food!A993
+1523	Hvedebrød, groft, store, industrifremstillet	Wheat bread, with coarse meal, industrially produced	Brød	Food!A994
+1524	Hvedebrød, groft, store, detailbageri	Wheat bread, large, with coarse meal, retail bakery	Brød	Food!A995
+1548	Tigerreje, opdræt, rå, dybfrost	Tiger prawn, aquaculture, raw, frozen	Skaldyr og produkter heraf	Food!A996
+1549	Reje, sort tiger-, opdræt, kogt, dybfrost	Prawn, giant tiger, aquaculture, boiled, frozen	Skaldyr og produkter heraf	Food!A997
+1552	Laks, atlantisk, opdræt, koldrøget	Salmon, Atlantic, aquaculture, cold smoked	Fiskeprodukter	Food!A998
+1553	Laks, atlantisk, opdræt, varmrøget	Salmon, atlantic, aquaculture, hot smoked	Fiskeprodukter	Food!A999
+1570	Hvid hvede, melmix	White Wheat, whole grain flour, ready-to-bake	Mel og klid	Food!A1000
+1573	Småkage, hvede, traditionelle danske, industrifremstillet	Butter cookie, wheat, Danish, industrially produced	Kiks og småkager	Food!A1001
+1574	Småkage, cookie (amerikansk type), industrifremstillet	American inspired cookie	Kiks og småkager	Food!A1002
+1575	Småkage, havreflager, industrifremstillet	Cookies, oat flakes, industrially produced	Kiks og småkager	Food!A1003
+1576	Småkage, brunkage, industrifremstillet	Butter cookie, brown, (Danish), industrially produced	Kiks og småkager	Food!A1004
+1577	Småkage, pebernød, industrifremstillet	Biscuit, sweet, pepper nuts, Danish tradition, industrially produced	Kiks og småkager	Food!A1005
+1578	Småkage, klejne, industrifremstillet	Cookies, Klenät, industrially produced	Kiks og småkager	Food!A1006
+1579	Småkage, med lavt sukkerindhold (sukkerfri, light) industrifremstillet	Cookies, low sugar content, industrially produced	Kiks og småkager	Food!A1007
+1580	Småkage, kokoskager, industrifremstillet	Cookies, coconut, industrially produced	Kiks og småkager	Food!A1008
+1581	Kage, trøffelprodukt / koldprodukt, industrifremstillet	Cookie, truffle product / unbaked, industrially produced	Kager	Food!A1009
+1582	Kransekage, industrifremstillet	Wreath cake, almond based, Danish tradition	Kager	Food!A1010
+1584	Babymajs, rå	Sweetcorn, baby, on-the-cob, raw	Frugt-grøntsager	Food!A1011
+1585	Pomelo, rå	Pomelo (pommelo; shaddock), raw	Sydfrugt	Food!A1012
+1586	Kiks, rug	Biscuit, rye	Kiks og småkager	Food!A1013
+1587	Kiks, hvede, sød, med tyk chokolade	Biscuit, wheat, sweet with thick chocolate	Kiks og småkager	Food!A1014
+1588	Kiks, dobbelte, hvede, søde	Biscuit, double, wheat, sweet	Kiks og småkager	Food!A1015
+1589	Kiks, havre, søde	Biscuit, oat, sweet	Kiks og småkager	Food!A1016
+1590	Kiks, havre, søde, med chokolade	Biscuit, oat, sweet with chokolate	Kiks og småkager	Food!A1017
+1591	Müslibar	Granola bar	Kiks og småkager	Food!A1018
+1592	Vaffelrør	Wafer sticks	Kiks og småkager	Food!A1019
+1595	Kiks, grov med frugt eller grønt	Biscuit, coarse grain with fruit and vegetables	Kiks og småkager	Food!A1020
+1596	Skummetmælk, 0.1 % fedt	Milk, skimmed, 0.1 % fat	Usyrnede mælkeprodukter	Food!A1021
+1597	Yoghurt naturel, 1.5 % fedt	Yogurt plain, low fat, 1.5 % fat	Syrnede mælkeprodukter	Food!A1022
+1598	Yoghurt naturel, 0.1 % fedt	Yogurt low fat, 0.1 % fat	Syrnede mælkeprodukter	Food!A1023
+1607	Hvid hvede brød, groft, store, detailbageri	Bread, wheat, white wheat, wholw grain, retail bakery	Brød	Food!A1024
+1608	Hvid hvede bolle, grov, industrifremstillet	Rolls, White Wheat, whole grain, industrially produced	Brød	Food!A1025
+1609	Hvid hvede brød, groft, store, industrifremstillet	Bread, wheat, white wheat, wholw grain, industrially produced	Brød	Food!A1026
+1610	Sild, Østersø, uspecificeret, rå	Herring, Baltic Sea, unspecified, raw	Fed fisk	Food!A1027
+1611	Oksekød, hakket, 5-10% fedt, rå	Beef, mince, 5-10% fat, raw	Oksekød	Food!A1028
+1612	Grisekød, hakket, 10-15% fedt, råt	Pork, mince, 10-15% fat, raw	Grisekød (Svinekød)	Food!A1029
+1613	Kalkunkød, hakket, 5-10% fedt, råt	Turkey, mince, 5-10% fat, raw	Kalkun	Food!A1030
+1615	Burger med lille bøf, salat og dressing, fastfood	Hamburger, small patty, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1031
+1616	Burger med medium bøf, salat og dressing, fastfood	Hamburger, medium patty, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1032
+1617	Burger med stor bøf, salat og dressing, fastfood	Hamburger, large patty, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1033
+1618	Burger med bøf og bacon, salat og dressing, fastfood	Hamburger and bacon, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1034
+1619	Burger med bøf og ost, salat og dressing, fastfood	Cheeseburger, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1035
+1620	Burger med bøf, bacon og ost, salat og dressing, fastfood	Hamburger, bacon and cheese, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1036
+1621	Burger med kylling, salat og dressing, fastfood	Hamburger, chicken, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1037
+1622	Sandwich med kylling, salat og dressing, fastfood	Sandwich with chicken, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1038
+1623	Sandwich med kylling og bacon, salat og dressing, fastfood	Sandwich with chicken and bacon, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1039
+1624	Sandwich med skinke og ost, salat og dressing, fastfood	Sandwich, ham and cheese, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1040
+1625	Sandwich med æg / rejer, salat og dressing, fastfood	Sandwich with eggs / shrimp, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1041
+1626	Sandwich med fisk, salat og dressing, fastfood	Sandwich with seafood, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1042
+1627	Sandwich med kebab, salat og dressing, fastfood	Sandwich with kebab, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1043
+1628	Sandwich med ribbenssteg, rødkål og agurk, fastfood	Sandwich with roast pork, red cabbage and cucumber pickles, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1044
+1629	Trekantsandwich med kylling og bacon, salat og dressing, fastfood	Triangle sandwich with chicken and bacon, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1045
+1630	Trekantsandwich med skinke og ost, salat og dressing, fastfood	Triangle sandwich with ham and cheese, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1046
+1631	Trekantsandwich med æg, salat og dressing, fastfood	Triangle sandwich with eggs, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1047
+1632	Sandwich med frikadelle, salat og dressing, fastfood	Sandwich with meatball, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1048
+1633	Pitasandwich med kebab, salat og dressing, fastfood	Pita sandwich with kebab, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1049
+1634	Pitasandwich med kylling, salat og dressing, fastfood	Pita sandwich with chicken, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1050
+1635	Pitasandwich med rejer, salat og dressing, fastfood	Pita sandwich with shrimp, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1051
+1636	Pitasandwich med falafel, salat og dressing, fastfood	Pita sandwich with falafel, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1052
+1637	Pitasandwich med salat og dressing, fastfood	Pita sandwich with salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1053
+1638	Dürumrulle med kebab, salat og dressing, fastfood	Dürüm roll with kebab, salad and dressing, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1054
+1639	Pølse med bacon, ristet, fastfood	Bacon-Wrapped Frankfurt sausage, freid, fast food	Andre sammensatte fødevarer	Food!A1055
+1640	Fransk hot dog, fastfood	French Hotdog, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1056
+1641	Hot dog, almindelig, fastfood	Hotdog, fast food	Sandwich, burger, hotdog, pita o.l.	Food!A1057
+1642	Pølsemix med pommes frites, fastfood	Frankfurt sausage mix, fried, with frensh fries, fast food	Andre sammensatte fødevarer	Food!A1058
+1643	Kebabmix med pommes frites, friturestegt, fastfood	Kebab mix and french fries, deepfried, fast food	Andre sammensatte fødevarer	Food!A1059
+1644	Kylling, grillstegt, fastfood	Chicken, grilled, fast food	Andre sammensatte fødevarer	Food!A1060
+1645	Kyllingenuggets, friturestegt, fastfood	Chicken nuggets, deepfried, fast food	Andre sammensatte fødevarer	Food!A1061
+1646	Pizza med tomat og ost, fastfood	Pizza with tomato and cheese, fast food	Pizza	Food!A1062
+1647	Pizza med fisk, tomat og ost, fastfood	Pizza with seafood, tomato and cheese, fast food	Pizza	Food!A1063
+1648	Pizza med salami, tomat og ost, fastfood	Pizza with salami, tomato and cheese, fast food	Pizza	Food!A1064
+1649	Pizza med grønt og frugt, tomat og ost, fastfood	Pizza with vegetables, fruit, tomato and cheese, fast food	Pizza	Food!A1065
+1650	Pizza med kød, tomat og ost, fastfood	Pizza with meat, tomato and cheese, fast food	Pizza	Food!A1066
+1651	Pizza med kød og fisk, tomat og ost, fastfood	Pizza with meat and seafood, tomato and cheese, fast food	Pizza	Food!A1067
+1652	Fiskefilet, paneret, stegt, delikatesse	Fish fillet, breaded, fried, delicatessens	Fiskeprodukter	Food!A1068
+1653	Tun, gulfinnet, rå	Tuna, yellowfin, raw	Mager fisk	Food!A1069
+1654	Reje, dybvands, kogt, i lage	Shrimp, boiled, in brine	Skaldyr og produkter heraf	Food!A1070
+1655	Laks, atlantisk, opdræt, gravad	Salmon, atlantic, aquaculture, gravad	Fiskeprodukter	Food!A1071
+1656	Skrubbe, filet, paneret, rå, dybfrost	Flounder, fillet, breaded, raw, frozen	Fiskeprodukter	Food!A1072
+1657	Fiskepinde, panerede, dybfrost	Fish fingers, breaded, frozen	Fiskeprodukter	Food!A1073
+1658	Laks, atlantisk, opdræt, rå	Salmon, atlantic, aquaculture, raw	Fed fisk	Food!A1074
+1659	Laks, Stillehavs-, vild, rå	Salmon, pacific, wild, raw	Mellemfed fisk	Food!A1075
+1660	Hajmalle, rå, dybfrost	Striped catfish, raw, frozen	Mager fisk	Food!A1076
+1661	Blåmusling, kogt	Blue mussel, boiled	Bløddyr og produkter heraf	Food!A1077
+1662	Æg, høne, burhøns, rå	Eggs, chicken, battery hens, raw	Friske æg	Food!A1078
+1663	Æg, høne, frilands høns, rå	Eggs, chicken, free-range (outdoor) hens, raw	Friske æg	Food!A1079
+1664	Æg, høne, skrabehøns, rå	Eggs, chicken, free-range hens (indoor), raw	Friske æg	Food!A1080
+1665	Æg, høne, økologisk drift, rå	Eggs, chicken, organic farming, raw	Friske æg	Food!A1081
+1666	Æg, høne, kogt, dybfrost	Eggs, chicken, boiled, frozen	Ægprodukter	Food!A1082
+1667	Æg, høne, blomme, pasteuriseret	Eggs, chicken, yolk, pasteurized	Flydende æg	Food!A1083
+1668	Æg, høne, røræg, industrifremstillet	Eggs, chicken, scrambled, industrially produced	Ægprodukter	Food!A1084
+1669	Æg, høne, røræg mix, industrifremstillet	Eggs, chicken, scrambled eggs mix, industrially produced	Ægprodukter	Food!A1085
+1670	Rugbrød, mørkt, industrifremstillet	Rye bread, dark, industrially produced	Brød	Food!A1086
+1671	Rugbrød, fuldkorn, industrifremstillet	Rye bread, dark, whole grains, industrially produced	Brød	Food!A1087
+1672	Hvedebrød, groft, med fedtrige frø, stort, detailbageri	Wheat bread, with coarse meal and high fat seeds, retail bakery	Brød	Food!A1088
+1673	Rugbrød, kun groft rugmel, detailbageri	Rye bread, dark, retail bakery	Brød	Food!A1089
+1674	Rugbrød, kun groft rugmel, med hele kerner, detailbageri	Rye bread, dark, whole grains, retail bakery	Brød	Food!A1090
+1675	Rugbrød, kun groft rugmel, med fedtrige frø, detailbageri	Rye bread, dark, with high fat seeds, retail bakery	Brød	Food!A1091
+1676	Rugbrød, med sigtet mel (soft) og fedtrige frø, detailbageri	Rye bread, with siftings (soft) and high fat seeds, retail bakery	Brød	Food!A1092
+1677	Yoghurt, med frugt, 0.1 % fedt, uden tilsat sukker	Yogurt, with fruit, 0.1 % fat, no sugar added	Syrnede mælkeprodukter	Food!A1093
+1678	Hytteost, 10+	Cheese, cottage, 10 % fidm.	Blød surmælksost	Food!A1094
+1679	Hytteost, 5+	Cheese, cottage, 5 % fidm.	Blød surmælksost	Food!A1095
+1680	Lactose, pulver	Lactose, dry, powder	Valle og lactose	Food!A1096
+1681	Yoghurt med frugt, 0.4 % fedt	Yogurt, with fruit, 0.4 % fat	Syrnede mælkeprodukter	Food!A1097
+1682	Koldskål	Buttermilk dessert	Syrnede mælkeprodukter	Food!A1098
+1683	Milkshake	Milkshake	Usyrnede mælkeprodukter	Food!A1099
+1684	Smørbart blandingsprodukt, 75% fedt	Blended spread, 75% fat	Smør	Food!A1100
+1685	Smørbart blandingsprodukt, let, 57% fedt	Blended spread, reduced fat, 57% fat	Smør	Food!A1101
+1686	Grisekød, skinkeklump, helt afpudset, rå	Pork, thick flank, completely trimmed, raw	Grisekød (Svinekød)	Food!A1102
+1687	Grisekød, bryst med svær, rå	Pork, thin belly with rind, raw	Grisekød (Svinekød)	Food!A1103
+1688	Grisekød, filet, 0-1 mm fedtkant, rå	Pork, loin, 0-1 mm fat, raw	Grisekød (Svinekød)	Food!A1104
+1689	Grisekød, kæbe, afpudset, rå	Pork, jaw, trimmed, raw	Grisekød (Svinekød)	Food!A1105
+1690	Havredrik, ikke beriget	Oat drink, unfortified	Plantebaserede alternativer til mælkeprodukter	Food!A1106
+1691	Risdrik, ikke beriget	Rice drink, unfortified	Plantebaserede alternativer til mælkeprodukter	Food!A1107
+1692	Mandeldrik, ikke beriget	Almond drink, unfortified	Plantebaserede alternativer til mælkeprodukter	Food!A1108
+1693	Skyr, 0.2 % fedt	Skyr, 0.2 % fat	Syrnede mælkeprodukter	Food!A1109
+1694	Galia melon, rå	Galia melon, raw	Sydfrugt	Food!A1110
+1695	Flødeskumskage, chokoladebolle	Cream pastry, chocolate cream puff	Kager	Food!A1111
+1697	Kommen, rå	Caraway seed, raw	Krydderier	Food!A1112
+1698	Spidskommen, rå	Cumin seeds, raw	Krydderier	Food!A1113
+1699	Tahin, lys	Tahini	Produkter af fedtrige frø	Food!A1114
+1700	Risdrik, tilsat calcium	Rice drink, with added calcium	Plantebaserede alternativer til mælkeprodukter	Food!A1115
+1701	Havredrik, tilsat calcium	Oat drink, with added calcium	Plantebaserede alternativer til mælkeprodukter	Food!A1116
+1702	Sojadrik, tilsat calcium	Soy drink, with added calcium	Plantebaserede alternativer til mælkeprodukter	Food!A1117
+1703	Hvedebrød, bolle, italiensk type, detailbageri	Rolls, italien type, retail bakery	Brød	Food!A1118
+1704	Hvedebrød, pitabrød, fint	Wheat bread, pita, white	Brød	Food!A1119
+1705	Hvedebrød, pitabrød, groft	Wheat bread, pita, with coarse meal	Brød	Food!A1120
+1707	Morgenmadsprodukt, med klid	Breakfast cereal, with bran	Morgenprodukter	Food!A1121
+1708	Havtorn, rå	Sea Buckthorn	Bærfrugt	Food!A1122
+1712	Kalvekød, culotte, rå	Veal, rump, raw	Kalvekød	Food!A1123
+1721	Peberfrugt, gul, rå	Pepper, sweet, yellow, raw	Frugt-grøntsager	Food!A1124
+1722	Speltmel, sigtet	Spelt wheat flour, bolted	Mel og klid	Food!A1125
+1723	Speltmel, fuldkorn	Spelt wheat flour, whole	Mel og klid	Food!A1126
+1724	Quinoa, hvid, rå	Quinoa, white, raw	Korn og gryn	Food!A1127
+1725	Quinoa, rød, rå	Quinoa, red, raw	Korn og gryn	Food!A1128
+1726	Quinoa, sort, rå	Quinoa, black, raw	Korn og gryn	Food!A1129
+1727	Rugmel, uspec.	Rye flour, unspecified	Mel og klid	Food!A1130
+1728	Chiafrø	Chia seeds	Fedtrige frø	Food!A1131
+1729	Perlespelt	Pearled spelt	Korn og gryn	Food!A1132
+1730	Perlebyg	Pearled barley	Korn og gryn	Food!A1133
+1731	Flydende olie margarine	Oil margarine	Margariner	Food!A1134
+1732	Flydende olie margarine, beriget med A- og D-vitamin	Oil margarine, fortified with A- and D-vitamin	Margariner	Food!A1135
+1733	Plantemargarine, 80%, stege/bage, beriget med A- og D-vitamin	Plant margarine, 80%, fry/bake, enriched with A- and D-vitamin	Margariner	Food!A1136
+1734	Plantemargarine, 80%, stege/bage, beriget med A-vitamin	Plant margarine, 80%, fry/bake, enriched with A-vitamin	Margariner	Food!A1137
+1735	Plantemargarine, 75%, stege/bage, beriget med A-vitamin	Plant margarine, 75%, fry/bake, fortified with A-vitamin	Margariner	Food!A1138
+1736	Plantemargarine, 60%, bordbrug, blød, beriget med A-vitamin	Plant margarine, 60%, table use, soft, enriched with A-vitamin	Margariner	Food!A1139
+1737	Minarine, 40%, bordbrug, blød, beriget med A- og D-vitamin	Plant margarine, 40%, table use, soft, enriched with A- and D-vitamin	Margariner	Food!A1140
+1739	Oksekød, hakket, 8-12% fedt, rå	Beef, mince, 8-12% fat, raw	Oksekød	Food!A1141
+1740	Kyllingekød, hakket, 3-10% fedt, rå	Chicken, mince, 3-10% fat, raw	Høns og kylling	Food!A1142
+1741	Babyspinat, rå	Baby spinach, raw	Blad- og stængelgrøntsager	Food!A1143
+1743	Salat, hjerte, rå	Salad, romaine, raw	Blad- og stængelgrøntsager	Food!A1144
+1744	Græskar, hokkaido, dansk, rå	Squash, red kuri, Danish, raw	Frugt-grøntsager	Food!A1145
+1745	Græskar, butternut squash, rå	Butternut squash, raw	Frugt-grøntsager	Food!A1146
+1747	Valle protein pulver	Whey protein powder	Mælkekonserves og andre mælkeprodukter	Food!A1147
+1748	Riskiks/riskage, poppede brune ris	Rice cake/cracker, puffed brown rice, plain	Kiks og småkager	Food!A1148
+1749	Spinat, helbladet, dybfrost	Spinach, whole leaf, frozen	Frosne grøntsager	Food!A1149
+1750	Rødkål, dansk, rå	Cabbage, red, Danish, raw	Blad- og stængelgrøntsager	Food!A1150
+1751	Spidskål, dansk, rå	Cabbage, pointed, Danish, raw	Blad- og stængelgrøntsager	Food!A1151
+1752	Pastinak, dansk, rå	Parsnip, Danish, raw	Rod- og knoldgrøntsager	Food!A1152
+1753	Kalvekød, cuvette, rå	Veal, top round, raw	Kalvekød	Food!A1153
+1754	Kalvekød, Wienerschnitzel af inderlår, afpudset, rå	Veal, topside, trimmed, raw	Kalvekød	Food!A1154
+1755	Kalvekød, tykstegsfilet, rå	Veal, heart of rump, trimmed, raw	Kalvekød	Food!A1155
+1756	Kalvekød, tyndstegsfilet, rå	Veal, shortloin, raw	Kalvekød	Food!A1156
+1758	Oksekød, cuvette, rå	Beef, bottom round, raw	Oksekød	Food!A1157
+1759	Oksekød, flanksteak, rå	Beef, flank steak, raw	Oksekød	Food!A1158
+1760	Gulerødder, importeret, uden skræl, rå	Carrots, imported, without peel, raw	Rod- og knoldgrøntsager	Food!A1159
+1761	Gulerødder, dansk, uden skræl, rå	Carrots, Danish, without peel, raw	Rod- og knoldgrøntsager	Food!A1160
+1762	Pastinak, importeret, rå	Parsnips, imported, raw	Rod- og knoldgrøntsager	Food!A1161
+1763	Selleri, rod, importeret, rå	Celery, root, imported, raw	Rod- og knoldgrøntsager	Food!A1162
+1764	Flødeyoghurt naturel, 10% fedt (Græsk og Tyrkisk stil)	Cream yoghurt, plain, 10% fat (Greek and Turkish style)	Syrnede mælkeprodukter	Food!A1163
+1765	Flødeyoghurt naturel, 2% fedt (Græsk og Tyrkisk stil)	Cream yoghurt, plain, 2% fat (Greek and Turkish style)	Syrnede mælkeprodukter	Food!A1164
+1766	A38, acidophilus tykmælk af letmælk, 1,5% fedt	Milk, acidophilus cultured from partly skimmed milk, 1.5% fat	Syrnede mælkeprodukter	Food!A1165
+1767	A38, acidophilus tykmælk af minimælk, 0,5% fedt	Milk, acidophilus cultured from skimmed milk, 0.5% fat	Syrnede mælkeprodukter	Food!A1166
+1768	Pizza topping (Revet ost, Mozzarella)	Pizza topping (Grated cheese, Mozzarella)	Smelteost	Food!A1167
+1769	Skinkeost 30+ (Smelteost med skinke)	Skinkeost 30+ (Processed cheese with ham)	Smelteost	Food!A1168
+1770	Rejeost, let, 8% fedt, (Smelteost med rejer)	Rejeost, light, 8% fat, (Processed cheese with shrimp)	Smelteost	Food!A1169
+1771	Feta, 5% (Salat-tern)	Feta, 5% (Salad cheese)	Halvfast løbeost	Food!A1170
+1772	Flødeost, 30-40+	Cheese, Cream, 30-40 % fidm.	Blød løbeost	Food!A1171
+1773	Flødeost, 45-55+	Cheese, Cream, 45-55 % fidm.	Blød løbeost	Food!A1172
+1774	Brie, 11%	Cheese, Brie, 11%	Blød løbeost	Food!A1173
+1775	Gedeost, blød, 45-55+	Goat cheese, soft, 45-55% fidm.	Blød løbeost	Food!A1174
+1776	Gedeost, i saltlage, 20-25%	Goat cheese, in brine, 20-25%	Halvfast løbeost	Food!A1175
+1777	Gedeost, fast, 45+	Goat cheese, hard, 45% fidm.	Fast løbeost	Food!A1176
+1778	Skæreost, 6%/10+	Cheese, firm, 6%/10% fidm.	Fast løbeost	Food!A1177
+1779	Ost, fast, 45+, Dansk	Cheese, firm, 45% fidm., Danish	Fast løbeost	Food!A1178
+1780	Ost, fast, 50+, Dansk	Cheese, firm, 50% fidm., Danish	Fast løbeost	Food!A1179
+1781	Kalvekød, bryst, rå	Veal, brisket, raw	Kalvekød	Food!A1180
+1782	Oksekød, bryst, rå	Beef, brisket, boneless, raw	Oksekød	Food!A1181
+1783	Pålæg i skiver, med hvedeprotein	Cold cuts, with wheat protein	Plantebaserede alternativer til kød	Food!A1182
+1784	Seitan	Seitan	Plantebaserede alternativer til kød	Food!A1183
+1785	Hakket, med mycoprotein	Mince, with mycoprotein	Plantebaserede alternativer til kød	Food!A1184
+1786	Hakket, med sojaprotein	Mince, with soy protein	Plantebaserede alternativer til kød	Food!A1185
+1787	Hakket bolle, med sojaprotein	Mince balls, with soy protein	Plantebaserede alternativer til kød	Food!A1186
+1788	Stykker, med sojaprotein	Pieces, with soy protein	Plantebaserede alternativer til kød	Food!A1187
+1789	Pålæg i skiver, med soja- og ærteprotein	Cold cuts, with soy and pea protein	Plantebaserede alternativer til kød	Food!A1188
+1790	Hakket, med ærteprotein	Mince, with pea protein	Plantebaserede alternativer til kød	Food!A1189
+1791	Pølse, med ærteprotein	Sausage, with pea protein	Plantebaserede alternativer til kød	Food!A1190
+1792	Pålæg i skiver, med æggehvide	Cold cuts, with eggwhite	Plantebaserede alternativer til kød	Food!A1191
+1793	Stykker, med mycoprotein	Pieces, with mycoprotein	Plantebaserede alternativer til kød	Food!A1192
+1794	Pølse, med sojaprotein	Sausage, with soy protein	Plantebaserede alternativer til kød	Food!A1193
+1795	Oksekød, filet, marmoreret, rå	Beef, entrecote/rib eye, raw	Oksekød	Food!A1194
+1796	Surbær (Aroniabær)	Aronia berries	Bærfrugt	Food!A1195
+1797	Havredrik, tilsat calcium og vitaminer	Oatmilk, with added calcium and vitamins	Plantebaserede alternativer til mælkeprodukter	Food!A1196
+1798	Mandeldrik, tilsat calcium	Almondmilk, with added calcium	Plantebaserede alternativer til mælkeprodukter	Food!A1197
+1799	Linser, røde, tørrede, rå	Lentils, red, dried, raw	Tørrede bælgplanter	Food!A1198
+1800	Linser, grønne, tørrede, rå	Lentils, green, dried, raw	Tørrede bælgplanter	Food!A1199
+1801	Bønner, hvide, tørrede, rå	Beans, white, dried, raw	Tørrede bælgplanter	Food!A1200
+1802	Bønner, røde kidney, tørrede, rå	Beans, red kidney, dried, raw	Tørrede bælgplanter	Food!A1201
+1803	Kikærter, tørrede, rå	Chickpeas, dry, raw	Tørrede bælgplanter	Food!A1202
+1804	Le Puy linser (delikatesse linser), tørrede, rå	Le Puy green lentil, dried, raw	Tørrede bælgplanter	Food!A1203
+1805	Linser, beluga, tørrede, rå	Lentils, beluga, dried, raw	Tørrede bælgplanter	Food!A1204
+1806	Edamamebønner (Sojabønner), pillede, frosne	Edamame beans (Soy beans), shelled, frozen	Frosne bælgplanter	Food!A1205
+1807	Linser, grønne, kogte, konserves	Lentils, green, boiled, canned	Konserves af bælgplanter	Food!A1206
+1808	Baked beans (hvide bønner i tomatsauce)	Baked beans (white beans in tomato sauce)	Konserves af bælgplanter	Food!A1207
+1809	Chilibønner (røde kidneybønner i chilisauce)	Chili beans (red kidney beans in chilisauce)	Konserves af bælgplanter	Food!A1208
+1810	Bønner, røde kidney, kogte, konserves	Beans, red kidney, boiled, canned	Konserves af bælgplanter	Food!A1209
+1811	Bønner, røde kidney, kogte, spiseklare	Beans, red kidney, cooked, ready to eat	Tilberedte bælgfrugter	Food!A1210
+1812	Kikærter, lyse, kogte, konserves	Chickpeas, boiled, canned	Konserves af bælgplanter	Food!A1211
+1813	Kikærter, lyse, dampede, spiseklare	Chickpeas, steamed, ready to eat	Tilberedte bælgfrugter	Food!A1212
+1814	Bønner, sorte, kogte, konserves	Beans, black, boiled, canned	Konserves af bælgplanter	Food!A1213
+1815	Hvide bønner, tørrede og kogt	White beans, dried and boiled	Tilberedte bælgfrugter	Food!A1214
+1816	Bønner, røde kidney, tørret og kogt	Beans, red kidney, dried and boiled	Tilberedte bælgfrugter	Food!A1215
+1817	Blåbær, dybfrost	Blueberries, frozen	Frossen frugt og bær	Food!A1216
+1818	Hindbær, dybfrost	Raspberries, frozen	Frossen frugt og bær	Food!A1217
+1819	Jordbær, dybfrost	Strawberries, frozen	Frossen frugt og bær	Food!A1218
+1820	Majs, dybfrost	Sweet corn kernels, frozen	Frosne grøntsager	Food!A1219
+1821	Ærter, grønne, dybfrost	Peas, green, frozen	Frosne bælgplanter	Food!A1220
+1822	Grønne bønner (haricots verts), dybfrost	Green beans (haricots verts), frozen	Frosne bælgplanter	Food!A1221
+1823	Blomkål, dybfrost	Cauliflower, frozen	Frosne grøntsager	Food!A1222
+1824	Broccoli, dybfrost	Broccoli, frozen	Frosne grøntsager	Food!A1223
+1825	Rosenkål, dybfrost	Brussel sprouts, frozen	Frosne grøntsager	Food!A1224
+1826	Supperurter, dybfrost	Soup vegetables, frozen	Frosne grøntsager	Food!A1225
+1827	Rodfrugter, dybfrost	Root vegetables, frozen	Frosne grøntsager	Food!A1226
+1828	Mango, dybfrost	Mango, frozen	Frossen frugt og bær	Food!A1227
+1829	Granatæblekerner, dybfrost	Pomegranate seeds, frozen	Frossen frugt og bær	Food!A1228
+1830	Ananas, dybfrost	Pineapple, frozen	Frossen frugt og bær	Food!A1229
+1831	Bærmix, dybfrost	Mixed berries. frozen	Frossen frugt og bær	Food!A1230
+1832	Baby gulerødder, dybfrost	Baby carrots, frozen	Frosne grøntsager	Food!A1231
+1833	Porrer, dybfrost	Leek, frozen	Frosne grøntsager	Food!A1232
+1834	Avocado, dybfrost	Avocado, frozen	Frossen frugt og bær	Food!A1233
+1835	Wokmix, økologisk, dybfrost	Wok mix, organic, frozen	Frosne grøntsager	Food!A1234
+1836	Wokmix, dybfrost	Wok mix, frozen	Frosne grøntsager	Food!A1235
+1837	Perleløg, dybfrost	Pearl onion. frozen	Frosne grøntsager	Food!A1236
+1838	Bønnemix, dybfrost	Bean mix, frozen	Frosne bælgplanter	Food!A1237
+1839	Rodfrugtfritter, dybfrost	Root vegetable fritters, frozen	Frosne grøntsager	Food!A1238
+1840	Søde kartoffel fritter, dybfrost	Sweet potato fries, frozen	Frosne grøntsager	Food!A1239
+1841	Kartoffelbåde, dybfrost	Potato wedges, frozen	Frosne grøntsager	Food!A1240
+1842	Halve kartofler, dybfrost	Halved potatoes, frozen	Frosne grøntsager	Food!A1241
+1843	Kartoffel spiraler (Curly fries), dybfrost	Curly fries, frozen	Frosne grøntsager	Food!A1242
+1844	Kartoffel røsti, dybfrost	Potato rösti, frozen	Frosne grøntsager	Food!A1243
+1845	Kartoffel kroketter, dybfrost	Potato croquettes, frozen	Frosne grøntsager	Food!A1244
+1846	Steak fries (tykke pommes frites med skræl), dybfrost	Steak fries (thick fries with skin), frozen	Frosne grøntsager	Food!A1245
+1847	Pommes frites, bølgeskårne, dybfrost	French fries, crinkle-cut, frozen	Frosne grøntsager	Food!A1246
+1848	Blåbær, rå	Blueberries, raw	Bærfrugt	Food!A1247
+1849	Brombær, rå	Blackberry, raw	Bærfrugt	Food!A1248
+1850	Hindbær, rå	Raspberry, raw	Bærfrugt	Food!A1249
+1851	Abrikos, rå	Apricot, raw	Stenfrugt	Food!A1250
+1852	Blomme, rå	Plum, raw	Stenfrugt	Food!A1251
+1853	Fersken, rå	Peach, raw	Stenfrugt	Food!A1252
+1854	Kirsebær, rå	Cherry, raw	Stenfrugt	Food!A1253
+1855	Ananas, rå	Pineapple, raw	Sydfrugt	Food!A1254
+1856	Grapefrugt, rå	Grapefruit, raw	Sydfrugt	Food!A1255
+1857	Honningmelon, rå	Melon, honeydew, raw	Sydfrugt	Food!A1256
+1858	Kiwi, rå	Kiwi fruit, raw	Sydfrugt	Food!A1257
+1859	Mango, rå	Mango, raw	Sydfrugt	Food!A1258
+1860	Vand, postevand	Water, tap water	Drikkevand	Food!A1259
+1861	Lollandske rosiner (beige-brun ært), tørret	Lolland raisins (beige-brown pea), dried	Tørrede bælgplanter	Food!A1260
+1862	Ananasjuice	Pineapple juice	Frugtjuice, frugtsaft og smoothies	Food!A1261
+1863	Appelsinjuice	Orange juice	Frugtjuice, frugtsaft og smoothies	Food!A1262
+1864	Grapefrugtjuice	Grapefruit juice	Frugtjuice, frugtsaft og smoothies	Food!A1263
+1865	Sveskejuice	Prune juice	Frugtjuice, frugtsaft og smoothies	Food!A1264
+1866	Æblejuice	Apple juice	Frugtjuice, frugtsaft og smoothies	Food!A1265
+1867	Blandet frugtjuice	Mixed fruit juice	Frugtjuice, frugtsaft og smoothies	Food!A1266
+1868	Gulerodsjuice	Carrot juice	Grøntsagsjuice	Food!A1267
+1869	Tomatjuice	Tomato juice	Grøntsagsjuice	Food!A1268
+1870	Blandet grøntsagsjuice	Mixed vegetable juice	Grøntsagsjuice	Food!A1269
+1871	Blandet frugt- og grøntsagsjuice	Mixed fruit and vegetable juice	Frugtjuice, frugtsaft og smoothies	Food!A1270
+1872	Frugt smoothie	Fruit smoothie	Frugtjuice, frugtsaft og smoothies	Food!A1271
+1873	Frugt- og grøntsag smoothie	Fruit and vegetable smoothie	Frugtjuice, frugtsaft og smoothies	Food!A1272
+1874	Koncentreret blandet frugt- og bærsaft, tilsat sukker, fortyndes 1+4	Mixed fruit cordial base, sugar added, dilution: 1+4	Frugtjuice, frugtsaft og smoothies	Food!A1273
+1875	Koncentreret blandet frugt- og bærsaft, tilsat sukker, fortyndes 1+5	Mixed fruit cordial base, sugar added, dilution: 1+5	Frugtjuice, frugtsaft og smoothies	Food!A1274
+1876	Koncentreret tranebærsaft, tilsat kunstig sødestof, fortyndes 1+4	Cranberry cordial base, artificial sweetener added, dilution: 1+4	Bærjuice og bærsaft	Food!A1275
+1877	Koncentreret blandet frugt- og bærsaft, tilsat kunstig sødestof, fortyndes 1+4	Mixed fruit cordial base, artificial sweetener added, dilution: 1+4	Frugtjuice, frugtsaft og smoothies	Food!A1276
+1878	Koncentreret blandet frugt- og bærsaft, tilsat sukker og kunstig sødestof, fortyndes 1+4	Mixed fruit cordial base, sugar and artificial sweetener added, dilution: 1+4	Frugtjuice, frugtsaft og smoothies	Food!A1277
+1879	Frugtnektar, tilsat sukker	Fruit juice, sugar added	Frugtjuice, frugtsaft og smoothies	Food!A1278
+1880	Frugtnektar, tilsat kunstig sødestof	Fruit juice, artificial sweetener added	Frugtjuice, frugtsaft og smoothies	Food!A1279
+1881	Pærecider, tilsat sukker, alkohol<0,7%	Pear cider, sugar added, alcohol<0.7%	Cider	Food!A1280
+1882	Æblecider, tilsat sukker, alkohol<0,7%	Apple cider, sugar added, alcohol<0.7%	Cider	Food!A1281
+1883	Pærecider, tilsat kunstig sødestof, alkohol<0,7%	Pear cider, artificial sweetener added, alcohol<0.7%	Cider	Food!A1282
+1884	Fersken iste, tilsat sukker	Peach Icetea, sugar added	Andre drikkevarer	Food!A1283
+1885	Citron iste, tilsat sukker	Lemon Icetea, sugar added	Andre drikkevarer	Food!A1284
+1886	Fersken iste, tilsat kunstig sødestof	Peach Icetea, artificial sweetener added	Andre drikkevarer	Food!A1285
+1887	Fersken iste, tilsat sukker og kunstig sødestof	Peach Icetea, sugar and artificial sweetener added	Andre drikkevarer	Food!A1286
+1888	Citron iste, tilsat sukker, pulver	Lemon Icetea, sugar added, powder	Andre drikkevarer	Food!A1287
+1889	Sodavand, tilsat sukker	Soft drink, sugar added	Vand og mineralvand	Food!A1288
+1890	Sodavand, tilsat kunstig sødestof	Soft drink, artificial sweetener added	Vand og mineralvand	Food!A1289
+1891	Sodavand, tilsat sukker og kunstig sødestof	Soft drink, sugar and artificial sweetener added	Vand og mineralvand	Food!A1290
+1893	Læskedrik, tilsat sukker, drikkeklar	Soft drink, not carbonated, sugar added, ready to drink	Andre drikkevarer	Food!A1291
+1894	Koncentreret læskedrik, tilsat sukker, fortyndes 1+3	Concentrated soft drink, not carbonated, sugar added, dilution 1+3	Andre drikkevarer	Food!A1292
+1895	Koncentreret læskedrik, tilsat sukker, fortyndes 1+4	Concentrated soft drink, not carbonated, sugar added, dilution 1+4	Andre drikkevarer	Food!A1293
+1896	Koncentreret læskedrik, tilsat sukker, fortyndes 1+5	Concentrated soft drink, not carbonated, sugar added, dilution 1+5	Andre drikkevarer	Food!A1294
+1897	Koncentreret læskedrik, tilsat sukker, fortyndes 1+7	Concentrated soft drink, not carbonated, sugar added, dilution 1+7	Andre drikkevarer	Food!A1295
+1898	Koncentreret læskedrik, tilsat sukker, fortyndes 1+9	Concentrated soft drink, not carbonated, sugar added, dilution 1+9	Andre drikkevarer	Food!A1296
+1899	Koncentreret læskedrik, tilsat kunstig sødestof, fortyndes 1+4	Concentrated soft drink, not carbonated, artificial sweetener added, dilution 1+4	Andre drikkevarer	Food!A1297
+1900	Koncentreret læskedrik, tilsat kunstig sødestof, fortyndes 1+5	Concentrated soft drink, not carbonated, artificial sweetener added, dilution 1+5	Andre drikkevarer	Food!A1298
+1901	Koncentreret læskedrik, tilsat kunstig sødestof, fortyndes 1+9	Concentrated soft drink, not carbonated, artificial sweetener added, dilution 1+9	Andre drikkevarer	Food!A1299
+1902	Koncentreret læskedrik, tilsat kunstig sødestof, fortyndes 1+11	Concentrated soft drink, not carbonated, artificial sweetener added, dilution 1+11	Andre drikkevarer	Food!A1300
+1903	Koncentreret læskedrik, tilsat sukker og kunstig sødestof, fortyndes 1+7	Concentrated soft drink, not carbonated, sugar and artificial sweetener added, dilution 1+7	Andre drikkevarer	Food!A1301
+1904	Koncentreret læskedrik, tilsat sukker og kunstig sødestof, fortyndes 1+11	Concentrated soft drink, not carbonated, sugar and artificial sweetener added, dilution 1+11	Andre drikkevarer	Food!A1302
+1905	Pilsner, almindelig, 4-5 % vol.	Beer, lager, alc. 4-5 % by vol.	Øl og andre maltdrikke	Food!A1303
+1906	Pilsner, Classic (Wienerøl), 4-5 % alk. vol.	Beer, amber lager, alc. 4-5 % by vol.	Øl og andre maltdrikke	Food!A1304
+1907	Pilsner, Guldøl, 5-6 % alk. vol.	Beer, strong lager, alc. 5-6 % by vol.	Øl og andre maltdrikke	Food!A1305
+1908	Lagerøl, stærk, 7-8 % alk. vol.	Beer, strong lager, alc. 7-8 % by vol.	Øl og andre maltdrikke	Food!A1306
+1909	Pilsner, let, 2-3 % alk. vol.	Beer, lager, alc. 2-3 % by vol.	Øl og andre maltdrikke	Food!A1307
+1910	Pilsner, alkoholfri	Beer, lager, alcohol free	Øl og andre maltdrikke	Food!A1308
+1911	Mørk hvidtøl, 1-2 % alk. vol.	Dark malt beer (Oud bruin type dark sweet beer), alc. 1-2 % by vol.	Øl og andre maltdrikke	Food!A1309
+1912	Ale, Mørk, 5-7 % alk. vol.	Beer, brown ale, alc. 5-7 % by vol.	Øl og andre maltdrikke	Food!A1310
+1913	Ale, Lys (blonde), 6-7 % alk. vol.	Beer, blonde ale, alc. 6-7 % by vol.	Øl og andre maltdrikke	Food!A1311
+1914	Hvedeøl, lys, tysk weissbier stil, 4-6 % alk. vol.	Beer, wheat, German weissbier style, alc. 4-6 % by vol.	Øl og andre maltdrikke	Food!A1312
+1915	Hvedeøl, belgisk witbier stil, 5-6 % alk. vol.	Beer, wheat, Belgian witbier style, alc. 5-6 % by vol.	Øl og andre maltdrikke	Food!A1313
+1916	Porter/Stout, 8 % alk. vol.	Imperial stout, alc. 8% vol.	Øl og andre maltdrikke	Food!A1314
+1917	Julebryg, 5-6% alk. vol.	Beer, Danish Christmas, alc. 5-6 % vol.	Øl og andre maltdrikke	Food!A1315
+1918	Tørret skinke, Serrano	Dried ham, Serrano	Kogt, røget, saltet eller tørret kød	Food!A1316
+1919	Tørret skinke, Schwarzwalder	Dried ham, Black forest	Kogt, røget, saltet eller tørret kød	Food!A1317
+1920	Grisekød, kam uden svær, krogmodnet	Pork, loin without rind, dry aged	Grisekød (Svinekød)	Food!A1318
+1921	Chokoladeis af mælk/fløde	Chocolate ice cream	Fløde- og mælkeis	Food!A1319
+1922	Chokoladeis, sukkerfri	Chocolate ice cream, sugar free	Fløde- og mælkeis	Food!A1320
+1923	Chokolade is, vegansk	Chocolate ice cream, vegan	Plantebaseret is	Food!A1321
+1924	Jordbæris af mælk/fløde	Strawberry ice cream	Fløde- og mælkeis	Food!A1322
+1925	Karamelis af mælk/fløde	Caramel ice cream	Fløde- og mælkeis	Food!A1323
+1926	Nougatis af mælk/fløde	Nougat ice cream	Fløde- og mælkeis	Food!A1324
+1927	Sorbetis, hindbær	Sorbet, raspberry	Sorbet og limonadeis	Food!A1325
+1928	Stracciatella is af mælk/fløde	Stracciatella ice cream	Fløde- og mælkeis	Food!A1326
+1929	Vanilje is, <50% fløde	Vanilla ice cream, <50% cream	Fløde- og mælkeis	Food!A1327
+1930	Vanilje is, >50% fløde	Vanilla ice cream, >50% cream	Fløde- og mælkeis	Food!A1328
+1931	Vanilje is, uden fløde	Vanilla ice cream, without cream	Fløde- og mælkeis	Food!A1329
+1932	Vanilje is, vegansk	Vanilla ice cream, vegan	Plantebaseret is	Food!A1330
+1933	Pindeis, Limonade	Lemonade popsickle	Sorbet og limonadeis	Food!A1331
+1934	Pindeis, Limonade m. overtræk	Lemonade popsickle with coating	Sorbet og limonadeis	Food!A1332
+1935	Pindeis, vanilje m. choko overtræk	Stick ice cream, vanilla with chocolate coating	Fløde- og mælkeis	Food!A1333
+1936	Pindeis, vanilje m. choko overtræk og mandler	Stick ice cream, vanilla with chocolate and almond coating	Fløde- og mælkeis	Food!A1334
+1937	Pindeis, vanilje m. limonade overtræk	Stick ice cream, vanilla with lemonade coating	Fløde- og mælkeis	Food!A1335
+1938	Pindeis, Vanilje m. solbær og choko overtræk	Stick ice cream, vanilla with blackcurrant and chocolate coating	Fløde- og mælkeis	Food!A1336
+1939	Isbåd, vaffel vaniljeis med jordbærsauce og choko overtræk	Ice cream bar, waffle vanilla ice cream with strawberry sauce and chocolate coating	Fløde- og mælkeis	Food!A1337
+1940	Vaffelis, vanilje med choko overtræk og nødder	Waffle ice cream cone, vanilla with chocolate coating and nuts	Fløde- og mælkeis	Food!A1338
+1941	Hønsesalat, light	Chicken mayonnaise salad, light	Pålægssalater	Food!A1339
+1942	Hønsesalat	Chicken mayonnaise salad	Pålægssalater	Food!A1340
+1943	Skinkesalat, light	Ham mayonnaise salad, light	Pålægssalater	Food!A1341
+1944	Skinkesalat	Ham mayonnaise salad	Pålægssalater	Food!A1342
+1945	Tunsalat	Tuna mayonnaise salad	Pålægssalater	Food!A1343
+1946	Italiensk salat	Italian mayonnaise salad	Pålægssalater	Food!A1344
+1947	Æggesalat	Egg mayonnaise salad	Pålægssalater	Food!A1345
+1948	Kylling & bacon salat	Chicken and bacon mayonnaise salad	Pålægssalater	Food!A1346
+1949	Peberrodssalat	Horseradish cream salad	Pålægssalater	Food!A1347
+1950	Karrysalat	Curry mayonnaise salad	Pålægssalater	Food!A1348
+1951	Skaldyrssalat	Shellfish mayonnaise salad	Pålægssalater	Food!A1349
+1952	Salatdressing, Thousand Island	Salad dressing, thousand island	Dressings	Food!A1350
+1953	Salatdressing, creme fraiche	Salad dressing, sour creme	Dressings	Food!A1351
+1954	Salatdressing, hvidløg	Salad dressing, garlic	Dressings	Food!A1352
+1955	Fastfood dressing, burger	Fastfood dressing, burger	Dressings	Food!A1353
+1956	Pesto, peberfrugt	Pesto, peper	Sennep, ketchup, pesto o.l.	Food!A1354
+1957	Aioli	Aioli	Sennep, ketchup, pesto o.l.	Food!A1355
+1958	Pesto, basilikum	Pesto alla genovese	Sennep, ketchup, pesto o.l.	Food!A1356
+1959	Pesto, tomat (Rød pesto)	Pesto, tomato (Pesto rosso)	Sennep, ketchup, pesto o.l.	Food!A1357
+1961	Salatdressing, Cæsar	Salad dressing, Cæsar	Dressings	Food!A1358
+1962	Salatdressing, Italiensk	Salad dressing, Italian	Dressings	Food!A1359
+1963	Salatdressing, Honning/Sennep	Salad dressing, Honey/Mustard	Dressings	Food!A1360
+1964	Mayonnaise	Mayonnaise	Mayonnaise, remoulade o.l.	Food!A1361
+1965	Mayonnaise, fedtreduceret	Mayonnaise, low fat	Mayonnaise, remoulade o.l.	Food!A1362
+1966	Mayonnaise, chili	Mayonnaise, chili	Mayonnaise, remoulade o.l.	Food!A1363
+1967	Mayonnaise, vegansk	Mayonnaise, vegan	Plantebaseret mayonnaise, remoulade og saucer	Food!A1364
+1968	Remoulade	Remoulade	Mayonnaise, remoulade o.l.	Food!A1365
+1969	Remoulade, fedtreduceret	Remoulade, fatreduced	Mayonnaise, remoulade o.l.	Food!A1366
+1970	Pizza med skinke og ananas, fastfood	Pizza with ham and pineapple, fast food	Pizza	Food!A1367
+1971	Pizza med kebab, salat og dressing, fastfood	Pizza with kebab, salad and dressing, fast food	Pizza	Food!A1368
+1972	Forårsrulle med grøntsager, friturestegt, fastfood	Spring roll with vegetables, deepfried, fast food	Færdigretter	Food!A1369
+1973	Ris, kogte	Rice, boiled	Korn og gryn	Food!A1370
+1974	Shawarma kebabkød, takeaway	Shawarma kebab meat, takeaway	Færdigretter	Food!A1371
+1975	Sushi, takeaway	Sushi, takeaway	Færdigretter	Food!A1372
+1976	Wakame tangsalat med sesamfrø, takeaway	Wakame seaweed salad with sesame seeds, takeaway	Tang og tangprodukter	Food!A1373
+1977	Butter chicken, takeaway	Butter chicken, takeaway	Færdigretter	Food!A1374
+1978	Salat med kylling, takeaway	Salad with chicken, takeaway	Færdigretter	Food!A1375
+1979	Pad Thai med rejer, takeaway	Pad Thai with shrimp, takeaway	Færdigretter	Food!A1376
+1980	Kylling i rød karry, takeaway	Red curry chicken, takeaway	Færdigretter	Food!A1377
+1981	Wokret med oksekød, takeaway	Stir fried beef, takeaway	Færdigretter	Food!A1378
+2384	Energidrik, tilsat sukker	Energy drink, sugar added	Andre drikkevarer	Food!A1379
+2385	Energidrik, sukkerfri	Energy drink, sugar free	Andre drikkevarer	Food!A1380
+2386	Energidrik, tilsat sukker og kunstig sødestof	Energy drink, with sugar and artificial sweetener	Andre drikkevarer	Food!A1381
+2387	Oksekødssuppe, dybfrost	Beef soup, frozen	Supper og suppeprodukter	Food!A1382
+2388	Hønsekødssuppe, dybfrost	Chicken soup, frozen	Supper og suppeprodukter	Food!A1383
+2389	Karrysuppe, konserves	Curry soup, shelf-stable	Supper og suppeprodukter	Food!A1384
+2390	Aspargessuppe, konserves	Asparagus soup, shelf-stable	Supper og suppeprodukter	Food!A1385
+2391	Tomatsuppe, dybfrost	Tomato soup, frozen	Supper og suppeprodukter	Food!A1386
+2392	Tomatsuppe, køl	Tomato soup, chilled	Supper og suppeprodukter	Food!A1387
+2393	Tomatsuppe, konserves	Tomato soup, shelf-stable	Supper og suppeprodukter	Food!A1388
+2394	Tomatsuppe, tilberedt fra pulver	Tomato soup, reconstituted (from dry mix)	Supper og suppeprodukter	Food!A1389
+2395	Goulasch suppe, dybfrost	Goulash soup, frozen	Supper og suppeprodukter	Food!A1390
+2396	Karrysuppe, dybfrost	Curry soup, frozen	Supper og suppeprodukter	Food!A1391

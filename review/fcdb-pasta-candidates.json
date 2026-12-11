@@ -1,0 +1,773 @@
+{
+  "mode": "review-extract",
+  "foods": [
+    {
+      "foodId": "1296",
+      "nameDa": {
+        "cell": "Food!A938",
+        "raw": "Pasta, kogt",
+        "type": "s"
+      },
+      "nameEn": {
+        "cell": "Food!B938",
+        "raw": "Pasta, boiled",
+        "type": "s"
+      },
+      "groupDa": {
+        "cell": "Food!L938",
+        "raw": "Pastaprodukter",
+        "type": "s"
+      },
+      "table": {
+        "356": {
+          "cell": "Data_Table!F941",
+          "raw": "127.6",
+          "type": "n"
+        },
+        "218": {
+          "cell": "Data_Table!H941",
+          "raw": "4.9988999999999999",
+          "type": "n"
+        },
+        "172": {
+          "cell": "Data_Table!L941",
+          "raw": "25.001100000000001",
+          "type": "n"
+        },
+        "168": {
+          "cell": "Data_Table!N941",
+          "raw": "2",
+          "type": "n"
+        },
+        "141": {
+          "cell": "Data_Table!O941",
+          "raw": "0.4",
+          "type": "n"
+        }
+      },
+      "normalized": [
+        {
+          "parameterId": "356",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H93278",
+              "raw": "127.6",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I93278",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "J": {
+              "cell": "Data_Normalised!J93278",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "K": {
+              "cell": "Data_Normalised!K93278",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L93278",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "M": {
+              "cell": "Data_Normalised!M93278",
+              "raw": "1003",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N93278",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "218",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H93280",
+              "raw": "4.9988999999999999",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I93280",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "J": {
+              "cell": "Data_Normalised!J93280",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "K": {
+              "cell": "Data_Normalised!K93280",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L93280",
+              "raw": "0",
+              "type": "n"
+            },
+            "M": {
+              "cell": "Data_Normalised!M93280",
+              "raw": "1004",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N93280",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "172",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H93284",
+              "raw": "25.001100000000001",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I93284",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "J": {
+              "cell": "Data_Normalised!J93284",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "K": {
+              "cell": "Data_Normalised!K93284",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L93284",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "M": {
+              "cell": "Data_Normalised!M93284",
+              "raw": "1003",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N93284",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "168",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H93286",
+              "raw": "2",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I93286",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "J": {
+              "cell": "Data_Normalised!J93286",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "K": {
+              "cell": "Data_Normalised!K93286",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L93286",
+              "raw": "0",
+              "type": "n"
+            },
+            "M": {
+              "cell": "Data_Normalised!M93286",
+              "raw": "1004",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N93286",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "141",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H93287",
+              "raw": "0.4",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I93287",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "J": {
+              "cell": "Data_Normalised!J93287",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "K": {
+              "cell": "Data_Normalised!K93287",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L93287",
+              "raw": "0",
+              "type": "n"
+            },
+            "M": {
+              "cell": "Data_Normalised!M93287",
+              "raw": "1004",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N93287",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        }
+      ],
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "foodId": "305",
+      "nameDa": {
+        "cell": "Food!A199",
+        "raw": "Pasta, rå",
+        "type": "s"
+      },
+      "nameEn": {
+        "cell": "Food!B199",
+        "raw": "Pasta, raw",
+        "type": "s"
+      },
+      "groupDa": {
+        "cell": "Food!L199",
+        "raw": "Pastaprodukter",
+        "type": "s"
+      },
+      "table": {
+        "356": {
+          "cell": "Data_Table!F202",
+          "raw": "361.4",
+          "type": "n"
+        },
+        "218": {
+          "cell": "Data_Table!H202",
+          "raw": "12.325990909090899",
+          "type": "n"
+        },
+        "172": {
+          "cell": "Data_Table!L202",
+          "raw": "72.374009090909098",
+          "type": "n"
+        },
+        "168": {
+          "cell": "Data_Table!N202",
+          "raw": "3.2",
+          "type": "n"
+        },
+        "141": {
+          "cell": "Data_Table!O202",
+          "raw": "1.8",
+          "type": "n"
+        }
+      },
+      "normalized": [
+        {
+          "parameterId": "356",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H20179",
+              "raw": "361.4",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I20179",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "J": {
+              "cell": "Data_Normalised!J20179",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "K": {
+              "cell": "Data_Normalised!K20179",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L20179",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "M": {
+              "cell": "Data_Normalised!M20179",
+              "raw": "1003",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N20179",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "218",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H20181",
+              "raw": "12.325990909090899",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I20181",
+              "raw": "9.1997999999999998",
+              "type": "n"
+            },
+            "J": {
+              "cell": "Data_Normalised!J20181",
+              "raw": "13.7997",
+              "type": "n"
+            },
+            "K": {
+              "cell": "Data_Normalised!K20181",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L20181",
+              "raw": "11",
+              "type": "n"
+            },
+            "M": {
+              "cell": "Data_Normalised!M20181",
+              "raw": "1059, 1825",
+              "type": "s"
+            },
+            "N": {
+              "cell": "Data_Normalised!N20181",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "172",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H20185",
+              "raw": "72.374009090909098",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I20185",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "J": {
+              "cell": "Data_Normalised!J20185",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "K": {
+              "cell": "Data_Normalised!K20185",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L20185",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "M": {
+              "cell": "Data_Normalised!M20185",
+              "raw": "1003",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N20185",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "168",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H20187",
+              "raw": "3.2",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I20187",
+              "raw": "2.4",
+              "type": "n"
+            },
+            "J": {
+              "cell": "Data_Normalised!J20187",
+              "raw": "4.4000000000000004",
+              "type": "n"
+            },
+            "K": {
+              "cell": "Data_Normalised!K20187",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L20187",
+              "raw": "9",
+              "type": "n"
+            },
+            "M": {
+              "cell": "Data_Normalised!M20187",
+              "raw": "1825",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N20187",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "141",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H20188",
+              "raw": "1.8",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I20188",
+              "raw": "1.1000000000000001",
+              "type": "n"
+            },
+            "J": {
+              "cell": "Data_Normalised!J20188",
+              "raw": "2.4",
+              "type": "n"
+            },
+            "K": {
+              "cell": "Data_Normalised!K20188",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L20188",
+              "raw": "5",
+              "type": "n"
+            },
+            "M": {
+              "cell": "Data_Normalised!M20188",
+              "raw": "1825",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N20188",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        }
+      ],
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    },
+    {
+      "foodId": "377",
+      "nameDa": {
+        "cell": "Food!A236",
+        "raw": "Makaroni, spaghetti, fuldkorns-, rå",
+        "type": "s"
+      },
+      "nameEn": {
+        "cell": "Food!B236",
+        "raw": "Macaroni, spaghetti, whole meal, raw",
+        "type": "s"
+      },
+      "groupDa": {
+        "cell": "Food!L236",
+        "raw": "Pastaprodukter",
+        "type": "s"
+      },
+      "table": {
+        "356": {
+          "cell": "Data_Table!F239",
+          "raw": "351.7",
+          "type": "n"
+        },
+        "218": {
+          "cell": "Data_Table!H239",
+          "raw": "13.098599999999999",
+          "type": "n"
+        },
+        "172": {
+          "cell": "Data_Table!L239",
+          "raw": "63.501399999999997",
+          "type": "n"
+        },
+        "168": {
+          "cell": "Data_Table!N239",
+          "raw": "9.6",
+          "type": "n"
+        },
+        "141": {
+          "cell": "Data_Table!O239",
+          "raw": "2.9",
+          "type": "n"
+        }
+      },
+      "normalized": [
+        {
+          "parameterId": "356",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H23883",
+              "raw": "351.7",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I23883",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "J": {
+              "cell": "Data_Normalised!J23883",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "K": {
+              "cell": "Data_Normalised!K23883",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L23883",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "M": {
+              "cell": "Data_Normalised!M23883",
+              "raw": "1003",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N23883",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "218",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H23885",
+              "raw": "13.098599999999999",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I23885",
+              "raw": "12.5001",
+              "type": "n"
+            },
+            "J": {
+              "cell": "Data_Normalised!J23885",
+              "raw": "13.4976",
+              "type": "n"
+            },
+            "K": {
+              "cell": "Data_Normalised!K23885",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L23885",
+              "raw": "4",
+              "type": "n"
+            },
+            "M": {
+              "cell": "Data_Normalised!M23885",
+              "raw": "1825",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N23885",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "172",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H23889",
+              "raw": "63.501399999999997",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I23889",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "J": {
+              "cell": "Data_Normalised!J23889",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "K": {
+              "cell": "Data_Normalised!K23889",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L23889",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "M": {
+              "cell": "Data_Normalised!M23889",
+              "raw": "1003",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N23889",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "168",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H23891",
+              "raw": "9.6",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I23891",
+              "raw": "7.9",
+              "type": "n"
+            },
+            "J": {
+              "cell": "Data_Normalised!J23891",
+              "raw": "12.2",
+              "type": "n"
+            },
+            "K": {
+              "cell": "Data_Normalised!K23891",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L23891",
+              "raw": "4",
+              "type": "n"
+            },
+            "M": {
+              "cell": "Data_Normalised!M23891",
+              "raw": "1825",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N23891",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        },
+        {
+          "parameterId": "141",
+          "cells": {
+            "H": {
+              "cell": "Data_Normalised!H23892",
+              "raw": "2.9",
+              "type": "n"
+            },
+            "I": {
+              "cell": "Data_Normalised!I23892",
+              "raw": "2.7",
+              "type": "n"
+            },
+            "J": {
+              "cell": "Data_Normalised!J23892",
+              "raw": "3",
+              "type": "n"
+            },
+            "K": {
+              "cell": "Data_Normalised!K23892",
+              "raw": "NULL",
+              "type": "s"
+            },
+            "L": {
+              "cell": "Data_Normalised!L23892",
+              "raw": "4",
+              "type": "n"
+            },
+            "M": {
+              "cell": "Data_Normalised!M23892",
+              "raw": "1825",
+              "type": "n"
+            },
+            "N": {
+              "cell": "Data_Normalised!N23892",
+              "raw": "NULL",
+              "type": "s"
+            }
+          }
+        }
+      ],
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null
+    }
+  ],
+  "release": "DTU FCDB 6.1, May 2026",
+  "doi": "https://doi.org/10.11583/DTU.32312844.v1",
+  "sourceSha256": "aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09",
+  "license": {
+    "dataset": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026). The Danish Food Composition Database, version 6.1, May 2026. National Food Institute, Technical University of Denmark.",
+    "changes": "Schema/parameter metadata extracted without altering the source workbook; no catalog mappings or nutrient values activated."
+  },
+  "parameters": {
+    "356": "kcal",
+    "218": "protein",
+    "141": "fat",
+    "172": "availableCarbs",
+    "168": "fiber"
+  },
+  "status": "raw candidate evidence; no approval; basis not reviewed; no conversion",
+  "productionActivated": false
+}
