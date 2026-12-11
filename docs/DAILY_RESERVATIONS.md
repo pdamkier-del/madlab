@@ -54,3 +54,14 @@ Ingen ny052-deployment, schemaændring på den hostede database eller privat rel
 
 
 Reconciled with024 re-review fixes:81 Node+3 Python, all M01/shopping/inventory/security/catalog/recurring mobile+desktop and PWA pass locally;12 isolated recurring SQL/recovery checks plus projected-cap fixtures apply9 migrations. Recurring API/UI hooks remain preserved. No new hosted052/Auth claim, no shared deployment while024 review is pending. Catalogue compiler regeneration was not repeated because the pinned source checkout is absent locally; generated inputs/compiler unchanged, unit structural gates pass. Exact CI recorded separately.
+
+
+## Completed actual synthetic shared rehearsal · 11 December2026
+
+Runtimea91617eeb14c43726799fd6d948113148367c373 is deployed on the existing isolated Render origin, backend18/fingerprintsha256:301a0927725981342a9ac5b9ed77af822bd743496da425d95e5c534f0a4628ce with9migrations.94 completed actual HTTPS checks/3 independent synthetic sessions pass, including no personal defaults, profiles/habits/dated reservation, minimum/target, partial purchase/consumption, race/idempotency/linked undo, away day, nonfood classification and retained long-life stock. Authenticated desktop/phone profile and partial daily consumption are shared. M01, catalogue and R01/R02/R03a/b/R04 regressions remain covered.
+
+21 new actual-source/isolated-target recovery checks pass on the same frontend/backend, including new catalogue tag/lot and daily profile/habit/consumed counter/immutable event, exact projection/ledger restore and retry. This is not a Supabase Auth service restore, scheduled backup, PITR or SLA. See daily-https-report.json and daily-recovery-report.json. No private data used.
+
+Two incomplete HTTPS attempts stopped on the harness's global ready predicate: active account connection/create/join/household selectors are intentionally disabled. The profile had saved. The predicate now checks the daily form outside the account panel and a separate assertion verifies that the shared household selector stays locked. Full94-check run passed after this test-only correction. No application controls were unlocked or security weakened; runtime is unchanged. The UI fixture derives its weekday from the application's Europe/Copenhagen calendar.
+
+81Node+3Python and12isolated PostgreSQL/PGlite tests pass; sourceCI48653639430/48653641057success. Final evidence/integration CI is recorded inSTATUS. Old9December67/19 and later024/031 reports remain dated evidence for their own sources, not substituted for this run. Both clients must use the current build before using new daily features. Independent056 mathematical QA, private cache/auth/logout/origin/headers/physical/onboarding/recovery and long-term R06 gates remain separate. Existing free workspace/autoDeployoff/synthetic-only0kr; no private release or full-product acceptance.
