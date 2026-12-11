@@ -1,3 +1,4 @@
+import {materializeInputs} from './recipe-engine.js';
 import {reserveRoutines} from './recurring.js';
 import {allocationEligible,micros,subtractQuantity,volumeAt} from './inventory.js';
 import {catalog,recipes} from './data.js';
@@ -34,9 +35,8 @@ export function dish(id, portions = 2, swap = '') {
     name = rule.name;
     steps[0] = rule.step;
   }
-  return {...template,name,portions,variant:swap,researchRule,steps,need:Object.fromEntries(
-    Object.entries(need).map(([item,amount]) => [item,Math.ceil(amount * portions / 2)])
-  )};
+  const materialized=materializeInputs(Object.entries(need).map(([item,amount])=>({slotId:'legacy:'+item,componentId:'main',item,form:catalog[item].form,unit:catalog[item].unit,basis:catalog[item].quantityBasis??'declared',quantity:Math.ceil(amount*portions/2)})),catalog);
+  return {...template,name,portions,variant:swap,researchRule,steps,sourceVersion:'legacy-recipes-v1',materializationVersion:1,baseIdentity:id,classification:swap?'adapted':'known',...materialized};
 }
 export function eligible(lot, date) {
   return allocationEligible(lot,date);

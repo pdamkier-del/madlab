@@ -182,10 +182,18 @@ export function migrate(state) {
 const snapshotLot = l => l && typeof l.id==='string' && typeof l.item==='string' && positive(l.quantity)
   && ['køl','frys','skab'].includes(l.zone) && (l.acquired===''||validDate(l.acquired)) && (l.useBy===''||validDate(l.useBy))
   && (l.unitPrice==null||Number.isFinite(l.unitPrice)&&l.unitPrice>=0) && (l.litresPerUnit==null||Number.isFinite(l.litresPerUnit)&&l.litresPerUnit>=0);
+function validMaterialization(meal){
+  const keys=['inputs','sourceVersion','materializationVersion','baseIdentity','classification'];
+  if(!keys.some(k=>Object.hasOwn(meal,k)))return true;
+  try{
+    const expected=dish(meal.id,meal.portions,meal.variant??'');
+    return keys.every(k=>canonical(meal[k])===canonical(expected[k]))&&canonical(meal.need)===canonical(expected.need);
+  }catch{return false;}
+}
 function validHistory(e) {
   if (!e || typeof e.id!=='string') return false;
   if(e.legacy===true)return e.type==='cook';
-  if(e.type!=='meal-cooked'||!validDate(e.date)||!e.meal||typeof e.instanceId!=='string'||typeof e.planId!=='string'
+  if(e.type!=='meal-cooked'||!validDate(e.date)||!e.meal||!validMaterialization(e.meal)||typeof e.instanceId!=='string'||typeof e.planId!=='string'
     || !Number.isInteger(e.portions)||e.portions<1||e.portions>20||!(e.undoneBy===null||typeof e.undoneBy==='string')
     || !e.actual || Array.isArray(e.actual) || !Object.values(e.actual).every(q=>Number.isFinite(q)&&q>=0&&q<=1e9)
     || !Array.isArray(e.before)||!e.before.every(snapshotLot)||!Array.isArray(e.after)||!e.after.every(snapshotLot)
@@ -209,7 +217,7 @@ export function validateContract(state) {
     || !validDate(state.plan.start) || new Set(state.plan.meals.map(m=>m.instanceId)).size!==state.plan.meals.length
     || !state.plan.meals.every(m=>typeof m.instanceId==='string' && m.instanceId.length>0 && typeof m.name==='string' && (m.date==null||validDate(m.date)) && ['active','completed','skipped'].includes(m.status)
       && m.need && !Array.isArray(m.need) && Object.entries(m.need).every(([id,q])=>Object.hasOwn(catalog,id)&&positive(q))
-      && (()=>{try {dish(m.id,m.portions,m.variant??'');return true;}catch{return false;}})())
+      && validMaterialization(m) && (()=>{try {dish(m.id,m.portions,m.variant??'');return true;}catch{return false;}})())
     || !state.plan.basket.every(l=>Object.hasOwn({...catalog,...state.custom},l.item)&&positive(l.pack)&&positive(l.count)
       && (l.price===null||Number.isFinite(l.price)&&l.price>=0)))) throw Error('Ugyldig gemt plan.');
 }

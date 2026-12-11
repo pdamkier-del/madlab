@@ -1,3 +1,9 @@
+# 2026-12-11 · Versioned recipe inputs and isolated research previews
+
+Keep one declared ingredient input list for existing recipe demand; preserve six baseline recipes and legacy rounding. Validate versioned snapshot metadata without rewriting old history; future baseline changes need an explicit version adapter. Actual confirmed use stays in event actual quantities. Component/family/cuisine research is test-only and non-actionable until independent review; structural validation does not establish safety, edible basis, taste, nutrition or full stock feasibility. No new UI tabs, runtime recipe batch, numeric nutrient mappings or hidden family equivalence. Retain the ground cumin identity with explicit pinned-source fixture overrides. Details, rollback and tests: docs/RECIPE_ENGINE.md.
+
+---
+
 # Arkitekturbeslutninger
 
 ## 012 · Lagerhændelser med mikroenheder og eksplicit peak-plads
