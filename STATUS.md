@@ -1,3 +1,9 @@
+# Hverdagsversion · ejer godkendt parallel programmering · 2026-12-11
+
+115 ChatGPT selvstændige opskriftsmoduler leveret i [PR34](https://github.com/pdamkier-del/madlab/pull/34)@68dca1873d9419e3e53b64680889d5bc84e4b: årstider, fælles godkendelsesstatus og strict versioneret JSON-preview/import med dublet-/basis-/ukendtguards; 46 standalone JS checks faktisk bestået, Node test inkluderet. Kun additive tre filer; ingen app wiring, persistence eller aktivering. Afventer Codex uafhængigt review og eksakt CI; 115 ikke done. 116 ChatGPT afgrænset kandidatvalgskomponent, 053 Codex fortsat fuld solver/validator/stock, 054/055 Codex UI/persistence/integration, originale acceptkrav bevaret. 036/045 reservations unchanged. Ingen main merge, deploy, udgifter eller private data. 
+
+---
+
 # Hverdagsversion · forberedt uafhængig ugeaccept · 2026-12-11
 
 [Ugefixture](https://github.com/pdamkier-del/madlab/blob/962168cb51817d3c5f4f2fe91dfde54da83c96e8/docs/EVERYDAY_WEEK_ACCEPTANCE_FIXTURE.json) · PR32, slutplan654463ea. 25/25 standalone JS referencechecks faktisk kørt; syntetisk4 slots/11portioner, fast risreservation, FEFO, hele pakker, budget/kødmaks og teknisk+husholdningsgodkendelse. D60kr/500g feasible i afgrænset kandidatset; E60kr/700g afvises kød, F68kr/500g afvises budget; G/H ikke eligible. Separate projected expiry100g og brugbart terminal540g i D, massekonservation kontrolleret. Seks integrerede testscenarier for053/055/056 inkl. egen opskrift/import, synk/isolation, godkendelse, årstider, historik/undo. Ikke app-/browser-/solvervalidering, fysisk sikkerhed, faktisk pris eller personlig data; ingen ny task reservation eller acceptkrav.035done,036 aktiv og045 retained hold respekteres; ingen deploy/udgifter.
