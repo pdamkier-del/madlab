@@ -1,3 +1,4 @@
+import {validateRoutines} from './recurring.js';
 import {validateInventory} from './inventory.js';
 import {migrate,validateContract} from './household.js';
 import {catalog,recipes,catalogRelease} from './data.js';
@@ -20,7 +21,7 @@ export function parseBackup(text) {
   if (data.version===2 && (!Object.hasOwn(data,'revision') || !Object.hasOwn(data,'receipts') || !Object.hasOwn(data,'history'))) throw Error('Ufuldstændig version 2.');
   const state = migrate({...blank(),...data});
   if (!record(state.custom) || !Object.values(state.custom).every(item => record(item)
-    && typeof item.name === 'string' && ['g','ml','stk'].includes(item.unit))) throw Error('Ugyldige egne råvarer.');
+    && typeof item.name === 'string' && ['g','ml','stk'].includes(item.unit) && (item.food===undefined||item.food===null||typeof item.food==='boolean'))) throw Error('Ugyldige egne råvarer.');
   const known = id => Object.hasOwn(catalog,id) || Object.hasOwn(state.custom,id);
   if (!Array.isArray(state.lots) || !state.lots.every(lot => record(lot) && known(lot.item)
     && typeof lot.id === 'string' && positive(lot.quantity) && Object.hasOwn(zones,lot.zone)
@@ -41,6 +42,7 @@ export function parseBackup(text) {
     state.shopping={...state.shopping,unconfirmedLots:state.lots.filter(lot=>
       ['Løbet tør','Ikke på lager'].includes(state.shopping.statuses?.[lot.item])).map(lot=>lot.id)};
   }
+  validateRoutines(state);
   validateInventory(state);
   validateShopping(state);
   validateContract(state);

@@ -1,3 +1,4 @@
+import {dailyDemands,emptyRoutines} from './recurring.js';
 import {legacyCatalog} from './legacy-catalog.js';
 import {searchCatalog,suggestedCatalog,catalogCategories,matchesCatalog} from './catalog.js';
 import {safeHref,routeParts} from './contracts.js';
@@ -47,7 +48,7 @@ function filterPicker(box){
 const action = (name,label,data='',style='') => '<button type="button" class="'+style+'" data-action="'+name+'" data-id="'+esc(data)+'">'+esc(label)+'</button>';
 const link = (url,label,style='') => '<a class="button '+style+'" href="'+esc(safeHref(url))+'">'+esc(label)+'</a>';
 const page = (title,intro,body) => '<div class="page"><h1>'+title+'</h1><p>'+intro+'</p>'+body+'</div>';
-const status = () => '<div id="status" role="status">'+(message ? '<p class="notice '+(error?'error':'')+'">'+esc(message)+'</p>' : '')+(lastUndo ? action('undo-shopping','Fortryd seneste listeændring','','secondary') : '')+'</div>';
+const status = () => '<div id="status" role="status">'+(state?.routines?.anchor&&state.routines.anchor<today()?'<p class="notice">Daglige behov er beregnet fra '+esc(state.routines.anchor)+'. Opdatér perioden før du bruger restbehovet som aktuelt. '+action('roll-routines','Opdatér syvdagesperioden','','secondary')+'</p>':'')+(message ? '<p class="notice '+(error?'error':'')+'">'+esc(message)+'</p>' : '')+(lastUndo ? action('undo-shopping','Fortryd seneste listeændring','','secondary') : '')+'</div>';
 const card = recipe => '<article class="card"><p class="eyebrow">'+recipe.label+'</p><h3><a href="'+href(recipe.id)+'">'+recipe.name+'</a></h3><p>'+recipe.description+'</p><small>'+recipe.time+' min.</small></article>';
 
 function home() {
@@ -181,7 +182,7 @@ function kitchen() {
       const lots = state.lots.filter(lot=>lot.zone===zone && matches(lot));
       return '<div class="panel"><h3>'+label+'</h3>'+ (lots.length ? lots.map(lot => '<div class="item row spread"><span>'+esc(product(lot.item).name)+' · '+amount(lot.item,lot.quantity)+(state.shopping.unconfirmedLots.includes(lot.id)?' · Afventer lagerrettelse':'')+(lot.useBy?' · Brug senest '+lot.useBy:'')+(lot.bestBefore?' · Bedst før '+lot.bestBefore:'')+(lot.opened?' · Åbnet '+lot.opened:'')+(['unverified','excluded'].includes(lot.safetyStatus)?' · Afventer vurdering af tilstand':'')+'</span><div class="actions">'+action('edit','Ret parti',lot.id,'secondary')+(lot.containerId?'':action('transfer',zone==='frys'?'Registrér optøning':'Registrér frysning',lot.id,'secondary'))+(lot.opened?'':action('open-lot','Registrér åbning',lot.id,'secondary'))+action('discard','Kassér parti',lot.id,'secondary')+'</div></div>').join('') : '<p>Her er endnu ingen registrerede varer.</p>')+'</div>';
     }).join('')}</section>
-    <details class="panel"><summary>Opret egen råvare</summary><form id="custom" class="row"><label>Navn<input name="name" maxlength="80" required></label><label>Enhed<select name="unit"><option>g</option><option>ml</option><option>stk</option></select></label><button>Opret</button></form></details>`);
+    <details class="panel"><summary>Opret egen råvare</summary><form id="custom" class="row"><label>Navn<input name="name" maxlength="80" required></label><label>Enhed<select name="unit"><option>g</option><option>ml</option><option>stk</option></select></label><label>Type<select name="food"><option value="">Ukendt</option><option value="true">Madvare</option><option value="false">Husholdningsvare uden næring</option></select></label><button>Opret</button></form></details>`);
 }
 function shopping() {
   const rows = shoppingRows(state);
@@ -205,6 +206,24 @@ function shopping() {
     ${rows.length?action('purchase','Bekræft valgte køb'):''}
     <p>Samlet bekræftelse bruger restmængderne og varernes kendte forslag til opbevaring. Nye varer kræver dit valg under delkøb. Brug delkøb for andre mængder. Ukendte priser registreres ikke som faktiske priser.</p>`);
 }
+function routinePanel(){
+ const r=state.routines??emptyRoutines(),weekdays=['Man','Tir','Ons','Tor','Fre','Lør','Søn'];
+ const people='<option value="">Vælg person</option>'+Object.entries(r.people).map(([id,p])=>option(id,p.name)).join('');
+ const demands=dailyDemands(state,r.anchor||today(),7),daily=dailyDemands(state,today(),1);
+ return `<details class="panel"><summary>Personer og daglige behov</summary><p>Kalender: Europe/Copenhagen. Ingen mængder er antaget. Vaner reserverer varer før middage, men ændrer ikke lageret. Registrér kun faktisk forbrug, når det er sket. Husholdningsvarer er med i indkøb. Der beregnes endnu ikke næring for vanerne; varetypen bevares uden opdigtede værdier.</p>
+ <form id="person" class="row"><input name="personId" type="hidden"><label>Personens navn<input name="personName" maxlength="80" required></label><button>Gem person</button></form>
+ <ul>${Object.entries(r.people).map(([id,p])=>'<li>'+esc(p.name)+' '+action('edit-person','Ret navn',id,'secondary')+(Object.values(r.habits).some(h=>h.person===id)?'':action('remove-person','Fjern person',id,'secondary'))+'</li>').join('')}</ul>
+ <form id="habit" class="stack"><input name="habitId" type="hidden"><div class="row"><label>Person<select name="person" required>${people}</select></label>${itemPicker('Vare')}<label>Daglig mængde i varens viste enhed<input name="quantity" type="number" min=".000001" step=".000001" required></label><label>Tidspunkt<select name="slot"><option value="morgen">Morgen</option><option value="frokost">Frokost</option><option value="aften">Aften</option></select></label></div>
+ <fieldset><legend>Dage</legend><div class="row">${weekdays.map((n,i)=>'<label class="check"><input type="checkbox" name="weekday" value="'+i+'">'+n+'</label>').join('')}</div></fieldset><div class="row"><label>Fra<input name="from" type="date" required value="${today()}"></label><label>Til (valgfri)<input name="until" type="date"></label></div><button>Gem daglig vane</button></form>
+ <ul>${Object.entries(r.habits).map(([id,h])=>'<li>'+esc(r.people[h.person]?.name)+' · '+amount(h.item,h.quantity)+' '+esc(product(h.item).name)+' · '+h.weekdays.map(d=>weekdays[d]).join(', ')+' · '+esc(h.slot)+' '+action('edit-habit','Ret vane',id,'secondary')+action('remove-habit','Fjern vane',id,'secondary')+'</li>').join('')}</ul>
+ <details><summary>Dage væk og undtagelser</summary><form id="routine-exception" class="stack"><div class="row"><label>Dato<input name="date" type="date" required value="${today()}"></label><label>Person<select name="person" required>${people}</select></label><label class="check"><input name="away" type="checkbox">Væk hele dagen</label></div><label>Vane med anden mængde (valgfri)<select name="habit"><option value="">Ingen mængdeændring</option>${Object.entries(r.habits).map(([id,h])=>option(id,(r.people[h.person]?.name??'')+' · '+product(h.item).name)).join('')}</select></label><label>Anden mængde (0 springer over)<input name="quantity" type="number" min="0" step=".000001"></label><button>Gem undtagelse</button></form>
+ <ul>${Object.entries(r.exceptions).map(([key,e])=>'<li>'+esc(e.date)+' · '+esc(r.people[e.person]?.name)+' · '+(e.away?'Væk hele dagen':'Ændret mængde')+' '+action('remove-exception','Fjern undtagelse',key,'secondary')+'</li>').join('')}</ul></details>
+ <details><summary>Minimum og ønsket lager</summary><p>Når det projekterede restlager efter behov falder under minimum, foreslås opfyldning til ønsket niveau. Dette er ikke forbrug.</p><form id="stock-target" class="row">${itemPicker('Vare')}<label>Minimum<input name="minimum" type="number" min="0" step=".000001" required></label><label>Ønsket niveau<input name="target" type="number" min=".000001" step=".000001" required></label><button>Gem lagermål</button></form><ul>${Object.entries(r.targets).map(([id,t])=>'<li>'+esc(product(id).name)+' · minimum '+amount(id,t.min)+' · ønsket '+amount(id,t.target)+' '+action('remove-target','Fjern lagermål',id,'secondary')+'</li>').join('')}</ul></details>
+ <p>Reservationer fra ${esc(r.anchor||today())}. ${r.anchor&&r.anchor<today()?'Perioden er ældre end i dag. Opdatér før du bruger restbehovet som aktuelt.':''} ${action('roll-routines','Opdatér syvdagesperioden','','secondary')}</p>
+ <details><summary>Kommende syv dages reservationer</summary><ul>${demands.map(d=>'<li>'+esc(d.date)+' · '+esc(r.people[d.person]?.name)+' · '+amount(d.item,d.remaining)+' '+esc(product(d.item).name)+(d.food===false?' · husholdningsvare':d.food===null?' · ukendt ernæringsklassifikation':'')+'</li>').join('')||'<li>Ingen vaner for perioden.</li>'}</ul></details>
+ <h3>Dagens faktiske forbrug</h3>${daily.filter(d=>d.remaining>0).map(d=>'<form class="row" data-routine-consume><input name="demandId" type="hidden" value="'+esc(d.id)+'"><label>'+esc(r.people[d.person]?.name)+' · '+esc(product(d.item).name)+' ('+esc(d.unit)+')<input name="quantity" type="number" min=".000001" max="'+d.remaining+'" step=".000001" required value="'+d.remaining+'"></label><button>Registrér faktisk forbrug</button></form>').join('')||'<p>Ingen uregistrerede behov i dag. Der er ikke trukket lager automatisk.</p>'}
+ <details><summary>Registreret dagligt forbrug</summary>${state.events.filter(e=>e.type==='routine-consumed').map(e=>'<div class="item"><p>'+esc(e.date)+' · '+esc(r.people[e.demand.person]?.name??'Tidligere person')+' · '+amount(e.demand.item,e.quantity)+' '+esc(product(e.demand.item).name)+'</p>'+(state.events.some(x=>x.type==='routine-consumption-undone'&&x.compensates===e.id)?'<span>Fortrudt med modpostering</span>':action('undo-routine','Fortryd dagligt forbrug',e.id,'secondary'))+'</div>').join('')||'<p>Ingen registreringer endnu.</p>'}</details></details>`;
+}
 function household() {
   return page('Husstand',shared?'Fælles syntetiske testdata. Brug ingen private husholdningsoplysninger.':'Dine varer og indstillinger gemmes i denne browser.',
     `<section id="account-panel" class="panel stack"></section><details class="panel"><summary>Installér på telefonen</summary><p>iPhone: åbn siden i Safari, vælg Del og Føj til hjemmeskærm. Android: åbn i Chrome og vælg Installér appen eller Føj til startskærm i menuen. Muligheden afhænger af browseren.</p><p>Lokale data bliver på denne enhed. Fælles syntetisk test kræver særskilt login og valg ovenfor; installation alene forbinder ingen data. Tag en sikkerhedskopi før browserskift.</p></details>
@@ -214,9 +233,10 @@ function household() {
     <label class="check"><input type="checkbox" name="member"${state.member?' checked':''}> Medtag manuelt registrerede medlemspriser</label>
     <label>Præferencer og private kildenoter<textarea name="notes" rows="3">${esc(state.notes)}</textarea></label>
     <details><summary>Køkkenudstyr</summary><div class="row">${equipment.map(name=>'<label class="check"><input name="equipment" type="checkbox" value="'+name+'"'+(state.equipment.includes(name)?' checked':'')+'> '+name+'</label>').join('')}</div></details><div><button>Gem indstillinger</button></div></form>
-    <section class="panel"><h2>Faste varer</h2><p>Angiv den mængde, der skal reserveres til husstanden pr. uge. Sæt mængden til 0 for at fjerne reservationen.</p>
+    <section class="panel"><h2>Ugentlige fællesreserver</h2><p>Dette ligger ud over personvaner; skriv kun samme behov ét sted. Angiv den mængde, der skal reserveres til husstanden pr. uge. Sæt mængden til 0 for at fjerne reservationen.</p>
     <form id="staple" class="row">${itemPicker('Vare')}<label>Mængde pr. uge<input name="quantity" type="number" min="0" step="any" required></label><button>Gem fast vare</button></form>
     <ul>${Object.entries(state.staples).map(([id,q])=>'<li>'+esc(product(id).name)+' · '+amount(id,q)+'</li>').join('')}</ul></section>
+    ${routinePanel()}
     <section class="panel"><h2>Sikkerhedskopi</h2><p>Eksportér husholdningsdata som JSON. Import er kun tilgængelig i lokal tilstand; fælles restore afprøves separat.</p>
     ${shared?'':action('export','Hent sikkerhedskopi','','secondary')}${shared?'':'<form id="import" class="row"><label>JSON-fil<input name="file" type="file" accept=".json,application/json" required></label><button>Indlæs sikkerhedskopi</button></form>'}</section>`);
 }
@@ -298,7 +318,12 @@ main.addEventListener('submit',async e=>{
   const num = name => Number(str(name));
   notify('');
   try {
+    if(e.target.matches('[data-routine-consume]')){if(!confirm('Registrér den angivne mængde som faktisk brugt? Dette trækker lager én gang.'))return;await command('habit-consume',{demandId:str('demandId'),quantity:num('quantity')});notify('Det faktiske forbrug er registreret.');render();return;}
     switch (e.target.id) {
+      case 'person':await command('person-set',{id:str('personId')||crypto.randomUUID(),name:str('personName')});notify('Person gemt uden antagede mængder.');break;
+      case 'habit':if(!data.getAll('weekday').length)throw Error('Vælg mindst én ugedag.');await command('habit-set',{id:str('habitId')||crypto.randomUUID(),habit:{person:str('person'),item:str('item'),quantity:num('quantity'),weekdays:data.getAll('weekday').map(Number),slot:str('slot'),from:str('from'),until:str('until')}});notify('Daglig vane gemt som reservation. Lageret er uændret.');break;
+      case 'routine-exception':{const old=state.routines?.exceptions[str('date')+'@'+str('person')];const quantities={...old?.quantities};if(str('habit')){if(!str('quantity'))throw Error('Angiv mængden for den valgte vane.');quantities[str('habit')]=num('quantity');}await command('exception-set',{date:str('date'),person:str('person'),away:data.has('away'),quantities});notify('Undtagelsen er gemt.');break;}
+      case 'stock-target':await command('target-set',{item:str('item'),min:num('minimum'),target:num('target')});notify('Lagermålet er gemt uden lagerforbrug.');break;
       case 'slot-count': {
         const count=num('count'); if (!Number.isInteger(count)||count<1||count>20) throw Error('Vælg 1–20 retter.');
         draft=Array.from({length:count},(_,i)=>draft[i]??{instanceId:crypto.randomUUID(),id:recipes[i%recipes.length].id,portions:state.portions});preview=null;break;
@@ -354,7 +379,7 @@ main.addEventListener('submit',async e=>{
         const name = str('name').trim();
         if (!name) throw Error('Skriv et navn på varen.');
         const id = 'custom-'+crypto.randomUUID();
-        await command('custom-add',{id,name,unit:str('unit')});
+        await command('custom-add',{id,name,unit:str('unit'),food:str('food')===''?null:str('food')==='true'});
         notify('Varen er oprettet og kan tilføjes til lageret.');
         break;
       }
@@ -444,6 +469,14 @@ main.addEventListener('click',async e=>{
       form.elements.namedItem('quantity').focus();
       return;
     }
+    if(name==='edit-person'){const form=document.querySelector('#person');form.elements.namedItem('personId').value=id;form.elements.namedItem('personName').value=state.routines.people[id].name;form.elements.namedItem('personName').focus();return;}
+    if(name==='remove-person'){await command('person-set',{id,remove:true});notify('Personen er fjernet. Historik bevares.');}
+    if(name==='edit-habit'){const h=state.routines.habits[id],form=document.querySelector('#habit');const select=form.elements.namedItem('item');if(![...select.options].some(o=>o.value===h.item))select.add(new Option(product(h.item).name+' ('+product(h.item).unit+')',h.item));for(const[field,value]of Object.entries({habitId:id,person:h.person,item:h.item,quantity:h.quantity,slot:h.slot,from:h.from,until:h.until}))form.elements.namedItem(field).value=value;for(const c of form.querySelectorAll('[name=weekday]'))c.checked=h.weekdays.includes(Number(c.value));form.elements.namedItem('quantity').focus();return;}
+    if(name==='remove-habit'){if(!confirm('Fjern fremtidige reservationer for denne vane? Faktisk historik bevares.'))return;await command('habit-set',{id,remove:true});notify('Vanen er fjernet. Historik bevares.');}
+    if(name==='remove-exception'){const e=state.routines.exceptions[id];await command('exception-set',{date:e.date,person:e.person,remove:true});notify('Undtagelsen er fjernet.');}
+    if(name==='remove-target'){await command('target-set',{item:id,min:0,target:0});notify('Lagermålet er fjernet.');}
+    if(name==='roll-routines'){await command('period-roll',{start:today()});notify('De kommende syv dage er genberegnet. Lageret er uændret.');}
+    if(name==='undo-routine'){if(!confirm('Fortryd faktisk forbrug og gendan partierne, hvis de stadig er uændrede?'))return;await command('habit-undo',{eventId:id});notify('Forbruget er fortrudt med en modpostering.');}
     if(name==='edit-container'){const c=state.containers?.[id];if(!c)throw Error('Beholderen findes ikke længere.');const form=document.querySelector('#container');for(const[field,value]of Object.entries({containerId:id,label:c.label??id,zone:c.zone,litres:c.litres??'',source:c.source}))form.elements.namedItem(field).value=value;form.elements.namedItem('label').focus();return;}
     if(name==='remove-container'){if(!confirm('Fjern den tomme beholder fra din registrerede plads?'))return;await command('container-set',{id,remove:true});notify('Den tomme beholder er fjernet.');}
     if(name==='open-lot'){if(!confirm('Registrér at partiet faktisk er åbnet i dag? Det forlænger ikke holdbarheden.'))return;await command('lot-open',{id});notify('Åbning er registreret. Afklar tilstand og datoer før automatisk planbrug.');}

@@ -2,7 +2,7 @@
 
 ## Hvad er leveret
 
-Husstandens ejer kan hente en fuld **krypteret** testbackup fra Husstand. Serveren kontrollerer ejerrollen under husstandens read-lås og eksporterer ét konsistent snapshot: state, revision, hændelser/historik, receipts, medlemsbindinger og migrationsversioner. Emails, invitationer, passwords, Auth-sessions og tokens medtages ikke. Almindelige medlemmer og fremmede husstande kan ikke kalde export-RPC'en. Lokalappens eksisterende JSON-eksport er bevaret separat; fælles fuld backup bruger den krypterede ejerfunktion.
+Husstandens ejer kan hente en fuld **krypteret** testbackup fra Husstand. Serveren kontrollerer ejerrollen under husstandens read-lås og eksporterer ét konsistent snapshot: state, revision, hændelser/historik, receipts, medlemsbindinger og migrationsversioner. Auth-emailfelter, invitationer, passwords, Auth-sessions og tokens medtages ikke. Brugerens egne noter/personnavne bevares som private state-data og kan naturligvis indeholde fritekst. Almindelige medlemmer og fremmede husstande kan ikke kalde export-RPC'en. Lokalappens eksisterende JSON-eksport er bevaret separat; fælles fuld backup bruger den krypterede ejerfunktion.
 
 Filen krypteres i browserens Web Crypto med AES-256-GCM, tilfældig128bit salt/96bit nonce og en PBKDF2-HMAC-SHA256-afledt nøgle med600.000iterationer. Adgangssætningen kræver mindst16tegn; brug en lang tilfældig sætning og opbevar den separat fra filen. Nøglen/adgangssætningen gemmes ikke. Forkert adgangssætning, ændret ciphertext eller ukendt parameterformat afvises. Gemt fil indeholder kun envelope/ciphertext, ikke klartekstdata. Mistet adgangssætning kan ikke genskabes.
 
@@ -36,3 +36,8 @@ Apache-2.0; pakken redistribueres ikke i repo.
 - [PGlite/pgcrypto](https://pglite.dev/extensions/): separat PostgreSQL-testinstans med den nødvendige udvidelse.
 - [Officiel npm-pakke](https://www.npmjs.com/package/@electric-sql/pglite/v/0.6.3).
 - [OWASP password-KDF-parametre](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html): reference for PBKDF2-HMAC-SHA256600.000iterationer; ingen FIPS-certificering eller generel sikkerhedscertificering påstås.
+
+
+###031/052 integrationskandidater10December
+
+Migration8tagger katalogkontrakten i owner-only eksport og bevarer rate-/medlemskabskontrol. Profilversion1/legacyuden versionsfelt understøttes; ukendt version og historik-/tællermismatch afvises før restore. Nye lokale12SQL-fixturekontroller for052 er ikke en ny hosted recoverytest eller SupabaseAuth-restaurering. Den hostede024-kandidat på7migrationer og dens19pinned recoverykontroller er uændret. Gamle0529/12-resultater er bevaret med dato i separat rapport. Efter review og samlet integration skal faktisk HTTPS-export, krypteret download og isoleret restore genkøres på det nye schema og eksakte kodefingerprint.

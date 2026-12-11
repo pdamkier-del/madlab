@@ -1,6 +1,7 @@
 export const isRecord=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
 export const safeId=(v,max=512)=>typeof v==='string'&&v.length<=max&&/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(v)&&!['constructor','prototype','__proto__'].includes(v);
 export const calendarDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+export const safeDemandId=v=>{if(typeof v!=='string')return false;const m=/^([^@]+)@(\d{4}-\d{2}-\d{2})$/.exec(v);return !!m&&safeId(m[1],160)&&calendarDate(m[2]);};
 const fail=()=>{throw Error('Ugyldig hændelse eller fremmede felter.');};
 export function shape(value,allowed,required=[]){if(!isRecord(value)||Object.keys(value).some(k=>!allowed.includes(k))||required.some(k=>!Object.hasOwn(value,k)))fail();return value;}
 const text=(v,max)=>typeof v==='string'&&v.length<=max;
@@ -13,7 +14,7 @@ export const payloadKeys={
  'plan-confirm':['slots'],'cook':['instanceId','actual','portions','leftover'],'undo-cook':['eventId'],'skip':['instanceId'],'purchase':['lines'],
  'stock-status':['item','status'],'manual-set':['item','quantity','note','store'],'shopping-remove':['item'],'shopping-check':['item','checked'],'shopping-undo':['eventId'],
  'lot-set':['lot'],'lot-discard':['id','quantity'],'lot-transfer':['id','zone'],'lot-open':['id'],'container-set':['id','label','zone','litres','source','remove'],
- 'custom-add':['id','name','unit'],'settings-set':['fields'],'staple-set':['item','quantity'],'favorite-set':['id','value'],'offer-add':['offer'],'journal-set':['text'],'plan-lock':['ids']
+ 'custom-add':['id','name','unit','food'],'settings-set':['fields'],'staple-set':['item','quantity'],'favorite-set':['id','value'],'offer-add':['offer'],'journal-set':['text'],'plan-lock':['ids'],'person-set':['id','name','remove'],'habit-set':['id','habit','remove'],'exception-set':['date','person','away','quantities','remove'],'target-set':['item','min','target'],'period-roll':['start'],'habit-consume':['demandId','quantity'],'habit-undo':['eventId']
 };
 export function validateCommand(c){
  shape(c,['id','kind','date','expectedRevision','payload'],['id','kind','date','expectedRevision','payload']);
@@ -47,7 +48,7 @@ export function validateCommand(c){
    if(!safeId(p.id))fail();if(p.remove!==undefined)boolean(p.remove);
    if(p.remove){shape(p,['id','remove'],['id','remove']);break;}
    zone(p.zone);if(!(p.litres===null||Number.isFinite(p.litres)&&p.litres>=0)||!text(p.source,500)||!p.source.trim()||(p.label!==undefined&&!text(p.label,80)))fail();break;
-  case 'custom-add':if(!safeId(p.id)||!text(p.name,200)||!p.name.trim()||!['g','ml','stk'].includes(p.unit))fail();break;
+  case 'custom-add':if(!safeId(p.id)||!text(p.name,200)||!p.name.trim()||!['g','ml','stk'].includes(p.unit)||(p.food!==undefined&&p.food!==null&&typeof p.food!=='boolean'))fail();break;
   case 'settings-set':{
    const f=shape(p.fields,['portions','notes','member','equipment','capacity']);
    if(f.portions!==undefined&&(!Number.isInteger(f.portions)||f.portions<1||f.portions>20))fail();if(f.notes!==undefined&&!text(f.notes,50000))fail();if(f.member!==undefined)boolean(f.member);
@@ -62,6 +63,26 @@ export function validateCommand(c){
   }
   case 'journal-set':if(!text(p.text,50000))fail();break;
   case 'plan-lock':list(p.ids,identifier,20);break;
+  case 'person-set':
+   if(!safeId(p.id,160))fail();if(p.remove!==undefined)boolean(p.remove);
+   if(p.remove){shape(p,['id','remove'],['id','remove']);break;}
+   if(!text(p.name,80)||!p.name.trim())fail();break;
+  case 'habit-set':{
+   if(!safeId(p.id,160))fail();if(p.remove!==undefined)boolean(p.remove);
+   if(p.remove){shape(p,['id','remove'],['id','remove']);break;}
+   const h=shape(p.habit,['person','item','quantity','weekdays','slot','from','until'],['person','item','quantity','weekdays','slot','from','until']);
+   if(!safeId(h.person,160)||!safeId(h.item)||!quantity(h.quantity)||!calendarDate(h.from)||(h.until!==''&&(!calendarDate(h.until)||h.until<h.from))||!['morgen','frokost','aften'].includes(h.slot))fail();
+   list(h.weekdays,n=>{if(!Number.isInteger(n)||n<0||n>6)fail();},7);if(!h.weekdays.length||new Set(h.weekdays).size!==h.weekdays.length)fail();break;
+  }
+  case 'exception-set':
+   if(!calendarDate(p.date)||!safeId(p.person,160))fail();if(p.remove!==undefined)boolean(p.remove);
+   if(p.remove){shape(p,['date','person','remove'],['date','person','remove']);break;}
+   boolean(p.away);if(!isRecord(p.quantities)||!Object.entries(p.quantities).every(([key,q])=>safeId(key,160)&&quantity(q,true)))fail();break;
+  case 'target-set':if(!safeId(p.item)||!quantity(p.min,true)||!quantity(p.target,true)||p.target<p.min)fail();break;
+  case 'period-roll':if(!calendarDate(p.start))fail();break;
+  case 'habit-consume':if(!safeDemandId(p.demandId)||!p.demandId.endsWith('@'+c.date)||!quantity(p.quantity))fail();break;
+  case 'habit-undo':if(!safeId(p.eventId,160))fail();break;
+
  }
  return c;
 }
@@ -77,6 +98,7 @@ export function validateStateIds(s){
   check(e.id);for(const k of['instanceId','planId','compensates','completedBy','undoneBy'])if(e[k]!=null)check(e[k]);
   for(const key of['before','after'])if(Array.isArray(e[key]))for(const l of e[key]){check(l.id);check(l.item);}
   for(const a of e.used??[])check(a.lot);
+  if(e.type==='routine-consumed'||e.demand!==undefined){if(!isRecord(e.demand)||!safeDemandId(e.demand.id))throw Error('Ugyldig daglig historik.');check(e.demand.person);check(e.demand.habit);check(e.demand.item);}
   if(e.leftoverLot){check(e.leftoverLot.id);check(e.leftoverLot.item);}
  };
  for(const e of s.events??[])inspectEvent(e);for(const e of s.history??[])inspectEvent(e);

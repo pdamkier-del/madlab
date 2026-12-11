@@ -1,3 +1,4 @@
+import {additionalNeeds,reserveRoutines,editRoutine,consumeRoutine,undoRoutine,latchTargets} from './recurring.js';
 import {validateCommand,safeId,validateStateIds} from './contracts.js';
 import {applyInventoryEvent,capacityAfter,subtractQuantity} from './inventory.js';
 import {dish,take,today,dateOffset,packFor} from './domain.js';
@@ -11,8 +12,8 @@ const positive = q => Number.isFinite(q) && q>0 && q<=1e9;
 const validDate = d => typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
 export const activeMeals = state => (state.plan?.meals ?? []).filter(m=>m.status==='active');
 
-// One aggregate demand: stock can cover staples or meals, never both. Without a
-// scheduled date, only stock eligible through the seven-day horizon is counted.
+// One aggregate demand: dated personal reservations precede dinners; explicit
+// weekly shared reserves remain conservative. No stock is allocated twice.
 export function materializePlan(state,slots,id,start=today()) {
   if (!safeId(id,160) || !validDate(start) || !Array.isArray(slots) || !slots.length || slots.length>20
     || new Set(slots.map(s=>s.instanceId)).size!==slots.length) throw Error('Kontrollér planens retter.');
@@ -21,15 +22,14 @@ export function materializePlan(state,slots,id,start=today()) {
     const meal=dish(s.id,s.portions,s.variant??'');
     return {...meal,instanceId:s.instanceId,status:s.status??'active',completedBy:s.completedBy??null,date:s.date??null,order:i};
   });
-  const demand={...state.staples};
-  for (const meal of meals.filter(m=>m.status==='active')) for (const [item,q] of Object.entries(meal.need)) demand[item]=(demand[item]??0)+q;
-  const missing=take(availableLots(state),demand,dateOffset(start,6)).missing;
+  const anchor=state.routines?.anchor&&state.routines.anchor>start?state.routines.anchor:start;
+  const projection=additionalNeeds(state,meals.filter(m=>m.status==='active'),anchor,7),missing=projection.missing;
   const basket=Object.entries(missing).map(([item,q])=>{
-    const pack=packFor(item,state,start);
+    const pack=packFor(item,state,anchor);
     // Unknown price remains unknown; exact additional quantity is never fabricated.
-    return pack?{...pack,count:Math.ceil(q/pack.pack),missing:q}:{item,pack:q,count:1,price:null,store:'',source:'Ukendt pris',missing:q};
+    return pack?{...pack,count:Math.ceil(q/pack.pack),missing:q,reasons:projection.reasons[item]}:{item,pack:q,count:1,price:null,store:'',source:'Ukendt pris',missing:q,reasons:projection.reasons[item]};
   });
-  return {id,start,meals,basket,locked:[]};
+  return {id,start,demandStart:anchor,meals,basket,locked:[]};
 }
 export function refreshPlan(state) {
   if (!state.plan) return state;
@@ -43,7 +43,7 @@ function cooking(state,c) {
     || Object.keys(actual).length!==Object.keys(m.need).length
     || !Object.entries(actual).every(([id,q])=>Object.hasOwn(m.need,id)&&Number.isFinite(q)&&q>=0&&q<=1e9)
     || !Object.values(actual).some(positive)) throw Error('Bekræft de faktiske ingrediensmængder og portioner.');
-  const reserved=take(availableLots(state),state.staples,dateOffset(c.date,6));
+  const reserved=reserveRoutines(state,c.date,7);
   const use=take(reserved.lots,actual,c.date);
   if (Object.keys(use.missing).length) throw Error('Der mangler registrerede råvarer efter reservation til faste varer. Ret lager eller faktisk mængde.');
   const used=new Map(use.allocations.map(a=>[a.lot,a.quantity]));
@@ -88,7 +88,7 @@ function undoCooking(state,c) {
   state.events.push({id:c.id,type:'meal-cooking-undone',date:c.date,compensates:entry.id});
   return refreshPlan(state);
 }
-export const commandKinds=['plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','lot-open','container-set','custom-add','settings-set','staple-set','favorite-set','offer-add','journal-set','plan-lock'];
+export const commandKinds=['plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','lot-open','container-set','custom-add','settings-set','staple-set','favorite-set','offer-add','journal-set','plan-lock','person-set','habit-set','exception-set','target-set','period-roll','habit-consume','habit-undo'];
 export function applyCommand(state,command) {
   validateCommand(command);
   const c=clone(command);
@@ -97,12 +97,16 @@ export function applyCommand(state,command) {
   const receipt=state.receipts.find(r=>r.id===c.id);
   if (receipt) {
     if (receipt.fingerprint!==fingerprint) throw Error('Hændelses-ID er allerede brugt med andet indhold.');
-    return state; // Retry is a read of the original result, never a new deduction.
+    return state; // Retry returns the current projection, never a new deduction.
   }
   if(state.events.some(e=>e.id===c.id))throw Error('Hændelses-ID er allerede brugt.');
   if (c.expectedRevision!==state.revision) throw Error('Data er ændret i en anden fane. Genindlæs og kontrollér handlingen.');
   let next=clone(state);
-  if (c.kind==='plan-confirm') {
+  const anchorChanged=!!next.routines&&c.date>next.routines.anchor;if(anchorChanged)next.routines.anchor=c.date;
+  if(['person-set','habit-set','exception-set','target-set','period-roll'].includes(c.kind))next=refreshPlan(editRoutine(next,c));
+  else if(c.kind==='habit-consume')next=refreshPlan(consumeRoutine(next,c));
+  else if(c.kind==='habit-undo')next=refreshPlan(undoRoutine(next,c));
+  else if (c.kind==='plan-confirm') {
     next=replanShopping({...next,plan:materializePlan(next,c.payload.slots.map(s=>({...s,status:'active',completedBy:null})),c.id,c.date)});
     next.events.push({id:c.id,type:'plan-confirmed',date:c.date,planId:c.id});
   } else if (c.kind==='cook') next=cooking(next,c);
@@ -132,8 +136,8 @@ export function applyCommand(state,command) {
     if(['lot-transfer','lot-open','container-set'].includes(c.kind))next.shopping.unconfirmedLots=[...new Set([...next.shopping.unconfirmedLots,...next.lots.filter(l=>['unverified','excluded'].includes(l.safetyStatus)).map(l=>l.id)])];
     next=refreshPlan(next);
   } else if(c.kind==='custom-add') {
-    const {id,name,unit}=c.payload;if(typeof id!=='string'||!/^custom-[a-zA-Z0-9-]+$/.test(id)||Object.hasOwn(catalog,id)||Object.hasOwn(next.custom,id)||typeof name!=='string'||!name.trim()||name.length>200||!['g','ml','stk'].includes(unit))throw Error('Ugyldig egen vare.');
-    next.custom[id]={id,name:name.trim(),unit};
+    const {id,name,unit,food=null}=c.payload;if(typeof id!=='string'||!/^custom-[a-zA-Z0-9-]+$/.test(id)||Object.hasOwn(catalog,id)||Object.hasOwn(next.custom,id)||typeof name!=='string'||!name.trim()||name.length>200||!['g','ml','stk'].includes(unit)||!(food===null||typeof food==='boolean'))throw Error('Ugyldig egen vare.');
+    next.custom[id]={id,name:name.trim(),unit,food};
   } else if(c.kind==='settings-set') {
     const fields=c.payload.fields;if(!fields||Object.keys(fields).some(k=>!['portions','notes','member','equipment','capacity'].includes(k)))throw Error('Ugyldige indstillinger.');
     next={...next,...fields};
@@ -149,6 +153,8 @@ export function applyCommand(state,command) {
     if(!next.plan||!Array.isArray(c.payload.ids)||!c.payload.ids.every(id=>next.plan.meals.some(m=>m.id===id)))throw Error('Ugyldig planlås.');next.plan.locked=[...new Set(c.payload.ids)];
   } else throw Error('Ukendt hændelsestype.');
   if(!next.events.some(e=>e.id===c.id))next.events.push({id:c.id,type:c.kind,date:c.date});
+  if(anchorChanged)next=refreshPlan(next);
+  next=latchTargets(next);
   const capacity=capacityAfter(state,next);
   next.events=next.events.map(e=>state.events.some(old=>old.id===e.id)?e:{...e,capacity});
   next.revision=state.revision+1;

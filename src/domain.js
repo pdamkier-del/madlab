@@ -1,3 +1,4 @@
+import {reserveRoutines} from './recurring.js';
 import {allocationEligible,micros,subtractQuantity,volumeAt} from './inventory.js';
 import {catalog,recipes} from './data.js';
 import {rules,techniques} from './research.js';
@@ -8,9 +9,8 @@ export function dateOffset(date, days) {
   value.setUTCDate(value.getUTCDate() + days);
   return value.toISOString().slice(0,10);
 }
-export function today() {
-  const date = new Date();
-  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+export function today(now=new Date()) {
+  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Copenhagen',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
 }
 export function dish(id, portions = 2, swap = '') {
   const template = recipes.find(recipe => recipe.id === id);
@@ -88,7 +88,7 @@ export function validatePlan(state, meals, basket, start) {
   let lots = [...state.lots,...basketLots(basket,start)];
   const peak = capacity(lots,state.capacity,state.containers);
   if (!peak.ok) return peak;
-  const reserved = take(lots,state.staples,dateOffset(start,6));
+  const reserved = reserveRoutines({...state,lots},start,7);
   if (Object.keys(reserved.missing).length) return {ok:false,reason:'De faste varer kan ikke reserveres.'};
   lots = reserved.lots;
   let value = 0;

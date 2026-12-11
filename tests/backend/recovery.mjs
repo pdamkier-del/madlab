@@ -32,9 +32,11 @@ try{
  const m=state.plan.meals[0];await command('cook',{instanceId:m.instanceId,portions:m.portions,actual:m.need,leftover:null});
  await command('undo-cook',{eventId:state.history[0].id});await command('skip',{instanceId:state.plan.meals[1].instanceId});
  assert.equal((await edge(a,{action:'revoke-member',householdId:hid,userId:b.id})).status,200);
+ await command('person-set',{id:'recovery-person',name:'Syntetisk restoreperson'});await command('habit-set',{id:'recovery-habit',habit:{person:'recovery-person',item:'pasta',quantity:10,weekdays:[2],slot:'morgen',from:'2026-12-09',until:''}});await command('habit-consume',{demandId:'recovery-habit@2026-12-09',quantity:10});
  const exported=await edge(a,{action:'export',householdId:hid});assert.equal(exported.status,200);const backup=exported.data;
  check('owner export is consistent and excludes emails, invitations and sessions',()=>{assert.deepEqual(backup.household.state,state);assert.equal(backup.members.length,1);const text=JSON.stringify(backup);assert.ok(!text.includes(a.email)&&!text.includes(b.email)&&!text.includes(invitation.data.token));assert.equal(backup.receipts.length,state.receipts.length);});
  if(process.env.MADLAB_TEST_CATALOG)check('actual source backup preserves new catalogue lot and contract tag',()=>{assert.equal(backup.catalogRelease,'madlab-catalog-2026-12-10-v1');assert.ok(backup.household.state.lots.some(l=>l.item==='ing-kinaradise'));});
+ check('actual recurring backup preserves profile, habit, consumption and immutable event',()=>{assert.equal(backup.household.state.routines.consumed['recovery-habit@2026-12-09'].quantity,10);assert.ok(backup.household.state.events.some(e=>e.type==='routine-consumed'));});
  const password=randomBytes(32).toString('base64url'),sealed=await encryptBackup(backup,password);secrets.push(password);
  const ciphertext=JSON.stringify(sealed);if(process.env.MADLAB_TEST_BACKUP_FILE)await writeFile(process.env.MADLAB_TEST_BACKUP_FILE,ciphertext,{flag:'wx'});
  const opened=await decryptBackup(JSON.parse(ciphertext),password);check('encrypted backup roundtrip preserves complete projection and receipt ledger',()=>assert.deepEqual(opened,backup));
