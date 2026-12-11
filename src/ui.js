@@ -1,3 +1,5 @@
+import {monthKey,shiftMonth} from './seasons.js';
+import {seasonCalendar,matchesSeason} from './season-ui.js';
 import {dailyDemands,emptyRoutines} from './recurring.js';
 import {legacyCatalog} from './legacy-catalog.js';
 import {searchCatalog,suggestedCatalog,catalogCategories,matchesCatalog} from './catalog.js';
@@ -24,7 +26,7 @@ let recipeKey = '';
 let portions = state?.portions ?? 2;
 let swap = '';
 let filter = '';
-let kitchenQuery=''; let kitchenZone=''; let kitchenStatus='';
+let kitchenQuery=''; let kitchenZone=''; let kitchenStatus=''; let kitchenSeason=''; let seasonMonth=monthKey(today());
 let draft=[]; let preview=null;
 const equipment = ['Airfryer','Vakuumpakker','Stavblender','Fermenteringsglas','Køkkenbrænder','Sous vide','Blender','Foodprocessor','Stegetermometer','pH-meter','Pastamaskine','Espressomaskine'];
 const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
@@ -155,13 +157,13 @@ function cookingPage(instanceId) {
 function kitchen() {
   const volume=volumeAt(state.lots,state.capacity,state.containers);
   const containers=state.containers??{};
-  const matches = lot => (!kitchenZone||lot.zone===kitchenZone) && (!kitchenStatus||(state.shopping.statuses[lot.item]??'På lager')===kitchenStatus) && matchesCatalog(product(lot.item),kitchenQuery);
+  const matches = lot => matchesSeason(lot.item,seasonMonth,kitchenSeason,Object.hasOwn(state.custom,lot.item),lot) && (!kitchenZone||lot.zone===kitchenZone) && (!kitchenStatus||(state.shopping.statuses[lot.item]??'På lager')===kitchenStatus) && matchesCatalog(product(lot.item),kitchenQuery);
   return page('Mit køkken','Se, hvad du har, og registrér pakker hver for sig, hvis de har forskellige datoer.',
-    `<form id="kitchen-search" class="row"><label>Søg i dit lager<input name="query" type="search" value="${esc(kitchenQuery)}"></label><label>Vis opbevaring<select name="zone">${option('','Alle')}${Object.entries(zones).map(([id,n])=>option(id,n,kitchenZone===id)).join('')}</select></label><label>Vis status<select name="status">${option('','Alle')}${stockStatuses.map(n=>option(n,n,kitchenStatus===n)).join('')}</select></label><button>Filtrér lager</button></form>
+    `<form id="kitchen-search" class="row"><label>Søg i dit lager<input name="query" type="search" value="${esc(kitchenQuery)}"></label><label>Vis opbevaring<select name="zone">${option('','Alle')}${Object.entries(zones).map(([id,n])=>option(id,n,kitchenZone===id)).join('')}</select></label><label>Vis status<select name="status">${option('','Alle')}${stockStatuses.map(n=>option(n,n,kitchenStatus===n)).join('')}</select></label><label>Sæson i valgt måned<select name="season">${option('','Alle varer',!kitchenSeason)}${option('documented','Dokumenteret potentiale',kitchenSeason==='documented')}${option('unknown','Ukendt eller anden form',kitchenSeason==='unknown')}</select></label><button>Filtrér lager</button></form>${seasonCalendar(seasonMonth)}
     <section class="panel"><h2>Hurtig lagerstatus</h2><p>Status er et overblik, ikke en præcis mængde til madplanen. Gamle partier, der er markeret tomme, kræver en bekræftet lagerrettelse før brug igen.</p>
     <form id="quick-stock" class="stack">${itemPicker('Vælg vare')}
     <div class="actions">${stockStatuses.map(label=>'<button name="stock-status" value="'+label+'">'+label+'</button>').join('')}</div></form>
-    ${[...new Set([...state.lots.filter(matches).map(l=>l.item),...Object.keys(state.shopping.statuses).filter(id=>matchesCatalog(product(id),kitchenQuery) && (!kitchenStatus||state.shopping.statuses[id]===kitchenStatus) && (!kitchenZone||state.lots.some(l=>l.item===id&&l.zone===kitchenZone)))])].map(id=>'<div class="item"><strong>'+esc(product(id).name)+'</strong><p>'+esc(state.shopping.statuses[id] ?? 'På lager')+'</p><div class="actions">'+stockStatuses.map((label,i)=>action('stock-'+i,label,id,'secondary')).join('')+'</div></div>').join('')}</section>
+    ${[...new Set([...state.lots.filter(matches).map(l=>l.item),...Object.keys(state.shopping.statuses).filter(id=>matchesSeason(id,seasonMonth,kitchenSeason,Object.hasOwn(state.custom,id)) && matchesCatalog(product(id),kitchenQuery) && (!kitchenStatus||state.shopping.statuses[id]===kitchenStatus) && (!kitchenZone||state.lots.some(l=>l.item===id&&l.zone===kitchenZone)))])].map(id=>'<div class="item"><strong>'+esc(product(id).name)+'</strong><p>'+esc(state.shopping.statuses[id] ?? 'På lager')+'</p><div class="actions">'+stockStatuses.map((label,i)=>action('stock-'+i,label,id,'secondary')).join('')+'</div></div>').join('')}</section>
     <details class="panel"><summary>Plads og beholdere</summary><p>Kendt plads vises separat fra ukendt. En delt beholder tælles én gang og fylder også, når den er tom. Estimater er ikke præcise målinger.</p>
     <ul>${Object.entries(zones).map(([z,label])=>'<li>'+label+': '+fmt.format(volume.known[z])+' liter kendt'+(state.capacity[z]?' af '+fmt.format(state.capacity[z])+' liter':' · ingen grænse angivet')+(volume.unknown[z].length?' · '+volume.unknown[z].length+' ukendte volumener':'')+(volume.exceeded.includes(z)?' · Overskredet':'')+'</li>').join('')}</ul><p>${volume.certified?'Kendt volumen holder sig inden for dine angivne grænser.':'Den samlede kapacitet kan ikke bekræftes. Afklar ukendt volumen eller manglende grænser i Husstand.'}</p>
     <form id="container" class="stack"><input name="containerId" type="hidden"><div class="row"><label>Beholderens navn<input name="label" maxlength="80" required></label><label>Zone<select name="zone">${Object.entries(zones).map(([z,n])=>option(z,n)).join('')}</select></label><label>Ydre plads (liter, tomt felt = ukendt)<input name="litres" type="number" min="0" step="any"></label><label>Grundlag, fx egen måling eller estimat<input name="source" maxlength="200" required></label></div><button>Gem beholder</button></form>
@@ -333,7 +335,7 @@ main.addEventListener('submit',async e=>{
         draft=ids.map((id,i)=>({id,instanceId:slots[i],portions:Number(servings[i]),variant:''}));
         preview=materializePlan(state,draft,crypto.randomUUID()); break;
       }
-      case 'kitchen-search': kitchenQuery=str('query');kitchenZone=str('zone');kitchenStatus=str('status');break;
+      case 'kitchen-search': kitchenQuery=str('query');kitchenZone=str('zone');kitchenStatus=str('status');kitchenSeason=str('season');break;
       case 'cook-confirm': {
         const meal=activeMeals(state).find(m=>m.instanceId===str('instance'));
         if (!meal) throw Error('Måltidet er allerede afsluttet.');
@@ -454,6 +456,10 @@ main.addEventListener('click',async e=>{
   const {action:name,id} = button.dataset;
   notify('');
   try {
+    if (name.startsWith('season-')) {
+      if(formDirty&&!confirm('Forlad dine ugemte formularindtastninger og skift måned?'))return;
+      seasonMonth=name==='season-today'?monthKey(today()):shiftMonth(seasonMonth,name==='season-next'?1:-1);render();document.querySelector('#season-calendar').open=true;return;
+    }
     if (name==='export') return download(serializeBackup(state));
     if (name==='recover') return download(localStorage.getItem('madlab.household') ?? '');
     if (name==='edit') {

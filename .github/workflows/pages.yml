@@ -42,6 +42,7 @@ jobs:
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/recurring-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/security-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/catalog-browser.cjs
+          MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/seasons-browser.cjs
   build:
     if: github.ref == 'refs/heads/main'
     needs: test

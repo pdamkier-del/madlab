@@ -1,3 +1,15 @@
+# MADLAB-033 · teknisk sæsonkandidat, afventer uafhængig publiceringsreview
+
+44 redaktionelle profiler / 49 eksplicitte ID-, familie-, form- og behandlingsbindinger er kompileret fra fastlåst032-kilde. Sekundær kalender i Mit køkken med I dag, måneds-/årsskifte og uafhængigt sæsonfilter. Friskhøst, lager og drivhus holdes adskilt; null er ukendt. Ingen faktisk oprindelse, pris, sikkerhed eller sæsonscore udledes. Frosne/optøede/forarbejdede varer, egne shadows og nye familiemedlemmer arver ikke friske profiler. Ingen lager-, plan-, private data- eller databaseskemaændring.
+
+Faktisk lokalt: 86 Node + 3 Python består; nye fem domænetests og sæsonbrowser ved390/1440 dækker måned/år, rå/frossen/ukendt, filtrering plus zone, uændret persistens og offline. Eksisterende M01/shopping/inventory/security/catalog/recurring/PWA-browserpakker består. Katalogcompiler --check kan nu reproduceres fra præcis ren99297b9-checkout:628valg/18batches/21hold. Sæsoncompiler generation/--check, fingerprintcheck og statisk build består. En udvidet browserfixture manglede først tomme acquired/useBy-felter; normal backupvalidering afviste den korrekt. Rettet fixture valideres før lagring, og fuldt nyt run består. Ingen validering svækket.
+
+Se docs/SEASON_CALENDAR.md og research/releases/season-candidate.manifest.json. Datakilden har ikke åben fulddatasætlicens; original kilde/evidens/rettighedsforbehold bevares. Kandidaten må ikke merge/deployes før ChatGPTs uafhængige publicerings-/datareview. Ingen faktisk033-hostedHTTPS/SQL/physicaltest påstås. Den eksisterende a916/frontend/backend18-testapp er bevaret. Nye src-moduler kræver kun regenereret kildefingerprint i kandidat, ingen ny deployment er udført.
+
+Målt checkpoint 2026-12-11 08:49:30 UTC:11Dec08:11:41–08:49:30=2269s, kumulativt målt minimum57828s; erstatter08:33-checkpoint.033-claim08:34:25–08:49:30=905s inklusive implementering/test/rework/toolventetid. Den tidligere uobserverede natteafbrydelse forbliver udeladt. M01 teknisk rest4–10aktive timer med lav sikkerhed plus uafhængig review, privat auth/cache/recovery/origin/onboarding og fysisk021. Ingen udgift/private produktionsdata.
+
+---
+
 # MADLAB-052 afsluttet; HTTP-headergate afprøvet · 2026-12-11 08:33:13 UTC
 
 052 er teknisk accepteret og integreret i PR21 som739e0a9935abef424850635aafc0a86d4feaa6ea. Eksakt evidens-CI48744669187success@338c59cd og postmerge48745155129success. Faktisk Renderfrontend a91617eeb14c43726799fd6d948113148367c373/backend18/fingerprintsha256:301a0927725981342a9ac5b9ed77af822bd743496da425d95e5c534f0a4628ce med9migrationer:94nye HTTPS-prøver/3syntetiske sessioner og21actual-source/isoleret PostgreSQL-recoveryprøver består.81Node+3Python, fuld mobil/desktop/PWA og12isolerede SQLprøver består. Personvaner, minimum/target, undtagelser, faktisk delvist forbrug, race/idempotency/undo, nonfood og langtidslager er dækket; ingen personlige defaults. Ingen SupabaseAuth-service/PITR/SLA- eller fuld produktaccept.
