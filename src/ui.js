@@ -1,3 +1,5 @@
+import {renderPriceBook} from './pricing-ui.js';
+import {priceBook,centsFromInput} from './pricing.js';
 import {dailyDemands,emptyRoutines} from './recurring.js';
 import {legacyCatalog} from './legacy-catalog.js';
 import {searchCatalog,suggestedCatalog,catalogCategories,matchesCatalog} from './catalog.js';
@@ -11,7 +13,9 @@ import {today,dateOffset,dish,zones,take,plan,cash,basketLots,validatePlan} from
 import {load,save,parseBackup,serializeBackup} from './storage.js';
 import {availableLots,confirmLotQuantity,stockStatuses,shoppingRows,setStockStatus,setManual,removeShopping,checkShopping} from './shopping.js';
 import {sources,evidence,rules,techniques,datasets} from './research.js';
-import {estimateNutrition,nutritionIndex} from './nutrition.js';
+import {renderNutrition} from './nutrition-ui.js';
+let nutritionSelections = {};
+let nutritionSignature = '';
 
 const main = document.querySelector('main');
 let state = load();
@@ -29,7 +33,7 @@ let draft=[]; let preview=null;
 const equipment = ['Airfryer','Vakuumpakker','Stavblender','Fermenteringsglas','Køkkenbrænder','Sous vide','Blender','Foodprocessor','Stegetermometer','pH-meter','Pastamaskine','Espressomaskine'];
 const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const fmt = new Intl.NumberFormat('da-DK',{maximumFractionDigits:2});
-const money = value => fmt.format(value) + ' kr.';
+const money = value => value==null?'Ukendt pris':fmt.format(value) + ' kr.';
 const day = date => new Intl.DateTimeFormat('da-DK',{weekday:'long',day:'numeric',month:'short'}).format(new Date(date+'T12:00:00'));
 const products = () => ({...catalog,...state.custom});
 const product = id => products()[id];
@@ -93,7 +97,8 @@ function recipePage(id,givenSwap,givenPortions) {
   }
   const meal = dish(id,portions,swap);
   const favorite = state.favorites.includes(id);
-  const nutrition = estimateNutrition(meal,nutritionIndex);
+  const signature=JSON.stringify([meal.baseIdentity,meal.variant,meal.portions,meal.inputs]);
+  if(nutritionSignature!==signature){nutritionSelections={};nutritionSignature=signature;}
   const reserve = take(take(availableLots(state),state.staples,dateOffset(today(),6)).lots,meal.need,today());
   return page(esc(meal.name),meal.description,`
     <p class="meta">${meal.label} · ${meal.time} min. · Original Madlab-opskrift${swap?' · Tilpasset variant':''}</p>
@@ -103,7 +108,7 @@ function recipePage(id,givenSwap,givenPortions) {
     <button>Tilpas opskrift</button>${action('favorite',favorite?'Fjern favorit':'Gem favorit',id,'secondary')}</form>
     <section class="recipe-grid"><div><h2>Ingredienser</h2><ul>${Object.entries(meal.need).map(([ingredient,q])=>'<li>'+amount(ingredient,q)+' '+product(ingredient).name.toLowerCase()+'</li>').join('')}</ul></div>
     <div><h2>Sådan gør du</h2><ol>${meal.steps.map(step=>'<li>'+esc(step)+'</li>').join('')}</ol></div></section>
-    <details class="panel"><summary>Lager og næring</summary><p>${Object.keys(reserve.missing).length ? 'Mangler på lageret: '+Object.entries(reserve.missing).map(([item,q])=>amount(item,q)+' '+product(item).name.toLowerCase()).join(', ') : 'Der er registreret nok til retten efter reservation af faste varer.'}</p><p>${nutrition.perServing.kcal==null?'Der mangler verificerede næringsdata til en beregning.':fmt.format(nutrition.perServing.kcal)+' kcal pr. portion (estimat).'}</p></details>
+    <details class="panel"><summary>Lager og næring</summary><p>${Object.keys(reserve.missing).length ? 'Mangler på lageret: '+Object.entries(reserve.missing).map(([item,q])=>amount(item,q)+' '+product(item).name.toLowerCase()).join(', ') : 'Der er registreret nok til retten efter reservation af faste varer.'}</p>${renderNutrition(meal,nutritionSelections,products())}</details>
     ${meal.researchRule?'<details class="panel"><summary>Hvorfor passer udskiftningen her?</summary>'+explainRule(meal.researchRule)+'</details>':''}
     <section>${activeMeals(state).filter(m=>m.id===id && m.portions===portions && m.variant===swap).map(m=>link('#maaltid/'+encodeURIComponent(m.instanceId),'Retten er lavet')).join('') || link('#madplan','Vælg retten i en ugeplan')}</section>`);
 }
@@ -242,12 +247,12 @@ function household() {
 }
 function economy() {
   return page('Økonomi','Brug en pris, du selv har set i butikken. Kogebogens standardpriser er illustrative.',
-    `<form id="offer" class="panel stack"><h2>Registrér tilbud</h2>
+    `${renderPriceBook(state,products(),today(),itemPicker('Råvare'))}<details class="panel"><summary>Enkel pris uden produktdetaljer</summary><form id="offer" class="panel stack"><h2>Registrér tilbud</h2>
     <div class="row">${itemPicker('Vare')}<label>Butik<select name="store"><option>Netto</option><option>365discount</option><option>Anden butik</option></select></label>
     <label>Mængde pr. pakke<input type="number" name="pack" min=".01" step="any" required></label><label>Pakkepris (kr.)<input type="number" name="price" min="0" step=".01" required></label></div>
     <div class="row"><label>Fra<input type="date" name="from" required value="${today()}"></label><label>Til og med<input type="date" name="to" required value="${today()}"></label><label>Kilde eller note<input name="reference" maxlength="200" required></label></div>
-    <label class="check"><input type="checkbox" name="member"> Kræver medlemskab</label><div><button>Gem tilbud</button></div></form>
-    <section class="stack"><h2>Dine prisobservationer</h2>${state.offers.map(offer=>'<div class="panel"><h3>'+esc(product(offer.item).name)+'</h3><p>'+esc(offer.store)+' · '+money(offer.price)+' for '+amount(offer.item,offer.pack)+' · '+offer.from+' til '+offer.to+(offer.member?' · medlemspris':'')+'</p><small>'+esc(offer.reference)+'</small></div>').join('')||'<p>Du har endnu ikke gemt priser.</p>'}</section>`);
+    <label class="check"><input type="checkbox" name="member"> Kræver medlemskab</label><div><button>Gem tilbud</button></div></form></details>
+    <section class="stack"><h2>Tidligere enkle prisregistreringer</h2>${state.offers.map(offer=>'<div class="panel"><h3>'+esc(product(offer.item).name)+'</h3><p>'+esc(offer.store)+' · '+money(offer.price)+' for '+amount(offer.item,offer.pack)+' · '+offer.from+' til '+offer.to+(offer.member?' · medlemspris':'')+'</p><small>Manuel registrering · observationsdato ikke registreret · '+esc(offer.to<today()?'Udløbet':offer.from>today()?'Gælder senere':offer.member&&!state.member?'Kræver medlemskab':'Gyldig')+' · '+esc(offer.reference)+'</small></div>').join('')||'<p>Du har endnu ikke gemt priser.</p>'}</section>`);
 }
 function gastro() {
   return page('Gastro Lab','Et køkkenværksted til at smage, sammenligne og skrive ned.',
@@ -308,6 +313,7 @@ function download(text) {
 main.addEventListener('input',e=>{if(e.target.matches('[data-catalog-query]'))filterPicker(e.target.closest('[data-catalog-picker]'));});
 main.addEventListener('change',e=>{
  if(e.target.matches('[data-catalog-category]'))filterPicker(e.target.closest('[data-catalog-picker]'));
+ if(e.target.matches('[data-catalog-picker] select[name=item]')&&e.target.form?.id==='price-sku')e.target.form.elements.namedItem('netUnit').value=product(e.target.value)?.unit??'g';
  if(e.target.matches('[data-catalog-picker] select[name=item]')&&e.target.form?.id==='lot')e.target.form.elements.namedItem('zone').value=product(e.target.value)?.zone??'';
 });
 main.addEventListener('input',()=>{formDirty=true;});
@@ -319,6 +325,8 @@ main.addEventListener('submit',async e=>{
   notify('');
   try {
     if(e.target.matches('[data-routine-consume]')){if(!confirm('Registrér den angivne mængde som faktisk brugt? Dette trækker lager én gang.'))return;await command('habit-consume',{demandId:str('demandId'),quantity:num('quantity')});notify('Det faktiske forbrug er registreret.');render();return;}
+    const priceObservation=skuId=>({id:crypto.randomUUID(),skuId,store:str('store'),priceCents:centsFromInput(str('price')),currency:'DKK',observedOn:str('observedOn'),from:str('from'),to:str('to'),member:data.has('member'),reference:str('reference'),sourceType:'manual'});
+    if(e.target.matches('[data-price-observation]')){const book=priceBook(state),id=str('skuId');if(!Object.hasOwn(book.skus,id))throw Error('Produktet findes ikke længere.');await command('price-record',{sku:book.skus[id],observation:priceObservation(id),select:false});notify('En ny pris er gemt. Tidligere observationer er bevaret.');render();return;}
     switch (e.target.id) {
       case 'person':await command('person-set',{id:str('personId')||crypto.randomUUID(),name:str('personName')});notify('Person gemt uden antagede mængder.');break;
       case 'habit':if(!data.getAll('weekday').length)throw Error('Vælg mindst én ugedag.');await command('habit-set',{id:str('habitId')||crypto.randomUUID(),habit:{person:str('person'),item:str('item'),quantity:num('quantity'),weekdays:data.getAll('weekday').map(Number),slot:str('slot'),from:str('from'),until:str('until')}});notify('Daglig vane gemt som reservation. Lageret er uændret.');break;
@@ -359,6 +367,7 @@ main.addEventListener('submit',async e=>{
         break;
       }
       case 'search': filter=str('query'); break;
+      case 'nutrition-reference': nutritionSelections=Object.fromEntries(data); break;
       case 'recipe': portions=num('portions'); swap=str('swap'); break;
       case 'container': {
         await command('container-set',{id:str('containerId')||crypto.randomUUID(),label:str('label'),zone:str('zone'),litres:str('litres')?num('litres'):null,source:str('source')});notify('Beholderen er gemt. Eventuelle flyttede partier afventer vurdering.');break;
@@ -404,6 +413,11 @@ main.addEventListener('submit',async e=>{
           away:data.getAll('away').map(i=>dateOffset(str('start'),Number(i)))});
         if (!alternatives.length) notify('Ingen menu passer til dine valg. Prøv færre middage, et andet budget eller at frigive en låst ret.',true);
         break;
+      }
+      case 'price-sku':{
+        const item=str('item'),entry=product(item);if(!entry)throw Error('Vælg en råvare.');
+        const sku={id:crypto.randomUUID(),item,label:str('label'),form:entry.form??null,unit:entry.unit,net:{quantity:num('netQuantity'),unit:str('netUnit')},drained:str('drainedQuantity')?{quantity:num('drainedQuantity'),unit:str('drainedUnit')}:null,basis:str('basis')};
+        await command('price-record',{sku,observation:priceObservation(sku.id),select:data.has('select')});notify('Produkt og pris er registreret. Lageret er uændret.');break;
       }
       case 'offer': {
         if (str('from')>str('to')) throw Error('Slutdatoen skal ligge på eller efter startdatoen.');
@@ -454,6 +468,7 @@ main.addEventListener('click',async e=>{
   const {action:name,id} = button.dataset;
   notify('');
   try {
+    if(name==='price-use'||name==='price-clear'){const book=priceBook(state);if(!Object.hasOwn(book.skus,id))throw Error('Produktet findes ikke længere.');await command('price-select',{item:book.skus[id].item,skuId:name==='price-use'?id:null});notify(name==='price-use'?'Produktvalget er gemt. Lageret er uændret.':'Produktvalget er fjernet. Prishistorikken er bevaret.');render();return;}
     if (name==='export') return download(serializeBackup(state));
     if (name==='recover') return download(localStorage.getItem('madlab.household') ?? '');
     if (name==='edit') {

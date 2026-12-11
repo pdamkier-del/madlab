@@ -14,7 +14,7 @@ export const payloadKeys={
  'plan-confirm':['slots'],'cook':['instanceId','actual','portions','leftover'],'undo-cook':['eventId'],'skip':['instanceId'],'purchase':['lines'],
  'stock-status':['item','status'],'manual-set':['item','quantity','note','store'],'shopping-remove':['item'],'shopping-check':['item','checked'],'shopping-undo':['eventId'],
  'lot-set':['lot'],'lot-discard':['id','quantity'],'lot-transfer':['id','zone'],'lot-open':['id'],'container-set':['id','label','zone','litres','source','remove'],
- 'custom-add':['id','name','unit','food'],'settings-set':['fields'],'staple-set':['item','quantity'],'favorite-set':['id','value'],'offer-add':['offer'],'journal-set':['text'],'plan-lock':['ids'],'person-set':['id','name','remove'],'habit-set':['id','habit','remove'],'exception-set':['date','person','away','quantities','remove'],'target-set':['item','min','target'],'period-roll':['start'],'habit-consume':['demandId','quantity'],'habit-undo':['eventId']
+ 'custom-add':['id','name','unit','food'],'settings-set':['fields'],'staple-set':['item','quantity'],'favorite-set':['id','value'],'offer-add':['offer'],'price-record':['sku','observation','select'],'price-select':['item','skuId'],'journal-set':['text'],'plan-lock':['ids'],'person-set':['id','name','remove'],'habit-set':['id','habit','remove'],'exception-set':['date','person','away','quantities','remove'],'target-set':['item','min','target'],'period-roll':['start'],'habit-consume':['demandId','quantity'],'habit-undo':['eventId']
 };
 export function validateCommand(c){
  shape(c,['id','kind','date','expectedRevision','payload'],['id','kind','date','expectedRevision','payload']);
@@ -57,6 +57,14 @@ export function validateCommand(c){
   }
   case 'staple-set':if(!safeId(p.item)||!quantity(p.quantity,true))fail();break;
   case 'favorite-set':if(!safeId(p.id))fail();boolean(p.value);break;
+  case 'price-record':{
+   shape(p,['sku','observation','select'],['sku','observation','select']);
+   const s=shape(p.sku,['id','item','label','form','unit','net','drained','basis'],['id','item','label','form','unit','net','drained','basis']);
+   const o=shape(p.observation,['id','skuId','store','priceCents','currency','observedOn','from','to','member','reference','sourceType'],['id','skuId','store','priceCents','currency','observedOn','from','to','member','reference','sourceType']);
+   for(const id of[s.id,s.item,o.id,o.skuId])identifier(id);boolean(p.select);boolean(o.member);
+   shape(s.net,['quantity','unit'],['quantity','unit']);if(s.drained!==null)shape(s.drained,['quantity','unit'],['quantity','unit']);break;
+  }
+  case 'price-select':shape(p,['item','skuId'],['item','skuId']);if(p.skuId!==null)identifier(p.skuId);break;
   case 'offer-add':{
    const o=shape(p.offer,['item','store','pack','price','from','to','reference','member'],['item','store','pack','price','from','to']);
    if(!safeId(o.item)||!text(o.store,200)||!quantity(o.pack)||!Number.isFinite(o.price)||o.price<0||!calendarDate(o.from)||!calendarDate(o.to)||o.from>o.to||(o.reference!==undefined&&!text(o.reference,2000)))fail();if(o.member!==undefined)boolean(o.member);break;

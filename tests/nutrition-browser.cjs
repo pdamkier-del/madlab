@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox']});
+try{for(const width of [390,1440]){const context=await browser.newContext({viewport:{width,height:950}});const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto((process.env.MADLAB_URL??'http://localhost:3000/')+'#opskrift/rigatoni');
+await page.getByRole('heading',{name:'Rigatoni med bagte tomater',exact:false}).waitFor();
+const before=await page.evaluate(()=>localStorage.getItem('madlab.household'));
+await page.getByText('Lager og næring',{exact:true}).click();
+await page.getByText('Grundlag for næringsestimat',{exact:true}).click();
+const select=page.locator('#nutrition-reference select[name="legacy:pasta"]');await select.selectOption('DTU:305:pasta');
+await page.getByRole('button',{name:'Vis næringsestimat',exact:true}).click();
+await page.getByText('Lager og næring',{exact:true}).click();
+assert.match(await page.locator('[data-nutrition]').innerText(),/Ufuldstændig kendt del pr. portion/);
+assert.match(await page.locator('[data-nutrition]').innerText(),/g fibre/);
+assert.match(await page.locator('[data-nutrition]').innerText(),/Den fulde næring er ukendt/);
+assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),before);
+await page.getByText('Grundlag for n\u00e6ringsestimat',{exact:true}).click();
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+if(process.env.MADLAB_SCREENSHOTS)await page.screenshot({path:process.env.MADLAB_SCREENSHOTS+'/nutrition-'+width+'.png',fullPage:true});
+await page.locator('#recipe input[name=portions]').fill('3');await page.getByRole('button',{name:'Tilpas opskrift',exact:true}).click();
+await page.getByText('Lager og næring',{exact:true}).click();
+assert.match(await page.locator('[data-nutrition]').innerText(),/Næringsestimat ukendt/);
+assert.deepEqual(await page.getByRole('navigation',{name:'Hovedmenu'}).getByRole('link').allTextContents(),['Indkøb','Mit køkken','Ugeplan']);
+assert.deepEqual(errors,[]);await context.close();console.log('Nutrition browser passed '+width);}
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1);});

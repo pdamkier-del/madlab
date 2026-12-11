@@ -17,11 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: python3 -m unittest discover -s tests -p '*_test.py'
       - run: node scripts/fingerprint-backend.mjs --check
+      - run: node tools/build_recipe_fixtures.mjs --check
+      - run: node tools/build_nutrition_reference.mjs --check
       - run: npm test
       - run: npm install --prefix /tmp/madlab-browser --no-audit --no-fund playwright@1.58.2
       - run: |
@@ -35,13 +39,16 @@ jobs:
           else
             /tmp/madlab-browser/node_modules/.bin/playwright install chromium
           fi
+          NODE_PATH=/tmp/madlab-browser/node_modules node tests/nutrition-browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/pwa.cjs
+          MADLAB_PREVIOUS_REF=a91617eeb14c43726799fd6d948113148367c373 NODE_PATH=/tmp/madlab-browser/node_modules node tests/pwa.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/shopping-browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/inventory-browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/recurring-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/security-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/catalog-browser.cjs
+          MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/pricing-browser.cjs
   build:
     if: github.ref == 'refs/heads/main'
     needs: test

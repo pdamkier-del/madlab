@@ -10,3 +10,11 @@ fieldset{border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-width
 
 .row>[data-catalog-picker]{flex:1 1 100%}[data-catalog-picker]{min-width:0;max-width:100%}[data-catalog-picker] input,[data-catalog-picker] select{width:100%;min-width:0}
 @media(min-width:761px){[data-catalog-picker]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
+
+/* Long user-entered product labels and native unit controls must fit phone grids. */
+#price-sku,[data-price-sku]{min-width:0;overflow-wrap:anywhere}
+#price-sku label,[data-price-observation] label{min-width:0;max-width:100%}
+#price-sku select{min-width:0;max-width:100%}
+[data-nutrition] select { width:100%; min-width:0; max-width:100%; box-sizing:border-box; }
+[data-nutrition] label { min-width:0; }
+[data-nutrition] p, [data-nutrition] a { overflow-wrap:anywhere; }

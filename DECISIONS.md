@@ -1,3 +1,35 @@
+# 2026-12-11 · Deterministic component ordering and independent guards
+
+Use the smallest ready component ID in code-unit order to break topological ties.
+Keep generator indegree traversal and validator source/ready-set reconstruction
+independent. Explicit null/undefined choices reject; enforce the same finite1e9,
+six-decimal quantity contract independently and never silently lose a positive
+selected input below the quantum. Known means reproducible baseline, not cultural
+authenticity. This is a technical review correction; no production promotion or
+history rewrite. See docs/RECIPE_ENGINE.md and review7620041833.
+
+---
+
+# 2026-12-11 · Versioned recipe inputs and isolated research previews
+
+Keep one declared ingredient input list for existing recipe demand; preserve six baseline recipes and legacy rounding. Validate versioned snapshot metadata without rewriting old history; future baseline changes need an explicit version adapter. Actual confirmed use stays in event actual quantities. Component/family/cuisine research is test-only and non-actionable until independent review; structural validation does not establish safety, edible basis, taste, nutrition or full stock feasibility. No new UI tabs, runtime recipe batch, numeric nutrient mappings or hidden family equivalence. Retain the ground cumin identity with explicit pinned-source fixture overrides. Details, rollback and tests: docs/RECIPE_ENGINE.md.
+
+---
+
+# 2026-12-11 · Explicit manual package basis and immutable price observations
+
+Keep product/package identity separate from ingredient variant identity. Use an
+optional versioned price book, integer DKK cents, explicit net/drained/unknown basis
+and append-only observations linked to event snapshots. No inferred density, edible
+fraction or nutrition. Selected unknown/expired prices suppress silent illustrative
+fallback; clearing selection is explicit. Price edits reprice plans, never actual
+stock or historical purchases. Preserve old backups without inventing observations.
+Keep current state/receipt quotas plus100-product/1000-observation limits and no
+silent cleanup. No live providers, new service, expense or private-data rollout.
+Details and release/rollback gates: docs/MANUAL_PRICES.md.
+
+---
+
 # Arkitekturbeslutninger
 
 ## 012 · Lagerhændelser med mikroenheder og eksplicit peak-plads
@@ -84,3 +116,6 @@ Ny migration20261210160000 bevarer historiske migrationsfiler og afviser project
 ## 2026-12-11 · Hosted response hardening
 
 Existing Render site now serves current meta-CSP plus header-only frame-ancestors none, X-Frame-OptionsDENY and Referrer-Policyno-referrer on/*, configured through normal UI after existing owner login. Actual response values and fresh94 authenticated HTTPS checks pass. Preserve remaining private cache/auth/origin/physical/long-term gates; no private-release inference. Exact configuration and reversible rollback: docs/HTTP_HEADERS.md.
+# 2026-12-11 — bounded nutrition references (MADLAB-036 candidate)
+
+Keep the legacy Frida API compatible. Add a pinned, immutable multi-source composition reference and a separate explicit edible-input declaration API. Use the existing materialized slot quantities; never silently equate unknown stock mass with edible mass. Conditional choices use a small typed formulation/processing registry; unknown conversions stay null. Current recipe UI declarations are view-only, reset on materialized input/portion changes, and never write inventory or household data. Full totals require all nonzero inputs; incomplete known subtotals are separately labelled. See docs/NUTRITION_IMPORT.md for source/license/fixture evidence. Independent review precedes acceptance; no deployment from this decision.
