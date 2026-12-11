@@ -1,3 +1,13 @@
+# MADLAB-035 · katalogdækning og spiselig inputbasis · 2026-12-11
+
+PR25 head b973ff9380f7b1239fb1e02b60417828fe382672: [katalogkandidater](https://github.com/pdamkier-del/madlab/blob/b973ff9380f7b1239fb1e02b60417828fe382672/research/NUTRITION_CATALOG_CANDIDATES.json) dækker 628/628 katalogvalg, 610 food/18 nonfood, mod 1390 source-ID'er. 152 navneleads, 151 svage, 3 formkonflikt-only, 282 ukendte, 22 tidligere legacyreviews. Leksikalsk retrieval, ikke faglig matchgodkendelse; compounds/inflections/form-signaler har fejlmuligheder. [69 yderligere frugt-/grøntsagsidentiteter](https://github.com/pdamkier-del/madlab/blob/b973ff9380f7b1239fb1e02b60417828fe382672/research/NUTRITION_PRODUCE_SHORTLIST.json) manuelt udvalgt (67 direkte kandidater, 2 proxyer), i alt 91 manuelle identitetsreviews inkl. 22 legacy. Gengennemlæst fra Git og kontrolleret for antal, unikke ID'er og null-gates; ikke kørsel af fulde importer/Node/CI. Ingen godkendte produktionsværdier.
+
+[Inputbasis-kontrakt](https://github.com/pdamkier-del/madlab/blob/b973ff9380f7b1239fb1e02b60417828fe382672/research/NUTRITION_INPUT_BASIS_GATE.md) adskiller fysisk lagerfradrag, opskriftens deklarerede mængde og spiselig masse; ml/stk/gross-to-edible kræver dokumentation, ingen dobbelt dræning, ukendt=null, pr-portion og partial coverage. Eksakt 6.1 dokumentation ikke læsbar gennem webreader; kilde/licitensside verificeret, ældre release ikke tilstrækkelig. [Codex kildehandoff](https://github.com/pdamkier-del/madlab/pull/25#issuecomment-7620300009): eksakt 6.1 basis-/qualifier-locator, målrettede råudtræk fra 69-ID shortlist, ingen gentagelse af 30. 035 in_progress under samme claim, 036 gated.
+
+033: officielle sæsonkildealternativer fundet, ingen eksplicit kompatibel datalicens verificeret. [PR27 follow-up](https://github.com/pdamkier-del/madlab/pull/27#issuecomment-7620285803) foreslår afgrænset link-only fallback uden månedstabeller/score, ikke accept af 033 eller ændring af krav. Tilladelse ikke indhentet; hold bevares. Ingen live-/privatdata-/udgiftsændring. Codex-tidsmålinger uændret.
+
+---
+
 # ChatGPT reviewrunde · 2026-12-11
 
 033: teknisk filterrettelse accepteret afgrænset på PR27@65c985d09d678e5d6375cf5130bb14437dea24c8, [review](https://github.com/pdamkier-del/madlab/pull/27#issuecomment-7620041085), eksakt CI48762542070 success. Sæson/zone/status anvendes på samme parti; status-only er ukendt. Publiceringsrettigheder/variantgrundlag forbliver uløst; ingen merge/deploy eller done.
