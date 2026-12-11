@@ -1,0 +1,5092 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "status": "remaining catalog identity/form triage; no production approvals",
+  "source": {
+    "release": "DTU FCDB 6.1",
+    "doi": "https://doi.org/10.11583/DTU.32312844",
+    "license": "CC BY 4.0",
+    "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026). The Danish Food Composition Database, version 6.1, May 2026. National Food Institute, Technical University of Denmark.",
+    "indexRef": "750a514f961ada3093032162b8e977ac603a34bf",
+    "catalogCandidateBlob": "91744eaac0df7cb2f52b43e4f741f956a4ab7f9b"
+  },
+  "counts": {
+    "candidate": 91,
+    "proxy": 23,
+    "hold": 45,
+    "unknown": 108
+  },
+  "prioritySourceIds": [
+    "8",
+    "22",
+    "23",
+    "35",
+    "37",
+    "38",
+    "43",
+    "46",
+    "52",
+    "54",
+    "55",
+    "64",
+    "70",
+    "77",
+    "81",
+    "92",
+    "149",
+    "150",
+    "153",
+    "169",
+    "221",
+    "226",
+    "236",
+    "302",
+    "319",
+    "328",
+    "348",
+    "404",
+    "438",
+    "458",
+    "479",
+    "491",
+    "508",
+    "515",
+    "519",
+    "533",
+    "537",
+    "556",
+    "560",
+    "578",
+    "593",
+    "596",
+    "600",
+    "621",
+    "647",
+    "650",
+    "652",
+    "657",
+    "675",
+    "692",
+    "704",
+    "716",
+    "720",
+    "764",
+    "765",
+    "775",
+    "787",
+    "793",
+    "806",
+    "808",
+    "867",
+    "876",
+    "878",
+    "880",
+    "888",
+    "908",
+    "961",
+    "1022",
+    "1051",
+    "1061",
+    "1096",
+    "1100",
+    "1157",
+    "1160",
+    "1162",
+    "1176",
+    "1190",
+    "1199",
+    "1204",
+    "1253",
+    "1256",
+    "1262",
+    "1292",
+    "1312",
+    "1414",
+    "1507",
+    "1697",
+    "1698",
+    "1699",
+    "1721",
+    "1728",
+    "1743",
+    "1745",
+    "1806",
+    "1817",
+    "1818",
+    "1819",
+    "1820",
+    "1821",
+    "1822",
+    "1823",
+    "1824",
+    "1828",
+    "1863",
+    "1866",
+    "1958",
+    "1959",
+    "1964",
+    "1968"
+  ],
+  "limitations": "Targeted Danish/English name search and manual selections; unknown means no lead established, not proven absence. Candidate means plausible named identity only. Conditional proxy requires explicit estimate label and compatible input/source basis. No culinary or safety approval; no source numeric extraction beyond previous work. Keep Codex queue unchanged.",
+  "rows": [
+    {
+      "catalogId": "ing-knoldselleri",
+      "name": "Knoldselleri",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw celeriac root; trimmed edible mass.",
+      "sourceCandidates": [
+        {
+          "foodId": "46",
+          "name": "Selleri, rod, rå",
+          "nameEn": "Celeriac, celery root, raw",
+          "cell": "Food!A39"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-gul-bede",
+      "name": "Gul bede",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Raw beetroot, yellow cultivar not established.",
+      "sourceCandidates": [
+        {
+          "foodId": "43",
+          "name": "Rødbede, rå",
+          "nameEn": "Beet, red, raw",
+          "cell": "Food!A36"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-stribet-bede",
+      "name": "Stribet bede",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Raw beetroot, striped cultivar not established.",
+      "sourceCandidates": [
+        {
+          "foodId": "43",
+          "name": "Rødbede, rå",
+          "nameEn": "Beet, red, raw",
+          "cell": "Food!A36"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kaalroe",
+      "name": "Kålroe",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Source explicitly names kålroe; species identity check.",
+      "sourceCandidates": [
+        {
+          "foodId": "519",
+          "name": "Kålrabi (kålroe), rå",
+          "nameEn": "Swede, raw",
+          "cell": "Food!A336"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-palmekaal",
+      "name": "Palmekål",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Generic raw kale not specifically cavolo nero.",
+      "sourceCandidates": [
+        {
+          "foodId": "23",
+          "name": "Grønkål, rå",
+          "nameEn": "Kale, raw",
+          "cell": "Food!A18"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-romanesco",
+      "name": "Romanesco",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Generic cauliflower, romanesco form not explicit.",
+      "sourceCandidates": [
+        {
+          "foodId": "14",
+          "name": "Blomkål, uspecificeret, rå",
+          "nameEn": "Cauliflower, all varieties, raw",
+          "cell": "Food!A13"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kaalrabi",
+      "name": "Kålrabi",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Source treats kålrabi as kålroe; Madlab separate identities, distinguish Brassica napus from kohlrabi before use.",
+      "sourceCandidates": [
+        {
+          "foodId": "519",
+          "name": "Kålrabi (kålroe), rå",
+          "nameEn": "Swede, raw",
+          "cell": "Food!A336"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-pak-choi",
+      "name": "Pak choi",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-roedloeg",
+      "name": "Rødløg",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Generic raw onion; red cultivar not established.",
+      "sourceCandidates": [
+        {
+          "foodId": "716",
+          "name": "Løg, rå",
+          "nameEn": "Onion, raw",
+          "cell": "Food!A489"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-skalotteloeg",
+      "name": "Skalotteløg",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Generic onion not explicit shallot.",
+      "sourceCandidates": [
+        {
+          "foodId": "716",
+          "name": "Løg, rå",
+          "nameEn": "Onion, raw",
+          "cell": "Food!A489"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-asparges-groen",
+      "name": "Asparges, grøn",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw green asparagus.",
+      "sourceCandidates": [
+        {
+          "foodId": "64",
+          "name": "Asparges, grønne, rå",
+          "nameEn": "Asparagus, green, raw",
+          "cell": "Food!A56"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-asparges-hvid",
+      "name": "Asparges, hvid",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw white asparagus.",
+      "sourceCandidates": [
+        {
+          "foodId": "878",
+          "name": "Asparges, hvide, rå",
+          "nameEn": "Asparagus, white, raw",
+          "cell": "Food!A619"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-peberfrugt-roed",
+      "name": "Peberfrugt, rød",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw red pepper.",
+      "sourceCandidates": [
+        {
+          "foodId": "38",
+          "name": "Peberfrugt, rød, rå",
+          "nameEn": "Pepper, sweet, red, raw",
+          "cell": "Food!A32"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-peberfrugt-groen",
+      "name": "Peberfrugt, grøn",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw green pepper.",
+      "sourceCandidates": [
+        {
+          "foodId": "37",
+          "name": "Peberfrugt, grøn, rå",
+          "nameEn": "Pepper, sweet, green, raw",
+          "cell": "Food!A31"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-peberfrugt-gul",
+      "name": "Peberfrugt, gul",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw yellow pepper.",
+      "sourceCandidates": [
+        {
+          "foodId": "1721",
+          "name": "Peberfrugt, gul, rå",
+          "nameEn": "Pepper, sweet, yellow, raw",
+          "cell": "Food!A1124"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-chili-roed",
+      "name": "Chili, rød",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Generic raw chili; colour/cultivar unknown.",
+      "sourceCandidates": [
+        {
+          "foodId": "808",
+          "name": "Peber, chili, rå",
+          "nameEn": "Pepper, hot chili, raw",
+          "cell": "Food!A568"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-jalapeno",
+      "name": "Jalapeño",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Generic chili does not establish jalapeño.",
+      "sourceCandidates": [
+        {
+          "foodId": "808",
+          "name": "Peber, chili, rå",
+          "nameEn": "Pepper, hot chili, raw",
+          "cell": "Food!A568"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-habanero",
+      "name": "Habanero",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Generic chili does not establish habanero.",
+      "sourceCandidates": [
+        {
+          "foodId": "808",
+          "name": "Peber, chili, rå",
+          "nameEn": "Pepper, hot chili, raw",
+          "cell": "Food!A568"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-tomat-almindelig",
+      "name": "Tomat, almindelig",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Generic raw tomato, stem-free edible mass.",
+      "sourceCandidates": [
+        {
+          "foodId": "52",
+          "name": "Tomat, uspec., rå",
+          "nameEn": "Tomato, ripe, raw, origin unknown",
+          "cell": "Food!A45"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-tomatillo",
+      "name": "Tomatillo",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-butternutgraeskar",
+      "name": "Butternutgræskar",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw butternut squash.",
+      "sourceCandidates": [
+        {
+          "foodId": "1745",
+          "name": "Græskar, butternut squash, rå",
+          "nameEn": "Butternut squash, raw",
+          "cell": "Food!A1146"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-spaghettisquash",
+      "name": "Spaghettisquash",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Generic pumpkin not verified spaghetti squash.",
+      "sourceCandidates": [
+        {
+          "foodId": "366",
+          "name": "Græskar, rå",
+          "nameEn": "Pumpkin, raw",
+          "cell": "Food!A229"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-muskatgraeskar",
+      "name": "Muskatgræskar",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Generic pumpkin not verified species/cultivar.",
+      "sourceCandidates": [
+        {
+          "foodId": "366",
+          "name": "Græskar, rå",
+          "nameEn": "Pumpkin, raw",
+          "cell": "Food!A229"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-majs-kolbe",
+      "name": "Majs, kolbe",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "gross_or_edible_unknown",
+      "decision": "hold",
+      "reason": "Baby corn, frozen kernels or canned kernels are not fresh mature cob; edible kernels separate from cob.",
+      "sourceCandidates": [
+        {
+          "foodId": "1584",
+          "name": "Babymajs, rå",
+          "nameEn": "Sweetcorn, baby, on-the-cob, raw",
+          "cell": "Food!A1011"
+        },
+        {
+          "foodId": "1820",
+          "name": "Majs, dybfrost",
+          "nameEn": "Sweet corn kernels, frozen",
+          "cell": "Food!A1219"
+        },
+        {
+          "foodId": "1164",
+          "name": "Majs, kerner, konserves",
+          "nameEn": "Sweetcorn, kernels, canned",
+          "cell": "Food!A844"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-aerter-friske",
+      "name": "Ærter, friske",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Fresh raw green peas, shelled basis to confirm.",
+      "sourceCandidates": [
+        {
+          "foodId": "55",
+          "name": "Grønne ærter, rå",
+          "nameEn": "Peas, green, raw",
+          "cell": "Food!A47"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sukkeraerter",
+      "name": "Sukkerærter",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw mangetout.",
+      "sourceCandidates": [
+        {
+          "foodId": "1061",
+          "name": "Sukkerært (mangetout), rå",
+          "nameEn": "Sugar pea (Snow pea, Mangetout) raw",
+          "cell": "Food!A762"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-boenner-groenne",
+      "name": "Bønner, grønne",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw green beans.",
+      "sourceCandidates": [
+        {
+          "foodId": "764",
+          "name": "Grønne bønner, rå",
+          "nameEn": "Beans, green, raw",
+          "cell": "Food!A529"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hesteboenner-friske",
+      "name": "Hestebønner, friske",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-romainesalat",
+      "name": "Romainesalat",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw romaine.",
+      "sourceCandidates": [
+        {
+          "foodId": "600",
+          "name": "Salat, Romaine, romersk, rå",
+          "nameEn": "Lettuce, Cos or romaine, raw",
+          "cell": "Food!A394"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-icebergsalat",
+      "name": "Icebergsalat",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Generic raw iceberg.",
+      "sourceCandidates": [
+        {
+          "foodId": "479",
+          "name": "Salat, Iceberg, rå",
+          "nameEn": "Lettuce, iceberg (incl. crisphead types), raw",
+          "cell": "Food!A306"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hjertesalat",
+      "name": "Hjertesalat",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw heart lettuce.",
+      "sourceCandidates": [
+        {
+          "foodId": "1743",
+          "name": "Salat, hjerte, rå",
+          "nameEn": "Salad, romaine, raw",
+          "cell": "Food!A1144"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-feldsalat",
+      "name": "Feldsalat",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-endivie",
+      "name": "Endivie",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Escarole, frisée and chicory separate; actual variety needed.",
+      "sourceCandidates": [
+        {
+          "foodId": "585",
+          "name": "Salat, endivie, bredbladet (escarole), rå",
+          "nameEn": "Endive (escarole), raw",
+          "cell": "Food!A380"
+        },
+        {
+          "foodId": "599",
+          "name": "Salat, endivie, kruset (frisee), rå",
+          "nameEn": "Endive (frisee), raw",
+          "cell": "Food!A393"
+        },
+        {
+          "foodId": "544",
+          "name": "Julesalat, rå",
+          "nameEn": "Chicory, raw",
+          "cell": "Food!A350"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-radicchio",
+      "name": "Radicchio",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw red radicchio.",
+      "sourceCandidates": [
+        {
+          "foodId": "652",
+          "name": "Salat, Radicchio rosso, rå",
+          "nameEn": "Chickory, raddichio, raw",
+          "cell": "Food!A434"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mizuna",
+      "name": "Mizuna",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mangold",
+      "name": "Mangold",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-bambusskud-friske",
+      "name": "Bambusskud, friske",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw composition reference only, does not authorize raw consumption.",
+      "sourceCandidates": [
+        {
+          "foodId": "1051",
+          "name": "Bambusskud, rå",
+          "nameEn": "Bamboo shoots, raw",
+          "cell": "Food!A752"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-gurkemejerod",
+      "name": "Gurkemejerod",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-galanga",
+      "name": "Galanga",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-citrongraes",
+      "name": "Citrongræs",
+      "category": "groent",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-aerter-frosne",
+      "name": "Ærter, frosne",
+      "category": "groent",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Frozen green peas.",
+      "sourceCandidates": [
+        {
+          "foodId": "1821",
+          "name": "Ærter, grønne, dybfrost",
+          "nameEn": "Peas, green, frozen",
+          "cell": "Food!A1220"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-spinat-frossen",
+      "name": "Spinat, frossen",
+      "category": "groent",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Chopped vs whole-leaf frozen spinach.",
+      "sourceCandidates": [
+        {
+          "foodId": "843",
+          "name": "Spinat, hakket, dybfrost",
+          "nameEn": "Spinach, chopped, frozen",
+          "cell": "Food!A593"
+        },
+        {
+          "foodId": "1749",
+          "name": "Spinat, helbladet, dybfrost",
+          "nameEn": "Spinach, whole leaf, frozen",
+          "cell": "Food!A1149"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-broccoli-frossen",
+      "name": "Broccoli, frossen",
+      "category": "groent",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Frozen broccoli.",
+      "sourceCandidates": [
+        {
+          "foodId": "1824",
+          "name": "Broccoli, dybfrost",
+          "nameEn": "Broccoli, frozen",
+          "cell": "Food!A1223"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-blomkaal-frossen",
+      "name": "Blomkål, frossen",
+      "category": "groent",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Frozen cauliflower.",
+      "sourceCandidates": [
+        {
+          "foodId": "1823",
+          "name": "Blomkål, dybfrost",
+          "nameEn": "Cauliflower, frozen",
+          "cell": "Food!A1222"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-groenne-boenner-frosne",
+      "name": "Grønne bønner, frosne",
+      "category": "groent",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Frozen green beans (haricots verts).",
+      "sourceCandidates": [
+        {
+          "foodId": "1822",
+          "name": "Grønne bønner (haricots verts), dybfrost",
+          "nameEn": "Green beans (haricots verts), frozen",
+          "cell": "Food!A1221"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-majs-frossen",
+      "name": "Majs, frossen",
+      "category": "groent",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Frozen corn.",
+      "sourceCandidates": [
+        {
+          "foodId": "1820",
+          "name": "Majs, dybfrost",
+          "nameEn": "Sweet corn kernels, frozen",
+          "cell": "Food!A1219"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-edamame-baelgede-og-frosne",
+      "name": "Edamame, bælgede og frosne",
+      "category": "groent",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Shelled frozen edamame.",
+      "sourceCandidates": [
+        {
+          "foodId": "1806",
+          "name": "Edamamebønner (Sojabønner), pillede, frosne",
+          "nameEn": "Edamame beans (Soy beans), shelled, frozen",
+          "cell": "Food!A1205"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-groenkaal-frossen",
+      "name": "Grønkål, frossen",
+      "category": "groent",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Frozen kale.",
+      "sourceCandidates": [
+        {
+          "foodId": "888",
+          "name": "Grønkål, frossent",
+          "nameEn": "Kale, frozen",
+          "cell": "Food!A627"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-oestershat",
+      "name": "Østershat",
+      "category": "svampe",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "gross_or_edible_unknown",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kejserhat",
+      "name": "Kejserhat",
+      "category": "svampe",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-shiitake",
+      "name": "Shiitake",
+      "category": "svampe",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-portobello",
+      "name": "Portobello",
+      "category": "svampe",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Generic cultivated mushroom only if Agaricus bisporus identity confirmed; maturity differs.",
+      "sourceCandidates": [
+        {
+          "foodId": "961",
+          "name": "Champignon, rå",
+          "nameEn": "Mushroom, raw",
+          "cell": "Food!A683"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kantarel",
+      "name": "Kantarel",
+      "category": "svampe",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw chanterelle.",
+      "sourceCandidates": [
+        {
+          "foodId": "1100",
+          "name": "Kantarel, rå",
+          "nameEn": "Chanterelle, raw",
+          "cell": "Food!A796"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-karl-johan",
+      "name": "Karl Johan",
+      "category": "svampe",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-enoki",
+      "name": "Enoki",
+      "category": "svampe",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-shimeji",
+      "name": "Shimeji",
+      "category": "svampe",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-shiitake-toerret",
+      "name": "Shiitake, tørret",
+      "category": "svampe",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-karl-johan-toerret",
+      "name": "Karl Johan, tørret",
+      "category": "svampe",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mu-err-toerret",
+      "name": "Mu-err, tørret",
+      "category": "svampe",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-clementin",
+      "name": "Clementin",
+      "category": "frugt",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Mandarin group reference, not specific clementine.",
+      "sourceCandidates": [
+        {
+          "foodId": "560",
+          "name": "Mandarin, rå",
+          "nameEn": "Mandarin orange, raw",
+          "cell": "Food!A361"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-blodappelsin",
+      "name": "Blodappelsin",
+      "category": "frugt",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Generic orange, blood variety not explicit.",
+      "sourceCandidates": [
+        {
+          "foodId": "70",
+          "name": "Appelsin, rå",
+          "nameEn": "Orange, raw",
+          "cell": "Food!A61"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-cantaloupe",
+      "name": "Cantaloupe",
+      "category": "frugt",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw cantaloupe.",
+      "sourceCandidates": [
+        {
+          "foodId": "491",
+          "name": "Cantaloupe (melon), rå",
+          "nameEn": "Melon, cantaloup, raw",
+          "cell": "Food!A314"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-vindrue-groen",
+      "name": "Vindrue, grøn",
+      "category": "frugt",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw green grapes.",
+      "sourceCandidates": [
+        {
+          "foodId": "508",
+          "name": "Vindrue, grønne, rå",
+          "nameEn": "Grape, green, raw",
+          "cell": "Food!A327"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-vindrue-blaa",
+      "name": "Vindrue, blå",
+      "category": "frugt",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Generic grapes not colour-specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "54",
+          "name": "Vindrue, rå",
+          "nameEn": "Grape, raw",
+          "cell": "Food!A46"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-figen-frisk",
+      "name": "Figen, frisk",
+      "category": "frugt",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw fig.",
+      "sourceCandidates": [
+        {
+          "foodId": "578",
+          "name": "Figen, rå",
+          "nameEn": "Figs, raw",
+          "cell": "Food!A374"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kaki",
+      "name": "Kaki",
+      "category": "frugt",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Sharon persimmon reference; cultivar scope verify.",
+      "sourceCandidates": [
+        {
+          "foodId": "593",
+          "name": "Kakifrugt (Sharon), rå",
+          "nameEn": "Persimmon, kaki fruit, raw",
+          "cell": "Food!A387"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-jordbaer-frosne",
+      "name": "Jordbær, frosne",
+      "category": "frugt",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Frozen strawberries.",
+      "sourceCandidates": [
+        {
+          "foodId": "1819",
+          "name": "Jordbær, dybfrost",
+          "nameEn": "Strawberries, frozen",
+          "cell": "Food!A1218"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hindbaer-frosne",
+      "name": "Hindbær, frosne",
+      "category": "frugt",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Frozen raspberries.",
+      "sourceCandidates": [
+        {
+          "foodId": "1818",
+          "name": "Hindbær, dybfrost",
+          "nameEn": "Raspberries, frozen",
+          "cell": "Food!A1217"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-blaabaer-frosne",
+      "name": "Blåbær, frosne",
+      "category": "frugt",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Frozen blueberries.",
+      "sourceCandidates": [
+        {
+          "foodId": "1817",
+          "name": "Blåbær, dybfrost",
+          "nameEn": "Blueberries, frozen",
+          "cell": "Food!A1216"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mango-frossen",
+      "name": "Mango, frossen",
+      "category": "frugt",
+      "form": "frossen",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Frozen mango.",
+      "sourceCandidates": [
+        {
+          "foodId": "1828",
+          "name": "Mango, dybfrost",
+          "nameEn": "Mango, frozen",
+          "cell": "Food!A1227"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-rosiner",
+      "name": "Rosiner",
+      "category": "frugt",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Seedless raisins.",
+      "sourceCandidates": [
+        {
+          "foodId": "880",
+          "name": "Rosin uden kerner",
+          "nameEn": "Raisin , seedless",
+          "cell": "Food!A621"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-dadler-toerrede",
+      "name": "Dadler, tørrede",
+      "category": "frugt",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried dates, pit-free mass.",
+      "sourceCandidates": [
+        {
+          "foodId": "533",
+          "name": "Daddel, tørret",
+          "nameEn": "Date, dried",
+          "cell": "Food!A342"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-figner-toerrede",
+      "name": "Figner, tørrede",
+      "category": "frugt",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried figs.",
+      "sourceCandidates": [
+        {
+          "foodId": "348",
+          "name": "Figen, tørret",
+          "nameEn": "Fig, dried",
+          "cell": "Food!A221"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-abrikoser-toerrede",
+      "name": "Abrikoser, tørrede",
+      "category": "frugt",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried apricots.",
+      "sourceCandidates": [
+        {
+          "foodId": "458",
+          "name": "Abrikos, tørret",
+          "nameEn": "Apricot, dried",
+          "cell": "Food!A287"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-svesker",
+      "name": "Svesker",
+      "category": "frugt",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "English source explicitly dried plum, Danish rå means unprepared prune; verify pit-free mass.",
+      "sourceCandidates": [
+        {
+          "foodId": "221",
+          "name": "Sveske, rå",
+          "nameEn": "Prune, dried plum",
+          "cell": "Food!A152"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-tranebaer-toerrede",
+      "name": "Tranebær, tørrede",
+      "category": "frugt",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Raw cranberry not dried or sweetened.",
+      "sourceCandidates": [
+        {
+          "foodId": "350",
+          "name": "Tranebær, rå",
+          "nameEn": "Cranberry, raw",
+          "cell": "Food!A222"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-persille-bredbladet",
+      "name": "Persille, bredbladet",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Generic raw parsley, flat leaf not explicit.",
+      "sourceCandidates": [
+        {
+          "foodId": "8",
+          "name": "Persille, rå",
+          "nameEn": "Parsley, raw",
+          "cell": "Food!A7"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-persille-kruset",
+      "name": "Persille, kruset",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Generic raw parsley, curled leaf not explicit.",
+      "sourceCandidates": [
+        {
+          "foodId": "8",
+          "name": "Persille, rå",
+          "nameEn": "Parsley, raw",
+          "cell": "Food!A7"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-koriander-frisk",
+      "name": "Koriander, frisk",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Fresh coriander leaves.",
+      "sourceCandidates": [
+        {
+          "foodId": "867",
+          "name": "Koriander, blade, friske",
+          "nameEn": "Coriander, leaf, raw",
+          "cell": "Food!A609"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-dild",
+      "name": "Dild",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw dill.",
+      "sourceCandidates": [
+        {
+          "foodId": "22",
+          "name": "Dild, rå",
+          "nameEn": "Dill, raw",
+          "cell": "Food!A17"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mynte",
+      "name": "Mynte",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-timian-frisk",
+      "name": "Timian, frisk",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-rosmarin-frisk",
+      "name": "Rosmarin, frisk",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-oregano-frisk",
+      "name": "Oregano, frisk",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-salvie",
+      "name": "Salvie",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-estragon-frisk",
+      "name": "Estragon, frisk",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-koervel",
+      "name": "Kørvel",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw chervil.",
+      "sourceCandidates": [
+        {
+          "foodId": "1160",
+          "name": "Kørvel, rå",
+          "nameEn": "Chervil, raw",
+          "cell": "Food!A840"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-citronmelisse",
+      "name": "Citronmelisse",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-thai-basilikum",
+      "name": "Thai-basilikum",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kaffirlimeloev",
+      "name": "Kaffirlimeløv",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-karryblade",
+      "name": "Karryblade",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-merian-frisk",
+      "name": "Merian, frisk",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-loevstikke",
+      "name": "Løvstikke",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-shiso",
+      "name": "Shiso",
+      "category": "urter",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mandler",
+      "name": "Mandler",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw almond kernels, not shell; dried/roasted distinctions.",
+      "sourceCandidates": [
+        {
+          "foodId": "35",
+          "name": "Mandel, rå",
+          "nameEn": "Almond, raw",
+          "cell": "Food!A29"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hasselnoedder",
+      "name": "Hasselnødder",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried hazelnut.",
+      "sourceCandidates": [
+        {
+          "foodId": "302",
+          "name": "Hasselnød, tørret",
+          "nameEn": "Hazelnut, dried",
+          "cell": "Food!A197"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-valnoedder",
+      "name": "Valnødder",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried walnut.",
+      "sourceCandidates": [
+        {
+          "foodId": "647",
+          "name": "Valnød, tørret",
+          "nameEn": "Walnuts, dried",
+          "cell": "Food!A430"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-pekannoedder",
+      "name": "Pekannødder",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried pecan, not roasted.",
+      "sourceCandidates": [
+        {
+          "foodId": "515",
+          "name": "Pecannød, tørret",
+          "nameEn": "Pecans, dried",
+          "cell": "Food!A333"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-cashewnoedder",
+      "name": "Cashewnødder",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Oil- and dry-roasted only; plain dried form unresolved.",
+      "sourceCandidates": [
+        {
+          "foodId": "390",
+          "name": "Cashewnød, olieristet",
+          "nameEn": "Cashew nuts, oil roasted",
+          "cell": "Food!A247"
+        },
+        {
+          "foodId": "815",
+          "name": "Cashewnød, tørristet",
+          "nameEn": "Cashew nuts, dry roasted",
+          "cell": "Food!A571"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-pistacienoedder",
+      "name": "Pistacienødder",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried pistachio, unsalted form to verify.",
+      "sourceCandidates": [
+        {
+          "foodId": "328",
+          "name": "Pistacienød, tørret",
+          "nameEn": "Pistachio nuts, dried",
+          "cell": "Food!A210"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-paranoedder",
+      "name": "Paranødder",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried raw Brazil nut.",
+      "sourceCandidates": [
+        {
+          "foodId": "692",
+          "name": "Paranød, tørret, rå",
+          "nameEn": "Brazil nuts, dried, raw",
+          "cell": "Food!A469"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-macadamianoedder",
+      "name": "Macadamianødder",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-jordnoedder",
+      "name": "Jordnødder",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried peanut, not roasted salted.",
+      "sourceCandidates": [
+        {
+          "foodId": "150",
+          "name": "Jordnød, tørret",
+          "nameEn": "Peanut, dried",
+          "cell": "Food!A105"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-pinjekerner",
+      "name": "Pinjekerner",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried pine kernels.",
+      "sourceCandidates": [
+        {
+          "foodId": "806",
+          "name": "Pinjekerner, tørret",
+          "nameEn": "Pine nuts, dried",
+          "cell": "Food!A566"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-solsikkekerner",
+      "name": "Solsikkekerner",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Shelled dried sunflower seeds.",
+      "sourceCandidates": [
+        {
+          "foodId": "438",
+          "name": "Solsikkefrø, afskallede, tørrede",
+          "nameEn": "Sunflower seeds, decorticated, dried",
+          "cell": "Food!A279"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-graeskarkerner",
+      "name": "Græskarkerner",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried pumpkin kernels.",
+      "sourceCandidates": [
+        {
+          "foodId": "1507",
+          "name": "Græskarkerner, tørret",
+          "nameEn": "Pumpkin seed, dried",
+          "cell": "Food!A990"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-chiafroe",
+      "name": "Chiafrø",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Chia seed.",
+      "sourceCandidates": [
+        {
+          "foodId": "1728",
+          "name": "Chiafrø",
+          "nameEn": "Chia seeds",
+          "cell": "Food!A1131"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hoerfroe",
+      "name": "Hørfrø",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Raw flaxseed.",
+      "sourceCandidates": [
+        {
+          "foodId": "149",
+          "name": "Hørfrø, rå",
+          "nameEn": "Linseeds, raw",
+          "cell": "Food!A104"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hampfroe",
+      "name": "Hampfrø",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-valmuefroe",
+      "name": "Valmuefrø",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Poppy seed.",
+      "sourceCandidates": [
+        {
+          "foodId": "1292",
+          "name": "Birkes, frø",
+          "nameEn": "Poppy seeds",
+          "cell": "Food!A935"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kokosmel-revet",
+      "name": "Kokosmel, revet",
+      "category": "noedder",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Danish kokosmel typically desiccated coconut; verify not defatted coconut flour.",
+      "sourceCandidates": [
+        {
+          "foodId": "704",
+          "name": "Kokosmel",
+          "nameEn": "Coconut meat, desiccated",
+          "cell": "Food!A480"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sort-peber",
+      "name": "Sort peber",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Black pepper.",
+      "sourceCandidates": [
+        {
+          "foodId": "236",
+          "name": "Peber, sort",
+          "nameEn": "Pepper, black",
+          "cell": "Food!A163"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hvid-peber",
+      "name": "Hvid peber",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "White pepper.",
+      "sourceCandidates": [
+        {
+          "foodId": "153",
+          "name": "Peber, hvid",
+          "nameEn": "Pepper, white",
+          "cell": "Food!A107"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sichuanpeber",
+      "name": "Sichuanpeber",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-paprika-soed",
+      "name": "Paprika, sød",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-paprika-roeget",
+      "name": "Paprika, røget",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-cayennepeber",
+      "name": "Cayennepeber",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-chiliflager",
+      "name": "Chiliflager",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Raw chili not dried flakes.",
+      "sourceCandidates": [
+        {
+          "foodId": "808",
+          "name": "Peber, chili, rå",
+          "nameEn": "Pepper, hot chili, raw",
+          "cell": "Food!A568"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-gochugaru",
+      "name": "Gochugaru",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-aleppopeber",
+      "name": "Aleppopeber",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-korianderfroe",
+      "name": "Korianderfrø",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Coriander seed.",
+      "sourceCandidates": [
+        {
+          "foodId": "775",
+          "name": "Koriander, frø",
+          "nameEn": "Coriander seed",
+          "cell": "Food!A540"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-spidskommen-hel",
+      "name": "Spidskommen, hel",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Cumin seed, dry basis confirm.",
+      "sourceCandidates": [
+        {
+          "foodId": "1698",
+          "name": "Spidskommen, rå",
+          "nameEn": "Cumin seeds, raw",
+          "cell": "Food!A1113"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-fennikelfroe",
+      "name": "Fennikelfrø",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Fennel seed, not bulb.",
+      "sourceCandidates": [
+        {
+          "foodId": "793",
+          "name": "Fennikel, frø",
+          "nameEn": "Fennel seed",
+          "cell": "Food!A553"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sennepsfroe-gule",
+      "name": "Sennepsfrø, gule",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Powder is not explicit yellow whole seed.",
+      "sourceCandidates": [
+        {
+          "foodId": "1369",
+          "name": "Sennep, pulver",
+          "nameEn": "Mustard powder",
+          "cell": "Food!A963"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sennepsfroe-sorte",
+      "name": "Sennepsfrø, sorte",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Powder is not explicit black whole seed.",
+      "sourceCandidates": [
+        {
+          "foodId": "1369",
+          "name": "Sennep, pulver",
+          "nameEn": "Mustard powder",
+          "cell": "Food!A963"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-bukkehornsfroe",
+      "name": "Bukkehornsfrø",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-nigellafroe",
+      "name": "Nigellafrø",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kommen",
+      "name": "Kommen",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Caraway seed.",
+      "sourceCandidates": [
+        {
+          "foodId": "1697",
+          "name": "Kommen, rå",
+          "nameEn": "Caraway seed, raw",
+          "cell": "Food!A1112"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kardemomme-groen",
+      "name": "Kardemomme, grøn",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kardemomme-sort",
+      "name": "Kardemomme, sort",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kanel-stoedt",
+      "name": "Kanel, stødt",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Cinnamon stick ground to powder only if same species and no additives; not a new dry basis assumption.",
+      "sourceCandidates": [
+        {
+          "foodId": "1096",
+          "name": "Kanel, stang",
+          "nameEn": "Cinnamon stick",
+          "cell": "Food!A793"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kanelstang",
+      "name": "Kanelstang",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Cinnamon stick; removed sticks not automatically ingested.",
+      "sourceCandidates": [
+        {
+          "foodId": "1096",
+          "name": "Kanel, stang",
+          "nameEn": "Cinnamon stick",
+          "cell": "Food!A793"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-nelliker",
+      "name": "Nelliker",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-allehaande",
+      "name": "Allehånde",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-muskatnoed",
+      "name": "Muskatnød",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Whole nutmeg.",
+      "sourceCandidates": [
+        {
+          "foodId": "1157",
+          "name": "Muskatnød, hel",
+          "nameEn": "Nutmeg, whole",
+          "cell": "Food!A837"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-stjerneanis",
+      "name": "Stjerneanis",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-laurbaerblad-toerret",
+      "name": "Laurbærblad, tørret",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-safran",
+      "name": "Safran",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sumak",
+      "name": "Sumak",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-gurkemeje-stoedt",
+      "name": "Gurkemeje, stødt",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-ingefaer-stoedt",
+      "name": "Ingefær, stødt",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Fresh root not dry ground.",
+      "sourceCandidates": [
+        {
+          "foodId": "62",
+          "name": "Ingefær, rod, rå",
+          "nameEn": "Ginger root, raw",
+          "cell": "Food!A54"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hvidloegspulver",
+      "name": "Hvidløgspulver",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried garlic powder.",
+      "sourceCandidates": [
+        {
+          "foodId": "650",
+          "name": "Hvidløg, tørret, pulver",
+          "nameEn": "Garlic, dried, powder",
+          "cell": "Food!A432"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-loegpulver",
+      "name": "Løgpulver",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-oregano-toerret",
+      "name": "Oregano, tørret",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-timian-toerret",
+      "name": "Timian, tørret",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-rosmarin-toerret",
+      "name": "Rosmarin, tørret",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-basilikum-toerret",
+      "name": "Basilikum, tørret",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-estragon-toerret",
+      "name": "Estragon, tørret",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-dild-toerret",
+      "name": "Dild, tørret",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried dill.",
+      "sourceCandidates": [
+        {
+          "foodId": "765",
+          "name": "Dild, tørret",
+          "nameEn": "Dill weed, dried",
+          "cell": "Food!A530"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-garam-masala",
+      "name": "Garam masala",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-karrypulver",
+      "name": "Karrypulver",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Generic curry powder, blend varies.",
+      "sourceCandidates": [
+        {
+          "foodId": "657",
+          "name": "Karry, pulver",
+          "nameEn": "Curry powder",
+          "cell": "Food!A439"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-ras-el-hanout",
+      "name": "Ras el hanout",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-za-atar",
+      "name": "Za'atar",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-baharat",
+      "name": "Baharat",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-berbere",
+      "name": "Berbere",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-femkrydderi",
+      "name": "Femkrydderi",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-shichimi-togarashi",
+      "name": "Shichimi togarashi",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-tandoorikrydderi",
+      "name": "Tandoorikrydderi",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-fleur-de-sel",
+      "name": "Fleur de sel",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Generic non-iodised sea salt, moisture/minerals differ; no inferred sodium.",
+      "sourceCandidates": [
+        {
+          "foodId": "556",
+          "name": "Salt, havsalt (ikke jodberiget)",
+          "nameEn": "Salt, sea salt (no iodine fortification)",
+          "cell": "Food!A358"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-flagesalt",
+      "name": "Flagesalt",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Sea or rock salt not specific flake form or iodisation.",
+      "sourceCandidates": [
+        {
+          "foodId": "556",
+          "name": "Salt, havsalt (ikke jodberiget)",
+          "nameEn": "Salt, sea salt (no iodine fortification)",
+          "cell": "Food!A358"
+        },
+        {
+          "foodId": "1007",
+          "name": "Salt, stensalt, køkkensalt",
+          "nameEn": "Salt, block",
+          "cell": "Food!A718"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-msg",
+      "name": "MSG",
+      "category": "krydderi",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-tomatpure",
+      "name": "Tomatpuré",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Concentrate and nonconcentrated puree differ; specify product.",
+      "sourceCandidates": [
+        {
+          "foodId": "1216",
+          "name": "Tomatpure, koncentreret",
+          "nameEn": "Tomato paste, concentrated",
+          "cell": "Food!A882"
+        },
+        {
+          "foodId": "1246",
+          "name": "Tomatpure",
+          "nameEn": "Tomato puree",
+          "cell": "Food!A904"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hakkede-tomater-konserves",
+      "name": "Hakkede tomater, konserves",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Peeled tomatoes in own juice, chopped texture not explicit.",
+      "sourceCandidates": [
+        {
+          "foodId": "596",
+          "name": "Tomat, flået, konserves",
+          "nameEn": "Tomato, peeled, canned",
+          "cell": "Food!A390"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-flaaede-tomater-konserves",
+      "name": "Flåede tomater, konserves",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Peeled canned tomatoes in own juice; retained liquid basis verify.",
+      "sourceCandidates": [
+        {
+          "foodId": "596",
+          "name": "Tomat, flået, konserves",
+          "nameEn": "Tomato, peeled, canned",
+          "cell": "Food!A390"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-soltoerrede-tomater",
+      "name": "Soltørrede tomater",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Sun-dried tomato, not oil-packed.",
+      "sourceCandidates": [
+        {
+          "foodId": "169",
+          "name": "Tomat, soltørret",
+          "nameEn": "Tomato, sun-dried",
+          "cell": "Food!A119"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kokosmaelk-konserves",
+      "name": "Kokosmælk, konserves",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kokoscreme",
+      "name": "Kokoscreme",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-gochujang",
+      "name": "Gochujang",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-doenjang",
+      "name": "Doenjang",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-miso-roed",
+      "name": "Miso, rød",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Generic miso not red specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "679",
+          "name": "Miso, sojapasta",
+          "nameEn": "Miso, soy paste",
+          "cell": "Food!A459"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sambal-oelek",
+      "name": "Sambal oelek",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sriracha",
+      "name": "Sriracha",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-harissa",
+      "name": "Harissa",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-tahini",
+      "name": "Tahini",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Light tahini; generic type unspecified.",
+      "sourceCandidates": [
+        {
+          "foodId": "1699",
+          "name": "Tahin, lys",
+          "nameEn": "Tahini",
+          "cell": "Food!A1114"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-peanutbutter",
+      "name": "Peanutbutter",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Generic peanut butter; product additions vary.",
+      "sourceCandidates": [
+        {
+          "foodId": "1162",
+          "name": "Jordnøddesmør",
+          "nameEn": "Peanut butter",
+          "cell": "Food!A842"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mandelbutter",
+      "name": "Mandelbutter",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-dijonsennep",
+      "name": "Dijonsennep",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Prepared brown/yellow mustard not explicit Dijon.",
+      "sourceCandidates": [
+        {
+          "foodId": "204",
+          "name": "Sennep, brun, færdiglavet",
+          "nameEn": "Mustard, brown, ready made",
+          "cell": "Food!A139"
+        },
+        {
+          "foodId": "433",
+          "name": "Sennep, gul, færdiglavet",
+          "nameEn": "Mustard, yellow, ready made",
+          "cell": "Food!A275"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-grov-sennep",
+      "name": "Grov sennep",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Prepared mustard texture not explicit.",
+      "sourceCandidates": [
+        {
+          "foodId": "204",
+          "name": "Sennep, brun, færdiglavet",
+          "nameEn": "Mustard, brown, ready made",
+          "cell": "Food!A139"
+        },
+        {
+          "foodId": "433",
+          "name": "Sennep, gul, færdiglavet",
+          "nameEn": "Mustard, yellow, ready made",
+          "cell": "Food!A275"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-ketchup",
+      "name": "Ketchup",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Generic tomato ketchup.",
+      "sourceCandidates": [
+        {
+          "foodId": "1262",
+          "name": "Tomatketchup",
+          "nameEn": "Tomato ketchup, bottled",
+          "cell": "Food!A916"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mayonnaise",
+      "name": "Mayonnaise",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Generic regular mayonnaise; reduced-fat and vegan separate.",
+      "sourceCandidates": [
+        {
+          "foodId": "1964",
+          "name": "Mayonnaise",
+          "nameEn": "Mayonnaise",
+          "cell": "Food!A1361"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-remoulade",
+      "name": "Remoulade",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Generic regular remoulade.",
+      "sourceCandidates": [
+        {
+          "foodId": "1968",
+          "name": "Remoulade",
+          "nameEn": "Remoulade",
+          "cell": "Food!A1365"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-pesto-groen",
+      "name": "Pesto, grøn",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Basil pesto, green variants differ.",
+      "sourceCandidates": [
+        {
+          "foodId": "1958",
+          "name": "Pesto, basilikum",
+          "nameEn": "Pesto alla genovese",
+          "cell": "Food!A1356"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-pesto-roed",
+      "name": "Pesto, rød",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Tomato/red pesto, brand variation.",
+      "sourceCandidates": [
+        {
+          "foodId": "1959",
+          "name": "Pesto, tomat (Rød pesto)",
+          "nameEn": "Pesto, tomato (Pesto rosso)",
+          "cell": "Food!A1357"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-ajvar",
+      "name": "Ajvar",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-karrypasta-roed",
+      "name": "Karrypasta, rød",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-karrypasta-groen",
+      "name": "Karrypasta, grøn",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-karrypasta-gul",
+      "name": "Karrypasta, gul",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-tamarindpasta",
+      "name": "Tamarindpasta",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-oesterssauce",
+      "name": "Østerssauce",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "gross_or_edible_unknown",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hoisinsauce",
+      "name": "Hoisinsauce",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-doubanjiang",
+      "name": "Doubanjiang",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-rejepasta",
+      "name": "Rejepasta",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-bouillonpasta-groent",
+      "name": "Bouillonpasta, grønt",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-bouillonterning-kylling",
+      "name": "Bouillonterning, kylling",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Ready-to-eat broth not concentrated cube.",
+      "sourceCandidates": [
+        {
+          "foodId": "277",
+          "name": "Bouillon, hønsekød, spiseklar",
+          "nameEn": "Bouillon, chicken, prepared",
+          "cell": "Food!A185"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-bouillonterning-okse",
+      "name": "Bouillonterning, okse",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Concentrated cube, not ready-to-eat 534.",
+      "sourceCandidates": [
+        {
+          "foodId": "1253",
+          "name": "Bouillon, oksekød, koncentreret, terning",
+          "nameEn": "Bouillon, beef, concentrated, cube",
+          "cell": "Food!A909"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-bouillonterning-groent",
+      "name": "Bouillonterning, grønt",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hummus",
+      "name": "Hummus",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-oliven-groenne-og-draenet",
+      "name": "Oliven, grønne og drænet",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "drained_mass",
+      "decision": "hold",
+      "reason": "Marinated canned; drained basis unverified.",
+      "sourceCandidates": [
+        {
+          "foodId": "371",
+          "name": "Oliven, grønne, marinerede, konserves",
+          "nameEn": "Olives, green, pickled, canned",
+          "cell": "Food!A233"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-oliven-sorte-og-draenet",
+      "name": "Oliven, sorte og drænet",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "drained_mass",
+      "decision": "hold",
+      "reason": "Brine vs oil; drained basis unverified.",
+      "sourceCandidates": [
+        {
+          "foodId": "251",
+          "name": "Oliven, sorte, uden sten, i saltlage",
+          "nameEn": "Olives, black, without stones, in brine",
+          "cell": "Food!A170"
+        },
+        {
+          "foodId": "1257",
+          "name": "Oliven, sorte, saltede, i olie",
+          "nameEn": "Olives, black, salted, in oil",
+          "cell": "Food!A912"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kapers-draenet",
+      "name": "Kapers, drænet",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "drained_mass",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-syltede-agurker",
+      "name": "Syltede agurker",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Generic pickled cucumber; sugar and liquid basis verify.",
+      "sourceCandidates": [
+        {
+          "foodId": "404",
+          "name": "Agurk, syltet",
+          "nameEn": "Gherkin, pickled",
+          "cell": "Food!A254"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-syltede-roedbeder",
+      "name": "Syltede rødbeder",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Canned beetroot; pickling composition verify.",
+      "sourceCandidates": [
+        {
+          "foodId": "621",
+          "name": "Rødbede, konserves",
+          "nameEn": "Beet, red, canned",
+          "cell": "Food!A409"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kimchi",
+      "name": "Kimchi",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-surkaal",
+      "name": "Surkål",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-syltede-jalapenos",
+      "name": "Syltede jalapeños",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-bambusskud-draenet",
+      "name": "Bambusskud, drænet",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "drained_mass",
+      "decision": "hold",
+      "reason": "Salted vs unsalted, drained basis unverified.",
+      "sourceCandidates": [
+        {
+          "foodId": "868",
+          "name": "Bambusskud, konserves, saltet",
+          "nameEn": "Bamboo shoots, canned, salted",
+          "cell": "Food!A610"
+        },
+        {
+          "foodId": "869",
+          "name": "Bambusskud, konserves, usaltet",
+          "nameEn": "Bamboo shoots, canned, nonsalted",
+          "cell": "Food!A611"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-vandkastanjer-draenet",
+      "name": "Vandkastanjer, drænet",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "drained_mass",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-artiskokhjerter-draenet",
+      "name": "Artiskokhjerter, drænet",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "drained_mass",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-nori-toerret",
+      "name": "Nori, tørret",
+      "category": "sauce",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kombu-toerret",
+      "name": "Kombu, tørret",
+      "category": "sauce",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried kombu, discarded infusion material not automatically eaten.",
+      "sourceCandidates": [
+        {
+          "foodId": "1204",
+          "name": "Tang, kombu, tørret",
+          "nameEn": "Seaweed, kombu, dried",
+          "cell": "Food!A874"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-wakame-toerret",
+      "name": "Wakame, tørret",
+      "category": "sauce",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Prepared takeaway seaweed salad not dry wakame.",
+      "sourceCandidates": [
+        {
+          "foodId": "1976",
+          "name": "Wakame tangsalat med sesamfrø, takeaway",
+          "nameEn": "Wakame seaweed salad with sesame seeds, takeaway",
+          "cell": "Food!A1373"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-bonitoflager",
+      "name": "Bonitoflager",
+      "category": "sauce",
+      "form": "forarbejdet",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sojasauce-lys",
+      "name": "Sojasauce, lys",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "proxy",
+      "reason": "Generic soy sauce, light type not explicit; density required.",
+      "sourceCandidates": [
+        {
+          "foodId": "92",
+          "name": "Soja sauce",
+          "nameEn": "Soya sauce",
+          "cell": "Food!A76"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sojasauce-moerk",
+      "name": "Sojasauce, mørk",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic soy sauce not dark type, sugar/solids differ.",
+      "sourceCandidates": [
+        {
+          "foodId": "92",
+          "name": "Soja sauce",
+          "nameEn": "Soya sauce",
+          "cell": "Food!A76"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-tamari",
+      "name": "Tamari",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic soy sauce not specific tamari.",
+      "sourceCandidates": [
+        {
+          "foodId": "92",
+          "name": "Soja sauce",
+          "nameEn": "Soya sauce",
+          "cell": "Food!A76"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-fiskesauce",
+      "name": "Fiskesauce",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mirin",
+      "name": "Mirin",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-riseddike",
+      "name": "Riseddike",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic vinegar not rice-specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "226",
+          "name": "Eddike",
+          "nameEn": "Vinegar",
+          "cell": "Food!A156"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-aeblecidereddike",
+      "name": "Æblecidereddike",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic vinegar not cider-specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "226",
+          "name": "Eddike",
+          "nameEn": "Vinegar",
+          "cell": "Food!A156"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hvidvinseddike",
+      "name": "Hvidvinseddike",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic vinegar not wine-specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "226",
+          "name": "Eddike",
+          "nameEn": "Vinegar",
+          "cell": "Food!A156"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-roedvinseddike",
+      "name": "Rødvinseddike",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic vinegar not wine-specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "226",
+          "name": "Eddike",
+          "nameEn": "Vinegar",
+          "cell": "Food!A156"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-balsamicoeddike",
+      "name": "Balsamicoeddike",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic vinegar not balsamic; sugar differs.",
+      "sourceCandidates": [
+        {
+          "foodId": "226",
+          "name": "Eddike",
+          "nameEn": "Vinegar",
+          "cell": "Food!A156"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-lagereddike",
+      "name": "Lagereddike",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "proxy",
+      "reason": "Generic vinegar only if strength/product compatible; density required.",
+      "sourceCandidates": [
+        {
+          "foodId": "226",
+          "name": "Eddike",
+          "nameEn": "Vinegar",
+          "cell": "Food!A156"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-worcestershiresauce",
+      "name": "Worcestershiresauce",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-ponzu",
+      "name": "Ponzu",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-teriyakisauce",
+      "name": "Teriyakisauce",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-ahornsirup",
+      "name": "Ahornsirup",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic syrup not maple-specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "1098",
+          "name": "Sirup",
+          "nameEn": "Syrup, kitchen",
+          "cell": "Food!A794"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-agavesirup",
+      "name": "Agavesirup",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic syrup not agave-specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "1098",
+          "name": "Sirup",
+          "nameEn": "Syrup, kitchen",
+          "cell": "Food!A794"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-honning-flydende",
+      "name": "Honning, flydende",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "proxy",
+      "reason": "Generic honey, liquid form not explicit; density required.",
+      "sourceCandidates": [
+        {
+          "foodId": "1176",
+          "name": "Honning",
+          "nameEn": "Honey",
+          "cell": "Food!A852"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-granataeblemelasse",
+      "name": "Granatæblemelasse",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-malteddike",
+      "name": "Malteddike",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic vinegar not malt-specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "226",
+          "name": "Eddike",
+          "nameEn": "Vinegar",
+          "cell": "Food!A156"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-chinkiangeddike",
+      "name": "Chinkiangeddike",
+      "category": "sauce",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic vinegar not black rice vinegar.",
+      "sourceCandidates": [
+        {
+          "foodId": "226",
+          "name": "Eddike",
+          "nameEn": "Vinegar",
+          "cell": "Food!A156"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sukker",
+      "name": "Sukker",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Granulated sucrose.",
+      "sourceCandidates": [
+        {
+          "foodId": "77",
+          "name": "Sukker, stødt melis (sakkarose)",
+          "nameEn": "Sugar, sucrose, white",
+          "cell": "Food!A67"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-brun-farin",
+      "name": "Brun farin",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Brown farin.",
+      "sourceCandidates": [
+        {
+          "foodId": "876",
+          "name": "Sukker, brun farin",
+          "nameEn": "Sugar, brown",
+          "cell": "Food!A617"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-roersukker",
+      "name": "Rørsukker",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Brown cane sugar; actual raw/refined variant.",
+      "sourceCandidates": [
+        {
+          "foodId": "1414",
+          "name": "Sukker, brunt rørsukker",
+          "nameEn": "Sugar, brown cane sugar",
+          "cell": "Food!A975"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-flormelis",
+      "name": "Flormelis",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Sucrose only if pure; anticaking starch varies.",
+      "sourceCandidates": [
+        {
+          "foodId": "77",
+          "name": "Sukker, stødt melis (sakkarose)",
+          "nameEn": "Sugar, sucrose, white",
+          "cell": "Food!A67"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-vaniljesukker",
+      "name": "Vaniljesukker",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-bagepulver",
+      "name": "Bagepulver",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Baking powder.",
+      "sourceCandidates": [
+        {
+          "foodId": "1312",
+          "name": "Bagepulver",
+          "nameEn": "Baking powder",
+          "cell": "Food!A947"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-natron",
+      "name": "Natron",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-toergaer",
+      "name": "Tørgær",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dried yeast.",
+      "sourceCandidates": [
+        {
+          "foodId": "1199",
+          "name": "Gær, tørret",
+          "nameEn": "Yeast, dried",
+          "cell": "Food!A869"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kakao",
+      "name": "Kakao",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Cocoa powder, not instant mix.",
+      "sourceCandidates": [
+        {
+          "foodId": "1256",
+          "name": "Kakao, pulver",
+          "nameEn": "Cocoa, powder",
+          "cell": "Food!A911"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-chokolade-moerk",
+      "name": "Chokolade, mørk",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Dark chocolate generic, cacao percentage matters.",
+      "sourceCandidates": [
+        {
+          "foodId": "1022",
+          "name": "Chokolade, mørk",
+          "nameEn": "Chocolate, bitter",
+          "cell": "Food!A731"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-chokolade-lys",
+      "name": "Chokolade, lys",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Milk chocolate.",
+      "sourceCandidates": [
+        {
+          "foodId": "675",
+          "name": "Chokolade, fløde",
+          "nameEn": "Chocolate, milk",
+          "cell": "Food!A456"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-chokolade-hvid",
+      "name": "Chokolade, hvid",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-gelatinepulver",
+      "name": "Gelatinepulver",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Gelatine, powder vs sheets use mass not count.",
+      "sourceCandidates": [
+        {
+          "foodId": "1190",
+          "name": "Gelatine",
+          "nameEn": "Gelatin",
+          "cell": "Food!A861"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-agar-agar",
+      "name": "Agar agar",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Dried agar seaweed vs purified commercial gelling powder; do not assume.",
+      "sourceCandidates": [
+        {
+          "foodId": "372",
+          "name": "Tang, agar, tørret",
+          "nameEn": "Seaweed, agar, dried",
+          "cell": "Food!A234"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-pektin",
+      "name": "Pektin",
+      "category": "bagning",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-gaer-frisk",
+      "name": "Gær, frisk",
+      "category": "bagning",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Pressed raw baking yeast.",
+      "sourceCandidates": [
+        {
+          "foodId": "319",
+          "name": "Bagegær, presset, rå",
+          "nameEn": "Yeast, baker`s, compressed",
+          "cell": "Food!A205"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-marcipan",
+      "name": "Marcipan",
+      "category": "bagning",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Generic marzipan.",
+      "sourceCandidates": [
+        {
+          "foodId": "787",
+          "name": "Marcipan",
+          "nameEn": "Marzipan",
+          "cell": "Food!A549"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-nougat",
+      "name": "Nougat",
+      "category": "bagning",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Generic nougat; formulation varies.",
+      "sourceCandidates": [
+        {
+          "foodId": "908",
+          "name": "Nougat",
+          "nameEn": "Wiener nougat",
+          "cell": "Food!A644"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-surdejsstarter",
+      "name": "Surdejsstarter",
+      "category": "bagning",
+      "form": "frisk",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kaffe-hele-boenner",
+      "name": "Kaffe, hele bønner",
+      "category": "drikke",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Brewed coffee not dry beans; extraction model required.",
+      "sourceCandidates": [
+        {
+          "foodId": "142",
+          "name": "Kaffe, drikkeklar",
+          "nameEn": "Coffee, beverage",
+          "cell": "Food!A99"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kaffe-formalet",
+      "name": "Kaffe, formalet",
+      "category": "drikke",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Brewed coffee not dry grounds; extraction model required.",
+      "sourceCandidates": [
+        {
+          "foodId": "142",
+          "name": "Kaffe, drikkeklar",
+          "nameEn": "Coffee, beverage",
+          "cell": "Food!A99"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-instantkaffe",
+      "name": "Instantkaffe",
+      "category": "drikke",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "candidate",
+      "reason": "Instant powder, not brewed 117.",
+      "sourceCandidates": [
+        {
+          "foodId": "720",
+          "name": "Kaffe, instant, pulver",
+          "nameEn": "Coffee, instant, powder",
+          "cell": "Food!A492"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-sort-te",
+      "name": "Sort te",
+      "category": "drikke",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "proxy",
+      "reason": "Generic dry tea leaves; not an infusion nutrient profile.",
+      "sourceCandidates": [
+        {
+          "foodId": "537",
+          "name": "Te, blade",
+          "nameEn": "Tea, leaves",
+          "cell": "Food!A345"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-groen-te",
+      "name": "Grøn te",
+      "category": "drikke",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Generic dry tea leaves not green-specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "537",
+          "name": "Te, blade",
+          "nameEn": "Tea, leaves",
+          "cell": "Food!A345"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-matcha",
+      "name": "Matcha",
+      "category": "drikke",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "hold",
+      "reason": "Whole powder ingested, not generic tea infusion.",
+      "sourceCandidates": [
+        {
+          "foodId": "537",
+          "name": "Te, blade",
+          "nameEn": "Tea, leaves",
+          "cell": "Food!A345"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-oolongte",
+      "name": "Oolongte",
+      "category": "drikke",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-rooibos",
+      "name": "Rooibos",
+      "category": "drikke",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kamilleblomst-toerret",
+      "name": "Kamilleblomst, tørret",
+      "category": "drikke",
+      "form": "tør",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-appelsinjuice",
+      "name": "Appelsinjuice",
+      "category": "drikke",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "candidate",
+      "reason": "Orange juice, ml density required.",
+      "sourceCandidates": [
+        {
+          "foodId": "1863",
+          "name": "Appelsinjuice",
+          "nameEn": "Orange juice",
+          "cell": "Food!A1262"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-aeblejuice",
+      "name": "Æblejuice",
+      "category": "drikke",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "candidate",
+      "reason": "Apple juice, ml density required.",
+      "sourceCandidates": [
+        {
+          "foodId": "1866",
+          "name": "Æblejuice",
+          "nameEn": "Apple juice",
+          "cell": "Food!A1265"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-danskvand",
+      "name": "Danskvand",
+      "category": "drikke",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "candidate",
+      "reason": "Plain carbonated mineral water; flavoured variants separate.",
+      "sourceCandidates": [
+        {
+          "foodId": "81",
+          "name": "Mineralvand, dansk vand o.lign.",
+          "nameEn": "Water, bottled, carbonated",
+          "cell": "Food!A70"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-cola",
+      "name": "Cola",
+      "category": "drikke",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Sugared/diet variants differ; generic soda not cola-specific.",
+      "sourceCandidates": [
+        {
+          "foodId": "1889",
+          "name": "Sodavand, tilsat sukker",
+          "nameEn": "Soft drink, sugar added",
+          "cell": "Food!A1288"
+        },
+        {
+          "foodId": "1890",
+          "name": "Sodavand, tilsat kunstig sødestof",
+          "nameEn": "Soft drink, artificial sweetener added",
+          "cell": "Food!A1289"
+        },
+        {
+          "foodId": "1891",
+          "name": "Sodavand, tilsat sukker og kunstig sødestof",
+          "nameEn": "Soft drink, sugar and artificial sweetener added",
+          "cell": "Food!A1290"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-tonicvand",
+      "name": "Tonicvand",
+      "category": "drikke",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Generic soda not specific tonic.",
+      "sourceCandidates": [
+        {
+          "foodId": "1889",
+          "name": "Sodavand, tilsat sukker",
+          "nameEn": "Soft drink, sugar added",
+          "cell": "Food!A1288"
+        },
+        {
+          "foodId": "1890",
+          "name": "Sodavand, tilsat kunstig sødestof",
+          "nameEn": "Soft drink, artificial sweetener added",
+          "cell": "Food!A1289"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-iste",
+      "name": "Iste",
+      "category": "drikke",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "hold",
+      "reason": "Sugar and flavour variants; no default.",
+      "sourceCandidates": [
+        {
+          "foodId": "1884",
+          "name": "Fersken iste, tilsat sukker",
+          "nameEn": "Peach Icetea, sugar added",
+          "cell": "Food!A1283"
+        },
+        {
+          "foodId": "1885",
+          "name": "Citron iste, tilsat sukker",
+          "nameEn": "Lemon Icetea, sugar added",
+          "cell": "Food!A1284"
+        },
+        {
+          "foodId": "1886",
+          "name": "Fersken iste, tilsat kunstig sødestof",
+          "nameEn": "Peach Icetea, artificial sweetener added",
+          "cell": "Food!A1285"
+        },
+        {
+          "foodId": "1887",
+          "name": "Fersken iste, tilsat sukker og kunstig sødestof",
+          "nameEn": "Peach Icetea, sugar and artificial sweetener added",
+          "cell": "Food!A1286"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kakaomaelk",
+      "name": "Kakaomælk",
+      "category": "drikke",
+      "form": "flydende",
+      "unit": "ml",
+      "quantityBasis": "volume_needs_density",
+      "decision": "unknown",
+      "reason": "No suitable name/form lead established in this targeted index pass; not proof of absence. Product label or another licensed source may be needed.",
+      "sourceCandidates": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    }
+  ]
+}
