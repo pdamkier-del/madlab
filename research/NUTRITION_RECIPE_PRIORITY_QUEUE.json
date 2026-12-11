@@ -1,0 +1,1710 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "scope": "6 baseline recipes + two legacy swaps, 10 R04 fixtures, 12 cuisine registry entries including flexible slots; overlapping recipe IDs deduplicated in frequency; not 40-template corpus or runtime approval",
+  "source": {
+    "recipeRef": "d5c3c125b143cd18983f7b710886a66feef06f4a",
+    "recipeCasesBlob": "839d6c0082d63860f72e150eedd0b821f00b4d64",
+    "recipeRegistryBlob": "c7d401974b436d2dfad7e9510b1cdfc924bd1229",
+    "legacyDataBlob": "8424fe61942c6cdf4d9826771b8dee43702ae6e2",
+    "triageBlob": "573eddc00dc016438b88926c58a1d79665d729fe"
+  },
+  "counts": {
+    "catalogItems": 69,
+    "legacyRecipeCount": 6,
+    "raw-extract-already-available": 18,
+    "resolve-variant-or-basis": 18,
+    "alternative-source-or-label": 9,
+    "existing-request": 14,
+    "future-priority": 10,
+    "sourceIds": 36,
+    "newPriorityIds": 10
+  },
+  "pendingPrioritySourceIds": [
+    "64",
+    "8",
+    "283",
+    "22",
+    "867",
+    "1820",
+    "38",
+    "1730",
+    "92",
+    "647"
+  ],
+  "items": [
+    {
+      "catalogId": "olie",
+      "name": "Olivenolie",
+      "decision": "candidate",
+      "sourceIds": [
+        "1467"
+      ],
+      "usedIn": {
+        "legacy": [
+          "boenner",
+          "linser",
+          "misoris",
+          "pita",
+          "rigatoni",
+          "ris"
+        ],
+        "base": [
+          "boenner",
+          "draft-chickpea-salad",
+          "draft-gochujang-bowl",
+          "draft-salmon-potato",
+          "draft-tofu-curry",
+          "linser",
+          "misoris",
+          "pita",
+          "rigatoni",
+          "ris"
+        ],
+        "variant": [
+          "boenner",
+          "draft-gochujang-bowl",
+          "draft-salmon-potato",
+          "pita",
+          "rigatoni"
+        ],
+        "registry": [
+          "draft-chickpea-salad",
+          "draft-gochujang-bowl",
+          "draft-tofu-curry",
+          "misoris",
+          "ml-beet-barley",
+          "ml-black-bean-tacos",
+          "ml-chana-spinach",
+          "ml-dal-carrot",
+          "ml-green-chicken-curry",
+          "ml-lemon-chicken-bulgur",
+          "ml-mustard-chicken",
+          "rigatoni"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 17,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "salt",
+      "name": "Fint salt",
+      "decision": "hold",
+      "sourceIds": [
+        "417",
+        "556"
+      ],
+      "usedIn": {
+        "legacy": [
+          "boenner",
+          "linser",
+          "misoris",
+          "pita",
+          "rigatoni",
+          "ris"
+        ],
+        "base": [
+          "boenner",
+          "draft-salmon-potato",
+          "linser",
+          "misoris",
+          "pita",
+          "rigatoni",
+          "ris"
+        ],
+        "variant": [
+          "pita",
+          "rigatoni"
+        ],
+        "registry": [
+          "misoris",
+          "ml-beet-barley",
+          "ml-black-bean-tacos",
+          "ml-chana-spinach",
+          "ml-dal-carrot",
+          "ml-lemon-chicken-bulgur",
+          "ml-mustard-chicken",
+          "rigatoni"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 13,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "citron",
+      "name": "Citron",
+      "decision": "hold",
+      "sourceIds": [
+        "21",
+        "268",
+        "756"
+      ],
+      "usedIn": {
+        "legacy": [
+          "linser",
+          "pita",
+          "ris"
+        ],
+        "base": [
+          "draft-chickpea-salad",
+          "draft-salmon-potato",
+          "linser",
+          "pita",
+          "ris"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-chickpea-salad",
+          "ml-beet-barley",
+          "ml-chana-spinach",
+          "ml-dal-carrot",
+          "ml-lemon-chicken-bulgur",
+          "ml-mustard-chicken"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 10,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "spidskommen",
+      "name": "Stødt spidskommen",
+      "decision": "hold",
+      "sourceIds": [
+        "1698"
+      ],
+      "usedIn": {
+        "legacy": [
+          "linser",
+          "pita",
+          "ris"
+        ],
+        "base": [
+          "linser",
+          "pita",
+          "ris"
+        ],
+        "variant": [
+          "pita"
+        ],
+        "registry": [
+          "ml-black-bean-tacos",
+          "ml-dal-carrot",
+          "ml-lemon-chicken-bulgur"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 6,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "passata",
+      "name": "Passata",
+      "decision": "hold",
+      "sourceIds": [
+        "1246",
+        "596"
+      ],
+      "usedIn": {
+        "legacy": [
+          "boenner",
+          "rigatoni",
+          "ris"
+        ],
+        "base": [
+          "boenner",
+          "ris"
+        ],
+        "variant": [
+          "rigatoni"
+        ],
+        "registry": [
+          "ml-chana-spinach"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 4,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "spinat",
+      "name": "Spinat",
+      "decision": "candidate",
+      "sourceIds": [
+        "50"
+      ],
+      "usedIn": {
+        "legacy": [
+          "linser",
+          "misoris",
+          "pita"
+        ],
+        "base": [
+          "linser",
+          "misoris",
+          "pita"
+        ],
+        "variant": [],
+        "registry": [
+          "misoris",
+          "ml-chana-spinach"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 4,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "loeg",
+      "name": "Løg",
+      "decision": "candidate",
+      "sourceIds": [
+        "716"
+      ],
+      "usedIn": {
+        "legacy": [
+          "linser",
+          "ris"
+        ],
+        "base": [
+          "linser",
+          "ris"
+        ],
+        "variant": [],
+        "registry": [
+          "ml-chana-spinach",
+          "ml-dal-carrot",
+          "ml-lemon-chicken-bulgur"
+        ],
+        "family": [
+          "ml-black-bean-tacos",
+          "ml-chana-spinach",
+          "ml-dal-carrot"
+        ]
+      },
+      "uniqueRecipeCount": 6,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ris",
+      "name": "Ris, tørre",
+      "decision": "proxy",
+      "sourceIds": [
+        "1252"
+      ],
+      "usedIn": {
+        "legacy": [
+          "misoris",
+          "ris"
+        ],
+        "base": [
+          "draft-gochujang-bowl",
+          "misoris",
+          "ris"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-gochujang-bowl",
+          "misoris"
+        ],
+        "family": [
+          "draft-gochujang-bowl",
+          "draft-tofu-curry",
+          "misoris",
+          "ml-dal-carrot",
+          "ml-green-chicken-curry"
+        ]
+      },
+      "uniqueRecipeCount": 6,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "hvidloeg",
+      "name": "Hvidløg",
+      "decision": "candidate",
+      "sourceIds": [
+        "205"
+      ],
+      "usedIn": {
+        "legacy": [
+          "boenner",
+          "rigatoni"
+        ],
+        "base": [
+          "boenner",
+          "draft-gochujang-bowl",
+          "rigatoni"
+        ],
+        "variant": [
+          "rigatoni"
+        ],
+        "registry": [
+          "draft-gochujang-bowl",
+          "ml-chana-spinach",
+          "ml-dal-carrot",
+          "rigatoni"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 5,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "kikaert",
+      "name": "Kikærter, drænet",
+      "decision": "hold",
+      "sourceIds": [
+        "1812",
+        "1813"
+      ],
+      "usedIn": {
+        "legacy": [
+          "pita",
+          "ris"
+        ],
+        "base": [
+          "draft-chickpea-salad",
+          "pita",
+          "ris"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-chickpea-salad",
+          "ml-chana-spinach"
+        ],
+        "family": [
+          "ml-chana-spinach"
+        ]
+      },
+      "uniqueRecipeCount": 4,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "boenne",
+      "name": "Hvide bønner, drænet",
+      "decision": "hold",
+      "sourceIds": [
+        "1815"
+      ],
+      "usedIn": {
+        "legacy": [
+          "boenner",
+          "pita"
+        ],
+        "base": [
+          "boenner"
+        ],
+        "variant": [
+          "pita"
+        ],
+        "registry": [],
+        "family": [
+          "ml-chana-spinach"
+        ]
+      },
+      "uniqueRecipeCount": 3,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "yoghurt",
+      "name": "Græsk yoghurt",
+      "decision": "hold",
+      "sourceIds": [
+        "1764",
+        "1765"
+      ],
+      "usedIn": {
+        "legacy": [
+          "linser",
+          "pita"
+        ],
+        "base": [
+          "linser",
+          "pita"
+        ],
+        "variant": [],
+        "registry": [
+          "ml-lemon-chicken-bulgur"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 3,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "basilikum",
+      "name": "Basilikum",
+      "decision": "unknown",
+      "sourceIds": [],
+      "usedIn": {
+        "legacy": [
+          "boenner",
+          "rigatoni"
+        ],
+        "base": [
+          "boenner",
+          "rigatoni"
+        ],
+        "variant": [],
+        "registry": [
+          "rigatoni"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "alternative-source-or-label",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "pita",
+      "name": "Pitabrød",
+      "decision": "hold",
+      "sourceIds": [
+        "1704",
+        "1705"
+      ],
+      "usedIn": {
+        "legacy": [
+          "boenner",
+          "pita"
+        ],
+        "base": [
+          "boenner",
+          "pita"
+        ],
+        "variant": [],
+        "registry": [],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "linser",
+      "name": "Røde linser, tørre",
+      "decision": "candidate",
+      "sourceIds": [
+        "1799"
+      ],
+      "usedIn": {
+        "legacy": [
+          "linser"
+        ],
+        "base": [
+          "linser"
+        ],
+        "variant": [],
+        "registry": [
+          "ml-dal-carrot"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "sesam",
+      "name": "Sesamfrø",
+      "decision": "hold",
+      "sourceIds": [
+        "370",
+        "471"
+      ],
+      "usedIn": {
+        "legacy": [
+          "misoris"
+        ],
+        "base": [
+          "draft-gochujang-bowl",
+          "misoris"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-gochujang-bowl",
+          "misoris"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "squash",
+      "name": "Squash",
+      "decision": "candidate",
+      "sourceIds": [
+        "56"
+      ],
+      "usedIn": {
+        "legacy": [
+          "boenner"
+        ],
+        "base": [
+          "boenner",
+          "draft-gochujang-bowl"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-gochujang-bowl"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "tomat",
+      "name": "Cherrytomater",
+      "decision": "proxy",
+      "sourceIds": [
+        "52"
+      ],
+      "usedIn": {
+        "legacy": [
+          "rigatoni"
+        ],
+        "base": [
+          "draft-chickpea-salad",
+          "rigatoni"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-chickpea-salad",
+          "rigatoni"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "miso",
+      "name": "Lys miso",
+      "decision": "proxy",
+      "sourceIds": [
+        "679"
+      ],
+      "usedIn": {
+        "legacy": [
+          "misoris"
+        ],
+        "base": [
+          "misoris"
+        ],
+        "variant": [],
+        "registry": [
+          "misoris"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "parmesan",
+      "name": "Parmesan",
+      "decision": "proxy",
+      "sourceIds": [
+        "309"
+      ],
+      "usedIn": {
+        "legacy": [
+          "rigatoni"
+        ],
+        "base": [
+          "rigatoni"
+        ],
+        "variant": [],
+        "registry": [
+          "rigatoni"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "pasta",
+      "name": "Rigatoni",
+      "decision": "proxy",
+      "sourceIds": [
+        "305"
+      ],
+      "usedIn": {
+        "legacy": [
+          "rigatoni"
+        ],
+        "base": [
+          "rigatoni"
+        ],
+        "variant": [],
+        "registry": [
+          "rigatoni"
+        ],
+        "family": [
+          "rigatoni"
+        ]
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "svamp",
+      "name": "Champignon",
+      "decision": "candidate",
+      "sourceIds": [
+        "961"
+      ],
+      "usedIn": {
+        "legacy": [
+          "misoris"
+        ],
+        "base": [
+          "misoris"
+        ],
+        "variant": [],
+        "registry": [
+          "misoris"
+        ],
+        "family": [
+          "misoris"
+        ]
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-basmatiris",
+      "name": "Basmatiris",
+      "decision": "proxy",
+      "sourceIds": [
+        "1252"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-tofu-curry"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-tofu-curry",
+          "ml-dal-carrot"
+        ],
+        "family": [
+          "draft-gochujang-bowl",
+          "draft-tofu-curry",
+          "misoris",
+          "ml-dal-carrot",
+          "ml-green-chicken-curry"
+        ]
+      },
+      "uniqueRecipeCount": 5,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-jasminris",
+      "name": "Jasminris",
+      "decision": "proxy",
+      "sourceIds": [
+        "1252"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-green-chicken-curry"
+        ],
+        "family": [
+          "draft-gochujang-bowl",
+          "draft-tofu-curry",
+          "misoris",
+          "ml-dal-carrot",
+          "ml-green-chicken-curry"
+        ]
+      },
+      "uniqueRecipeCount": 5,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-kyllingebryst",
+      "name": "Kyllingebryst",
+      "decision": "hold",
+      "sourceIds": [
+        "907",
+        "795"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-gochujang-bowl"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-gochujang-bowl",
+          "ml-green-chicken-curry",
+          "ml-lemon-chicken-bulgur",
+          "ml-mustard-chicken"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 4,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-lime",
+      "name": "Lime",
+      "decision": "candidate",
+      "sourceIds": [
+        "464"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-gochujang-bowl",
+          "draft-tofu-curry"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-gochujang-bowl",
+          "draft-tofu-curry",
+          "ml-black-bean-tacos",
+          "ml-green-chicken-curry"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 4,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-gulerod",
+      "name": "Gulerod",
+      "decision": "candidate",
+      "sourceIds": [
+        "24"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [
+          "draft-chickpea-salad",
+          "draft-gochujang-bowl"
+        ],
+        "registry": [
+          "ml-dal-carrot"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 3,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-ingefaer",
+      "name": "Ingefær",
+      "decision": "candidate",
+      "sourceIds": [
+        "62"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-gochujang-bowl"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-gochujang-bowl",
+          "ml-chana-spinach",
+          "ml-dal-carrot"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 3,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-roedloeg",
+      "name": "Rødløg",
+      "decision": "proxy",
+      "sourceIds": [
+        "716"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-black-bean-tacos"
+        ],
+        "family": [
+          "ml-black-bean-tacos",
+          "ml-chana-spinach",
+          "ml-dal-carrot"
+        ]
+      },
+      "uniqueRecipeCount": 3,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-skalotteloeg",
+      "name": "Skalotteløg",
+      "decision": "hold",
+      "sourceIds": [
+        "716"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [],
+        "family": [
+          "ml-black-bean-tacos",
+          "ml-chana-spinach",
+          "ml-dal-carrot"
+        ]
+      },
+      "uniqueRecipeCount": 3,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-agurk",
+      "name": "Agurk",
+      "decision": "candidate",
+      "sourceIds": [
+        "388"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-chickpea-salad",
+          "draft-gochujang-bowl"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-chickpea-salad",
+          "draft-gochujang-bowl"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-asparges-groen",
+      "name": "Asparges, grøn",
+      "decision": "candidate",
+      "sourceIds": [
+        "64"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-salmon-potato"
+        ],
+        "variant": [
+          "misoris"
+        ],
+        "registry": [],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "future-priority",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-feta",
+      "name": "Feta",
+      "decision": "hold",
+      "sourceIds": [
+        "73",
+        "1243",
+        "1771"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-chickpea-salad"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-chickpea-salad",
+          "ml-beet-barley"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-hvidkaal",
+      "name": "Hvidkål",
+      "decision": "candidate",
+      "sourceIds": [
+        "26"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [
+          "draft-chickpea-salad",
+          "draft-gochujang-bowl"
+        ],
+        "registry": [],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-kartoffel",
+      "name": "Kartoffel",
+      "decision": "candidate",
+      "sourceIds": [
+        "4"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-salmon-potato"
+        ],
+        "variant": [],
+        "registry": [
+          "ml-mustard-chicken"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-kidneyboenner-draenet",
+      "name": "Kidneybønner, drænet",
+      "decision": "hold",
+      "sourceIds": [
+        "1810",
+        "1811",
+        "1816"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [
+          "ris"
+        ],
+        "registry": [],
+        "family": [
+          "ml-chana-spinach"
+        ]
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-kokosmaelk-konserves",
+      "name": "Kokosmælk, konserves",
+      "decision": "unknown",
+      "sourceIds": [],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-tofu-curry"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-tofu-curry",
+          "ml-green-chicken-curry"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "alternative-source-or-label",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-persille-bredbladet",
+      "name": "Persille, bredbladet",
+      "decision": "proxy",
+      "sourceIds": [
+        "8"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-chickpea-salad"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-chickpea-salad",
+          "ml-beet-barley"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "future-priority",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-porre",
+      "name": "Porre",
+      "decision": "candidate",
+      "sourceIds": [
+        "824"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [
+          "draft-salmon-potato"
+        ],
+        "registry": [
+          "ml-mustard-chicken"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-sorte-boenner-draenet",
+      "name": "Sorte bønner, drænet",
+      "decision": "hold",
+      "sourceIds": [
+        "1814"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-black-bean-tacos"
+        ],
+        "family": [
+          "ml-chana-spinach"
+        ]
+      },
+      "uniqueRecipeCount": 2,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-aubergine",
+      "name": "Aubergine",
+      "decision": "candidate",
+      "sourceIds": [
+        "69"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-green-chicken-curry"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-avocado",
+      "name": "Avocado",
+      "decision": "candidate",
+      "sourceIds": [
+        "616"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-black-bean-tacos"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-blomkaal",
+      "name": "Blomkål",
+      "decision": "candidate",
+      "sourceIds": [
+        "14"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [
+          "draft-tofu-curry"
+        ],
+        "registry": [],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-broccoli",
+      "name": "Broccoli",
+      "decision": "candidate",
+      "sourceIds": [
+        "17"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-tofu-curry"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-tofu-curry"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-bulgur",
+      "name": "Bulgur",
+      "decision": "candidate",
+      "sourceIds": [
+        "283"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-lemon-chicken-bulgur"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "future-priority",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-dijonsennep",
+      "name": "Dijonsennep",
+      "decision": "hold",
+      "sourceIds": [
+        "204",
+        "433"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-mustard-chicken"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-dild",
+      "name": "Dild",
+      "decision": "candidate",
+      "sourceIds": [
+        "22"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-salmon-potato"
+        ],
+        "variant": [],
+        "registry": [],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "future-priority",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-garam-masala",
+      "name": "Garam masala",
+      "decision": "unknown",
+      "sourceIds": [],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-chana-spinach"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "alternative-source-or-label",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-gochujang",
+      "name": "Gochujang",
+      "decision": "unknown",
+      "sourceIds": [],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-gochujang-bowl"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-gochujang-bowl"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "alternative-source-or-label",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-groenkaal",
+      "name": "Grønkål",
+      "decision": "candidate",
+      "sourceIds": [
+        "23"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [
+          "linser"
+        ],
+        "registry": [],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-gurkemeje-stoedt",
+      "name": "Gurkemeje, stødt",
+      "decision": "unknown",
+      "sourceIds": [],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-dal-carrot"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "alternative-source-or-label",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-hokkaido",
+      "name": "Hokkaido",
+      "decision": "proxy",
+      "sourceIds": [
+        "1744"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [
+          "boenner"
+        ],
+        "registry": [],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-karrypasta-groen",
+      "name": "Karrypasta, grøn",
+      "decision": "unknown",
+      "sourceIds": [],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-green-chicken-curry"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "alternative-source-or-label",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-karrypasta-roed",
+      "name": "Karrypasta, rød",
+      "decision": "unknown",
+      "sourceIds": [],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-tofu-curry"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-tofu-curry"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "alternative-source-or-label",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-koriander-frisk",
+      "name": "Koriander, frisk",
+      "decision": "candidate",
+      "sourceIds": [
+        "867"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-tofu-curry"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-tofu-curry"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "future-priority",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-laks-filet",
+      "name": "Laks, filet",
+      "decision": "hold",
+      "sourceIds": [
+        "30",
+        "1658",
+        "1659"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-salmon-potato"
+        ],
+        "variant": [],
+        "registry": [],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-madlavningsfloede",
+      "name": "Madlavningsfløde",
+      "decision": "hold",
+      "sourceIds": [
+        "303",
+        "483",
+        "662"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-mustard-chicken"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-majs-frossen",
+      "name": "Majs, frossen",
+      "decision": "candidate",
+      "sourceIds": [
+        "1820"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-black-bean-tacos"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "future-priority",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-majstortilla",
+      "name": "Majstortilla",
+      "decision": "unknown",
+      "sourceIds": [],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-black-bean-tacos"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "alternative-source-or-label",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-naan",
+      "name": "Naan",
+      "decision": "unknown",
+      "sourceIds": [],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-chana-spinach"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "alternative-source-or-label",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-peberfrugt-roed",
+      "name": "Peberfrugt, rød",
+      "decision": "candidate",
+      "sourceIds": [
+        "38"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-lemon-chicken-bulgur"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "future-priority",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-penne",
+      "name": "Penne",
+      "decision": "proxy",
+      "sourceIds": [
+        "305"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [],
+        "family": [
+          "rigatoni"
+        ]
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-perlebyg",
+      "name": "Perlebyg",
+      "decision": "candidate",
+      "sourceIds": [
+        "1730"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-beet-barley"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "future-priority",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-portobello",
+      "name": "Portobello",
+      "decision": "proxy",
+      "sourceIds": [
+        "961"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [],
+        "family": [
+          "misoris"
+        ]
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-roedbede",
+      "name": "Rødbede",
+      "decision": "candidate",
+      "sourceIds": [
+        "43"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-beet-barley"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "existing-request",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-sojasauce-lys",
+      "name": "Sojasauce, lys",
+      "decision": "proxy",
+      "sourceIds": [
+        "92"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-gochujang-bowl"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-gochujang-bowl"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "future-priority",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-spaghetti",
+      "name": "Spaghetti",
+      "decision": "proxy",
+      "sourceIds": [
+        "305"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [],
+        "family": [
+          "rigatoni"
+        ]
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "raw-extract-already-available",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-tofu-fast",
+      "name": "Tofu, fast",
+      "decision": "hold",
+      "sourceIds": [
+        "272"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [
+          "draft-tofu-curry"
+        ],
+        "variant": [],
+        "registry": [
+          "draft-tofu-curry"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "resolve-variant-or-basis",
+      "approvedFoodId": null
+    },
+    {
+      "catalogId": "ing-valnoedder",
+      "name": "Valnødder",
+      "decision": "candidate",
+      "sourceIds": [
+        "647"
+      ],
+      "usedIn": {
+        "legacy": [],
+        "base": [],
+        "variant": [],
+        "registry": [
+          "ml-beet-barley"
+        ],
+        "family": []
+      },
+      "uniqueRecipeCount": 1,
+      "sourceState": "future-priority",
+      "approvedFoodId": null
+    }
+  ],
+  "limitations": "Prioritization by baseline usage then distinct recipe count, not real household purchases. Candidate/proxy source alternatives remain unresolved when multiple IDs; no Codex reservation or new extraction order while 061 active. Existing 30 and 69 requests preserved. This narrows the next source review to immediate recipe utility, not arbitrary bulk."
+}
