@@ -1,3 +1,4 @@
+import {applyPriceCommand} from './pricing.js';
 import {additionalNeeds,reserveRoutines,editRoutine,consumeRoutine,undoRoutine,latchTargets} from './recurring.js';
 import {validateCommand,safeId,validateStateIds} from './contracts.js';
 import {applyInventoryEvent,capacityAfter,subtractQuantity} from './inventory.js';
@@ -88,7 +89,7 @@ function undoCooking(state,c) {
   state.events.push({id:c.id,type:'meal-cooking-undone',date:c.date,compensates:entry.id});
   return refreshPlan(state);
 }
-export const commandKinds=['plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','lot-open','container-set','custom-add','settings-set','staple-set','favorite-set','offer-add','journal-set','plan-lock','person-set','habit-set','exception-set','target-set','period-roll','habit-consume','habit-undo'];
+export const commandKinds=['plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','lot-open','container-set','custom-add','settings-set','staple-set','favorite-set','offer-add','price-record','price-select','journal-set','plan-lock','person-set','habit-set','exception-set','target-set','period-roll','habit-consume','habit-undo'];
 export function applyCommand(state,command) {
   validateCommand(command);
   const c=clone(command);
@@ -103,7 +104,8 @@ export function applyCommand(state,command) {
   if (c.expectedRevision!==state.revision) throw Error('Data er ændret i en anden fane. Genindlæs og kontrollér handlingen.');
   let next=clone(state);
   const anchorChanged=!!next.routines&&c.date>next.routines.anchor;if(anchorChanged)next.routines.anchor=c.date;
-  if(['person-set','habit-set','exception-set','target-set','period-roll'].includes(c.kind))next=refreshPlan(editRoutine(next,c));
+  if(['price-record','price-select'].includes(c.kind)){const result=applyPriceCommand(next,c,{...catalog,...next.custom});next.priceBook=result.book;next.events.push(result.event);next=refreshPlan(next);}
+  else if(['person-set','habit-set','exception-set','target-set','period-roll'].includes(c.kind))next=refreshPlan(editRoutine(next,c));
   else if(c.kind==='habit-consume')next=refreshPlan(consumeRoutine(next,c));
   else if(c.kind==='habit-undo')next=refreshPlan(undoRoutine(next,c));
   else if (c.kind==='plan-confirm') {

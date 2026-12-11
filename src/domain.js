@@ -1,3 +1,4 @@
+import {manualPack} from './pricing.js';
 import {reserveRoutines} from './recurring.js';
 import {allocationEligible,micros,subtractQuantity,volumeAt} from './inventory.js';
 import {catalog,recipes} from './data.js';
@@ -66,6 +67,7 @@ export function take(lots, need, date) {
   return {lots:next.filter(lot => lot.quantity > 0),missing,value,unknownValue,allocations};
 }
 export function packFor(item, state, date) {
+  const explicit=manualPack(state,item,date);if(explicit.selected)return explicit.pack;
   const manual = state.offers.find(offer => offer.item === item && offer.from <= date && date <= offer.to
     && (!offer.member || state.member));
   const product = (state.custom ?? {})[item] ?? catalog[item];
