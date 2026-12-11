@@ -1,0 +1,1091 @@
+{
+  "version": 1,
+  "status": "22/22 lexical/form review complete; raw nutrition and basis review ongoing, not production",
+  "source": {
+    "release": "DTU FCDB 6.1 May 2026",
+    "doi": "https://doi.org/10.11583/DTU.32312844.v1",
+    "sha256": "aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09",
+    "license": {
+      "dataset": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026). The Danish Food Composition Database, version 6.1, May 2026. National Food Institute, Technical University of Denmark.",
+      "changes": "Schema/parameter metadata extracted without altering the source workbook; no catalog mappings or nutrient values activated."
+    },
+    "indexRef": "750a514f961ada3093032162b8e977ac603a34bf",
+    "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026). The Danish Food Composition Database, version 6.1, May 2026. National Food Institute, Technical University of Denmark."
+  },
+  "rows": [
+    {
+      "id": "pasta",
+      "name": "Rigatoni",
+      "form": "tør",
+      "unit": "g",
+      "decision": "proxy-candidate",
+      "candidates": [
+        {
+          "foodId": "305",
+          "nameDa": "Pasta, rå",
+          "nameEn": "Pasta, raw",
+          "group": "Pastaprodukter",
+          "cell": "Food!A199"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "377",
+          "nameDa": "Makaroni, spaghetti, fuldkorns-, rå",
+          "nameEn": "Macaroni, spaghetti, whole meal, raw",
+          "group": "Pastaprodukter",
+          "cell": "Food!A236"
+        },
+        {
+          "foodId": "1296",
+          "nameDa": "Pasta, kogt",
+          "nameEn": "Pasta, boiled",
+          "group": "Pastaprodukter",
+          "cell": "Food!A938"
+        }
+      ],
+      "reason": "Generisk tør pasta er kun estimat for almindelig tør rigatoni. Kogt og fuldkorn afvises til denne standardvariant. Kræver afklaring af standard hvedepasta og spiselig tør gram.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "tomat",
+      "name": "Cherrytomater",
+      "form": "rå",
+      "unit": "g",
+      "decision": "proxy-candidate",
+      "candidates": [
+        {
+          "foodId": "52",
+          "nameDa": "Tomat, uspec., rå",
+          "nameEn": "Tomato, ripe, raw, origin unknown",
+          "group": "Frugt-grøntsager",
+          "cell": "Food!A45"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "169",
+          "nameDa": "Tomat, soltørret",
+          "nameEn": "Tomato, sun-dried",
+          "group": "Frugt-grøntsager",
+          "cell": "Food!A119"
+        },
+        {
+          "foodId": "596",
+          "nameDa": "Tomat, flået, konserves",
+          "nameEn": "Tomato, peeled, canned",
+          "group": "Grøntsagskonserves",
+          "cell": "Food!A390"
+        }
+      ],
+      "reason": "Ingen specifik cherrytomat fundet i navneindeks; almindelig rå tomat kan vurderes som proxy, ikke direkte ækvivalens.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "linser",
+      "name": "Røde linser, tørre",
+      "form": "tør",
+      "unit": "g",
+      "decision": "direct-name-form-candidate",
+      "candidates": [
+        {
+          "foodId": "1799",
+          "nameDa": "Linser, røde, tørrede, rå",
+          "nameEn": "Lentils, red, dried, raw",
+          "group": "Tørrede bælgplanter",
+          "cell": "Food!A1198"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "1800",
+          "nameDa": "Linser, grønne, tørrede, rå",
+          "nameEn": "Lentils, green, dried, raw",
+          "group": "Tørrede bælgplanter",
+          "cell": "Food!A1199"
+        },
+        {
+          "foodId": "1807",
+          "nameDa": "Linser, grønne, kogte, konserves",
+          "nameEn": "Lentils, green, boiled, canned",
+          "group": "Konserves af bælgplanter",
+          "cell": "Food!A1206"
+        }
+      ],
+      "reason": "Røde tørrede rå linser matcher navn/form; bekræft spiselig tør basis.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "kikaert",
+      "name": "Kikærter, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "decision": "basis-hold",
+      "candidates": [
+        {
+          "foodId": "1812",
+          "nameDa": "Kikærter, lyse, kogte, konserves",
+          "nameEn": "Chickpeas, boiled, canned",
+          "group": "Konserves af bælgplanter",
+          "cell": "Food!A1211"
+        },
+        {
+          "foodId": "1813",
+          "nameDa": "Kikærter, lyse, dampede, spiseklare",
+          "nameEn": "Chickpeas, steamed, ready to eat",
+          "group": "Tilberedte bælgfrugter",
+          "cell": "Food!A1212"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "1803",
+          "nameDa": "Kikærter, tørrede, rå",
+          "nameEn": "Chickpeas, dry, raw",
+          "group": "Tørrede bælgplanter",
+          "cell": "Food!A1202"
+        }
+      ],
+      "reason": "Konserves og dampet spiseklar sammenlignes; drænet basis og tilberedningsstatus skal dokumenteres. Tørre afvises.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "boenne",
+      "name": "Hvide bønner, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "decision": "basis-hold",
+      "candidates": [
+        {
+          "foodId": "1815",
+          "nameDa": "Hvide bønner, tørrede og kogt",
+          "nameEn": "White beans, dried and boiled",
+          "group": "Tilberedte bælgfrugter",
+          "cell": "Food!A1214"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "1801",
+          "nameDa": "Bønner, hvide, tørrede, rå",
+          "nameEn": "Beans, white, dried, raw",
+          "group": "Tørrede bælgplanter",
+          "cell": "Food!A1200"
+        },
+        {
+          "foodId": "1808",
+          "nameDa": "Baked beans (hvide bønner i tomatsauce)",
+          "nameEn": "Baked beans (white beans in tomato sauce)",
+          "group": "Konserves af bælgplanter",
+          "cell": "Food!A1207"
+        }
+      ],
+      "reason": "Kogte hvide bønner er kun proxy hvis spiselig drænet basis er kompatibel; tørre og bønner i tomatsauce afvises.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "ris",
+      "name": "Ris, tørre",
+      "form": "tør",
+      "unit": "g",
+      "decision": "proxy-candidate",
+      "candidates": [
+        {
+          "foodId": "1252",
+          "nameDa": "Ris, polerede, rå",
+          "nameEn": "Rice, polished, raw",
+          "group": "Korn og gryn",
+          "cell": "Food!A908"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "156",
+          "nameDa": "Ris, brune, rå",
+          "nameEn": "Rice, brown, raw",
+          "group": "Korn og gryn",
+          "cell": "Food!A109"
+        },
+        {
+          "foodId": "1271",
+          "nameDa": "Ris, parboiled, rå",
+          "nameEn": "Rice, parboiled, raw",
+          "group": "Korn og gryn",
+          "cell": "Food!A922"
+        },
+        {
+          "foodId": "1973",
+          "nameDa": "Ris, kogte",
+          "nameEn": "Rice, boiled",
+          "group": "Korn og gryn",
+          "cell": "Food!A1370"
+        }
+      ],
+      "reason": "Polerede tørre ris er kandidat for generisk hvid ris; sort skal fremgå som proxy, kogte/brune/parboiled ikke samme variant.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "citron",
+      "name": "Citron",
+      "form": "rå",
+      "unit": "g",
+      "decision": "basis-hold",
+      "candidates": [
+        {
+          "foodId": "21",
+          "nameDa": "Citron, rå",
+          "nameEn": "Lemon, raw",
+          "group": "Sydfrugt",
+          "cell": "Food!A16"
+        },
+        {
+          "foodId": "268",
+          "nameDa": "Citronsaft, friskpresset",
+          "nameEn": "Lemon juice, fresh",
+          "group": "Sydfrugt",
+          "cell": "Food!A179"
+        },
+        {
+          "foodId": "756",
+          "nameDa": "Citronskal, rå",
+          "nameEn": "Lemon peel, raw",
+          "group": "Sydfrugt",
+          "cell": "Food!A523"
+        }
+      ],
+      "rejected": [],
+      "reason": "Hel spiselig citron, saft og skal er tre særskilte kandidater; opskriftens syre-slot kræver korrekt faktisk basis før valg.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "spinat",
+      "name": "Spinat",
+      "form": "rå",
+      "unit": "g",
+      "decision": "direct-name-form-candidate",
+      "candidates": [
+        {
+          "foodId": "50",
+          "nameDa": "Spinat, rå",
+          "nameEn": "Spinach, raw",
+          "group": "Blad- og stængelgrøntsager",
+          "cell": "Food!A43"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "843",
+          "nameDa": "Spinat, hakket, dybfrost",
+          "nameEn": "Spinach, chopped, frozen",
+          "group": "Frosne grøntsager",
+          "cell": "Food!A593"
+        },
+        {
+          "foodId": "958",
+          "nameDa": "Spinat, konserves",
+          "nameEn": "Spinach, canned",
+          "group": "Grøntsagskonserves",
+          "cell": "Food!A680"
+        },
+        {
+          "foodId": "1749",
+          "nameDa": "Spinat, helbladet, dybfrost",
+          "nameEn": "Spinach, whole leaf, frozen",
+          "group": "Frosne grøntsager",
+          "cell": "Food!A1149"
+        }
+      ],
+      "reason": "Rå spinat; frossen og konserves afvises.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "loeg",
+      "name": "Løg",
+      "form": "rå",
+      "unit": "g",
+      "decision": "direct-name-form-candidate",
+      "candidates": [
+        {
+          "foodId": "716",
+          "nameDa": "Løg, rå",
+          "nameEn": "Onion, raw",
+          "group": "Rod- og knoldgrøntsager",
+          "cell": "Food!A489"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "114",
+          "nameDa": "Løg, ristede",
+          "nameEn": "Onions, chopped and deepfried",
+          "group": "Andre grøntsagsprodukter",
+          "cell": "Food!A87"
+        },
+        {
+          "foodId": "424",
+          "nameDa": "Løg, hakkede, dybfrost",
+          "nameEn": "Onions, chopped, frozen",
+          "group": "Rod- og knoldgrøntsager",
+          "cell": "Food!A269"
+        }
+      ],
+      "reason": "Rå almindelig løg; spiselig gram uden skal skal afklares.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "hvidloeg",
+      "name": "Hvidløg",
+      "form": "rå",
+      "unit": "g",
+      "decision": "direct-name-form-candidate",
+      "candidates": [
+        {
+          "foodId": "205",
+          "nameDa": "Hvidløg, rå",
+          "nameEn": "Garlic, raw",
+          "group": "Krydderurter",
+          "cell": "Food!A140"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "650",
+          "nameDa": "Hvidløg, tørret, pulver",
+          "nameEn": "Garlic, dried, powder",
+          "group": "Krydderurter",
+          "cell": "Food!A432"
+        }
+      ],
+      "reason": "Rå hvidløg; pulver afvises; spiselig gram uden skal.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "olie",
+      "name": "Olivenolie",
+      "form": "flydende",
+      "unit": "ml",
+      "decision": "unit-hold",
+      "candidates": [
+        {
+          "foodId": "1467",
+          "nameDa": "Olivenolie",
+          "nameEn": "Olive oil",
+          "group": "Vegetabilske fedtstoffer",
+          "cell": "Food!A986"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "1412",
+          "nameDa": "Sesamolie",
+          "nameEn": "Oil, sesame",
+          "group": "Vegetabilske fedtstoffer",
+          "cell": "Food!A973"
+        }
+      ],
+      "reason": "Olivenolie matcher identitet; g pr.100 g ikke ml. Kildedokumenteret densitet kræves før portionsberegning.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "parmesan",
+      "name": "Parmesan",
+      "form": "lagret",
+      "unit": "g",
+      "decision": "direct-name-form-candidate",
+      "candidates": [
+        {
+          "foodId": "309",
+          "nameDa": "Parmesan, 32+",
+          "nameEn": "Cheese, hard, Parmesan, 32 % fidm.",
+          "group": "Fast løbeost",
+          "cell": "Food!A202"
+        },
+        {
+          "foodId": "721",
+          "nameDa": "Parmesan, revet",
+          "nameEn": "Cheese, hard, Parmesan, grated",
+          "group": "Fast løbeost",
+          "cell": "Food!A493"
+        }
+      ],
+      "rejected": [],
+      "reason": "Sammenlign parmesan i fast og revet form; produkt/fedtindhold kan variere.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "basilikum",
+      "name": "Basilikum",
+      "form": "frisk",
+      "unit": "g",
+      "decision": "unknown-no-name-match",
+      "candidates": [],
+      "rejected": [],
+      "reason": "Intet selvstændigt frisk basilikum-navn fundet i dansk/engelsk navneindeks; pesto er ikke en råvareproxy. Alternativ verificeret kilde eller null.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "squash",
+      "name": "Squash",
+      "form": "rå",
+      "unit": "g",
+      "decision": "direct-name-form-candidate",
+      "candidates": [
+        {
+          "foodId": "56",
+          "nameDa": "Squash, rå",
+          "nameEn": "Squash, raw",
+          "group": "Frugt-grøntsager",
+          "cell": "Food!A48"
+        },
+        {
+          "foodId": "614",
+          "nameDa": "Squash, alle typer, rå",
+          "nameEn": "Squash, all varieties, raw",
+          "group": "Frugt-grøntsager",
+          "cell": "Food!A405"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "1744",
+          "nameDa": "Græskar, hokkaido, dansk, rå",
+          "nameEn": "Squash, red kuri, Danish, raw",
+          "group": "Frugt-grøntsager",
+          "cell": "Food!A1145"
+        },
+        {
+          "foodId": "1745",
+          "nameDa": "Græskar, butternut squash, rå",
+          "nameEn": "Butternut squash, raw",
+          "group": "Frugt-grøntsager",
+          "cell": "Food!A1146"
+        }
+      ],
+      "reason": "Rå squash; konkret type afgrænses fra græskar. Sammenlign uspecificeret/all types.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "pita",
+      "name": "Pitabrød",
+      "form": "bagt",
+      "unit": "g",
+      "decision": "variant-hold",
+      "candidates": [
+        {
+          "foodId": "1704",
+          "nameDa": "Hvedebrød, pitabrød, fint",
+          "nameEn": "Wheat bread, pita, white",
+          "group": "Brød",
+          "cell": "Food!A1119"
+        },
+        {
+          "foodId": "1705",
+          "nameDa": "Hvedebrød, pitabrød, groft",
+          "nameEn": "Wheat bread, pita, with coarse meal",
+          "group": "Brød",
+          "cell": "Food!A1120"
+        }
+      ],
+      "rejected": [],
+      "reason": "Fint eller groft pitabrød afhænger af faktisk variant; ingen automatisk fuldkornsantagelse.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "spidskommen",
+      "name": "Stødt spidskommen",
+      "form": "stødt",
+      "unit": "g",
+      "decision": "form-hold",
+      "candidates": [
+        {
+          "foodId": "1698",
+          "nameDa": "Spidskommen, rå",
+          "nameEn": "Cumin seeds, raw",
+          "group": "Krydderier",
+          "cell": "Food!A1113"
+        }
+      ],
+      "rejected": [],
+      "reason": "Rå spidskommenfrø kandidat, ikke bekræftet stødt variant. Vurder enkeltkrydderi og samme tørre spiselige basis; legacy form stødt bevares.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "passata",
+      "name": "Passata",
+      "form": "siet",
+      "unit": "g",
+      "decision": "form-hold",
+      "candidates": [
+        {
+          "foodId": "1246",
+          "nameDa": "Tomatpure",
+          "nameEn": "Tomato puree",
+          "group": "Grøntsagskonserves",
+          "cell": "Food!A904"
+        },
+        {
+          "foodId": "596",
+          "nameDa": "Tomat, flået, konserves",
+          "nameEn": "Tomato, peeled, canned",
+          "group": "Grøntsagskonserves",
+          "cell": "Food!A390"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "1216",
+          "nameDa": "Tomatpure, koncentreret",
+          "nameEn": "Tomato paste, concentrated",
+          "group": "Grøntsagskonserves",
+          "cell": "Food!A882"
+        }
+      ],
+      "reason": "Siet tomat vs puré/flået konserves kræver proces/koncentrationsbevis; koncentrat afvises. Null hvis ingen egnet proxy.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "yoghurt",
+      "name": "Græsk yoghurt",
+      "form": "fermenteret",
+      "unit": "g",
+      "decision": "variant-hold",
+      "candidates": [
+        {
+          "foodId": "1764",
+          "nameDa": "Flødeyoghurt naturel, 10% fedt (Græsk og Tyrkisk stil)",
+          "nameEn": "Cream yoghurt, plain, 10% fat (Greek and Turkish style)",
+          "group": "Syrnede mælkeprodukter",
+          "cell": "Food!A1163"
+        },
+        {
+          "foodId": "1765",
+          "nameDa": "Flødeyoghurt naturel, 2% fedt (Græsk og Tyrkisk stil)",
+          "nameEn": "Cream yoghurt, plain, 2% fat (Greek and Turkish style)",
+          "group": "Syrnede mælkeprodukter",
+          "cell": "Food!A1164"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "12",
+          "nameDa": "Yoghurt naturel, sødmælk",
+          "nameEn": "Yogurt plain, whole milk",
+          "group": "Syrnede mælkeprodukter",
+          "cell": "Food!A11"
+        },
+        {
+          "foodId": "1597",
+          "nameDa": "Yoghurt naturel, 1.5 % fedt",
+          "nameEn": "Yogurt plain, low fat, 1.5 % fat",
+          "group": "Syrnede mælkeprodukter",
+          "cell": "Food!A1022"
+        },
+        {
+          "foodId": "1598",
+          "nameDa": "Yoghurt naturel, 0.1 % fedt",
+          "nameEn": "Yogurt low fat, 0.1 % fat",
+          "group": "Syrnede mælkeprodukter",
+          "cell": "Food!A1023"
+        }
+      ],
+      "reason": "10% og 2% græsk/tyrkisk stil er separate varianter. Fedtprocent skal vælges ud fra faktisk produkt; almindelig yoghurt ikke samme variant.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "svamp",
+      "name": "Champignon",
+      "form": "rå",
+      "unit": "g",
+      "decision": "direct-name-form-candidate",
+      "candidates": [
+        {
+          "foodId": "961",
+          "nameDa": "Champignon, rå",
+          "nameEn": "Mushroom, raw",
+          "group": "Svampe",
+          "cell": "Food!A683"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "927",
+          "nameDa": "Champignon, konserves",
+          "nameEn": "Mushroom, canned",
+          "group": "Grøntsagskonserves",
+          "cell": "Food!A657"
+        }
+      ],
+      "reason": "Rå champignon; konserves afvises.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "miso",
+      "name": "Lys miso",
+      "form": "pasta",
+      "unit": "g",
+      "decision": "proxy-candidate",
+      "candidates": [
+        {
+          "foodId": "679",
+          "nameDa": "Miso, sojapasta",
+          "nameEn": "Miso, soy paste",
+          "group": "Bouillon, ekstrakter o.l.",
+          "cell": "Food!A459"
+        }
+      ],
+      "rejected": [],
+      "reason": "Generisk miso/sojapasta kan kun være proxy for lys miso efter salt/variantreview.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "sesam",
+      "name": "Sesamfrø",
+      "form": "tør",
+      "unit": "g",
+      "decision": "variant-hold",
+      "candidates": [
+        {
+          "foodId": "370",
+          "nameDa": "Sesamfrø, hele",
+          "nameEn": "Sesame seeds, whole",
+          "group": "Fedtrige frø",
+          "cell": "Food!A232"
+        },
+        {
+          "foodId": "471",
+          "nameDa": "Sesamfrø, afskallede",
+          "nameEn": "Sesame seed, decorticated",
+          "group": "Fedtrige frø",
+          "cell": "Food!A298"
+        }
+      ],
+      "rejected": [],
+      "reason": "Hel og afskallet sesam adskilles; faktisk produkt/ristning bestemmer valg.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Fint salt",
+      "form": "tør",
+      "unit": "g",
+      "decision": "variant-hold",
+      "candidates": [
+        {
+          "foodId": "417",
+          "nameDa": "Salt, bordsalt (jodberiget)",
+          "nameEn": "Salt, table",
+          "group": "Salt",
+          "cell": "Food!A263"
+        },
+        {
+          "foodId": "556",
+          "nameDa": "Salt, havsalt (ikke jodberiget)",
+          "nameEn": "Salt, sea salt (no iodine fortification)",
+          "group": "Salt",
+          "cell": "Food!A358"
+        }
+      ],
+      "rejected": [
+        {
+          "foodId": "1007",
+          "nameDa": "Salt, stensalt, køkkensalt",
+          "nameEn": "Salt, block",
+          "group": "Salt",
+          "cell": "Food!A718"
+        }
+      ],
+      "reason": "Fint bordsalt kan være jodberiget eller ej; havsalt kræver formkontrol. Nul kun fra kildens verificerede felt.",
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "densityGramPerMl": null,
+      "edibleGramPerPiece": null,
+      "per100g": {
+        "kcal": null,
+        "protein": null,
+        "fat": null,
+        "availableCarbs": null,
+        "fiber": null
+      }
+    }
+  ],
+  "pastaRawEvidence": [
+    {
+      "foodId": "1296",
+      "name": "Pasta, kogt",
+      "sourceValuesPer100g": {
+        "fat": {
+          "value": 0.4,
+          "raw": "0.4",
+          "tableCell": "Data_Table!O941",
+          "normalizedCell": "Data_Normalised!H93287",
+          "sourceIds": "1004"
+        },
+        "fiber": {
+          "value": 2,
+          "raw": "2",
+          "tableCell": "Data_Table!N941",
+          "normalizedCell": "Data_Normalised!H93286",
+          "sourceIds": "1004"
+        },
+        "availableCarbs": {
+          "value": 25.0011,
+          "raw": "25.001100000000001",
+          "tableCell": "Data_Table!L941",
+          "normalizedCell": "Data_Normalised!H93284",
+          "sourceIds": "1003"
+        },
+        "protein": {
+          "value": 4.9989,
+          "raw": "4.9988999999999999",
+          "tableCell": "Data_Table!H941",
+          "normalizedCell": "Data_Normalised!H93280",
+          "sourceIds": "1004"
+        },
+        "kcal": {
+          "value": 127.6,
+          "raw": "127.6",
+          "tableCell": "Data_Table!F941",
+          "normalizedCell": "Data_Normalised!H93278",
+          "sourceIds": "1003"
+        }
+      },
+      "approvedBasis": null,
+      "review": "rejected-for-standard-dry-rigatoni"
+    },
+    {
+      "foodId": "305",
+      "name": "Pasta, rå",
+      "sourceValuesPer100g": {
+        "fat": {
+          "value": 1.8,
+          "raw": "1.8",
+          "tableCell": "Data_Table!O202",
+          "normalizedCell": "Data_Normalised!H20188",
+          "sourceIds": "1825"
+        },
+        "fiber": {
+          "value": 3.2,
+          "raw": "3.2",
+          "tableCell": "Data_Table!N202",
+          "normalizedCell": "Data_Normalised!H20187",
+          "sourceIds": "1825"
+        },
+        "availableCarbs": {
+          "value": 72.3740090909091,
+          "raw": "72.374009090909098",
+          "tableCell": "Data_Table!L202",
+          "normalizedCell": "Data_Normalised!H20185",
+          "sourceIds": "1003"
+        },
+        "protein": {
+          "value": 12.3259909090909,
+          "raw": "12.325990909090899",
+          "tableCell": "Data_Table!H202",
+          "normalizedCell": "Data_Normalised!H20181",
+          "sourceIds": "1059, 1825"
+        },
+        "kcal": {
+          "value": 361.4,
+          "raw": "361.4",
+          "tableCell": "Data_Table!F202",
+          "normalizedCell": "Data_Normalised!H20179",
+          "sourceIds": "1003"
+        }
+      },
+      "approvedBasis": null,
+      "review": "proxy-candidate-unapproved"
+    },
+    {
+      "foodId": "377",
+      "name": "Makaroni, spaghetti, fuldkorns-, rå",
+      "sourceValuesPer100g": {
+        "fat": {
+          "value": 2.9,
+          "raw": "2.9",
+          "tableCell": "Data_Table!O239",
+          "normalizedCell": "Data_Normalised!H23892",
+          "sourceIds": "1825"
+        },
+        "fiber": {
+          "value": 9.6,
+          "raw": "9.6",
+          "tableCell": "Data_Table!N239",
+          "normalizedCell": "Data_Normalised!H23891",
+          "sourceIds": "1825"
+        },
+        "availableCarbs": {
+          "value": 63.5014,
+          "raw": "63.501399999999997",
+          "tableCell": "Data_Table!L239",
+          "normalizedCell": "Data_Normalised!H23889",
+          "sourceIds": "1003"
+        },
+        "protein": {
+          "value": 13.0986,
+          "raw": "13.098599999999999",
+          "tableCell": "Data_Table!H239",
+          "normalizedCell": "Data_Normalised!H23885",
+          "sourceIds": "1825"
+        },
+        "kcal": {
+          "value": 351.7,
+          "raw": "351.7",
+          "tableCell": "Data_Table!F239",
+          "normalizedCell": "Data_Normalised!H23883",
+          "sourceIds": "1003"
+        }
+      },
+      "approvedBasis": null,
+      "review": "rejected-for-standard-dry-rigatoni"
+    }
+  ],
+  "requestFoodIds": [
+    "21",
+    "50",
+    "52",
+    "56",
+    "205",
+    "268",
+    "309",
+    "370",
+    "417",
+    "471",
+    "556",
+    "596",
+    "614",
+    "679",
+    "716",
+    "721",
+    "756",
+    "961",
+    "1246",
+    "1252",
+    "1467",
+    "1698",
+    "1704",
+    "1705",
+    "1764",
+    "1765",
+    "1799",
+    "1812",
+    "1813",
+    "1815"
+  ],
+  "limitations": [
+    "Index and extracts provided by Codex from verified workbook; ChatGPT has not independently opened original workbook.",
+    "No approved numeric mapping: edible basis and proxy/product conditions unresolved; all production fields null.",
+    "Absence of name match does not establish absence from all external datasets."
+  ]
+}
