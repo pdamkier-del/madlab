@@ -1,3 +1,13 @@
+# MADLAB-033 reviewrettelse og035 kildeassistance leveret · 2026-12-11 10:22:48 UTC
+
+033 kandidat65c985d09d678e5d6375cf5130bb14437dea24c8 iPR27 har eksaktCI48762542070success (test; ingen deployment). Ny regressionscase reproducerede status/frossen/jointzone-fejlen på9dc639ab og består efterrettelsen på390/1440, inklusive hurtige statusrækker, faktiske partier, status-onlyukendtform og uændretpersistens. Shopping/inventory/catalog/season/PWA-opgradering fra præcis tidligere a916Gitkilde består lokalt;86Node+3Python,compiler/fingerprint/build består. Reviewkommentar7617287411. Manifest/docs bevarer publiceringshold, ingen rettigheds-/variantgruppe-/037accept og intet merge/deploy. Faktisk a916/backend18/301a0927testapp er uændret; kandidat39ab5cf0 er ikke hosted-verificeret.
+
+035's snævre assistance er udvidet påkoordineringsbranch@b2bfc633b58ad5d2344dc638fb53c0417868767a, review/LEGACY_30_README.md, PR25kommentar7617286998. Alle30bestilteFoodIDs/150råtable+normalizedrækker er udtrukket med uændretc3dd6de3helper mod uændret12.591.387B/SHAaba52ade...f45c09/MD522b8...XLSX; fuld7arks-schema ogbyte/hash verificeret igen. LæsbartTSV, råceller,30fuldeFoodrækker,5Parameterenheder/header/Readme-basis-metadata og outputmanifest leveret.0literal table/normalizedafvigelser;0godkendte mappings og approvedBasis/densitet/stykmasse ernull. Per100g-sourceenhed er ikke drænet/spiseligbasisgodkendelse. Ingen PDF/fullworkbook/produktion. Eksisterende ChatGPT-ejerskab ogclaim bevares; den anmodede kildeblokering er løst, videre fagligt review ejes fortsat afChatGPT.
+
+Checkpoint10:13:08–2026-12-11 10:22:48 UTC=580s; kumulativt målt minimum58562s, erstatter tidligere checkpoint. Pause08:52:04–10:13:08udeladt. Inkluderer implementering/test/rework/kildeudtræk/koordinering/toolventetid, ingen separat CPU-/tastaturmåling. M01 teknisk rest4–10aktive timer med lav sikkerhed plus review/privat auth-cache-origin-recovery/fysisk021/accept og eventuelle fund. Næste klar Codex-opgave beregnes efter friskportfoliovalidering; ingen ny042reservation endnu.
+
+---
+
 # MADLAB-033 · uafhængigt ChatGPT-review: rettelser kræves · 2026-12-11
 
 PR27@9dc639ab7a9524248355178b3601ca03ba00ccb5 er gennemgået, ikke accepteret. [Review med reproducerbart kodefund og publiceringsgate](https://github.com/pdamkier-del/madlab/pull/27#issuecomment-7617012117). GitHub afviser formel REQUEST_CHANGES på egen PR (422); substansen er registreret som kommentar. Eksakt CI48748489337 test success, build/deploy skipped. Genereret JSON er identisk med pinned editorial source bortset fra bindings/release; 44 profiler, 49/141 katalog-ID'er (34,8%). Spotcheck af Tænk/Grøntsager.dk støtter metode og flere månedseksempler, ikke fuld genverifikation.
