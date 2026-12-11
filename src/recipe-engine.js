@@ -1,18 +1,18 @@
 import {safeId,isRecord} from './contracts.js';
 const fail=message=>{throw Error(message);};
-const quantity=n=>Number.isFinite(n)&&n>=0&&n<=1e9&&Math.abs(n*1e6-Math.round(n*1e6))<0.001;
+const quantity=n=>Number.isFinite(n)&&n>=0&&n<=1e9&&(n===0||n>=1e-6)&&Math.abs(n*1e6-Math.round(n*1e6))<0.001;
 const unique=xs=>new Set(xs).size===xs.length;
 const text=v=>typeof v==='string'&&v.trim().length>0;
 const own=(o,k)=>Object.hasOwn(o,k);
 
 // Explicit form/unit/basis, no edible-mass, yield or nutrition conversion inferred.
 export function materializeInputs(rows,catalog) {
-  if(!Array.isArray(rows)||rows.length>1000||!unique(rows.map(r=>r.slotId)))fail('Ugyldige eller gentagne ingrediensslots.');
+  if(!Array.isArray(rows)||rows.length>1000||rows.some(r=>!isRecord(r))||!unique(rows.map(r=>r.slotId)))fail('Ugyldige eller gentagne ingrediensslots.');
   const inputs=[],totals=new Map();
   for(const row of rows){
     if(!isRecord(row)||Object.keys(row).some(k=>!['slotId','componentId','role','item','form','unit','basis','quantity'].includes(k))||!safeId(row.item)||own(row,'role')&&!text(row.role))fail('Ukendte ingrediensfelter eller identitet.');
     const item=own(catalog,row.item)?catalog[row.item]:null;
-    if(!safeId(row.slotId)||!safeId(row.componentId)||!item||!(item.kind==='food'||item.food===true)||!text(item.form)||row.form!==item.form||row.unit!==item.unit||row.basis!==(item.quantityBasis??'declared')||!quantity(row.quantity))fail('Ingrediensens form, enhed, basis eller mængde passer ikke.');
+    if(!safeId(row.slotId)||!safeId(row.componentId)||!item||item.kind==='nonfood'||item.food===false||!(item.kind==='food'||item.food===true)||!text(item.form)||row.form!==item.form||row.unit!==item.unit||row.basis!==(item.quantityBasis??'declared')||!quantity(row.quantity))fail('Ingrediensens form, enhed, basis eller mængde passer ikke.');
     if(row.quantity===0)continue;
     inputs.push({...row});const n=(totals.get(row.item)??0)+Math.round(row.quantity*1e6);if(!Number.isSafeInteger(n)||n>1e15)fail('For stort samlet ingrediensbehov.');totals.set(row.item,n);
   }
@@ -20,23 +20,28 @@ export function materializeInputs(rows,catalog) {
 }
 
 function ordered(components,catalog){
-  if(!Array.isArray(components)||!components.length||components.length>100||!unique(components.map(c=>c.id)))fail('Ugyldig komponentgraf.');
-  const by=new Map(components.map(c=>[c.id,c])),seen=new Set(),active=new Set(),out=[];
-  function visit(c){
-    if(active.has(c.id))fail('Komponentgrafen har en cyklus.');if(seen.has(c.id))return;
-    if(!safeId(c.id)||!text(c.role)||!Array.isArray(c.equipment)||!c.equipment.every(text)||!Array.isArray(c.dependsOn)||!unique(c.dependsOn)||!Array.isArray(c.steps)||!c.steps.every(text)||!Array.isArray(c.needs)||!c.output||c.output.kind!=='immediate-serving-component'||c.output.yield!==null&&!quantity(c.output.yield))fail('Ufuldstændig komponent.');
-    active.add(c.id);for(const id of c.dependsOn){if(!by.has(id))fail('Ukendt komponentreference.');visit(by.get(id));}active.delete(c.id);seen.add(c.id);
-    c.needs.forEach((s,i)=>{const item=catalog[s.id];if(!item||!text(s.role)||!quantity(s.amount)||!quantity(s.min)||!quantity(s.max)||s.min>s.amount||s.amount>s.max||typeof s.optional!=='boolean'||(!s.optional&&s.amount===0))fail('Ugyldigt ingrediensinterval eller rolle.');materializeInputs([{slotId:c.id+':'+i,componentId:c.id,item:s.id,form:s.form,unit:s.unit,basis:item.quantityBasis??'declared',quantity:s.amount}],catalog);});out.push(c);
+  if(!Array.isArray(components)||!components.length||components.length>100||components.some(c=>!isRecord(c))||!unique(components.map(c=>c.id)))fail('Ugyldig komponentgraf.');
+  const by=new Map(components.map(c=>[c.id,c])),degrees=new Map(),children=new Map(),out=[];
+  for(const c of components){
+    if(!safeId(c.id)||!text(c.role)||!Array.isArray(c.equipment)||!c.equipment.every(text)||!Array.isArray(c.dependsOn)||!unique(c.dependsOn)||!c.dependsOn.every(id=>safeId(id))||!Array.isArray(c.steps)||!c.steps.every(text)||!Array.isArray(c.needs)||c.needs.length>1000||!isRecord(c.output)||c.output.kind!=='immediate-serving-component'||c.output.yield!==null&&!quantity(c.output.yield))fail('Ufuldstændig komponent.');
+    degrees.set(c.id,c.dependsOn.length);
+    for(const id of c.dependsOn){if(!by.has(id))fail('Ukendt komponentreference.');children.set(id,[...(children.get(id)??[]),c.id]);}
+    c.needs.forEach((s,i)=>{const item=isRecord(s)&&own(catalog,s.id)?catalog[s.id]:null;if(!item||!safeId(s.id)||!text(s.role)||!quantity(s.amount)||!quantity(s.min)||!quantity(s.max)||s.min>s.amount||s.amount>s.max||typeof s.optional!=='boolean'||(!s.optional&&s.amount===0))fail('Ugyldigt ingrediensinterval eller rolle.');materializeInputs([{slotId:c.id+':'+i,componentId:c.id,item:s.id,form:s.form,unit:s.unit,basis:item.quantityBasis??'declared',quantity:s.amount}],catalog);});
   }
-  for(const c of components)visit(c);return out;
+  // Canonical tie-break: smallest ready ASCII/code-unit component ID, never locale.
+  const ready=components.filter(c=>degrees.get(c.id)===0).map(c=>c.id).sort();
+  while(ready.length){const id=ready.shift();out.push(by.get(id));for(const child of children.get(id)??[]){degrees.set(child,degrees.get(child)-1);if(degrees.get(child)===0){ready.push(child);ready.sort();}}}
+  if(out.length!==components.length)fail('Komponentgrafen har en cyklus.');return out;
 }
 function select(template,variantId,catalog){
-  if(!safeId(template.id)||!text(template.name)||!text(template.identity)||!text(template.sourceVersion)||!Number.isInteger(template.basePortions)||template.basePortions<1||template.basePortions>20)fail('Ugyldig opskriftsidentitet eller version.');
+  if(!isRecord(template)||!safeId(template.id)||!text(template.name)||!text(template.origin)||!text(template.identity)||!text(template.sourceVersion)||!Number.isInteger(template.basePortions)||template.basePortions<1||template.basePortions>20||['approval','safetyGate'].some(k=>own(template,k)&&!text(template[k])))fail('Ugyldig opskriftsidentitet eller version.');
   ordered(template.components,catalog);
-  if(!Array.isArray(template.alternatives)||!unique(template.alternatives.map(a=>a.id)))fail('Ugyldige alternativer.');
+  if(own(template,'processWater')&&(!Array.isArray(template.processWater)||!template.processWater.every(w=>isRecord(w)&&template.components.some(c=>c.id===w.component)&&text(w.purpose)&&w.unit==='ml'&&(w.amount===null||quantity(w.amount)))))fail('Ugyldigt procesvand.');
+  if(!Array.isArray(template.alternatives)||template.alternatives.some(a=>!isRecord(a)||!safeId(a.id))||!unique(template.alternatives.map(a=>a.id)))fail('Ugyldige alternativer.');
   if(!variantId)return {components:template.components,alternative:null};
   const alternative=template.alternatives.find(a=>a.id===variantId);
-  if(!alternative||alternative.replace.length!==1||alternative.replace[0]!==alternative.component.id||!template.components.some(c=>c.id===alternative.component.id)||alternative.identity!=='adapted'||!text(alternative.reason)||!text(alternative.label))fail('Udskiftningen er ikke rettet mod denne opskrift og komponent.');
+  if(!alternative||!Array.isArray(alternative.replace)||alternative.replace.length!==1||!isRecord(alternative.component)||alternative.replace[0]!==alternative.component.id||!template.components.some(c=>c.id===alternative.component.id)||alternative.identity!=='adapted'||!text(alternative.reason)||!text(alternative.label)||own(alternative,'guards')&&(!Array.isArray(alternative.guards)||!alternative.guards.every(text)))fail('Udskiftningen er ikke rettet mod denne opskrift og komponent.');
+  if(own(alternative,'approval')&&!text(alternative.approval)||own(alternative,'ratioRule')&&alternative.ratioRule!==null&&!isRecord(alternative.ratioRule))fail('Ugyldig variantstatus eller ratio.');
   if(alternative.ratioRule){const r=alternative.ratioRule,old=template.components.find(c=>c.id===alternative.component.id).needs.find(n=>n.id===r.from),next=alternative.component.needs.find(n=>n.id===r.to);if(!old||!next||!Number.isFinite(r.factor)||r.factor<=0||old.unit!==next.unit||Math.abs(old.amount*r.factor-next.amount)>1e-6||!text(r.basis))fail('Retningsbestemt ratio eller basis passer ikke.');}
   return {alternative,components:template.components.map(c=>c.id===alternative.component.id?alternative.component:c)};
 }
@@ -44,15 +49,17 @@ function select(template,variantId,catalog){
 // Research graphs stay previews. Technical integrity does not grant culinary/safety approval.
 export function materializeRecipe(template,catalog,options={}){
   if(!isRecord(options)||Object.keys(options).some(k=>!['variantId','portions','disabled','amounts','equipment'].includes(k)))fail('Ukendt opskriftsvalg.');
-  const {variantId='',portions=template.basePortions,disabled=[],amounts={},equipment=[]}=options;
-  if(!Number.isInteger(portions)||portions<1||portions>20||!Array.isArray(disabled)||!unique(disabled)||!isRecord(amounts)||!Array.isArray(equipment)||!equipment.every(text))fail('Kontrollér portioner og ingrediensvalg.');
+  const variantId=own(options,'variantId')?options.variantId:'',portions=own(options,'portions')?options.portions:template.basePortions,disabled=own(options,'disabled')?options.disabled:[],amounts=own(options,'amounts')?options.amounts:{},equipment=own(options,'equipment')?options.equipment:[];
+  if(typeof variantId!=='string'||variantId!==''&&!safeId(variantId)||!Number.isInteger(portions)||portions<1||portions>20||!Array.isArray(disabled)||!unique(disabled)||!disabled.every(id=>safeId(id))||!isRecord(amounts)||!Object.entries(amounts).every(([id,n])=>safeId(id)&&quantity(n))||!Array.isArray(equipment)||!equipment.every(text))fail('Kontrollér portioner og ingrediensvalg.');
   const {components,alternative}=select(template,variantId,catalog),graph=ordered(components,catalog),known=new Set(),rows=[];
   for(const c of graph)c.needs.forEach((s,i)=>{
     const slotId=c.id+':'+i;known.add(slotId);
     if(disabled.includes(slotId)&&!s.optional)fail('En krævet rolle kan ikke slås fra.');
     const amount=own(amounts,slotId)?amounts[slotId]:s.amount;
     if(!quantity(amount)||amount<s.min||amount>s.max||amount===0&&!s.optional)fail('Mængden er uden for det dokumenterede interval.');
-    rows.push({slotId,componentId:c.id,role:s.role,item:s.id,form:s.form,unit:s.unit,basis:catalog[s.id].quantityBasis??'declared',quantity:disabled.includes(slotId)?0:Math.round(amount*portions/template.basePortions*1e6)/1e6});
+    const scaled=disabled.includes(slotId)?0:Math.round(amount*portions/template.basePortions*1e6)/1e6;
+    if(!quantity(scaled)||!disabled.includes(slotId)&&amount>0&&scaled===0)fail('Den skalerede mængde kan ikke repræsenteres med seks decimaler.');
+    rows.push({slotId,componentId:c.id,role:s.role,item:s.id,form:s.form,unit:s.unit,basis:catalog[s.id].quantityBasis??'declared',quantity:scaled});
   });
   if([...disabled,...Object.keys(amounts)].some(id=>!known.has(id)))fail('Ukendt ingrediensslot.');
   const requirements=[...new Set(graph.flatMap(c=>c.equipment))],missingEquipment=requirements.filter(e=>!equipment.includes(e));
@@ -110,7 +117,9 @@ export function* enumerateCuisineCandidates(entry,catalog,families,profiles,{lim
       if(!entry.anchors.every(id=>rows.some(r=>r.item===id)))return;
       emitted++;yield {baseIdentity:entry.baseIdentity,cuisine:entry.cuisine,context:entry.context,sourceVersion:entry.sourceVersion,portions,...materializeInputs(rows,catalog),approval:'preview-only',actionable:false,requiresReview:true};return;
     }
-    const s=entry.slots[index];for(const item of lists[index]){if(emitted>=limit)return;yield* walk(index+1,[...rows,{slotId:s.slotId,componentId:s.component,item,role:s.role,form:s.form,unit:s.unit,basis:catalog[item].quantityBasis??'declared',quantity:Math.round(s.amount*portions/entry.basePortions*1e6)/1e6}]);}
+    const s=entry.slots[index],scaled=Math.round(s.amount*portions/entry.basePortions*1e6)/1e6;
+    if(!quantity(s.amount)||!quantity(scaled)||s.amount>0&&scaled===0)fail('Den skalerede mængde kan ikke repræsenteres med seks decimaler.');
+    for(const item of lists[index]){if(emitted>=limit)return;yield* walk(index+1,[...rows,{slotId:s.slotId,componentId:s.component,item,role:s.role,form:s.form,unit:s.unit,basis:catalog[item].quantityBasis??'declared',quantity:scaled}]);}
   }
   yield* walk(0,[]);
 }

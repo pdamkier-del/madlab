@@ -1,3 +1,15 @@
+# 2026-12-11 · Deterministic component ordering and independent guards
+
+Use the smallest ready component ID in code-unit order to break topological ties.
+Keep generator indegree traversal and validator source/ready-set reconstruction
+independent. Explicit null/undefined choices reject; enforce the same finite1e9,
+six-decimal quantity contract independently and never silently lose a positive
+selected input below the quantum. Known means reproducible baseline, not cultural
+authenticity. This is a technical review correction; no production promotion or
+history rewrite. See docs/RECIPE_ENGINE.md and review7620041833.
+
+---
+
 # 2026-12-11 · Versioned recipe inputs and isolated research previews
 
 Keep one declared ingredient input list for existing recipe demand; preserve six baseline recipes and legacy rounding. Validate versioned snapshot metadata without rewriting old history; future baseline changes need an explicit version adapter. Actual confirmed use stays in event actual quantities. Component/family/cuisine research is test-only and non-actionable until independent review; structural validation does not establish safety, edible basis, taste, nutrition or full stock feasibility. No new UI tabs, runtime recipe batch, numeric nutrient mappings or hidden family equivalence. Retain the ground cumin identity with explicit pinned-source fixture overrides. Details, rollback and tests: docs/RECIPE_ENGINE.md.

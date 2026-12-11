@@ -1,3 +1,32 @@
+# Review corrections · 2026-12-11
+
+Review7620041833 was reproduced by four initially failing targeted regressions.
+The graph contract now uses a deterministic topological order: choose the smallest
+ready component ID in JavaScript code-unit order (ASCII IDs), independently of source
+array order or OS locale. The generator uses indegrees/adjacency; the independent
+validator checks source validity and reconstructs the canonical order with its own
+ready-set algorithm. Per-component step ordering and dependency precedence remain
+mandatory. All six permutations of the review example produce the same candidate;
+invalid order, cycle and missing references reject.
+
+The validator has independent source/options/schema checks: explicit null/undefined
+is not an omitted choice; unknown option keys, duplicate disabled slots, malformed
+food/role/slot declarations, nonfinite/oversized/overprecision quantities, excess
+slots and aggregate overflow reject. Neither module calls the other's validation.
+Both require quantities representable at the six-decimal quantum and cap individual
+and aggregate ingredient amounts at1e9 catalog units. A positive selected ingredient
+that would round to zero under portion scaling rejects instead of disappearing.
+This also applies to cuisine previews. No automatic rounding-up, invented conversion,
+new actionable permission or rewriting of stored meal history is introduced.
+
+Classification vocabulary: `known` means an existing reproducible Madlab baseline,
+not canonical national cuisine or cultural authenticity; `adapted` means a directed
+variation retaining base identity; `experimental` means a new editorial draft.
+All research variants remain preview-only, non-actionable and uncertified. Existing
+versioned snapshots and actual cooking quantities retain the earlier contract.
+
+---
+
 # MADLAB-042 · recipe engine candidate
 
 ## Existing household behavior
