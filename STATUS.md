@@ -1,3 +1,15 @@
+# MADLAB-035 · verificeret kildeadgang leveret til eksisterende ChatGPT-review · 2026-12-11
+
+Den snævre ejerbestilte kildeadgangshjælp er udført uden at overtage035. Uændret PR25-helper@b2e9132251a29dec6408534ae5268fae42a4ef4d/Gitblobc3dd6de3 er kørt mod den allerede cachede officielleFCDB6.1-XLSX. Faktiske12.591.387bytes/SHA256aba52ade...f45c09/officieltMD5 og fuldt7arks/schema matcher034; originalfilen er uændret. Navneindeks med1390unikkeFoodIDs iJSON/TSV og rå udtræk305/377/1296 (leksikale pasta-navne:rå/fuldkorns-rå/kogt) er leveret med DTU/CC BY4.0-attribution og cellereferencer på codex/madlab-035-source-access-20261211@750a514f961ada3093032162b8e977ac603a34bf, review/README.md. PR25-kommentar7614488566 overdrager læsbare kilder og manifest til eksisterende faglige ejer.
+
+Ingen pasta-/legacy-mapping, basis, densitet, stykmasse, proxy eller næringsværdi er godkendt/aktiveret. Udtrækkets basis-/konverteringsfelter ernull; ingen PDF eller komplet workbook redistribueret. Produktions5.5-låsen og035/036-gates bevares. Kildeadgang er nu leveret; ChatGPT skal afstemme og fortsætte det eksisterende review.
+
+052's faktiske recovery21 er bestået modfrontend a91617ee/backend18/fingerprint301a0927/9migrationer. FuldHTTPS-run er endnu ikke bestået: to forsøg fandt en testpredicate, som ventede på bevidst låste konto-/husstandsfelter under aktiv fælles tilstand. Profilgemning var gennemført; ventebetingelsen er rettet til profilformularen, og separat assertion bevarer låst husstandsvælger. Nyt fuldt run kører; ingen94/anden succespåstand før afsluttet rapport.
+
+Forbindelsesafbrydelsen hen over natten tælles ikke som aktiv udvikling. Seneste fuldt målte10December-checkpoint er21:37:35/55505s kumulativt; publiceringscommit a91617ee har kendt tid21:38:29 og giver54s yderligere observeret forløb, dvs55559s målt minimum før afbrydelsen. Nyt målevindue11December starter08:11:41UTC; tidligere/indledende browserhandlinger uden clockcheckpoint er ikke særskilt målt. Endelig ny måling følger ved checkpoint.
+
+---
+
 # MADLAB-031 afsluttet og integreret;052 genoptages · 2026-12-10 21:37:35 UTC
 
 031 er merged i PR23 som6e19fbf3b17359cf8d7fd8663466cb7c60ed62a2 efter teknisk accept mod katalogkravene og grøn eksaktCI48652744241@767788ca. PostmergeCI48653067008success.628 reviewed valg/18batches og21hold, kompatibel legacy/custom-state, progressiv søgning, eksplicit faktisk opbevaring og tagget backup er integreret. Faglig katalogreview030 og sikkerhedsreview024 bevares; ingen nærings-/pris-/sikkerhedsdata opfundet. Katalogcompiler blev ikke regenereret fra en ny checkout; data/compiler uændret, kildecheckoutlimitation er dokumenteret.
