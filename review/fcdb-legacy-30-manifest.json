@@ -1,0 +1,81 @@
+{
+  "verifiedAt": "2026-12-11T10:20:17.885410+00:00",
+  "sourceSha256": "aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09",
+  "sourceBytes": 12591387,
+  "sourceMd5": "22b8de62c580f9384901a8fafd6e41f5",
+  "release": "DTU FCDB 6.1, May 2026",
+  "doi": "https://doi.org/10.11583/DTU.32312844.v1",
+  "license": {
+    "dataset": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026). The Danish Food Composition Database, version 6.1, May 2026. National Food Institute, Technical University of Denmark.",
+    "changes": "Schema/parameter metadata extracted without altering the source workbook; no catalog mappings or nutrient values activated."
+  },
+  "extractorGitBlob": "c3dd6de3d199fce4ab766ef3a019b4817fba67c8",
+  "requestCommit": "557a1435ce7bf6554e539e0a5295a1bec560e39b",
+  "requestedFoodIds": [
+    "21",
+    "50",
+    "52",
+    "56",
+    "205",
+    "268",
+    "309",
+    "370",
+    "417",
+    "471",
+    "556",
+    "596",
+    "614",
+    "679",
+    "716",
+    "721",
+    "756",
+    "961",
+    "1246",
+    "1252",
+    "1467",
+    "1698",
+    "1704",
+    "1705",
+    "1764",
+    "1765",
+    "1799",
+    "1812",
+    "1813",
+    "1815"
+  ],
+  "foodCount": 30,
+  "parameters": {
+    "356": "kcal",
+    "218": "protein",
+    "141": "fat",
+    "172": "availableCarbs",
+    "168": "fiber"
+  },
+  "approvedMappings": 0,
+  "productionActivated": false,
+  "outputs": {
+    "fcdb-legacy-30-candidates.json": {
+      "bytes": 199897,
+      "sha256": "56450ad3aff6c331e841ec3a0ba9c4d70e21299f7ebd63a4c3e4095ab70ab730"
+    },
+    "fcdb-legacy-30-basis-metadata.json": {
+      "bytes": 189890,
+      "sha256": "d2b0a31971dc751a857dd33b09162a56fb653cb5c6408458f41763ba20708447"
+    },
+    "fcdb-legacy-30-review.tsv": {
+      "bytes": 24236,
+      "sha256": "3537aa3c303a066d97fd9e3d94006f95c6f71ec6ecefa0022913b47ddf26fd24"
+    }
+  },
+  "checks": {
+    "uniqueFoodIds": 30,
+    "uniqueFiveParametersPerFood": true,
+    "rawNutrientRows": 150,
+    "parameterMetadataRows": 5,
+    "tableNormalizedLiteralMismatches": [],
+    "approvedMappings": 0
+  },
+  "basisLimitations": "Parameter units are raw source labels per100g, not proof of edible/drained basis. Food headers have no edible yield/density/piece-mass field. No values interpreted as approved conversions; separate copyrighted documentation not downloaded or redistributed."
+}

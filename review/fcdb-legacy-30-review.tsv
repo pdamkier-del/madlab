@@ -1,0 +1,151 @@
+FoodID	NameDa	ParameterID	Nutrient	UnitRaw	UnitCell	TableRaw	TableCell	NormalizedRaw	NormalizedCell	SourceIDsRaw	SourceIDsCell	ApprovedBasis
+1246	Tomatpure	356	kcal	kcal/100 g	Parameter!C4	43.4	Data_Table!F907	43.4	Data_Normalised!H89456	1003	Data_Normalised!M89456	UNREVIEWED
+1246	Tomatpure	218	protein	g/100g	Parameter!C6	1.6	Data_Table!H907	1.6	Data_Normalised!H89458	1059	Data_Normalised!M89458	UNREVIEWED
+1246	Tomatpure	172	availableCarbs	g/100g	Parameter!C10	8.6	Data_Table!L907	8.6	Data_Normalised!H89462	1003	Data_Normalised!M89462	UNREVIEWED
+1246	Tomatpure	168	fiber	g/100g	Parameter!C12	0.4	Data_Table!N907	0.4	Data_Normalised!H89464	1346	Data_Normalised!M89464	UNREVIEWED
+1246	Tomatpure	141	fat	g/100g	Parameter!C13	0.2	Data_Table!O907	0.2	Data_Normalised!H89465	1346	Data_Normalised!M89465	UNREVIEWED
+1252	Ris, polerede, rå	356	kcal	kcal/100 g	Parameter!C4	354.2	Data_Table!F911	354.2	Data_Normalised!H89906	1003	Data_Normalised!M89906	UNREVIEWED
+1252	Ris, polerede, rå	218	protein	g/100g	Parameter!C6	8.4014000000000006	Data_Table!H911	8.4014000000000006	Data_Normalised!H89908	1825	Data_Normalised!M89908	UNREVIEWED
+1252	Ris, polerede, rå	172	availableCarbs	g/100g	Parameter!C10	77.098600000000005	Data_Table!L911	77.098600000000005	Data_Normalised!H89912	1003	Data_Normalised!M89912	UNREVIEWED
+1252	Ris, polerede, rå	168	fiber	g/100g	Parameter!C12	0.7	Data_Table!N911	0.7	Data_Normalised!H89914	1825	Data_Normalised!M89914	UNREVIEWED
+1252	Ris, polerede, rå	141	fat	g/100g	Parameter!C13	1.2	Data_Table!O911	1.2	Data_Normalised!H89915	1825	Data_Normalised!M89915	UNREVIEWED
+1467	Olivenolie	356	kcal	kcal/100 g	Parameter!C4	900	Data_Table!F989	900	Data_Normalised!H98163	1003	Data_Normalised!M98163	UNREVIEWED
+1467	Olivenolie	218	protein	g/100g	Parameter!C6	0	Data_Table!H989	0	Data_Normalised!H98165	1344	Data_Normalised!M98165	UNREVIEWED
+1467	Olivenolie	172	availableCarbs	g/100g	Parameter!C10	0	Data_Table!L989	0	Data_Normalised!H98169	1003	Data_Normalised!M98169	UNREVIEWED
+1467	Olivenolie	168	fiber	g/100g	Parameter!C12	0	Data_Table!N989	0	Data_Normalised!H98171	1655	Data_Normalised!M98171	UNREVIEWED
+1467	Olivenolie	141	fat	g/100g	Parameter!C13	100	Data_Table!O989	100	Data_Normalised!H98172	1818	Data_Normalised!M98172	UNREVIEWED
+1698	Spidskommen, rå	356	kcal	kcal/100 g	Parameter!C4	427.63	Data_Table!F1116	427.63	Data_Normalised!H110828	1003	Data_Normalised!M110828	UNREVIEWED
+1698	Spidskommen, rå	218	protein	g/100g	Parameter!C6	17.808	Data_Table!H1116	17.808	Data_Normalised!H110830	2098	Data_Normalised!M110830	UNREVIEWED
+1698	Spidskommen, rå	172	availableCarbs	g/100g	Parameter!C10	33.741999999999997	Data_Table!L1116	33.741999999999997	Data_Normalised!H110833	1003	Data_Normalised!M110833	UNREVIEWED
+1698	Spidskommen, rå	168	fiber	g/100g	Parameter!C12	10.5	Data_Table!N1116	10.5	Data_Normalised!H110835	2098	Data_Normalised!M110835	UNREVIEWED
+1698	Spidskommen, rå	141	fat	g/100g	Parameter!C13	22.27	Data_Table!O1116	22.27	Data_Normalised!H110836	2098	Data_Normalised!M110836	UNREVIEWED
+1704	Hvedebrød, pitabrød, fint	356	kcal	kcal/100 g	Parameter!C4	250.5	Data_Table!F1122	250.5	Data_Normalised!H111472	1003	Data_Normalised!M111472	UNREVIEWED
+1704	Hvedebrød, pitabrød, fint	218	protein	g/100g	Parameter!C6	7.5620000000000003	Data_Table!H1122	7.5620000000000003	Data_Normalised!H111474	1257	Data_Normalised!M111474	UNREVIEWED
+1704	Hvedebrød, pitabrød, fint	172	availableCarbs	g/100g	Parameter!C10	50.287999999999997	Data_Table!L1122	50.287999999999997	Data_Normalised!H111478	1003	Data_Normalised!M111478	UNREVIEWED
+1704	Hvedebrød, pitabrød, fint	168	fiber	g/100g	Parameter!C12	2.5	Data_Table!N1122	2.5	Data_Normalised!H111480	1257	Data_Normalised!M111480	UNREVIEWED
+1704	Hvedebrød, pitabrød, fint	141	fat	g/100g	Parameter!C13	1.56666666666667	Data_Table!O1122	1.56666666666667	Data_Normalised!H111481	1257	Data_Normalised!M111481	UNREVIEWED
+1705	Hvedebrød, pitabrød, groft	356	kcal	kcal/100 g	Parameter!C4	250.23333333333301	Data_Table!F1123	250.23333333333301	Data_Normalised!H111588	1003	Data_Normalised!M111588	UNREVIEWED
+1705	Hvedebrød, pitabrød, groft	218	protein	g/100g	Parameter!C6	8.4930000000000003	Data_Table!H1123	8.4930000000000003	Data_Normalised!H111590	1257	Data_Normalised!M111590	UNREVIEWED
+1705	Hvedebrød, pitabrød, groft	172	availableCarbs	g/100g	Parameter!C10	47.840333333333298	Data_Table!L1123	47.840333333333298	Data_Normalised!H111594	1003	Data_Normalised!M111594	UNREVIEWED
+1705	Hvedebrød, pitabrød, groft	168	fiber	g/100g	Parameter!C12	4.2	Data_Table!N1123	4.2	Data_Normalised!H111596	1257	Data_Normalised!M111596	UNREVIEWED
+1705	Hvedebrød, pitabrød, groft	141	fat	g/100g	Parameter!C13	1.8333333333333299	Data_Table!O1123	1.8333333333333299	Data_Normalised!H111597	1257	Data_Normalised!M111597	UNREVIEWED
+1764	Flødeyoghurt naturel, 10% fedt (Græsk og Tyrkisk stil)	356	kcal	kcal/100 g	Parameter!C4	120.55249999999999	Data_Table!F1166	120.55249999999999	Data_Normalised!H116839	1003	Data_Normalised!M116839	UNREVIEWED
+1764	Flødeyoghurt naturel, 10% fedt (Græsk og Tyrkisk stil)	218	protein	g/100g	Parameter!C6	5.0146800000000002	Data_Table!H1166	5.0146800000000002	Data_Normalised!H116841	2092	Data_Normalised!M116841	UNREVIEWED
+1764	Flødeyoghurt naturel, 10% fedt (Græsk og Tyrkisk stil)	172	availableCarbs	g/100g	Parameter!C10	5.6103199999999998	Data_Table!L1166	5.6103199999999998	Data_Normalised!H116845	1003	Data_Normalised!M116845	UNREVIEWED
+1764	Flødeyoghurt naturel, 10% fedt (Græsk og Tyrkisk stil)	168	fiber	g/100g	Parameter!C12	0	Data_Table!N1166	0	Data_Normalised!H116847	1655	Data_Normalised!M116847	UNREVIEWED
+1764	Flødeyoghurt naturel, 10% fedt (Græsk og Tyrkisk stil)	141	fat	g/100g	Parameter!C13	8.6724999999999994	Data_Table!O1166	8.6724999999999994	Data_Normalised!H116848	2092, 2193	Data_Normalised!M116848	UNREVIEWED
+1765	Flødeyoghurt naturel, 2% fedt (Græsk og Tyrkisk stil)	356	kcal	kcal/100 g	Parameter!C4	71	Data_Table!F1167	71	Data_Normalised!H116961	1003	Data_Normalised!M116961	UNREVIEWED
+1765	Flødeyoghurt naturel, 2% fedt (Græsk og Tyrkisk stil)	218	protein	g/100g	Parameter!C6	9.1521100000000004	Data_Table!H1167	9.1521100000000004	Data_Normalised!H116963	2092	Data_Normalised!M116963	UNREVIEWED
+1765	Flødeyoghurt naturel, 2% fedt (Græsk og Tyrkisk stil)	172	availableCarbs	g/100g	Parameter!C10	3.7828900000000001	Data_Table!L1167	3.7828900000000001	Data_Normalised!H116967	1003	Data_Normalised!M116967	UNREVIEWED
+1765	Flødeyoghurt naturel, 2% fedt (Græsk og Tyrkisk stil)	168	fiber	g/100g	Parameter!C12	0	Data_Table!N1167	0	Data_Normalised!H116969	1655	Data_Normalised!M116969	UNREVIEWED
+1765	Flødeyoghurt naturel, 2% fedt (Græsk og Tyrkisk stil)	141	fat	g/100g	Parameter!C13	2.14	Data_Table!O1167	2.14	Data_Normalised!H116970	2092	Data_Normalised!M116970	UNREVIEWED
+1799	Linser, røde, tørrede, rå	356	kcal	kcal/100 g	Parameter!C4	322.56	Data_Table!F1201	322.56	Data_Normalised!H121327	1003	Data_Normalised!M121327	UNREVIEWED
+1799	Linser, røde, tørrede, rå	218	protein	g/100g	Parameter!C6	26.0729166666667	Data_Table!H1201	26.0729166666667	Data_Normalised!H121329	2184	Data_Normalised!M121329	UNREVIEWED
+1799	Linser, røde, tørrede, rå	172	availableCarbs	g/100g	Parameter!C10	40.925416666666699	Data_Table!L1201	40.925416666666699	Data_Normalised!H121333	1003	Data_Normalised!M121333	UNREVIEWED
+1799	Linser, røde, tørrede, rå	168	fiber	g/100g	Parameter!C12	18.508333333333301	Data_Table!N1201	18.508333333333301	Data_Normalised!H121335	1003	Data_Normalised!M121335	UNREVIEWED
+1799	Linser, røde, tørrede, rå	141	fat	g/100g	Parameter!C13	1.95	Data_Table!O1201	1.95	Data_Normalised!H121336	2184	Data_Normalised!M121336	UNREVIEWED
+1812	Kikærter, lyse, kogte, konserves	356	kcal	kcal/100 g	Parameter!C4	113.1	Data_Table!F1214	113.1	Data_Normalised!H122692	1003	Data_Normalised!M122692	UNREVIEWED
+1812	Kikærter, lyse, kogte, konserves	218	protein	g/100g	Parameter!C6	7.21875	Data_Table!H1214	7.21875	Data_Normalised!H122694	2184	Data_Normalised!M122694	UNREVIEWED
+1812	Kikærter, lyse, kogte, konserves	172	availableCarbs	g/100g	Parameter!C10	11.981249999999999	Data_Table!L1214	11.981249999999999	Data_Normalised!H122698	1003	Data_Normalised!M122698	UNREVIEWED
+1812	Kikærter, lyse, kogte, konserves	168	fiber	g/100g	Parameter!C12	7.8	Data_Table!N1214	7.8	Data_Normalised!H122700	1003	Data_Normalised!M122700	UNREVIEWED
+1812	Kikærter, lyse, kogte, konserves	141	fat	g/100g	Parameter!C13	2.2999999999999998	Data_Table!O1214	2.2999999999999998	Data_Normalised!H122701	2184	Data_Normalised!M122701	UNREVIEWED
+1813	Kikærter, lyse, dampede, spiseklare	356	kcal	kcal/100 g	Parameter!C4	149.55000000000001	Data_Table!F1215	149.55000000000001	Data_Normalised!H122797	1003	Data_Normalised!M122797	UNREVIEWED
+1813	Kikærter, lyse, dampede, spiseklare	218	protein	g/100g	Parameter!C6	9.875	Data_Table!H1215	9.875	Data_Normalised!H122799	2184	Data_Normalised!M122799	UNREVIEWED
+1813	Kikærter, lyse, dampede, spiseklare	172	availableCarbs	g/100g	Parameter!C10	15.79	Data_Table!L1215	15.79	Data_Normalised!H122803	1003	Data_Normalised!M122803	UNREVIEWED
+1813	Kikærter, lyse, dampede, spiseklare	168	fiber	g/100g	Parameter!C12	10.845000000000001	Data_Table!N1215	10.845000000000001	Data_Normalised!H122805	1003	Data_Normalised!M122805	UNREVIEWED
+1813	Kikærter, lyse, dampede, spiseklare	141	fat	g/100g	Parameter!C13	2.8	Data_Table!O1215	2.8	Data_Normalised!H122806	2184	Data_Normalised!M122806	UNREVIEWED
+1815	Hvide bønner, tørrede og kogt	356	kcal	kcal/100 g	Parameter!C4	133.80666666666701	Data_Table!F1217	133.80666666666701	Data_Normalised!H123007	1003	Data_Normalised!M123007	UNREVIEWED
+1815	Hvide bønner, tørrede og kogt	218	protein	g/100g	Parameter!C6	10.3333333333333	Data_Table!H1217	10.3333333333333	Data_Normalised!H123009	2184	Data_Normalised!M123009	UNREVIEWED
+1815	Hvide bønner, tørrede og kogt	172	availableCarbs	g/100g	Parameter!C10	13.4433333333333	Data_Table!L1217	13.4433333333333	Data_Normalised!H123013	1003	Data_Normalised!M123013	UNREVIEWED
+1815	Hvide bønner, tørrede og kogt	168	fiber	g/100g	Parameter!C12	14.1	Data_Table!N1217	14.1	Data_Normalised!H123015	1003	Data_Normalised!M123015	UNREVIEWED
+1815	Hvide bønner, tørrede og kogt	141	fat	g/100g	Parameter!C13	1.1666666666666701	Data_Table!O1217	1.1666666666666701	Data_Normalised!H123016	2184	Data_Normalised!M123016	UNREVIEWED
+205	Hvidløg, rå	356	kcal	kcal/100 g	Parameter!C4	100.5	Data_Table!F143	100.5	Data_Normalised!H14840	1003	Data_Normalised!M14840	UNREVIEWED
+205	Hvidløg, rå	218	protein	g/100g	Parameter!C6	6.56666666666667	Data_Table!H143	6.56666666666667	Data_Normalised!H14842	1342, 2190	Data_Normalised!M14842	UNREVIEWED
+205	Hvidløg, rå	172	availableCarbs	g/100g	Parameter!C10	16.433333333333302	Data_Table!L143	16.433333333333302	Data_Normalised!H14846	1003	Data_Normalised!M14846	UNREVIEWED
+205	Hvidløg, rå	168	fiber	g/100g	Parameter!C12	2	Data_Table!N143	2	Data_Normalised!H14848	2190	Data_Normalised!M14848	UNREVIEWED
+205	Hvidløg, rå	141	fat	g/100g	Parameter!C13	0.5	Data_Table!O143	0.5	Data_Normalised!H14849	1342	Data_Normalised!M14849	UNREVIEWED
+21	Citron, rå	356	kcal	kcal/100 g	Parameter!C4	44.2	Data_Table!F19	44.2	Data_Normalised!H1601	1003	Data_Normalised!M1601	UNREVIEWED
+21	Citron, rå	218	protein	g/100g	Parameter!C6	0.5	Data_Table!H19	0.5	Data_Normalised!H1603	1825	Data_Normalised!M1603	UNREVIEWED
+21	Citron, rå	172	availableCarbs	g/100g	Parameter!C10	3.875	Data_Table!L19	3.875	Data_Normalised!H1607	1003	Data_Normalised!M1607	UNREVIEWED
+21	Citron, rå	168	fiber	g/100g	Parameter!C12	1.2	Data_Table!N19	1.2	Data_Normalised!H1609	1825	Data_Normalised!M1609	UNREVIEWED
+21	Citron, rå	141	fat	g/100g	Parameter!C13	1.1000000000000001	Data_Table!O19	1.1000000000000001	Data_Normalised!H1610	1825	Data_Normalised!M1610	UNREVIEWED
+268	Citronsaft, friskpresset	356	kcal	kcal/100 g	Parameter!C4	31.2	Data_Table!F182	31.2	Data_Normalised!H18010	1003	Data_Normalised!M18010	UNREVIEWED
+268	Citronsaft, friskpresset	218	protein	g/100g	Parameter!C6	0.38124999999999998	Data_Table!H182	0.38124999999999998	Data_Normalised!H18012	1342	Data_Normalised!M18012	UNREVIEWED
+268	Citronsaft, friskpresset	172	availableCarbs	g/100g	Parameter!C10	3.8187500000000001	Data_Table!L182	3.8187500000000001	Data_Normalised!H18015	1003	Data_Normalised!M18015	UNREVIEWED
+268	Citronsaft, friskpresset	168	fiber	g/100g	Parameter!C12	0	Data_Table!N182	0	Data_Normalised!H18017	1344	Data_Normalised!M18017	UNREVIEWED
+268	Citronsaft, friskpresset	141	fat	g/100g	Parameter!C13	0	Data_Table!O182	0	Data_Normalised!H18018	1342	Data_Normalised!M18018	UNREVIEWED
+309	Parmesan, 32+	356	kcal	kcal/100 g	Parameter!C4	359.70277777777801	Data_Table!F205	359.70277777777801	Data_Normalised!H20520	1003	Data_Normalised!M20520	UNREVIEWED
+309	Parmesan, 32+	218	protein	g/100g	Parameter!C6	33.597079999999998	Data_Table!H205	33.597079999999998	Data_Normalised!H20522	1221	Data_Normalised!M20522	UNREVIEWED
+309	Parmesan, 32+	172	availableCarbs	g/100g	Parameter!C10	1.4790311111111101	Data_Table!L205	1.4790311111111101	Data_Normalised!H20526	1003	Data_Normalised!M20526	UNREVIEWED
+309	Parmesan, 32+	168	fiber	g/100g	Parameter!C12	0	Data_Table!N205	0	Data_Normalised!H20528	1655	Data_Normalised!M20528	UNREVIEWED
+309	Parmesan, 32+	141	fat	g/100g	Parameter!C13	24.377592592592599	Data_Table!O205	24.377592592592599	Data_Normalised!H20529	1221, 2193	Data_Normalised!M20529	UNREVIEWED
+370	Sesamfrø, hele	356	kcal	kcal/100 g	Parameter!C4	604.94000000000005	Data_Table!F235	604.94000000000005	Data_Normalised!H23465	1003	Data_Normalised!M23465	UNREVIEWED
+370	Sesamfrø, hele	218	protein	g/100g	Parameter!C6	19.583500000000001	Data_Table!H235	19.583500000000001	Data_Normalised!H23467	2128	Data_Normalised!M23467	UNREVIEWED
+370	Sesamfrø, hele	172	availableCarbs	g/100g	Parameter!C10	3.9514999999999998	Data_Table!L235	3.9514999999999998	Data_Normalised!H23471	1003	Data_Normalised!M23471	UNREVIEWED
+370	Sesamfrø, hele	168	fiber	g/100g	Parameter!C12	13.3	Data_Table!N235	13.3	Data_Normalised!H23473	1003	Data_Normalised!M23473	UNREVIEWED
+370	Sesamfrø, hele	141	fat	g/100g	Parameter!C13	53.8	Data_Table!O235	53.8	Data_Normalised!H23474	2128	Data_Normalised!M23474	UNREVIEWED
+417	Salt, bordsalt (jodberiget)	356	kcal	kcal/100 g	Parameter!C4	0	Data_Table!F266	0	Data_Normalised!H26275	1003	Data_Normalised!M26275	UNREVIEWED
+417	Salt, bordsalt (jodberiget)	218	protein	g/100g	Parameter!C6	0	Data_Table!H266	0	Data_Normalised!H26277	1655	Data_Normalised!M26277	UNREVIEWED
+417	Salt, bordsalt (jodberiget)	172	availableCarbs	g/100g	Parameter!C10	0	Data_Table!L266	0	Data_Normalised!H26281	1003	Data_Normalised!M26281	UNREVIEWED
+417	Salt, bordsalt (jodberiget)	168	fiber	g/100g	Parameter!C12	0	Data_Table!N266	0	Data_Normalised!H26283	1655	Data_Normalised!M26283	UNREVIEWED
+417	Salt, bordsalt (jodberiget)	141	fat	g/100g	Parameter!C13	0	Data_Table!O266	0	Data_Normalised!H26284	1655	Data_Normalised!M26284	UNREVIEWED
+471	Sesamfrø, afskallede	356	kcal	kcal/100 g	Parameter!C4	643.16999999999996	Data_Table!F301	643.16999999999996	Data_Normalised!H29532	1003	Data_Normalised!M29532	UNREVIEWED
+471	Sesamfrø, afskallede	218	protein	g/100g	Parameter!C6	22.736999999999998	Data_Table!H301	22.736999999999998	Data_Normalised!H29534	2128	Data_Normalised!M29534	UNREVIEWED
+471	Sesamfrø, afskallede	172	availableCarbs	g/100g	Parameter!C10	4.593	Data_Table!L301	4.593	Data_Normalised!H29538	1003	Data_Normalised!M29538	UNREVIEWED
+471	Sesamfrø, afskallede	168	fiber	g/100g	Parameter!C12	8.85	Data_Table!N301	8.85	Data_Normalised!H29540	1003	Data_Normalised!M29540	UNREVIEWED
+471	Sesamfrø, afskallede	141	fat	g/100g	Parameter!C13	57.35	Data_Table!O301	57.35	Data_Normalised!H29541	2128	Data_Normalised!M29541	UNREVIEWED
+50	Spinat, rå	356	kcal	kcal/100 g	Parameter!C4	24.4444444444444	Data_Table!F46	24.4444444444444	Data_Normalised!H4753	1003	Data_Normalised!M4753	UNREVIEWED
+50	Spinat, rå	218	protein	g/100g	Parameter!C6	2.625	Data_Table!H46	2.625	Data_Normalised!H4755	1073, 1825	Data_Normalised!M4755	UNREVIEWED
+50	Spinat, rå	172	availableCarbs	g/100g	Parameter!C10	1.26111111111111	Data_Table!L46	1.26111111111111	Data_Normalised!H4759	1003	Data_Normalised!M4759	UNREVIEWED
+50	Spinat, rå	168	fiber	g/100g	Parameter!C12	1.9	Data_Table!N46	1.9	Data_Normalised!H4761	1825	Data_Normalised!M4761	UNREVIEWED
+50	Spinat, rå	141	fat	g/100g	Parameter!C13	0.56666666666666698	Data_Table!O46	0.56666666666666698	Data_Normalised!H4762	1073, 1825	Data_Normalised!M4762	UNREVIEWED
+52	Tomat, uspec., rå	356	kcal	kcal/100 g	Parameter!C4	20.661150377009498	Data_Table!F48	20.661150377009498	Data_Normalised!H4950	1003	Data_Normalised!M4950	UNREVIEWED
+52	Tomat, uspec., rå	218	protein	g/100g	Parameter!C6	0.78263888888888899	Data_Table!H48	0.78263888888888899	Data_Normalised!H4952	1842, 1859, 2127	Data_Normalised!M4952	UNREVIEWED
+52	Tomat, uspec., rå	172	availableCarbs	g/100g	Parameter!C10	3.3240880993028901	Data_Table!L48	3.3240880993028901	Data_Normalised!H4956	1003	Data_Normalised!M4956	UNREVIEWED
+52	Tomat, uspec., rå	168	fiber	g/100g	Parameter!C12	1.4421212121212099	Data_Table!N48	1.4421212121212099	Data_Normalised!H4958	1305, 1842, 1859, 2127	Data_Normalised!M4958	UNREVIEWED
+52	Tomat, uspec., rå	141	fat	g/100g	Parameter!C13	0.15	Data_Table!O48	0.15	Data_Normalised!H4959	1068, 2127	Data_Normalised!M4959	UNREVIEWED
+556	Salt, havsalt (ikke jodberiget)	356	kcal	kcal/100 g	Parameter!C4	0	Data_Table!F361	0	Data_Normalised!H34754	1003	Data_Normalised!M34754	UNREVIEWED
+556	Salt, havsalt (ikke jodberiget)	218	protein	g/100g	Parameter!C6	0	Data_Table!H361	0	Data_Normalised!H34756	1655	Data_Normalised!M34756	UNREVIEWED
+556	Salt, havsalt (ikke jodberiget)	172	availableCarbs	g/100g	Parameter!C10	0	Data_Table!L361	0	Data_Normalised!H34760	1003	Data_Normalised!M34760	UNREVIEWED
+556	Salt, havsalt (ikke jodberiget)	168	fiber	g/100g	Parameter!C12	0	Data_Table!N361	0	Data_Normalised!H34762	1655	Data_Normalised!M34762	UNREVIEWED
+556	Salt, havsalt (ikke jodberiget)	141	fat	g/100g	Parameter!C13	0	Data_Table!O361	0	Data_Normalised!H34763	1655	Data_Normalised!M34763	UNREVIEWED
+56	Squash, rå	356	kcal	kcal/100 g	Parameter!C4	14.805	Data_Table!F51	14.805	Data_Normalised!H5299	1003	Data_Normalised!M5299	UNREVIEWED
+56	Squash, rå	218	protein	g/100g	Parameter!C6	1.265625	Data_Table!H51	1.265625	Data_Normalised!H5301	2127	Data_Normalised!M5301	UNREVIEWED
+56	Squash, rå	172	availableCarbs	g/100g	Parameter!C10	1.610625	Data_Table!L51	1.610625	Data_Normalised!H5305	1003	Data_Normalised!M5305	UNREVIEWED
+56	Squash, rå	168	fiber	g/100g	Parameter!C12	1.2	Data_Table!N51	1.2	Data_Normalised!H5307	1003	Data_Normalised!M5307	UNREVIEWED
+56	Squash, rå	141	fat	g/100g	Parameter!C13	0.1	Data_Table!O51	0.1	Data_Normalised!H5308	2127	Data_Normalised!M5308	UNREVIEWED
+596	Tomat, flået, konserves	356	kcal	kcal/100 g	Parameter!C4	21.3	Data_Table!F393	21.3	Data_Normalised!H37882	1003	Data_Normalised!M37882	UNREVIEWED
+596	Tomat, flået, konserves	218	protein	g/100g	Parameter!C6	1.13333333333333	Data_Table!H393	1.13333333333333	Data_Normalised!H37884	1825, 1346	Data_Normalised!M37884	UNREVIEWED
+596	Tomat, flået, konserves	172	availableCarbs	g/100g	Parameter!C10	3.06666666666667	Data_Table!L393	3.06666666666667	Data_Normalised!H37888	1003	Data_Normalised!M37888	UNREVIEWED
+596	Tomat, flået, konserves	168	fiber	g/100g	Parameter!C12	0.9	Data_Table!N393	0.9	Data_Normalised!H37890	1825	Data_Normalised!M37890	UNREVIEWED
+596	Tomat, flået, konserves	141	fat	g/100g	Parameter!C13	0.3	Data_Table!O393	0.3	Data_Normalised!H37891	1825	Data_Normalised!M37891	UNREVIEWED
+614	Squash, alle typer, rå	356	kcal	kcal/100 g	Parameter!C4	16.600000000000001	Data_Table!F408	16.600000000000001	Data_Normalised!H39308	1003	Data_Normalised!M39308	UNREVIEWED
+614	Squash, alle typer, rå	218	protein	g/100g	Parameter!C6	1.61354166666667	Data_Table!H408	1.61354166666667	Data_Normalised!H39310	1342, 1825	Data_Normalised!M39310	UNREVIEWED
+614	Squash, alle typer, rå	172	availableCarbs	g/100g	Parameter!C10	1.4864583333333301	Data_Table!L408	1.4864583333333301	Data_Normalised!H39314	1003	Data_Normalised!M39314	UNREVIEWED
+614	Squash, alle typer, rå	168	fiber	g/100g	Parameter!C12	1.2	Data_Table!N408	1.2	Data_Normalised!H39316	1825	Data_Normalised!M39316	UNREVIEWED
+614	Squash, alle typer, rå	141	fat	g/100g	Parameter!C13	0.2	Data_Table!O408	0.2	Data_Normalised!H39317	1825	Data_Normalised!M39317	UNREVIEWED
+679	Miso, sojapasta	356	kcal	kcal/100 g	Parameter!C4	166.6	Data_Table!F462	166.6	Data_Normalised!H44740	1003	Data_Normalised!M44740	UNREVIEWED
+679	Miso, sojapasta	218	protein	g/100g	Parameter!C6	10.5	Data_Table!H462	10.5	Data_Normalised!H44742	1347	Data_Normalised!M44742	UNREVIEWED
+679	Miso, sojapasta	172	availableCarbs	g/100g	Parameter!C10	18.100000000000001	Data_Table!L462	18.100000000000001	Data_Normalised!H44745	1003	Data_Normalised!M44745	UNREVIEWED
+679	Miso, sojapasta	168	fiber	g/100g	Parameter!C12	5.4	Data_Table!N462	5.4	Data_Normalised!H44747	1865	Data_Normalised!M44747	UNREVIEWED
+679	Miso, sojapasta	141	fat	g/100g	Parameter!C13	4.5999999999999996	Data_Table!O462	4.5999999999999996	Data_Normalised!H44748	1347	Data_Normalised!M44748	UNREVIEWED
+716	Løg, rå	356	kcal	kcal/100 g	Parameter!C4	43.193009446693701	Data_Table!F492	43.193009446693701	Data_Normalised!H47768	1003	Data_Normalised!M47768	UNREVIEWED
+716	Løg, rå	218	protein	g/100g	Parameter!C6	1.24583333333333	Data_Table!H492	1.24583333333333	Data_Normalised!H47770	1073, 2127	Data_Normalised!M47770	UNREVIEWED
+716	Løg, rå	172	availableCarbs	g/100g	Parameter!C10	8.4276388085598608	Data_Table!L492	8.4276388085598608	Data_Normalised!H47774	1003	Data_Normalised!M47774	UNREVIEWED
+716	Løg, rå	168	fiber	g/100g	Parameter!C12	1.8638461538461499	Data_Table!N492	1.8638461538461499	Data_Normalised!H47776	1305, 2127	Data_Normalised!M47776	UNREVIEWED
+716	Løg, rå	141	fat	g/100g	Parameter!C13	8.5714285714285701E-2	Data_Table!O492	8.5714285714285701E-2	Data_Normalised!H47777	1073, 2127	Data_Normalised!M47777	UNREVIEWED
+721	Parmesan, revet	356	kcal	kcal/100 g	Parameter!C4	427.57	Data_Table!F496	427.57	Data_Normalised!H48091	1003	Data_Normalised!M48091	UNREVIEWED
+721	Parmesan, revet	218	protein	g/100g	Parameter!C6	38.458640000000003	Data_Table!H496	38.458640000000003	Data_Normalised!H48093	1938	Data_Normalised!M48093	UNREVIEWED
+721	Parmesan, revet	172	availableCarbs	g/100g	Parameter!C10	4.0613599999999996	Data_Table!L496	4.0613599999999996	Data_Normalised!H48097	1003	Data_Normalised!M48097	UNREVIEWED
+721	Parmesan, revet	168	fiber	g/100g	Parameter!C12	0	Data_Table!N496	0	Data_Normalised!H48099	1655	Data_Normalised!M48099	UNREVIEWED
+721	Parmesan, revet	141	fat	g/100g	Parameter!C13	28.61	Data_Table!O496	28.61	Data_Normalised!H48100	1938	Data_Normalised!M48100	UNREVIEWED
+756	Citronskal, rå	356	kcal	kcal/100 g	Parameter!C4	51.5	Data_Table!F526	51.5	Data_Normalised!H51072	1003	Data_Normalised!M51072	UNREVIEWED
+756	Citronskal, rå	218	protein	g/100g	Parameter!C6	1.5	Data_Table!H526	1.5	Data_Normalised!H51074	1938	Data_Normalised!M51074	UNREVIEWED
+756	Citronskal, rå	172	availableCarbs	g/100g	Parameter!C10	5.4	Data_Table!L526	5.4	Data_Normalised!H51077	1003	Data_Normalised!M51077	UNREVIEWED
+756	Citronskal, rå	168	fiber	g/100g	Parameter!C12	10.6	Data_Table!N526	10.6	Data_Normalised!H51079	1865	Data_Normalised!M51079	UNREVIEWED
+756	Citronskal, rå	141	fat	g/100g	Parameter!C13	0.3	Data_Table!O526	0.3	Data_Normalised!H51080	1938	Data_Normalised!M51080	UNREVIEWED
+961	Champignon, rå	356	kcal	kcal/100 g	Parameter!C4	22.967500000000001	Data_Table!F686	22.967500000000001	Data_Normalised!H66786	1003	Data_Normalised!M66786	UNREVIEWED
+961	Champignon, rå	218	protein	g/100g	Parameter!C6	2.3359375	Data_Table!H686	2.3359375	Data_Normalised!H66788	2127	Data_Normalised!M66788	UNREVIEWED
+961	Champignon, rå	172	availableCarbs	g/100g	Parameter!C10	2.7240625000000001	Data_Table!L686	2.7240625000000001	Data_Normalised!H66792	1003	Data_Normalised!M66792	UNREVIEWED
+961	Champignon, rå	168	fiber	g/100g	Parameter!C12	0.80125000000000002	Data_Table!N686	0.80125000000000002	Data_Normalised!H66794	1003	Data_Normalised!M66794	UNREVIEWED
+961	Champignon, rå	141	fat	g/100g	Parameter!C13	0.125	Data_Table!O686	0.125	Data_Normalised!H66795	2127	Data_Normalised!M66795	UNREVIEWED

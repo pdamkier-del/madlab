@@ -1,0 +1,8134 @@
+{
+  "status": "Raw workbook metadata only; basis/density/piece-mass unapproved; no PDF or production activation",
+  "release": "DTU FCDB 6.1, May 2026",
+  "doi": "https://doi.org/10.11583/DTU.32312844.v1",
+  "license": {
+    "dataset": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026). The Danish Food Composition Database, version 6.1, May 2026. National Food Institute, Technical University of Denmark.",
+    "changes": "Schema/parameter metadata extracted without altering the source workbook; no catalog mappings or nutrient values activated."
+  },
+  "sourceSha256": "aba52ade9dd75f085954ca5561f001efb58e4b37d412b135622fd34d77f45c09",
+  "foodHeaders": [
+    {
+      "row": 1,
+      "cells": {
+        "A": {
+          "cell": "Food!A1",
+          "raw": "FødevareNavn",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B1",
+          "raw": "FoodName",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C1",
+          "raw": "FoodID",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Food!D1",
+          "raw": "TaxonomicName",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E1",
+          "raw": "NCBI",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Food!F1",
+          "raw": "FoodEx2Code",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G1",
+          "raw": "FoodEx2Description",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H1",
+          "raw": "FoodOntology",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I1",
+          "raw": "LangualCode",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J1",
+          "raw": "Nøglehulsmærket",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Food!K1",
+          "raw": "FoodGroupID",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Food!L1",
+          "raw": "FødevareGruppe",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M1",
+          "raw": "FoodGroup",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N1",
+          "raw": "EurofirFoodGroup",
+          "type": "s"
+        }
+      }
+    }
+  ],
+  "foods": [
+    {
+      "foodId": "21",
+      "row": 16,
+      "cells": {
+        "A": {
+          "cell": "Food!A16",
+          "raw": "Citron, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B16",
+          "raw": "Lemon, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C16",
+          "raw": "21",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D16",
+          "raw": "Citrus limon (Linnaeus, 1753) (Osbeck, 1768)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E16",
+          "raw": "2708",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F16",
+          "raw": "A01BY#F20.A07QF$F20.A07RD",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G16",
+          "raw": "Lemons, PART-CONSUMED-ANALYSED = W/o peel, PART-CONSUMED-ANALYSED = W/o seeds",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H16",
+          "raw": "FOODON_03301441",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I16",
+          "raw": "A0143,A01BY,A0455,A0629,A0668,A0707,A0732,A0833,B1275,C0137,E0150,F0003,G0003,H0003,J0003,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J16",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K16",
+          "raw": "52",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L16",
+          "raw": "Sydfrugt",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M16",
+          "raw": "Tropical or subtropical fruit",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N16",
+          "raw": "A0833",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "50",
+      "row": 43,
+      "cells": {
+        "A": {
+          "cell": "Food!A43",
+          "raw": "Spinat, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B43",
+          "raw": "Spinach, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C43",
+          "raw": "50",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D43",
+          "raw": "Spinacia oleracea (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E43",
+          "raw": "3562",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F43",
+          "raw": "A00MJ",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G43",
+          "raw": "Spinaches",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H43",
+          "raw": "FOODON_03301716",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I43",
+          "raw": "A00MJ,A0152,A0455,A0629,A0678,A0705,A0731,A0826,B1420,C0200,E0150,F0003,G0003,H0003,J0003,K0003,M0001,N0001,P0024,Z0052",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J43",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K43",
+          "raw": "40",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L43",
+          "raw": "Blad- og stængelgrøntsager",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M43",
+          "raw": "Leaf and stem vegetables",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N43",
+          "raw": "A0826",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "52",
+      "row": 45,
+      "cells": {
+        "A": {
+          "cell": "Food!A45",
+          "raw": "Tomat, uspec., rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B45",
+          "raw": "Tomato, ripe, raw, origin unknown",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C45",
+          "raw": "52",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D45",
+          "raw": "Solanum lycopersicum  (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E45",
+          "raw": "4081",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F45",
+          "raw": "A0DMX#F20.A07QH",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G45",
+          "raw": "Tomatoes, PART-CONSUMED-ANALYSED = W/o stem",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H45",
+          "raw": "FOODON_03309927",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I45",
+          "raw": "A0152,A0455,A0629,A0650,A0705,A0731,A0826,A0DMX,B1276,C0140,E0150,F0003,G0003,H0003,J0003,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J45",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K45",
+          "raw": "41",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L45",
+          "raw": "Frugt-grøntsager",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M45",
+          "raw": "Fruit -Vegetables",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N45",
+          "raw": "A0826",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "56",
+      "row": 48,
+      "cells": {
+        "A": {
+          "cell": "Food!A48",
+          "raw": "Squash, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B48",
+          "raw": "Squash, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C48",
+          "raw": "56",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D48",
+          "raw": "Cucurbita pepo var. melopepo (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E48",
+          "raw": "3665",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F48",
+          "raw": "A00JR#F20.A07QT$F20.A07QH",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G48",
+          "raw": "Courgettes, PART-CONSUMED-ANALYSED = W/o caps / crown, PART-CONSUMED-ANALYSED = W/o stem",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H48",
+          "raw": "FOODON_00004138",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I48",
+          "raw": "A00JR,A0152,A0455,A0629,A0676,A0705,A0731,A0826,B1208,C0140,E0150,F0003,G0003,H0003,J0003,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J48",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K48",
+          "raw": "41",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L48",
+          "raw": "Frugt-grøntsager",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M48",
+          "raw": "Fruit -Vegetables",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N48",
+          "raw": "A0826",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "205",
+      "row": 140,
+      "cells": {
+        "A": {
+          "cell": "Food!A140",
+          "raw": "Hvidløg, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B140",
+          "raw": "Garlic, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C140",
+          "raw": "205",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D140",
+          "raw": "Allium sativum (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E140",
+          "raw": "4682",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F140",
+          "raw": "A00GZ#F20.A07QF",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G140",
+          "raw": "Garlic, PART-CONSUMED-ANALYSED = W/o peel",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H140",
+          "raw": "FOODON_03305208",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I140",
+          "raw": "A00GZ,A0113,A0455,A0629,A0650,A0705,A0731,A0826,B1233,C0240,E0150,F0003,G0003,H0003,J0001,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J140",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K140",
+          "raw": "44",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L140",
+          "raw": "Krydderurter",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M140",
+          "raw": "Herbs",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N140",
+          "raw": "A0826",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "268",
+      "row": 179,
+      "cells": {
+        "A": {
+          "cell": "Food!A179",
+          "raw": "Citronsaft, friskpresset",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B179",
+          "raw": "Lemon juice, fresh",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C179",
+          "raw": "268",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D179",
+          "raw": "Citrus limon (Linnaeus, 1753) (Osbeck, 1768)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E179",
+          "raw": "2708",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F179",
+          "raw": "A03AH",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G179",
+          "raw": "Juice, lemon",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H179",
+          "raw": "FOODON_03305428",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I179",
+          "raw": "A0127,A03AH,A0455,A0629,A0708,A0732,A0766,A0841,B1275,C0300,E0114,F0003,G0003,H0003,J0003,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J179",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K179",
+          "raw": "52",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L179",
+          "raw": "Sydfrugt",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M179",
+          "raw": "Tropical or subtropical fruit",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N179",
+          "raw": "A0841",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "309",
+      "row": 202,
+      "cells": {
+        "A": {
+          "cell": "Food!A202",
+          "raw": "Parmesan, 32+",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B202",
+          "raw": "Cheese, hard, Parmesan, 32 % fidm.",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C202",
+          "raw": "309",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D202",
+          "raw": "Bos taurus (Linnaeus, 1758)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E202",
+          "raw": "9913",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F202",
+          "raw": "A02ZH#F07.A073M",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G202",
+          "raw": "Extra hard cheese (parmesan, grana type), FAT-CONTENT = 24 % fat",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H202",
+          "raw": "FOODON_00003247",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I202",
+          "raw": "A0290,A02ZH,A0311,A0452,A0626,A0720,A0724,A0775,A0785,B1201,C0245,E0147,F0018,G0003,H0101,H0252,H0253,H0367,J0104,J0131,J0135,K0003,M0001,N0001,P0024,R0263,Z0112,Z0185,Z0255",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J202",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K202",
+          "raw": "13",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L202",
+          "raw": "Fast løbeost",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M202",
+          "raw": "Firm rennet cheese",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N202",
+          "raw": "A0785",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "370",
+      "row": 232,
+      "cells": {
+        "A": {
+          "cell": "Food!A232",
+          "raw": "Sesamfrø, hele",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B232",
+          "raw": "Sesame seeds, whole",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C232",
+          "raw": "370",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D232",
+          "raw": "Sesamum indicum (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E232",
+          "raw": "4182",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F232",
+          "raw": "A015K#F28.A07LC$F28.A07KG",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G232",
+          "raw": "Sesame seeds, PROCESS = Removal of external layer, PROCESS = Drying (dehydration)",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H232",
+          "raw": "FOODON_03310306",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I232",
+          "raw": "A015K,A0305,A0455,A0629,A0652,A0703,A0730,A0823,A1238,B1226,C0158,E0150,F0001,G0003,H0138,J0116,K0003,M0166,N0036,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J232",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K232",
+          "raw": "177",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L232",
+          "raw": "Fedtrige frø",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M232",
+          "raw": "High-fat seeds",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N232",
+          "raw": "A0823",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "417",
+      "row": 263,
+      "cells": {
+        "A": {
+          "cell": "Food!A263",
+          "raw": "Salt, bordsalt (jodberiget)",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B263",
+          "raw": "Salt, table",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C263",
+          "raw": "417",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D263",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E263",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Food!F263",
+          "raw": "A042R",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G263",
+          "raw": "Salt, iodised",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H263",
+          "raw": "FOODON_03305008",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I263",
+          "raw": "A0134,A042R,A0463,A0637,A0722,A0735,A0856,B1655,C0005,E0143,F0003,G0003,H0138,J0116,K0003,M0001,N0001,P0024,Z0112",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J263",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K263",
+          "raw": "121",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L263",
+          "raw": "Salt",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M263",
+          "raw": "Salt",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N263",
+          "raw": "A0856",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "471",
+      "row": 298,
+      "cells": {
+        "A": {
+          "cell": "Food!A298",
+          "raw": "Sesamfrø, afskallede",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B298",
+          "raw": "Sesame seed, decorticated",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C298",
+          "raw": "471",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D298",
+          "raw": "Sesamum indicum (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E298",
+          "raw": "4182",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F298",
+          "raw": "A015K#F28.A07LC$F28.A07KG",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G298",
+          "raw": "Sesame seeds, PROCESS = Removal of external layer, PROCESS = Drying (dehydration)",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H298",
+          "raw": "FOODON_03304876",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I298",
+          "raw": "A015K,A0305,A0455,A0629,A0652,A0703,A0730,A0823,B1226,C0134,E0150,F0003,G0003,H0138,J0116,K0003,M0166,N0036,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J298",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K298",
+          "raw": "177",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L298",
+          "raw": "Fedtrige frø",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M298",
+          "raw": "High-fat seeds",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N298",
+          "raw": "A0823",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "556",
+      "row": 358,
+      "cells": {
+        "A": {
+          "cell": "Food!A358",
+          "raw": "Salt, havsalt (ikke jodberiget)",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B358",
+          "raw": "Salt, sea salt (no iodine fortification)",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C358",
+          "raw": "556",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D358",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E358",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Food!F358",
+          "raw": "A042X",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G358",
+          "raw": "Sea salt",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H358",
+          "raw": "FOODON_03309954",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I358",
+          "raw": "A0134,A042X,A0463,A0637,A0722,A0735,A0856,B1655,C0005,E0143,F0003,G0003,H0138,J0116,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J358",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K358",
+          "raw": "121",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L358",
+          "raw": "Salt",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M358",
+          "raw": "Salt",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N358",
+          "raw": "A0856",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "596",
+      "row": 390,
+      "cells": {
+        "A": {
+          "cell": "Food!A390",
+          "raw": "Tomat, flået, konserves",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B390",
+          "raw": "Tomato, peeled, canned",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C390",
+          "raw": "596",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D390",
+          "raw": "Solanum lycopersicum  (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E390",
+          "raw": "4081",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F390",
+          "raw": "A0ETQ#F27.A0DMX$F28.A07HZ$F28.A07LC$F06.A169N",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G390",
+          "raw": "Canned/jarred vegetables, SOURCE-COMMODITIES = Tomatoes, PROCESS = Statical sterilisation (in batch or package), PROCESS = Removal of external layer, SURROUNDING-MEDIUM = In own juice",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H390",
+          "raw": "FOODON_03302669",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I390",
+          "raw": "A0152,A0455,A0629,A0663,A0705,A0731,A0827,A0ETQ,B1276,C0230,E0131,F0014,G0003,H0173,J0123,K0016,M0194,N0016,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J390",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K390",
+          "raw": "46",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L390",
+          "raw": "Grøntsagskonserves",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M390",
+          "raw": "Canned vegetable products",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N390",
+          "raw": "A0827",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "614",
+      "row": 405,
+      "cells": {
+        "A": {
+          "cell": "Food!A405",
+          "raw": "Squash, alle typer, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B405",
+          "raw": "Squash, all varieties, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C405",
+          "raw": "614",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D405",
+          "raw": "Cucurbita pepo var. melopepo (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E405",
+          "raw": "3665",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F405",
+          "raw": "A00JR#F20.A07QT$F20.A07QH",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G405",
+          "raw": "Courgettes, PART-CONSUMED-ANALYSED = W/o caps / crown, PART-CONSUMED-ANALYSED = W/o stem",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H405",
+          "raw": "FOODON_00004138",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I405",
+          "raw": "A00JR,A0152,A0455,A0629,A0676,A0705,A0731,A0826,B1208,C0140,E0150,F0003,G0003,H0003,J0003,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J405",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K405",
+          "raw": "41",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L405",
+          "raw": "Frugt-grøntsager",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M405",
+          "raw": "Fruit -Vegetables",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N405",
+          "raw": "A0826",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "679",
+      "row": 459,
+      "cells": {
+        "A": {
+          "cell": "Food!A459",
+          "raw": "Miso, sojapasta",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B459",
+          "raw": "Miso, soy paste",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C459",
+          "raw": "679",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D459",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E459",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Food!F459",
+          "raw": "A012F#F28.A07GP$F28.A0CQZ$F03.A06JK",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G459",
+          "raw": "Soyabeans (without pods), PROCESS = Steaming, PROCESS = Fermentation, PHYSICAL-STATE = Semisolid-semiliquid",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H459",
+          "raw": "FOODON_00003208",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I459",
+          "raw": "A012F,A0263,A0463,A0637,A0663,A0722,A0735,A0856,B1452,C0133,E0144,F0014,G0003,H0173,H0331,J0104,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J459",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K459",
+          "raw": "124",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L459",
+          "raw": "Bouillon, ekstrakter o.l.",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M459",
+          "raw": "Bouillon, extracts and the like",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N459",
+          "raw": "A0856",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "716",
+      "row": 489,
+      "cells": {
+        "A": {
+          "cell": "Food!A489",
+          "raw": "Løg, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B489",
+          "raw": "Onion, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C489",
+          "raw": "716",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D489",
+          "raw": "Allium cepa (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E489",
+          "raw": "4679",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F489",
+          "raw": "A00HC#F20.A07RP$F20.A07RM$F20.A07QF",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G489",
+          "raw": "Onions, PART-CONSUMED-ANALYSED = W/o roots, PART-CONSUMED-ANALYSED = W/o tops, PART-CONSUMED-ANALYSED = W/o peel",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H489",
+          "raw": "FOODON_03311276",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I489",
+          "raw": "A00HC,A0152,A0455,A0629,A0674,A0705,A0731,A0826,B1300,C0150,E0150,F0003,G0003,H0003,J0003,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J489",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K489",
+          "raw": "39",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L489",
+          "raw": "Rod- og knoldgrøntsager",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M489",
+          "raw": "Root and tuber vegetables",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N489",
+          "raw": "A0826",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "721",
+      "row": 493,
+      "cells": {
+        "A": {
+          "cell": "Food!A493",
+          "raw": "Parmesan, revet",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B493",
+          "raw": "Cheese, hard, Parmesan, grated",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C493",
+          "raw": "721",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D493",
+          "raw": "Bos taurus (Linnaeus, 1758)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E493",
+          "raw": "9913",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F493",
+          "raw": "A02ZH#F28.A07KZ$F07.A073M",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G493",
+          "raw": "Extra hard cheese (parmesan, grana type), PROCESS = Grating, FAT-CONTENT = 24 % fat",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H493",
+          "raw": "FOODON_03302978",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I493",
+          "raw": "A0290,A02ZH,A0311,A0452,A0626,A0720,A0724,A0775,A0785,B1201,C0245,E0136,F0018,G0003,H0101,H0252,H0253,H0367,J0104,J0131,J0135,K0003,M0001,N0001,P0024,R0263,Z0112,Z0185,Z0255",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J493",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K493",
+          "raw": "13",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L493",
+          "raw": "Fast løbeost",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M493",
+          "raw": "Firm rennet cheese",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N493",
+          "raw": "A0785",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "756",
+      "row": 523,
+      "cells": {
+        "A": {
+          "cell": "Food!A523",
+          "raw": "Citronskal, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B523",
+          "raw": "Lemon peel, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C523",
+          "raw": "756",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D523",
+          "raw": "Citrus limon (Linnaeus, 1753) (Osbeck, 1768)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E523",
+          "raw": "2708",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F523",
+          "raw": "A01QE",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G523",
+          "raw": "Citrus fruit peel",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H523",
+          "raw": "FOODON_03306143",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I523",
+          "raw": "A0143,A01QE,A0455,A0629,A0668,A0707,A0732,A0833,B1275,C0294,E0150,F0003,G0003,H0003,J0003,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J523",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K523",
+          "raw": "52",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L523",
+          "raw": "Sydfrugt",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M523",
+          "raw": "Tropical or subtropical fruit",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N523",
+          "raw": "A0833",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "961",
+      "row": 683,
+      "cells": {
+        "A": {
+          "cell": "Food!A683",
+          "raw": "Champignon, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B683",
+          "raw": "Mushroom, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C683",
+          "raw": "961",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D683",
+          "raw": "Agaricus bisporus (J.E. Lange, 1926) (Imbach, 1946)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E683",
+          "raw": "5341",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F683",
+          "raw": "A00TQ",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G683",
+          "raw": "Common mushrooms",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H683",
+          "raw": "FOODON_00003462",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I683",
+          "raw": "A00TQ,A0152,A0455,A0629,A0650,A0705,A0731,A0826,B2937,C0144,E0150,F0003,G0003,H0003,J0131,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J683",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K683",
+          "raw": "43",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L683",
+          "raw": "Svampe",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M683",
+          "raw": "Mushrooms",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N683",
+          "raw": "A0826",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1246",
+      "row": 904,
+      "cells": {
+        "A": {
+          "cell": "Food!A904",
+          "raw": "Tomatpure",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B904",
+          "raw": "Tomato puree",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C904",
+          "raw": "1246",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D904",
+          "raw": "Solanum lycopersicum  (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E904",
+          "raw": "4081",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F904",
+          "raw": "A00ZD#F28.A07HR",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G904",
+          "raw": "Tomato puree, PROCESS = Thermal treatment (heating for preservation)",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H904",
+          "raw": "FOODON_03301457",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I904",
+          "raw": "A00ZD,A0152,A0455,A0629,A0662,A0705,A0731,A0827,B1276,C0230,E0135,F0014,G0003,H0114,H0173,J0100,J0123,K0003,M0194,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J904",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K904",
+          "raw": "46",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L904",
+          "raw": "Grøntsagskonserves",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M904",
+          "raw": "Canned vegetable products",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N904",
+          "raw": "A0827",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1252",
+      "row": 908,
+      "cells": {
+        "A": {
+          "cell": "Food!A908",
+          "raw": "Ris, polerede, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B908",
+          "raw": "Rice, polished, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C908",
+          "raw": "1252",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D908",
+          "raw": "Oryza sativa (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E908",
+          "raw": "4530",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F908",
+          "raw": "A003D#F28.A07KG$F10.A0F2R",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G908",
+          "raw": "Rice grain, polished, PROCESS = Drying (dehydration), QUALITATIVE-INFO = White",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H908",
+          "raw": "FOODON_03304560",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I908",
+          "raw": "A003D,A0125,A0457,A0631,A0683,A0696,A0729,A0814,B1322,C0132,E0150,F0003,G0003,H0138,J0116,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J908",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K908",
+          "raw": "28",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L908",
+          "raw": "Korn og gryn",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M908",
+          "raw": "Grain and groats",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N908",
+          "raw": "A0814",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1467",
+      "row": 986,
+      "cells": {
+        "A": {
+          "cell": "Food!A986",
+          "raw": "Olivenolie",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B986",
+          "raw": "Olive oil",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C986",
+          "raw": "1467",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D986",
+          "raw": "Olea europaea (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E986",
+          "raw": "4146",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F986",
+          "raw": "A036P",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G986",
+          "raw": "Olive oils",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H986",
+          "raw": "FOODON_03301826",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I986",
+          "raw": "A0129,A036P,A0453,A0627,A0700,A0728,A0764,A0806,B1299,C0190,E0123,F0003,G0003,H0001,J0001,K0003,M0001,N0001,P0024,Z0001",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J986",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K986",
+          "raw": "94",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L986",
+          "raw": "Vegetabilske fedtstoffer",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M986",
+          "raw": "Vegetable fats",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N986",
+          "raw": "A0806",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1698",
+      "row": 1113,
+      "cells": {
+        "A": {
+          "cell": "Food!A1113",
+          "raw": "Spidskommen, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B1113",
+          "raw": "Cumin seeds, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C1113",
+          "raw": "1698",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D1113",
+          "raw": "Cuminum cyminum (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E1113",
+          "raw": "52462",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F1113",
+          "raw": "A018E",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G1113",
+          "raw": "Cumin seed",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H1113",
+          "raw": "FOODON_00003024",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I1113",
+          "raw": "A0113,A018E,A0463,A0637,A0653,A0705,A0731,A0857,B1274,C0158,E0106,F0003,G0003,H0138,J0116,K0003,M0001,N0001,P0024",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J1113",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K1113",
+          "raw": "120",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L1113",
+          "raw": "Krydderier",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M1113",
+          "raw": "Spices",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N1113",
+          "raw": "A0857",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1704",
+      "row": 1119,
+      "cells": {
+        "A": {
+          "cell": "Food!A1119",
+          "raw": "Hvedebrød, pitabrød, fint",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B1119",
+          "raw": "Wheat bread, pita, white",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C1119",
+          "raw": "1704",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D1119",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E1119",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Food!F1119",
+          "raw": "A006S#F04.A003Y",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G1119",
+          "raw": "Pita bread, INGREDIENT = Wheat flour white",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H1119",
+          "raw": "FOODON_00003060",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I1119",
+          "raw": "A006S,A0178,A0458,A0632,A0662,A0691,A0729,A0818,B1312,C0132,E0147,F0014,G0005,H0148,H0256,H0367,H0753,J0120,K0003,M0001,N0001,P0024,Z0112",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J1119",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K1119",
+          "raw": "31",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L1119",
+          "raw": "Brød",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M1119",
+          "raw": "Bread",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N1119",
+          "raw": "A0818",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1705",
+      "row": 1120,
+      "cells": {
+        "A": {
+          "cell": "Food!A1120",
+          "raw": "Hvedebrød, pitabrød, groft",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B1120",
+          "raw": "Wheat bread, pita, with coarse meal",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C1120",
+          "raw": "1705",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D1120",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E1120",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Food!F1120",
+          "raw": "A006S#F04.A004A",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G1120",
+          "raw": "Pita bread, INGREDIENT = Wheat flour, brown",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H1120",
+          "raw": "FOODON_03304540",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I1120",
+          "raw": "A006S,A0178,A0458,A0632,A0662,A0691,A0729,A0818,B1312,C0133,E0147,F0014,G0005,H0148,H0256,H0367,H0753,J0120,K0003,M0001,N0001,P0024,Z0112",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J1120",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K1120",
+          "raw": "31",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L1120",
+          "raw": "Brød",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M1120",
+          "raw": "Bread",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N1120",
+          "raw": "A0818",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1764",
+      "row": 1163,
+      "cells": {
+        "A": {
+          "cell": "Food!A1163",
+          "raw": "Flødeyoghurt naturel, 10% fedt (Græsk og Tyrkisk stil)",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B1163",
+          "raw": "Cream yoghurt, plain, 10% fat (Greek and Turkish style)",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C1163",
+          "raw": "1764",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D1163",
+          "raw": "Bos taurus (Linnaeus, 1758)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E1163",
+          "raw": "9913",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F1163",
+          "raw": "A16GH#F07.A072X",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G1163",
+          "raw": "Strained yoghurt, FAT-CONTENT = 10 % fat",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H1163",
+          "raw": "FOODON_03301502",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I1163",
+          "raw": "A0148,A0452,A0626,A0721,A0724,A0775,A0783,A16GH,B1201,C0235,E0103,F0018,G0003,H0101,H0296,H0306,J0131,J0135,K0003,M0187,N0036,P0024,R0355,Z0186",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J1163",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K1163",
+          "raw": "5",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L1163",
+          "raw": "Syrnede mælkeprodukter",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M1163",
+          "raw": "Fermented milk products",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N1163",
+          "raw": "A0783",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1765",
+      "row": 1164,
+      "cells": {
+        "A": {
+          "cell": "Food!A1164",
+          "raw": "Flødeyoghurt naturel, 2% fedt (Græsk og Tyrkisk stil)",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B1164",
+          "raw": "Cream yoghurt, plain, 2% fat (Greek and Turkish style)",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C1164",
+          "raw": "1765",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D1164",
+          "raw": "Bos taurus (Linnaeus, 1758)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E1164",
+          "raw": "9913",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F1164",
+          "raw": "A16GH#F07.A06ZF",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G1164",
+          "raw": "Strained yoghurt, FAT-CONTENT = 2 % fat",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H1164",
+          "raw": "FOODON_03307444",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I1164",
+          "raw": "A0148,A0452,A0626,A0721,A0724,A0775,A0783,A16GH,B1201,C0235,E0103,F0018,G0003,H0101,H0247,H0306,J0131,J0135,K0003,M0187,N0036,P0024,R0236,Z0180",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J1164",
+          "raw": "0",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K1164",
+          "raw": "5",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L1164",
+          "raw": "Syrnede mælkeprodukter",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M1164",
+          "raw": "Fermented milk products",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N1164",
+          "raw": "A0783",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1799",
+      "row": 1198,
+      "cells": {
+        "A": {
+          "cell": "Food!A1198",
+          "raw": "Linser, røde, tørrede, rå",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B1198",
+          "raw": "Lentils, red, dried, raw",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C1198",
+          "raw": "1799",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D1198",
+          "raw": "Lens culinaris (Medikus, 1787)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E1198",
+          "raw": "3864",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F1198",
+          "raw": "A013Q#F10.A0F2S",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G1198",
+          "raw": "Lentils (dry), QUALITATIVE-INFO = Red",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H1198",
+          "raw": "FOODON_03301421",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I1198",
+          "raw": "A013Q,A0152,A0455,A0629,A0680,A0704,A0730,A0831,B1268,C0155,E0150,F0003,G0003,H0138,J0116,K0003,M0166,N0036,P0024,Z0052,Z0284",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J1198",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K1198",
+          "raw": "173",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L1198",
+          "raw": "Tørrede bælgplanter",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M1198",
+          "raw": "Dried pulses",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N1198",
+          "raw": "A0831",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1812",
+      "row": 1211,
+      "cells": {
+        "A": {
+          "cell": "Food!A1211",
+          "raw": "Kikærter, lyse, kogte, konserves",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B1211",
+          "raw": "Chickpeas, boiled, canned",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C1211",
+          "raw": "1812",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D1211",
+          "raw": "Cicer arietinum (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E1211",
+          "raw": "3827",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F1211",
+          "raw": "A01BC#F01.A05HR$F06.A06YG",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G1211",
+          "raw": "Canned or jarred peas, SOURCE = Chickpea (as plant), SURROUNDING-MEDIUM = In water",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H1211",
+          "raw": "FOODON_03315784",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I1211",
+          "raw": "A0152,A01BC,A0455,A0629,A0680,A0704,A0730,A0831,B1172,C0155,E0150,F0014,G0012,H0138,H0148,H0367,J0123,K0018,M0001,N0001,P0024,Z0052,Z0112",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J1211",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K1211",
+          "raw": "174",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L1211",
+          "raw": "Konserves af bælgplanter",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M1211",
+          "raw": "Canned legumes",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N1211",
+          "raw": "A0831",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1813",
+      "row": 1212,
+      "cells": {
+        "A": {
+          "cell": "Food!A1212",
+          "raw": "Kikærter, lyse, dampede, spiseklare",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B1212",
+          "raw": "Chickpeas, steamed, ready to eat",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C1212",
+          "raw": "1813",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D1212",
+          "raw": "Cicer arietinum (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E1212",
+          "raw": "3827",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F1212",
+          "raw": "A013M#F28.A07GP",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G1212",
+          "raw": "Chickpeas (dry), PROCESS = Steaming",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H1212",
+          "raw": "FOODON_00001199",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I1212",
+          "raw": "A013M,A0152,A0455,A0629,A0680,A0704,A0730,A0831,B1172,C0155,E0150,F0014,G0012,H0138,H0148,H0367,J0003,K0003,M0166,N0036,P0024,Z0052",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J1212",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K1212",
+          "raw": "191",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L1212",
+          "raw": "Tilberedte bælgfrugter",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M1212",
+          "raw": "Prepared legumes",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N1212",
+          "raw": "A0831",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "foodId": "1815",
+      "row": 1214,
+      "cells": {
+        "A": {
+          "cell": "Food!A1214",
+          "raw": "Hvide bønner, tørrede og kogt",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Food!B1214",
+          "raw": "White beans, dried and boiled",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Food!C1214",
+          "raw": "1815",
+          "type": "n"
+        },
+        "D": {
+          "cell": "Food!D1214",
+          "raw": "Phaseolus vulgaris (Linnaeus, 1753)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Food!E1214",
+          "raw": "3885",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Food!F1214",
+          "raw": "A012T#F28.A07GL$F10.A0F2R",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Food!G1214",
+          "raw": "Borlotti or other common beans (dry), PROCESS = Boiling, QUALITATIVE-INFO = White",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Food!H1214",
+          "raw": "FOODON_00003314",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Food!I1214",
+          "raw": "A012T,A0152,A0455,A0629,A0680,A0704,A0730,A0831,B1999,C0155,E0150,F0014,G0015,H0138,H0148,J0003,K0003,M0003,N0003,P0024,Z0052,Z0109,Z0283",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Food!J1214",
+          "raw": "1",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Food!K1214",
+          "raw": "191",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Food!L1214",
+          "raw": "Tilberedte bælgfrugter",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Food!M1214",
+          "raw": "Prepared legumes",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Food!N1214",
+          "raw": "A0831",
+          "type": "s"
+        }
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "row": 1,
+      "cells": {
+        "A": {
+          "cell": "Parameter!A1",
+          "raw": "ParameterNavn",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Parameter!B1",
+          "raw": "ParameterName",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Parameter!C1",
+          "raw": "Unit",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Parameter!D1",
+          "raw": "SortKey",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Parameter!E1",
+          "raw": "ParameterID",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Parameter!F1",
+          "raw": "ParameterGroupID",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Parameter!G1",
+          "raw": "ParameterGruppeNavn",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Parameter!H1",
+          "raw": "ParameterGroupName",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Parameter!I1",
+          "raw": "EurofirComponentID",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Parameter!J1",
+          "raw": "EurofirUnitID",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Parameter!K1",
+          "raw": "EurofirMatrixUnitID",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Parameter!L1",
+          "raw": "EFSA_PARAM_Code",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Parameter!M1",
+          "raw": "EFSA_PARAM_name",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Parameter!N1",
+          "raw": "PubChem_CID",
+          "type": "s"
+        },
+        "O": {
+          "cell": "Parameter!O1",
+          "raw": "KEGG",
+          "type": "s"
+        },
+        "P": {
+          "cell": "Parameter!P1",
+          "raw": "ChEBI",
+          "type": "s"
+        },
+        "Q": {
+          "cell": "Parameter!Q1",
+          "raw": "ChEMBL",
+          "type": "s"
+        },
+        "R": {
+          "cell": "Parameter!R1",
+          "raw": "HMDB",
+          "type": "s"
+        },
+        "S": {
+          "cell": "Parameter!S1",
+          "raw": "CAS_Nr",
+          "type": "s"
+        },
+        "T": {
+          "cell": "Parameter!T1",
+          "raw": "SMILES",
+          "type": "s"
+        },
+        "U": {
+          "cell": "Parameter!U1",
+          "raw": "Formula",
+          "type": "s"
+        },
+        "V": {
+          "cell": "Parameter!V1",
+          "raw": "MolWeight",
+          "type": "s"
+        },
+        "W": {
+          "cell": "Parameter!W1",
+          "raw": "Density",
+          "type": "s"
+        },
+        "X": {
+          "cell": "Parameter!X1",
+          "raw": "cLogP",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 4,
+      "cells": {
+        "A": {
+          "cell": "Parameter!A4",
+          "raw": "Energi (kcal)",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Parameter!B4",
+          "raw": "Energy (kcal)",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Parameter!C4",
+          "raw": "kcal/100 g",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Parameter!D4",
+          "raw": "1030",
+          "type": "n"
+        },
+        "E": {
+          "cell": "Parameter!E4",
+          "raw": "356",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Parameter!F4",
+          "raw": "1",
+          "type": "n"
+        },
+        "G": {
+          "cell": "Parameter!G4",
+          "raw": "Makronæringstoffer m.m.",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Parameter!H4",
+          "raw": "Macro nutrients etc.",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Parameter!I4",
+          "raw": "ENERC",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Parameter!J4",
+          "raw": "kcal",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Parameter!K4",
+          "raw": "W",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Parameter!L4",
+          "raw": "RF-00000080-NTR",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Parameter!M4",
+          "raw": "energy, total metabolisable; calculated from energy-producing food components",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Parameter!N4",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "O": {
+          "cell": "Parameter!O4",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "P": {
+          "cell": "Parameter!P4",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "Q": {
+          "cell": "Parameter!Q4",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "R": {
+          "cell": "Parameter!R4",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "S": {
+          "cell": "Parameter!S4",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "T": {
+          "cell": "Parameter!T4",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "U": {
+          "cell": "Parameter!U4",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "V": {
+          "cell": "Parameter!V4",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "W": {
+          "cell": "Parameter!W4",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "X": {
+          "cell": "Parameter!X4",
+          "raw": "NULL",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 6,
+      "cells": {
+        "A": {
+          "cell": "Parameter!A6",
+          "raw": "Protein",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Parameter!B6",
+          "raw": "Protein",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Parameter!C6",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Parameter!D6",
+          "raw": "1110",
+          "type": "n"
+        },
+        "E": {
+          "cell": "Parameter!E6",
+          "raw": "218",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Parameter!F6",
+          "raw": "1",
+          "type": "n"
+        },
+        "G": {
+          "cell": "Parameter!G6",
+          "raw": "Makronæringstoffer m.m.",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Parameter!H6",
+          "raw": "Macro nutrients etc.",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Parameter!I6",
+          "raw": "PROT",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Parameter!J6",
+          "raw": "g",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Parameter!K6",
+          "raw": "W",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Parameter!L6",
+          "raw": "RF-00000374-NTR",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Parameter!M6",
+          "raw": "protein, total",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Parameter!N6",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "O": {
+          "cell": "Parameter!O6",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "P": {
+          "cell": "Parameter!P6",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "Q": {
+          "cell": "Parameter!Q6",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "R": {
+          "cell": "Parameter!R6",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "S": {
+          "cell": "Parameter!S6",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "T": {
+          "cell": "Parameter!T6",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "U": {
+          "cell": "Parameter!U6",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "V": {
+          "cell": "Parameter!V6",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "W": {
+          "cell": "Parameter!W6",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "X": {
+          "cell": "Parameter!X6",
+          "raw": "NULL",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 10,
+      "cells": {
+        "A": {
+          "cell": "Parameter!A10",
+          "raw": "Tilgængelig kulhydrat",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Parameter!B10",
+          "raw": "Available carbohydrates",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Parameter!C10",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Parameter!D10",
+          "raw": "1220",
+          "type": "n"
+        },
+        "E": {
+          "cell": "Parameter!E10",
+          "raw": "172",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Parameter!F10",
+          "raw": "1",
+          "type": "n"
+        },
+        "G": {
+          "cell": "Parameter!G10",
+          "raw": "Makronæringstoffer m.m.",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Parameter!H10",
+          "raw": "Macro nutrients etc.",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Parameter!I10",
+          "raw": "CHO",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Parameter!J10",
+          "raw": "g",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Parameter!K10",
+          "raw": "W",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Parameter!L10",
+          "raw": "RF-00000042-NTR",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Parameter!M10",
+          "raw": "carbohydrate",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Parameter!N10",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "O": {
+          "cell": "Parameter!O10",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "P": {
+          "cell": "Parameter!P10",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "Q": {
+          "cell": "Parameter!Q10",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "R": {
+          "cell": "Parameter!R10",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "S": {
+          "cell": "Parameter!S10",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "T": {
+          "cell": "Parameter!T10",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "U": {
+          "cell": "Parameter!U10",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "V": {
+          "cell": "Parameter!V10",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "W": {
+          "cell": "Parameter!W10",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "X": {
+          "cell": "Parameter!X10",
+          "raw": "NULL",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 12,
+      "cells": {
+        "A": {
+          "cell": "Parameter!A12",
+          "raw": "Kostfibre",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Parameter!B12",
+          "raw": "Dietary fibre",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Parameter!C12",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Parameter!D12",
+          "raw": "1240",
+          "type": "n"
+        },
+        "E": {
+          "cell": "Parameter!E12",
+          "raw": "168",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Parameter!F12",
+          "raw": "1",
+          "type": "n"
+        },
+        "G": {
+          "cell": "Parameter!G12",
+          "raw": "Makronæringstoffer m.m.",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Parameter!H12",
+          "raw": "Macro nutrients etc.",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Parameter!I12",
+          "raw": "FIBT",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Parameter!J12",
+          "raw": "g",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Parameter!K12",
+          "raw": "W",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Parameter!L12",
+          "raw": "RF-00000284-NTR",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Parameter!M12",
+          "raw": "fibre, total dietary",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Parameter!N12",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "O": {
+          "cell": "Parameter!O12",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "P": {
+          "cell": "Parameter!P12",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "Q": {
+          "cell": "Parameter!Q12",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "R": {
+          "cell": "Parameter!R12",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "S": {
+          "cell": "Parameter!S12",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "T": {
+          "cell": "Parameter!T12",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "U": {
+          "cell": "Parameter!U12",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "V": {
+          "cell": "Parameter!V12",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "W": {
+          "cell": "Parameter!W12",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "X": {
+          "cell": "Parameter!X12",
+          "raw": "NULL",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 13,
+      "cells": {
+        "A": {
+          "cell": "Parameter!A13",
+          "raw": "Fedt",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Parameter!B13",
+          "raw": "Fat",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Parameter!C13",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Parameter!D13",
+          "raw": "1310",
+          "type": "n"
+        },
+        "E": {
+          "cell": "Parameter!E13",
+          "raw": "141",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Parameter!F13",
+          "raw": "1",
+          "type": "n"
+        },
+        "G": {
+          "cell": "Parameter!G13",
+          "raw": "Makronæringstoffer m.m.",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Parameter!H13",
+          "raw": "Macro nutrients etc.",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Parameter!I13",
+          "raw": "FAT",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Parameter!J13",
+          "raw": "g",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Parameter!K13",
+          "raw": "W",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Parameter!L13",
+          "raw": "RF-00000086-NTR",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Parameter!M13",
+          "raw": "fat, total (total lipid)",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Parameter!N13",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "O": {
+          "cell": "Parameter!O13",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "P": {
+          "cell": "Parameter!P13",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "Q": {
+          "cell": "Parameter!Q13",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "R": {
+          "cell": "Parameter!R13",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "S": {
+          "cell": "Parameter!S13",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "T": {
+          "cell": "Parameter!T13",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "U": {
+          "cell": "Parameter!U13",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "V": {
+          "cell": "Parameter!V13",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "W": {
+          "cell": "Parameter!W13",
+          "raw": "NULL",
+          "type": "s"
+        },
+        "X": {
+          "cell": "Parameter!X13",
+          "raw": "NULL",
+          "type": "s"
+        }
+      }
+    }
+  ],
+  "tableHeaders": [
+    {
+      "row": 1,
+      "cells": {
+        "C": {
+          "cell": "Data_Table!C1",
+          "raw": "→ParameterNavn",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Data_Table!D1",
+          "raw": "Energi (kJ)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Data_Table!E1",
+          "raw": "Energi, deklaration (kJ)",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Data_Table!F1",
+          "raw": "Energi (kcal)",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Data_Table!G1",
+          "raw": "Energi, deklaration (kcal)",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Data_Table!H1",
+          "raw": "Protein",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Data_Table!I1",
+          "raw": "Protein fra Aminosyrer",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Data_Table!J1",
+          "raw": "Protein, deklaration",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Data_Table!K1",
+          "raw": "Kulhydrat difference",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Data_Table!L1",
+          "raw": "Tilgængelig kulhydrat",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Data_Table!M1",
+          "raw": "Tilgængelig kulhydrat, deklaration",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Data_Table!N1",
+          "raw": "Kostfibre",
+          "type": "s"
+        },
+        "O": {
+          "cell": "Data_Table!O1",
+          "raw": "Fedt",
+          "type": "s"
+        },
+        "P": {
+          "cell": "Data_Table!P1",
+          "raw": "Alkohol",
+          "type": "s"
+        },
+        "Q": {
+          "cell": "Data_Table!Q1",
+          "raw": "Salt deklaration",
+          "type": "s"
+        },
+        "R": {
+          "cell": "Data_Table!R1",
+          "raw": "Aske",
+          "type": "s"
+        },
+        "S": {
+          "cell": "Data_Table!S1",
+          "raw": "Tørstof",
+          "type": "s"
+        },
+        "T": {
+          "cell": "Data_Table!T1",
+          "raw": "Vand",
+          "type": "s"
+        },
+        "U": {
+          "cell": "Data_Table!U1",
+          "raw": "A-vitamin",
+          "type": "s"
+        },
+        "V": {
+          "cell": "Data_Table!V1",
+          "raw": "Retinol",
+          "type": "s"
+        },
+        "W": {
+          "cell": "Data_Table!W1",
+          "raw": "beta-Caroten",
+          "type": "s"
+        },
+        "X": {
+          "cell": "Data_Table!X1",
+          "raw": "cis-beta-Caroten",
+          "type": "s"
+        },
+        "Y": {
+          "cell": "Data_Table!Y1",
+          "raw": "D-vitamin",
+          "type": "s"
+        },
+        "Z": {
+          "cell": "Data_Table!Z1",
+          "raw": "D3-vitamin",
+          "type": "s"
+        },
+        "AA": {
+          "cell": "Data_Table!AA1",
+          "raw": "D2-vitamin",
+          "type": "s"
+        },
+        "AB": {
+          "cell": "Data_Table!AB1",
+          "raw": "25-hydroxy D3-vitamin",
+          "type": "s"
+        },
+        "AC": {
+          "cell": "Data_Table!AC1",
+          "raw": "25-hydroxy D2-vitamin",
+          "type": "s"
+        },
+        "AD": {
+          "cell": "Data_Table!AD1",
+          "raw": "E-vitamin",
+          "type": "s"
+        },
+        "AE": {
+          "cell": "Data_Table!AE1",
+          "raw": "alfa-Tokoferol",
+          "type": "s"
+        },
+        "AF": {
+          "cell": "Data_Table!AF1",
+          "raw": "beta-Tokoferol",
+          "type": "s"
+        },
+        "AG": {
+          "cell": "Data_Table!AG1",
+          "raw": "gamma-Tokoferol",
+          "type": "s"
+        },
+        "AH": {
+          "cell": "Data_Table!AH1",
+          "raw": "delta-Tokoferol",
+          "type": "s"
+        },
+        "AI": {
+          "cell": "Data_Table!AI1",
+          "raw": "alfa-Tokotrienol",
+          "type": "s"
+        },
+        "AJ": {
+          "cell": "Data_Table!AJ1",
+          "raw": "K-vitamin",
+          "type": "s"
+        },
+        "AK": {
+          "cell": "Data_Table!AK1",
+          "raw": "K1-vitamin",
+          "type": "s"
+        },
+        "AL": {
+          "cell": "Data_Table!AL1",
+          "raw": "K2-vitamin",
+          "type": "s"
+        },
+        "AM": {
+          "cell": "Data_Table!AM1",
+          "raw": "Menaquinon 4",
+          "type": "s"
+        },
+        "AN": {
+          "cell": "Data_Table!AN1",
+          "raw": "Menaquinon 5",
+          "type": "s"
+        },
+        "AO": {
+          "cell": "Data_Table!AO1",
+          "raw": "Menaquinon 6",
+          "type": "s"
+        },
+        "AP": {
+          "cell": "Data_Table!AP1",
+          "raw": "Menaquinon 7",
+          "type": "s"
+        },
+        "AQ": {
+          "cell": "Data_Table!AQ1",
+          "raw": "Menaquinon 8",
+          "type": "s"
+        },
+        "AR": {
+          "cell": "Data_Table!AR1",
+          "raw": "Menaquinon 9",
+          "type": "s"
+        },
+        "AS": {
+          "cell": "Data_Table!AS1",
+          "raw": "Menaquinon 10",
+          "type": "s"
+        },
+        "AT": {
+          "cell": "Data_Table!AT1",
+          "raw": "Thiamin (B1-vitamin)",
+          "type": "s"
+        },
+        "AU": {
+          "cell": "Data_Table!AU1",
+          "raw": "Thiamin",
+          "type": "s"
+        },
+        "AV": {
+          "cell": "Data_Table!AV1",
+          "raw": "Riboflavin (B2-vitamin)",
+          "type": "s"
+        },
+        "AW": {
+          "cell": "Data_Table!AW1",
+          "raw": "Niacinækvivalent",
+          "type": "s"
+        },
+        "AX": {
+          "cell": "Data_Table!AX1",
+          "raw": "Niacin",
+          "type": "s"
+        },
+        "AY": {
+          "cell": "Data_Table!AY1",
+          "raw": "B6-vitamin",
+          "type": "s"
+        },
+        "AZ": {
+          "cell": "Data_Table!AZ1",
+          "raw": "Pantotensyre",
+          "type": "s"
+        },
+        "BA": {
+          "cell": "Data_Table!BA1",
+          "raw": "Biotin",
+          "type": "s"
+        },
+        "BB": {
+          "cell": "Data_Table!BB1",
+          "raw": "Folat",
+          "type": "s"
+        },
+        "BC": {
+          "cell": "Data_Table!BC1",
+          "raw": "Frit folat",
+          "type": "s"
+        },
+        "BD": {
+          "cell": "Data_Table!BD1",
+          "raw": "B12-vitamin",
+          "type": "s"
+        },
+        "BE": {
+          "cell": "Data_Table!BE1",
+          "raw": "C-vitamin",
+          "type": "s"
+        },
+        "BF": {
+          "cell": "Data_Table!BF1",
+          "raw": "Ascorbinsyre",
+          "type": "s"
+        },
+        "BG": {
+          "cell": "Data_Table!BG1",
+          "raw": "Dehydroascorbinsyre",
+          "type": "s"
+        },
+        "BH": {
+          "cell": "Data_Table!BH1",
+          "raw": "Natrium",
+          "type": "s"
+        },
+        "BI": {
+          "cell": "Data_Table!BI1",
+          "raw": "Kalium",
+          "type": "s"
+        },
+        "BJ": {
+          "cell": "Data_Table!BJ1",
+          "raw": "Calcium",
+          "type": "s"
+        },
+        "BK": {
+          "cell": "Data_Table!BK1",
+          "raw": "Magnesium",
+          "type": "s"
+        },
+        "BL": {
+          "cell": "Data_Table!BL1",
+          "raw": "Rubidium",
+          "type": "s"
+        },
+        "BM": {
+          "cell": "Data_Table!BM1",
+          "raw": "Jern",
+          "type": "s"
+        },
+        "BN": {
+          "cell": "Data_Table!BN1",
+          "raw": "Kobber",
+          "type": "s"
+        },
+        "BO": {
+          "cell": "Data_Table!BO1",
+          "raw": "Zink",
+          "type": "s"
+        },
+        "BP": {
+          "cell": "Data_Table!BP1",
+          "raw": "Mangan",
+          "type": "s"
+        },
+        "BQ": {
+          "cell": "Data_Table!BQ1",
+          "raw": "Krom",
+          "type": "s"
+        },
+        "BR": {
+          "cell": "Data_Table!BR1",
+          "raw": "Molybdæn",
+          "type": "s"
+        },
+        "BS": {
+          "cell": "Data_Table!BS1",
+          "raw": "Cobolt",
+          "type": "s"
+        },
+        "BT": {
+          "cell": "Data_Table!BT1",
+          "raw": "Selen",
+          "type": "s"
+        },
+        "BU": {
+          "cell": "Data_Table!BU1",
+          "raw": "Aluminium",
+          "type": "s"
+        },
+        "BV": {
+          "cell": "Data_Table!BV1",
+          "raw": "Silicium",
+          "type": "s"
+        },
+        "BW": {
+          "cell": "Data_Table!BW1",
+          "raw": "Bor",
+          "type": "s"
+        },
+        "BX": {
+          "cell": "Data_Table!BX1",
+          "raw": "Fosfor",
+          "type": "s"
+        },
+        "BY": {
+          "cell": "Data_Table!BY1",
+          "raw": "Fluorid",
+          "type": "s"
+        },
+        "BZ": {
+          "cell": "Data_Table!BZ1",
+          "raw": "Chlorid",
+          "type": "s"
+        },
+        "CA": {
+          "cell": "Data_Table!CA1",
+          "raw": "Bromid",
+          "type": "s"
+        },
+        "CB": {
+          "cell": "Data_Table!CB1",
+          "raw": "Jod",
+          "type": "s"
+        },
+        "CC": {
+          "cell": "Data_Table!CC1",
+          "raw": "Svovl",
+          "type": "s"
+        },
+        "CD": {
+          "cell": "Data_Table!CD1",
+          "raw": "Nikkel",
+          "type": "s"
+        },
+        "CE": {
+          "cell": "Data_Table!CE1",
+          "raw": "Kviksølv",
+          "type": "s"
+        },
+        "CF": {
+          "cell": "Data_Table!CF1",
+          "raw": "Arsen",
+          "type": "s"
+        },
+        "CG": {
+          "cell": "Data_Table!CG1",
+          "raw": "Cadmium",
+          "type": "s"
+        },
+        "CH": {
+          "cell": "Data_Table!CH1",
+          "raw": "Bly",
+          "type": "s"
+        },
+        "CI": {
+          "cell": "Data_Table!CI1",
+          "raw": "Tin",
+          "type": "s"
+        },
+        "CJ": {
+          "cell": "Data_Table!CJ1",
+          "raw": "Sum mineraler",
+          "type": "s"
+        },
+        "CK": {
+          "cell": "Data_Table!CK1",
+          "raw": "Fruktose",
+          "type": "s"
+        },
+        "CL": {
+          "cell": "Data_Table!CL1",
+          "raw": "Galaktose",
+          "type": "s"
+        },
+        "CM": {
+          "cell": "Data_Table!CM1",
+          "raw": "Glukose",
+          "type": "s"
+        },
+        "CN": {
+          "cell": "Data_Table!CN1",
+          "raw": "Sum monosakkarider",
+          "type": "s"
+        },
+        "CO": {
+          "cell": "Data_Table!CO1",
+          "raw": "Laktose",
+          "type": "s"
+        },
+        "CP": {
+          "cell": "Data_Table!CP1",
+          "raw": "Maltose",
+          "type": "s"
+        },
+        "CQ": {
+          "cell": "Data_Table!CQ1",
+          "raw": "Sakkarose",
+          "type": "s"
+        },
+        "CR": {
+          "cell": "Data_Table!CR1",
+          "raw": "Sum disakkarider",
+          "type": "s"
+        },
+        "CS": {
+          "cell": "Data_Table!CS1",
+          "raw": "Raffinose",
+          "type": "s"
+        },
+        "CT": {
+          "cell": "Data_Table!CT1",
+          "raw": "Sum sukkerarter",
+          "type": "s"
+        },
+        "CU": {
+          "cell": "Data_Table!CU1",
+          "raw": "Tilsat Sukker",
+          "type": "s"
+        },
+        "CV": {
+          "cell": "Data_Table!CV1",
+          "raw": "Frie sukkerarter",
+          "type": "s"
+        },
+        "CW": {
+          "cell": "Data_Table!CW1",
+          "raw": "Sorbitol",
+          "type": "s"
+        },
+        "CX": {
+          "cell": "Data_Table!CX1",
+          "raw": "Mannitol",
+          "type": "s"
+        },
+        "CY": {
+          "cell": "Data_Table!CY1",
+          "raw": "Inositol",
+          "type": "s"
+        },
+        "CZ": {
+          "cell": "Data_Table!CZ1",
+          "raw": "Maltitol",
+          "type": "s"
+        },
+        "DA": {
+          "cell": "Data_Table!DA1",
+          "raw": "Isomalt",
+          "type": "s"
+        },
+        "DB": {
+          "cell": "Data_Table!DB1",
+          "raw": "Xylitol",
+          "type": "s"
+        },
+        "DC": {
+          "cell": "Data_Table!DC1",
+          "raw": "Laktitol",
+          "type": "s"
+        },
+        "DD": {
+          "cell": "Data_Table!DD1",
+          "raw": "Sum sukkeralkoholer",
+          "type": "s"
+        },
+        "DE": {
+          "cell": "Data_Table!DE1",
+          "raw": "Stivelse/Glykogen",
+          "type": "s"
+        },
+        "DF": {
+          "cell": "Data_Table!DF1",
+          "raw": "Cellulose",
+          "type": "s"
+        },
+        "DG": {
+          "cell": "Data_Table!DG1",
+          "raw": "Lignin",
+          "type": "s"
+        },
+        "DH": {
+          "cell": "Data_Table!DH1",
+          "raw": "Uopløselige kostfibre",
+          "type": "s"
+        },
+        "DI": {
+          "cell": "Data_Table!DI1",
+          "raw": "Høj molekylevægt opløselige kostfibre",
+          "type": "s"
+        },
+        "DJ": {
+          "cell": "Data_Table!DJ1",
+          "raw": "Lav molekylevægt opløselige kostfibre",
+          "type": "s"
+        },
+        "DK": {
+          "cell": "Data_Table!DK1",
+          "raw": "Crude fibre",
+          "type": "s"
+        },
+        "DL": {
+          "cell": "Data_Table!DL1",
+          "raw": "Neutral detergent fibre",
+          "type": "s"
+        },
+        "DM": {
+          "cell": "Data_Table!DM1",
+          "raw": "L-mælkesyre",
+          "type": "s"
+        },
+        "DN": {
+          "cell": "Data_Table!DN1",
+          "raw": "D-mælkesyre",
+          "type": "s"
+        },
+        "DO": {
+          "cell": "Data_Table!DO1",
+          "raw": "Mælkesyre",
+          "type": "s"
+        },
+        "DP": {
+          "cell": "Data_Table!DP1",
+          "raw": "Citronsyre",
+          "type": "s"
+        },
+        "DQ": {
+          "cell": "Data_Table!DQ1",
+          "raw": "Oxalsyre",
+          "type": "s"
+        },
+        "DR": {
+          "cell": "Data_Table!DR1",
+          "raw": "Eddikesyre",
+          "type": "s"
+        },
+        "DS": {
+          "cell": "Data_Table!DS1",
+          "raw": "Propionsyre",
+          "type": "s"
+        },
+        "DT": {
+          "cell": "Data_Table!DT1",
+          "raw": "Benzosyre",
+          "type": "s"
+        },
+        "DU": {
+          "cell": "Data_Table!DU1",
+          "raw": "Sum organiske syrer",
+          "type": "s"
+        },
+        "DV": {
+          "cell": "Data_Table!DV1",
+          "raw": "C4:0",
+          "type": "s"
+        },
+        "DW": {
+          "cell": "Data_Table!DW1",
+          "raw": "C6:0",
+          "type": "s"
+        },
+        "DX": {
+          "cell": "Data_Table!DX1",
+          "raw": "C8:0",
+          "type": "s"
+        },
+        "DY": {
+          "cell": "Data_Table!DY1",
+          "raw": "C10:0",
+          "type": "s"
+        },
+        "DZ": {
+          "cell": "Data_Table!DZ1",
+          "raw": "C12:0",
+          "type": "s"
+        },
+        "EA": {
+          "cell": "Data_Table!EA1",
+          "raw": "C13:0",
+          "type": "s"
+        },
+        "EB": {
+          "cell": "Data_Table!EB1",
+          "raw": "C14:0",
+          "type": "s"
+        },
+        "EC": {
+          "cell": "Data_Table!EC1",
+          "raw": "C15:0",
+          "type": "s"
+        },
+        "ED": {
+          "cell": "Data_Table!ED1",
+          "raw": "C16:0",
+          "type": "s"
+        },
+        "EE": {
+          "cell": "Data_Table!EE1",
+          "raw": "C17:0",
+          "type": "s"
+        },
+        "EF": {
+          "cell": "Data_Table!EF1",
+          "raw": "C18:0",
+          "type": "s"
+        },
+        "EG": {
+          "cell": "Data_Table!EG1",
+          "raw": "C20:0",
+          "type": "s"
+        },
+        "EH": {
+          "cell": "Data_Table!EH1",
+          "raw": "C21:0",
+          "type": "s"
+        },
+        "EI": {
+          "cell": "Data_Table!EI1",
+          "raw": "C22:0",
+          "type": "s"
+        },
+        "EJ": {
+          "cell": "Data_Table!EJ1",
+          "raw": "C23:0",
+          "type": "s"
+        },
+        "EK": {
+          "cell": "Data_Table!EK1",
+          "raw": "C24:0",
+          "type": "s"
+        },
+        "EL": {
+          "cell": "Data_Table!EL1",
+          "raw": "C12:1,n-1",
+          "type": "s"
+        },
+        "EM": {
+          "cell": "Data_Table!EM1",
+          "raw": "C14:1,n-5",
+          "type": "s"
+        },
+        "EN": {
+          "cell": "Data_Table!EN1",
+          "raw": "C15:1,n-5",
+          "type": "s"
+        },
+        "EO": {
+          "cell": "Data_Table!EO1",
+          "raw": "C16:1,n-7",
+          "type": "s"
+        },
+        "EP": {
+          "cell": "Data_Table!EP1",
+          "raw": "C17:1,n-7",
+          "type": "s"
+        },
+        "EQ": {
+          "cell": "Data_Table!EQ1",
+          "raw": "C18:1,n-7",
+          "type": "s"
+        },
+        "ER": {
+          "cell": "Data_Table!ER1",
+          "raw": "C18:1,n-9",
+          "type": "s"
+        },
+        "ES": {
+          "cell": "Data_Table!ES1",
+          "raw": "C18:1,n-12",
+          "type": "s"
+        },
+        "ET": {
+          "cell": "Data_Table!ET1",
+          "raw": "C20:1,n-9",
+          "type": "s"
+        },
+        "EU": {
+          "cell": "Data_Table!EU1",
+          "raw": "C20:1,n-11",
+          "type": "s"
+        },
+        "EV": {
+          "cell": "Data_Table!EV1",
+          "raw": "C20:1,n-15",
+          "type": "s"
+        },
+        "EW": {
+          "cell": "Data_Table!EW1",
+          "raw": "C22:1,n-9",
+          "type": "s"
+        },
+        "EX": {
+          "cell": "Data_Table!EX1",
+          "raw": "C22:1,n-11",
+          "type": "s"
+        },
+        "EY": {
+          "cell": "Data_Table!EY1",
+          "raw": "C24:1,n-9",
+          "type": "s"
+        },
+        "EZ": {
+          "cell": "Data_Table!EZ1",
+          "raw": "C14:1,n-5,trans",
+          "type": "s"
+        },
+        "FA": {
+          "cell": "Data_Table!FA1",
+          "raw": "C16:1,n-7,trans",
+          "type": "s"
+        },
+        "FB": {
+          "cell": "Data_Table!FB1",
+          "raw": "C18:1,trans",
+          "type": "s"
+        },
+        "FC": {
+          "cell": "Data_Table!FC1",
+          "raw": "C20:1,trans",
+          "type": "s"
+        },
+        "FD": {
+          "cell": "Data_Table!FD1",
+          "raw": "C22:1,trans",
+          "type": "s"
+        },
+        "FE": {
+          "cell": "Data_Table!FE1",
+          "raw": "C18:2,n-6",
+          "type": "s"
+        },
+        "FF": {
+          "cell": "Data_Table!FF1",
+          "raw": "C18:2,konjugeret",
+          "type": "s"
+        },
+        "FG": {
+          "cell": "Data_Table!FG1",
+          "raw": "C18:3,n-3",
+          "type": "s"
+        },
+        "FH": {
+          "cell": "Data_Table!FH1",
+          "raw": "C18:3,n-6",
+          "type": "s"
+        },
+        "FI": {
+          "cell": "Data_Table!FI1",
+          "raw": "C18:4,n-3",
+          "type": "s"
+        },
+        "FJ": {
+          "cell": "Data_Table!FJ1",
+          "raw": "C20:2,n-6",
+          "type": "s"
+        },
+        "FK": {
+          "cell": "Data_Table!FK1",
+          "raw": "C20:3,n-3",
+          "type": "s"
+        },
+        "FL": {
+          "cell": "Data_Table!FL1",
+          "raw": "C20:3,n-6",
+          "type": "s"
+        },
+        "FM": {
+          "cell": "Data_Table!FM1",
+          "raw": "C20:4,n-3",
+          "type": "s"
+        },
+        "FN": {
+          "cell": "Data_Table!FN1",
+          "raw": "C20:4,n-6",
+          "type": "s"
+        },
+        "FO": {
+          "cell": "Data_Table!FO1",
+          "raw": "C20:5,n-3",
+          "type": "s"
+        },
+        "FP": {
+          "cell": "Data_Table!FP1",
+          "raw": "C21:5,n-3",
+          "type": "s"
+        },
+        "FQ": {
+          "cell": "Data_Table!FQ1",
+          "raw": "C22:2,n-6",
+          "type": "s"
+        },
+        "FR": {
+          "cell": "Data_Table!FR1",
+          "raw": "C22:3,n-3",
+          "type": "s"
+        },
+        "FS": {
+          "cell": "Data_Table!FS1",
+          "raw": "C22:4,n-6",
+          "type": "s"
+        },
+        "FT": {
+          "cell": "Data_Table!FT1",
+          "raw": "C22:5,n-3",
+          "type": "s"
+        },
+        "FU": {
+          "cell": "Data_Table!FU1",
+          "raw": "C22:5,n-6",
+          "type": "s"
+        },
+        "FV": {
+          "cell": "Data_Table!FV1",
+          "raw": "C22:6,n-3",
+          "type": "s"
+        },
+        "FW": {
+          "cell": "Data_Table!FW1",
+          "raw": "C18:2,trans",
+          "type": "s"
+        },
+        "FX": {
+          "cell": "Data_Table!FX1",
+          "raw": "C18:3,trans",
+          "type": "s"
+        },
+        "FY": {
+          "cell": "Data_Table!FY1",
+          "raw": "Andre fedtsyrer",
+          "type": "s"
+        },
+        "FZ": {
+          "cell": "Data_Table!FZ1",
+          "raw": "Sum mættede fedtsyrer",
+          "type": "s"
+        },
+        "GA": {
+          "cell": "Data_Table!GA1",
+          "raw": "Sum enkeltumættede fedtsyrer",
+          "type": "s"
+        },
+        "GB": {
+          "cell": "Data_Table!GB1",
+          "raw": "Sum flerumættede fedtsyrer",
+          "type": "s"
+        },
+        "GC": {
+          "cell": "Data_Table!GC1",
+          "raw": "Sum transfedtsyrer",
+          "type": "s"
+        },
+        "GD": {
+          "cell": "Data_Table!GD1",
+          "raw": "Sum fedtsyrer under detektionsgrænsen",
+          "type": "s"
+        },
+        "GE": {
+          "cell": "Data_Table!GE1",
+          "raw": "Sum fedtsyrer",
+          "type": "s"
+        },
+        "GF": {
+          "cell": "Data_Table!GF1",
+          "raw": "Sum n-3 fedtsyrer",
+          "type": "s"
+        },
+        "GG": {
+          "cell": "Data_Table!GG1",
+          "raw": "Sum n-6 fedtsyrer",
+          "type": "s"
+        },
+        "GH": {
+          "cell": "Data_Table!GH1",
+          "raw": "Kolesterol",
+          "type": "s"
+        },
+        "GI": {
+          "cell": "Data_Table!GI1",
+          "raw": "Nitrogen",
+          "type": "s"
+        },
+        "GJ": {
+          "cell": "Data_Table!GJ1",
+          "raw": "Isoleucin",
+          "type": "s"
+        },
+        "GK": {
+          "cell": "Data_Table!GK1",
+          "raw": "Leucin",
+          "type": "s"
+        },
+        "GL": {
+          "cell": "Data_Table!GL1",
+          "raw": "Lysin",
+          "type": "s"
+        },
+        "GM": {
+          "cell": "Data_Table!GM1",
+          "raw": "Methionin",
+          "type": "s"
+        },
+        "GN": {
+          "cell": "Data_Table!GN1",
+          "raw": "Cystin",
+          "type": "s"
+        },
+        "GO": {
+          "cell": "Data_Table!GO1",
+          "raw": "Phenylalanin",
+          "type": "s"
+        },
+        "GP": {
+          "cell": "Data_Table!GP1",
+          "raw": "Tyrosin",
+          "type": "s"
+        },
+        "GQ": {
+          "cell": "Data_Table!GQ1",
+          "raw": "Threonin",
+          "type": "s"
+        },
+        "GR": {
+          "cell": "Data_Table!GR1",
+          "raw": "Tryptofan",
+          "type": "s"
+        },
+        "GS": {
+          "cell": "Data_Table!GS1",
+          "raw": "Valin",
+          "type": "s"
+        },
+        "GT": {
+          "cell": "Data_Table!GT1",
+          "raw": "Arginin",
+          "type": "s"
+        },
+        "GU": {
+          "cell": "Data_Table!GU1",
+          "raw": "Histidin",
+          "type": "s"
+        },
+        "GV": {
+          "cell": "Data_Table!GV1",
+          "raw": "Alanin",
+          "type": "s"
+        },
+        "GW": {
+          "cell": "Data_Table!GW1",
+          "raw": "Asparaginsyre",
+          "type": "s"
+        },
+        "GX": {
+          "cell": "Data_Table!GX1",
+          "raw": "Glutaminsyre",
+          "type": "s"
+        },
+        "GY": {
+          "cell": "Data_Table!GY1",
+          "raw": "Glycin",
+          "type": "s"
+        },
+        "GZ": {
+          "cell": "Data_Table!GZ1",
+          "raw": "Prolin",
+          "type": "s"
+        },
+        "HA": {
+          "cell": "Data_Table!HA1",
+          "raw": "Serin",
+          "type": "s"
+        },
+        "HB": {
+          "cell": "Data_Table!HB1",
+          "raw": "Hydroxyprolin",
+          "type": "s"
+        },
+        "HC": {
+          "cell": "Data_Table!HC1",
+          "raw": "Ornitin",
+          "type": "s"
+        },
+        "HD": {
+          "cell": "Data_Table!HD1",
+          "raw": "Sum essentielle Aminosyrer",
+          "type": "s"
+        },
+        "HE": {
+          "cell": "Data_Table!HE1",
+          "raw": "Sum ikke essentielle aminosyrer ",
+          "type": "s"
+        },
+        "HF": {
+          "cell": "Data_Table!HF1",
+          "raw": "Histamin",
+          "type": "s"
+        },
+        "HG": {
+          "cell": "Data_Table!HG1",
+          "raw": "Serotonin",
+          "type": "s"
+        },
+        "HH": {
+          "cell": "Data_Table!HH1",
+          "raw": "Cholin",
+          "type": "s"
+        },
+        "HI": {
+          "cell": "Data_Table!HI1",
+          "raw": "Tyramin",
+          "type": "s"
+        },
+        "HJ": {
+          "cell": "Data_Table!HJ1",
+          "raw": "Phenylethylamin",
+          "type": "s"
+        },
+        "HK": {
+          "cell": "Data_Table!HK1",
+          "raw": "Putrescin",
+          "type": "s"
+        },
+        "HL": {
+          "cell": "Data_Table!HL1",
+          "raw": "Cadaverin",
+          "type": "s"
+        },
+        "HM": {
+          "cell": "Data_Table!HM1",
+          "raw": "Spermin",
+          "type": "s"
+        },
+        "HN": {
+          "cell": "Data_Table!HN1",
+          "raw": "Spermidin",
+          "type": "s"
+        },
+        "HO": {
+          "cell": "Data_Table!HO1",
+          "raw": "Taurin",
+          "type": "s"
+        },
+        "HP": {
+          "cell": "Data_Table!HP1",
+          "raw": "Sum biogene aminer",
+          "type": "s"
+        },
+        "HQ": {
+          "cell": "Data_Table!HQ1",
+          "raw": "Koffein",
+          "type": "s"
+        },
+        "HR": {
+          "cell": "Data_Table!HR1",
+          "raw": "Residual",
+          "type": "s"
+        },
+        "HS": {
+          "cell": "Data_Table!HS1",
+          "raw": "Svind",
+          "type": "s"
+        },
+        "HT": {
+          "cell": "Data_Table!HT1",
+          "raw": "Nitrogen-til-protein faktor (Jones)",
+          "type": "s"
+        },
+        "HU": {
+          "cell": "Data_Table!HU1",
+          "raw": "Fedtsyrekonverteringsfaktor",
+          "type": "s"
+        },
+        "HV": {
+          "cell": "Data_Table!HV1",
+          "raw": "Massefylde",
+          "type": "s"
+        },
+        "HW": {
+          "cell": "Data_Table!HW1",
+          "raw": "pH",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 2,
+      "cells": {
+        "C": {
+          "cell": "Data_Table!C2",
+          "raw": "→ParameterName",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Data_Table!D2",
+          "raw": "Energy (kJ)",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Data_Table!E2",
+          "raw": "Energy, labelling (kJ)",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Data_Table!F2",
+          "raw": "Energy (kcal)",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Data_Table!G2",
+          "raw": "Energy, labelling (kcal)",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Data_Table!H2",
+          "raw": "Protein",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Data_Table!I2",
+          "raw": "Protein from Amino Acids",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Data_Table!J2",
+          "raw": "Protein, labeling",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Data_Table!K2",
+          "raw": "Carbohydrate by difference",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Data_Table!L2",
+          "raw": "Available carbohydrates",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Data_Table!M2",
+          "raw": "Available carbohydrate, labelling",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Data_Table!N2",
+          "raw": "Dietary fibre",
+          "type": "s"
+        },
+        "O": {
+          "cell": "Data_Table!O2",
+          "raw": "Fat",
+          "type": "s"
+        },
+        "P": {
+          "cell": "Data_Table!P2",
+          "raw": "Alcohol",
+          "type": "s"
+        },
+        "Q": {
+          "cell": "Data_Table!Q2",
+          "raw": "Salt labelling",
+          "type": "s"
+        },
+        "R": {
+          "cell": "Data_Table!R2",
+          "raw": "Ash",
+          "type": "s"
+        },
+        "S": {
+          "cell": "Data_Table!S2",
+          "raw": "Dry matter",
+          "type": "s"
+        },
+        "T": {
+          "cell": "Data_Table!T2",
+          "raw": "Water",
+          "type": "s"
+        },
+        "U": {
+          "cell": "Data_Table!U2",
+          "raw": "Vitamin A",
+          "type": "s"
+        },
+        "V": {
+          "cell": "Data_Table!V2",
+          "raw": "Retinol",
+          "type": "s"
+        },
+        "W": {
+          "cell": "Data_Table!W2",
+          "raw": "beta-Carotene",
+          "type": "s"
+        },
+        "X": {
+          "cell": "Data_Table!X2",
+          "raw": "cis-beta-Caroten",
+          "type": "s"
+        },
+        "Y": {
+          "cell": "Data_Table!Y2",
+          "raw": "Vitamin D",
+          "type": "s"
+        },
+        "Z": {
+          "cell": "Data_Table!Z2",
+          "raw": "Vitamin D3",
+          "type": "s"
+        },
+        "AA": {
+          "cell": "Data_Table!AA2",
+          "raw": "Vitamin D2",
+          "type": "s"
+        },
+        "AB": {
+          "cell": "Data_Table!AB2",
+          "raw": "25-hydroxy vitamin D3 ",
+          "type": "s"
+        },
+        "AC": {
+          "cell": "Data_Table!AC2",
+          "raw": "25-hydroxy Vitamin D2",
+          "type": "s"
+        },
+        "AD": {
+          "cell": "Data_Table!AD2",
+          "raw": "Vitamin E",
+          "type": "s"
+        },
+        "AE": {
+          "cell": "Data_Table!AE2",
+          "raw": "alpha-Tocopherol",
+          "type": "s"
+        },
+        "AF": {
+          "cell": "Data_Table!AF2",
+          "raw": "beta-Tocopherol",
+          "type": "s"
+        },
+        "AG": {
+          "cell": "Data_Table!AG2",
+          "raw": "gamma-Tocopherol",
+          "type": "s"
+        },
+        "AH": {
+          "cell": "Data_Table!AH2",
+          "raw": "delta-Tocopherol",
+          "type": "s"
+        },
+        "AI": {
+          "cell": "Data_Table!AI2",
+          "raw": "alpha-Tocotrienol",
+          "type": "s"
+        },
+        "AJ": {
+          "cell": "Data_Table!AJ2",
+          "raw": "Vitamin K",
+          "type": "s"
+        },
+        "AK": {
+          "cell": "Data_Table!AK2",
+          "raw": "Vitamin K1",
+          "type": "s"
+        },
+        "AL": {
+          "cell": "Data_Table!AL2",
+          "raw": "Vitamin K2",
+          "type": "s"
+        },
+        "AM": {
+          "cell": "Data_Table!AM2",
+          "raw": "Menaquinone 4",
+          "type": "s"
+        },
+        "AN": {
+          "cell": "Data_Table!AN2",
+          "raw": "Menaquinone 5",
+          "type": "s"
+        },
+        "AO": {
+          "cell": "Data_Table!AO2",
+          "raw": "Menaquinone 6",
+          "type": "s"
+        },
+        "AP": {
+          "cell": "Data_Table!AP2",
+          "raw": "Menaquinone 7",
+          "type": "s"
+        },
+        "AQ": {
+          "cell": "Data_Table!AQ2",
+          "raw": "Menaquinone 8",
+          "type": "s"
+        },
+        "AR": {
+          "cell": "Data_Table!AR2",
+          "raw": "Menaquinone 9",
+          "type": "s"
+        },
+        "AS": {
+          "cell": "Data_Table!AS2",
+          "raw": "Menaquinone 10",
+          "type": "s"
+        },
+        "AT": {
+          "cell": "Data_Table!AT2",
+          "raw": "Thiamin (Vitamin B1)",
+          "type": "s"
+        },
+        "AU": {
+          "cell": "Data_Table!AU2",
+          "raw": "Thiamine",
+          "type": "s"
+        },
+        "AV": {
+          "cell": "Data_Table!AV2",
+          "raw": "Riboflavin (Vitamin B2)",
+          "type": "s"
+        },
+        "AW": {
+          "cell": "Data_Table!AW2",
+          "raw": "Niacin equivalent",
+          "type": "s"
+        },
+        "AX": {
+          "cell": "Data_Table!AX2",
+          "raw": "Niacin",
+          "type": "s"
+        },
+        "AY": {
+          "cell": "Data_Table!AY2",
+          "raw": "Vitamin B6",
+          "type": "s"
+        },
+        "AZ": {
+          "cell": "Data_Table!AZ2",
+          "raw": "Pantothenic acid",
+          "type": "s"
+        },
+        "BA": {
+          "cell": "Data_Table!BA2",
+          "raw": "Biotin",
+          "type": "s"
+        },
+        "BB": {
+          "cell": "Data_Table!BB2",
+          "raw": "Folate",
+          "type": "s"
+        },
+        "BC": {
+          "cell": "Data_Table!BC2",
+          "raw": "Folate, free",
+          "type": "s"
+        },
+        "BD": {
+          "cell": "Data_Table!BD2",
+          "raw": "Vitamin B12",
+          "type": "s"
+        },
+        "BE": {
+          "cell": "Data_Table!BE2",
+          "raw": "Vitamin C",
+          "type": "s"
+        },
+        "BF": {
+          "cell": "Data_Table!BF2",
+          "raw": "Ascorbic acid",
+          "type": "s"
+        },
+        "BG": {
+          "cell": "Data_Table!BG2",
+          "raw": "Dehydroascorbic acid",
+          "type": "s"
+        },
+        "BH": {
+          "cell": "Data_Table!BH2",
+          "raw": "Sodium",
+          "type": "s"
+        },
+        "BI": {
+          "cell": "Data_Table!BI2",
+          "raw": "Potassium",
+          "type": "s"
+        },
+        "BJ": {
+          "cell": "Data_Table!BJ2",
+          "raw": "Calcium",
+          "type": "s"
+        },
+        "BK": {
+          "cell": "Data_Table!BK2",
+          "raw": "Magnesium",
+          "type": "s"
+        },
+        "BL": {
+          "cell": "Data_Table!BL2",
+          "raw": "Rubidium",
+          "type": "s"
+        },
+        "BM": {
+          "cell": "Data_Table!BM2",
+          "raw": "Iron",
+          "type": "s"
+        },
+        "BN": {
+          "cell": "Data_Table!BN2",
+          "raw": "Copper",
+          "type": "s"
+        },
+        "BO": {
+          "cell": "Data_Table!BO2",
+          "raw": "Zinc",
+          "type": "s"
+        },
+        "BP": {
+          "cell": "Data_Table!BP2",
+          "raw": "Manganese",
+          "type": "s"
+        },
+        "BQ": {
+          "cell": "Data_Table!BQ2",
+          "raw": "Chromium",
+          "type": "s"
+        },
+        "BR": {
+          "cell": "Data_Table!BR2",
+          "raw": "Molybdenum",
+          "type": "s"
+        },
+        "BS": {
+          "cell": "Data_Table!BS2",
+          "raw": "Cobalt",
+          "type": "s"
+        },
+        "BT": {
+          "cell": "Data_Table!BT2",
+          "raw": "Selenium",
+          "type": "s"
+        },
+        "BU": {
+          "cell": "Data_Table!BU2",
+          "raw": "Aluminum",
+          "type": "s"
+        },
+        "BV": {
+          "cell": "Data_Table!BV2",
+          "raw": "Silicon",
+          "type": "s"
+        },
+        "BW": {
+          "cell": "Data_Table!BW2",
+          "raw": "Boron",
+          "type": "s"
+        },
+        "BX": {
+          "cell": "Data_Table!BX2",
+          "raw": "Phosphorus",
+          "type": "s"
+        },
+        "BY": {
+          "cell": "Data_Table!BY2",
+          "raw": "Fluoride",
+          "type": "s"
+        },
+        "BZ": {
+          "cell": "Data_Table!BZ2",
+          "raw": "Chloride",
+          "type": "s"
+        },
+        "CA": {
+          "cell": "Data_Table!CA2",
+          "raw": "Bromide",
+          "type": "s"
+        },
+        "CB": {
+          "cell": "Data_Table!CB2",
+          "raw": "Iodine",
+          "type": "s"
+        },
+        "CC": {
+          "cell": "Data_Table!CC2",
+          "raw": "Sulfur",
+          "type": "s"
+        },
+        "CD": {
+          "cell": "Data_Table!CD2",
+          "raw": "Nickel",
+          "type": "s"
+        },
+        "CE": {
+          "cell": "Data_Table!CE2",
+          "raw": "Mercury",
+          "type": "s"
+        },
+        "CF": {
+          "cell": "Data_Table!CF2",
+          "raw": "Arsenic",
+          "type": "s"
+        },
+        "CG": {
+          "cell": "Data_Table!CG2",
+          "raw": "Cadmium",
+          "type": "s"
+        },
+        "CH": {
+          "cell": "Data_Table!CH2",
+          "raw": "Lead",
+          "type": "s"
+        },
+        "CI": {
+          "cell": "Data_Table!CI2",
+          "raw": "Tin",
+          "type": "s"
+        },
+        "CJ": {
+          "cell": "Data_Table!CJ2",
+          "raw": "Sum minerals",
+          "type": "s"
+        },
+        "CK": {
+          "cell": "Data_Table!CK2",
+          "raw": "Fructose",
+          "type": "s"
+        },
+        "CL": {
+          "cell": "Data_Table!CL2",
+          "raw": "Galactose",
+          "type": "s"
+        },
+        "CM": {
+          "cell": "Data_Table!CM2",
+          "raw": "Glucose",
+          "type": "s"
+        },
+        "CN": {
+          "cell": "Data_Table!CN2",
+          "raw": "Sum monosaccharides",
+          "type": "s"
+        },
+        "CO": {
+          "cell": "Data_Table!CO2",
+          "raw": "Lactose",
+          "type": "s"
+        },
+        "CP": {
+          "cell": "Data_Table!CP2",
+          "raw": "Maltose",
+          "type": "s"
+        },
+        "CQ": {
+          "cell": "Data_Table!CQ2",
+          "raw": "Sucrose",
+          "type": "s"
+        },
+        "CR": {
+          "cell": "Data_Table!CR2",
+          "raw": "Sum disaccharides",
+          "type": "s"
+        },
+        "CS": {
+          "cell": "Data_Table!CS2",
+          "raw": "Raffinose",
+          "type": "s"
+        },
+        "CT": {
+          "cell": "Data_Table!CT2",
+          "raw": "Sum sugars",
+          "type": "s"
+        },
+        "CU": {
+          "cell": "Data_Table!CU2",
+          "raw": "Added Sugar",
+          "type": "s"
+        },
+        "CV": {
+          "cell": "Data_Table!CV2",
+          "raw": "Free Sugars",
+          "type": "s"
+        },
+        "CW": {
+          "cell": "Data_Table!CW2",
+          "raw": "Sorbitol",
+          "type": "s"
+        },
+        "CX": {
+          "cell": "Data_Table!CX2",
+          "raw": "Mannitol",
+          "type": "s"
+        },
+        "CY": {
+          "cell": "Data_Table!CY2",
+          "raw": "Inositol",
+          "type": "s"
+        },
+        "CZ": {
+          "cell": "Data_Table!CZ2",
+          "raw": "Maltitol",
+          "type": "s"
+        },
+        "DA": {
+          "cell": "Data_Table!DA2",
+          "raw": "Isomalt",
+          "type": "s"
+        },
+        "DB": {
+          "cell": "Data_Table!DB2",
+          "raw": "Xylitol",
+          "type": "s"
+        },
+        "DC": {
+          "cell": "Data_Table!DC2",
+          "raw": "Lactitol",
+          "type": "s"
+        },
+        "DD": {
+          "cell": "Data_Table!DD2",
+          "raw": "Sum sugar alcohols",
+          "type": "s"
+        },
+        "DE": {
+          "cell": "Data_Table!DE2",
+          "raw": "Starch/Glycogen",
+          "type": "s"
+        },
+        "DF": {
+          "cell": "Data_Table!DF2",
+          "raw": "Cellulose",
+          "type": "s"
+        },
+        "DG": {
+          "cell": "Data_Table!DG2",
+          "raw": "Lignin",
+          "type": "s"
+        },
+        "DH": {
+          "cell": "Data_Table!DH2",
+          "raw": "Insoluble dietary fibers",
+          "type": "s"
+        },
+        "DI": {
+          "cell": "Data_Table!DI2",
+          "raw": "High molecular weight soluble dietary fibre ",
+          "type": "s"
+        },
+        "DJ": {
+          "cell": "Data_Table!DJ2",
+          "raw": "Low molecular weight soluble dietary fibre ",
+          "type": "s"
+        },
+        "DK": {
+          "cell": "Data_Table!DK2",
+          "raw": "Crude fibre",
+          "type": "s"
+        },
+        "DL": {
+          "cell": "Data_Table!DL2",
+          "raw": "Neutral detergent fibre",
+          "type": "s"
+        },
+        "DM": {
+          "cell": "Data_Table!DM2",
+          "raw": "L-lactic acid",
+          "type": "s"
+        },
+        "DN": {
+          "cell": "Data_Table!DN2",
+          "raw": "D-lactic acid",
+          "type": "s"
+        },
+        "DO": {
+          "cell": "Data_Table!DO2",
+          "raw": "Lactic acid",
+          "type": "s"
+        },
+        "DP": {
+          "cell": "Data_Table!DP2",
+          "raw": "Citric acid",
+          "type": "s"
+        },
+        "DQ": {
+          "cell": "Data_Table!DQ2",
+          "raw": "Oxalic acid",
+          "type": "s"
+        },
+        "DR": {
+          "cell": "Data_Table!DR2",
+          "raw": "Acetic acid",
+          "type": "s"
+        },
+        "DS": {
+          "cell": "Data_Table!DS2",
+          "raw": "Propionic acid",
+          "type": "s"
+        },
+        "DT": {
+          "cell": "Data_Table!DT2",
+          "raw": "Benzoic acid",
+          "type": "s"
+        },
+        "DU": {
+          "cell": "Data_Table!DU2",
+          "raw": "Sum organic acids",
+          "type": "s"
+        },
+        "DV": {
+          "cell": "Data_Table!DV2",
+          "raw": "C4:0",
+          "type": "s"
+        },
+        "DW": {
+          "cell": "Data_Table!DW2",
+          "raw": "C6:0",
+          "type": "s"
+        },
+        "DX": {
+          "cell": "Data_Table!DX2",
+          "raw": "C8:0",
+          "type": "s"
+        },
+        "DY": {
+          "cell": "Data_Table!DY2",
+          "raw": "C10:0",
+          "type": "s"
+        },
+        "DZ": {
+          "cell": "Data_Table!DZ2",
+          "raw": "C12:0",
+          "type": "s"
+        },
+        "EA": {
+          "cell": "Data_Table!EA2",
+          "raw": "C13:0",
+          "type": "s"
+        },
+        "EB": {
+          "cell": "Data_Table!EB2",
+          "raw": "C14:0",
+          "type": "s"
+        },
+        "EC": {
+          "cell": "Data_Table!EC2",
+          "raw": "C15:0",
+          "type": "s"
+        },
+        "ED": {
+          "cell": "Data_Table!ED2",
+          "raw": "C16:0",
+          "type": "s"
+        },
+        "EE": {
+          "cell": "Data_Table!EE2",
+          "raw": "C17:0",
+          "type": "s"
+        },
+        "EF": {
+          "cell": "Data_Table!EF2",
+          "raw": "C18:0",
+          "type": "s"
+        },
+        "EG": {
+          "cell": "Data_Table!EG2",
+          "raw": "C20:0",
+          "type": "s"
+        },
+        "EH": {
+          "cell": "Data_Table!EH2",
+          "raw": "C21:0",
+          "type": "s"
+        },
+        "EI": {
+          "cell": "Data_Table!EI2",
+          "raw": "C22:0",
+          "type": "s"
+        },
+        "EJ": {
+          "cell": "Data_Table!EJ2",
+          "raw": "C23:0",
+          "type": "s"
+        },
+        "EK": {
+          "cell": "Data_Table!EK2",
+          "raw": "C24:0",
+          "type": "s"
+        },
+        "EL": {
+          "cell": "Data_Table!EL2",
+          "raw": "C12:1,n-1",
+          "type": "s"
+        },
+        "EM": {
+          "cell": "Data_Table!EM2",
+          "raw": "C14:1,n-5",
+          "type": "s"
+        },
+        "EN": {
+          "cell": "Data_Table!EN2",
+          "raw": "C15:1,n-5",
+          "type": "s"
+        },
+        "EO": {
+          "cell": "Data_Table!EO2",
+          "raw": "C16:1,n-7",
+          "type": "s"
+        },
+        "EP": {
+          "cell": "Data_Table!EP2",
+          "raw": "C17:1,n-7",
+          "type": "s"
+        },
+        "EQ": {
+          "cell": "Data_Table!EQ2",
+          "raw": "C18:1,n-7",
+          "type": "s"
+        },
+        "ER": {
+          "cell": "Data_Table!ER2",
+          "raw": "C18:1,n-9",
+          "type": "s"
+        },
+        "ES": {
+          "cell": "Data_Table!ES2",
+          "raw": "C18:1,n-12",
+          "type": "s"
+        },
+        "ET": {
+          "cell": "Data_Table!ET2",
+          "raw": "C20:1,n-9",
+          "type": "s"
+        },
+        "EU": {
+          "cell": "Data_Table!EU2",
+          "raw": "C20:1,n-11",
+          "type": "s"
+        },
+        "EV": {
+          "cell": "Data_Table!EV2",
+          "raw": "C20:1,n-15",
+          "type": "s"
+        },
+        "EW": {
+          "cell": "Data_Table!EW2",
+          "raw": "C22:1,n-9",
+          "type": "s"
+        },
+        "EX": {
+          "cell": "Data_Table!EX2",
+          "raw": "C22:1,n-11",
+          "type": "s"
+        },
+        "EY": {
+          "cell": "Data_Table!EY2",
+          "raw": "C24:1,n-9",
+          "type": "s"
+        },
+        "EZ": {
+          "cell": "Data_Table!EZ2",
+          "raw": "C14:1,n-5,trans",
+          "type": "s"
+        },
+        "FA": {
+          "cell": "Data_Table!FA2",
+          "raw": "C16:1,n-7,trans",
+          "type": "s"
+        },
+        "FB": {
+          "cell": "Data_Table!FB2",
+          "raw": "C18:1,trans",
+          "type": "s"
+        },
+        "FC": {
+          "cell": "Data_Table!FC2",
+          "raw": "C20:1,trans",
+          "type": "s"
+        },
+        "FD": {
+          "cell": "Data_Table!FD2",
+          "raw": "C22:1,trans",
+          "type": "s"
+        },
+        "FE": {
+          "cell": "Data_Table!FE2",
+          "raw": "C18:2,n-6",
+          "type": "s"
+        },
+        "FF": {
+          "cell": "Data_Table!FF2",
+          "raw": "C18:2,conjugated",
+          "type": "s"
+        },
+        "FG": {
+          "cell": "Data_Table!FG2",
+          "raw": "C18:3,n-3",
+          "type": "s"
+        },
+        "FH": {
+          "cell": "Data_Table!FH2",
+          "raw": "C18:3,n-6",
+          "type": "s"
+        },
+        "FI": {
+          "cell": "Data_Table!FI2",
+          "raw": "C18:4,n-3",
+          "type": "s"
+        },
+        "FJ": {
+          "cell": "Data_Table!FJ2",
+          "raw": "C20:2,n-6",
+          "type": "s"
+        },
+        "FK": {
+          "cell": "Data_Table!FK2",
+          "raw": "C20:3,n-3",
+          "type": "s"
+        },
+        "FL": {
+          "cell": "Data_Table!FL2",
+          "raw": "C20:3,n-6",
+          "type": "s"
+        },
+        "FM": {
+          "cell": "Data_Table!FM2",
+          "raw": "C20:4,n-3",
+          "type": "s"
+        },
+        "FN": {
+          "cell": "Data_Table!FN2",
+          "raw": "C20:4,n-6",
+          "type": "s"
+        },
+        "FO": {
+          "cell": "Data_Table!FO2",
+          "raw": "C20:5,n-3",
+          "type": "s"
+        },
+        "FP": {
+          "cell": "Data_Table!FP2",
+          "raw": "C21:5,n-3",
+          "type": "s"
+        },
+        "FQ": {
+          "cell": "Data_Table!FQ2",
+          "raw": "C22:2,n-6",
+          "type": "s"
+        },
+        "FR": {
+          "cell": "Data_Table!FR2",
+          "raw": "C22:3,n-3",
+          "type": "s"
+        },
+        "FS": {
+          "cell": "Data_Table!FS2",
+          "raw": "C22:4,n-6",
+          "type": "s"
+        },
+        "FT": {
+          "cell": "Data_Table!FT2",
+          "raw": "C22:5,n-3",
+          "type": "s"
+        },
+        "FU": {
+          "cell": "Data_Table!FU2",
+          "raw": "C22:5,n-6",
+          "type": "s"
+        },
+        "FV": {
+          "cell": "Data_Table!FV2",
+          "raw": "C22:6,n-3",
+          "type": "s"
+        },
+        "FW": {
+          "cell": "Data_Table!FW2",
+          "raw": "C18:2,trans",
+          "type": "s"
+        },
+        "FX": {
+          "cell": "Data_Table!FX2",
+          "raw": "C18:3,trans",
+          "type": "s"
+        },
+        "FY": {
+          "cell": "Data_Table!FY2",
+          "raw": "Other fatty acids",
+          "type": "s"
+        },
+        "FZ": {
+          "cell": "Data_Table!FZ2",
+          "raw": "Sum saturated fatty acids",
+          "type": "s"
+        },
+        "GA": {
+          "cell": "Data_Table!GA2",
+          "raw": "Sum monounsaturated fatty acids",
+          "type": "s"
+        },
+        "GB": {
+          "cell": "Data_Table!GB2",
+          "raw": "Sum polyunsaturated fatty acids",
+          "type": "s"
+        },
+        "GC": {
+          "cell": "Data_Table!GC2",
+          "raw": "Sum trans fatty acids",
+          "type": "s"
+        },
+        "GD": {
+          "cell": "Data_Table!GD2",
+          "raw": "Sum fatty acids below the detection limit",
+          "type": "s"
+        },
+        "GE": {
+          "cell": "Data_Table!GE2",
+          "raw": "Sum fatty acids",
+          "type": "s"
+        },
+        "GF": {
+          "cell": "Data_Table!GF2",
+          "raw": "Sum n-3 fatty acids",
+          "type": "s"
+        },
+        "GG": {
+          "cell": "Data_Table!GG2",
+          "raw": "Sum n-6 fatty acids",
+          "type": "s"
+        },
+        "GH": {
+          "cell": "Data_Table!GH2",
+          "raw": "Cholesterol",
+          "type": "s"
+        },
+        "GI": {
+          "cell": "Data_Table!GI2",
+          "raw": "Nitrogen",
+          "type": "s"
+        },
+        "GJ": {
+          "cell": "Data_Table!GJ2",
+          "raw": "Isoleucine",
+          "type": "s"
+        },
+        "GK": {
+          "cell": "Data_Table!GK2",
+          "raw": "Leucine",
+          "type": "s"
+        },
+        "GL": {
+          "cell": "Data_Table!GL2",
+          "raw": "Lysine",
+          "type": "s"
+        },
+        "GM": {
+          "cell": "Data_Table!GM2",
+          "raw": "Methionine",
+          "type": "s"
+        },
+        "GN": {
+          "cell": "Data_Table!GN2",
+          "raw": "Cystine",
+          "type": "s"
+        },
+        "GO": {
+          "cell": "Data_Table!GO2",
+          "raw": "Phenylalanine",
+          "type": "s"
+        },
+        "GP": {
+          "cell": "Data_Table!GP2",
+          "raw": "Tyrosine",
+          "type": "s"
+        },
+        "GQ": {
+          "cell": "Data_Table!GQ2",
+          "raw": "Threonine",
+          "type": "s"
+        },
+        "GR": {
+          "cell": "Data_Table!GR2",
+          "raw": "Tryptophan",
+          "type": "s"
+        },
+        "GS": {
+          "cell": "Data_Table!GS2",
+          "raw": "Valine",
+          "type": "s"
+        },
+        "GT": {
+          "cell": "Data_Table!GT2",
+          "raw": "Arginine",
+          "type": "s"
+        },
+        "GU": {
+          "cell": "Data_Table!GU2",
+          "raw": "Histidine",
+          "type": "s"
+        },
+        "GV": {
+          "cell": "Data_Table!GV2",
+          "raw": "Alanine",
+          "type": "s"
+        },
+        "GW": {
+          "cell": "Data_Table!GW2",
+          "raw": "Aspartic acid",
+          "type": "s"
+        },
+        "GX": {
+          "cell": "Data_Table!GX2",
+          "raw": "Glutamic acid",
+          "type": "s"
+        },
+        "GY": {
+          "cell": "Data_Table!GY2",
+          "raw": "Glycine",
+          "type": "s"
+        },
+        "GZ": {
+          "cell": "Data_Table!GZ2",
+          "raw": "Proline",
+          "type": "s"
+        },
+        "HA": {
+          "cell": "Data_Table!HA2",
+          "raw": "Serine",
+          "type": "s"
+        },
+        "HB": {
+          "cell": "Data_Table!HB2",
+          "raw": "Hydroxyproline",
+          "type": "s"
+        },
+        "HC": {
+          "cell": "Data_Table!HC2",
+          "raw": "Ornithine",
+          "type": "s"
+        },
+        "HD": {
+          "cell": "Data_Table!HD2",
+          "raw": "Sum essential amino acids",
+          "type": "s"
+        },
+        "HE": {
+          "cell": "Data_Table!HE2",
+          "raw": "Sum non-essential amino acids",
+          "type": "s"
+        },
+        "HF": {
+          "cell": "Data_Table!HF2",
+          "raw": "Histamine",
+          "type": "s"
+        },
+        "HG": {
+          "cell": "Data_Table!HG2",
+          "raw": "Serotonin",
+          "type": "s"
+        },
+        "HH": {
+          "cell": "Data_Table!HH2",
+          "raw": "Choline",
+          "type": "s"
+        },
+        "HI": {
+          "cell": "Data_Table!HI2",
+          "raw": "Tyramine",
+          "type": "s"
+        },
+        "HJ": {
+          "cell": "Data_Table!HJ2",
+          "raw": "Phenylethylamine",
+          "type": "s"
+        },
+        "HK": {
+          "cell": "Data_Table!HK2",
+          "raw": "Putrescine",
+          "type": "s"
+        },
+        "HL": {
+          "cell": "Data_Table!HL2",
+          "raw": "Cadaverine",
+          "type": "s"
+        },
+        "HM": {
+          "cell": "Data_Table!HM2",
+          "raw": "Spermine",
+          "type": "s"
+        },
+        "HN": {
+          "cell": "Data_Table!HN2",
+          "raw": "Spermidine",
+          "type": "s"
+        },
+        "HO": {
+          "cell": "Data_Table!HO2",
+          "raw": "Taurine",
+          "type": "s"
+        },
+        "HP": {
+          "cell": "Data_Table!HP2",
+          "raw": "Sum biogenic amines",
+          "type": "s"
+        },
+        "HQ": {
+          "cell": "Data_Table!HQ2",
+          "raw": "Caffeine",
+          "type": "s"
+        },
+        "HR": {
+          "cell": "Data_Table!HR2",
+          "raw": "Residual",
+          "type": "s"
+        },
+        "HS": {
+          "cell": "Data_Table!HS2",
+          "raw": "Waste",
+          "type": "s"
+        },
+        "HT": {
+          "cell": "Data_Table!HT2",
+          "raw": "Nitrogen conversion factor (Jones)",
+          "type": "s"
+        },
+        "HU": {
+          "cell": "Data_Table!HU2",
+          "raw": "Fatty acid conversion factor",
+          "type": "s"
+        },
+        "HV": {
+          "cell": "Data_Table!HV2",
+          "raw": "Density",
+          "type": "s"
+        },
+        "HW": {
+          "cell": "Data_Table!HW2",
+          "raw": "pH",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 3,
+      "cells": {
+        "C": {
+          "cell": "Data_Table!C3",
+          "raw": "→Unit",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Data_Table!D3",
+          "raw": "kJ/100g",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Data_Table!E3",
+          "raw": "kJ/100g",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Data_Table!F3",
+          "raw": "kcal/100 g",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Data_Table!G3",
+          "raw": "kcal/100 g",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Data_Table!H3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Data_Table!I3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Data_Table!J3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Data_Table!K3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Data_Table!L3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Data_Table!M3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Data_Table!N3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "O": {
+          "cell": "Data_Table!O3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "P": {
+          "cell": "Data_Table!P3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "Q": {
+          "cell": "Data_Table!Q3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "R": {
+          "cell": "Data_Table!R3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "S": {
+          "cell": "Data_Table!S3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "T": {
+          "cell": "Data_Table!T3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "U": {
+          "cell": "Data_Table!U3",
+          "raw": "RE (µg/100g)",
+          "type": "s"
+        },
+        "V": {
+          "cell": "Data_Table!V3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "W": {
+          "cell": "Data_Table!W3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "X": {
+          "cell": "Data_Table!X3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "Y": {
+          "cell": "Data_Table!Y3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "Z": {
+          "cell": "Data_Table!Z3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AA": {
+          "cell": "Data_Table!AA3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AB": {
+          "cell": "Data_Table!AB3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AC": {
+          "cell": "Data_Table!AC3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AD": {
+          "cell": "Data_Table!AD3",
+          "raw": "alfa-TE",
+          "type": "s"
+        },
+        "AE": {
+          "cell": "Data_Table!AE3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "AF": {
+          "cell": "Data_Table!AF3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "AG": {
+          "cell": "Data_Table!AG3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "AH": {
+          "cell": "Data_Table!AH3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "AI": {
+          "cell": "Data_Table!AI3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "AJ": {
+          "cell": "Data_Table!AJ3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AK": {
+          "cell": "Data_Table!AK3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AL": {
+          "cell": "Data_Table!AL3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AM": {
+          "cell": "Data_Table!AM3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AN": {
+          "cell": "Data_Table!AN3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AO": {
+          "cell": "Data_Table!AO3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AP": {
+          "cell": "Data_Table!AP3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AQ": {
+          "cell": "Data_Table!AQ3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AR": {
+          "cell": "Data_Table!AR3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AS": {
+          "cell": "Data_Table!AS3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "AT": {
+          "cell": "Data_Table!AT3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "AU": {
+          "cell": "Data_Table!AU3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "AV": {
+          "cell": "Data_Table!AV3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "AW": {
+          "cell": "Data_Table!AW3",
+          "raw": "NE",
+          "type": "s"
+        },
+        "AX": {
+          "cell": "Data_Table!AX3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "AY": {
+          "cell": "Data_Table!AY3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "AZ": {
+          "cell": "Data_Table!AZ3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BA": {
+          "cell": "Data_Table!BA3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BB": {
+          "cell": "Data_Table!BB3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BC": {
+          "cell": "Data_Table!BC3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BD": {
+          "cell": "Data_Table!BD3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BE": {
+          "cell": "Data_Table!BE3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BF": {
+          "cell": "Data_Table!BF3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BG": {
+          "cell": "Data_Table!BG3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BH": {
+          "cell": "Data_Table!BH3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BI": {
+          "cell": "Data_Table!BI3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BJ": {
+          "cell": "Data_Table!BJ3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BK": {
+          "cell": "Data_Table!BK3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BL": {
+          "cell": "Data_Table!BL3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BM": {
+          "cell": "Data_Table!BM3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BN": {
+          "cell": "Data_Table!BN3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BO": {
+          "cell": "Data_Table!BO3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BP": {
+          "cell": "Data_Table!BP3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BQ": {
+          "cell": "Data_Table!BQ3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BR": {
+          "cell": "Data_Table!BR3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BS": {
+          "cell": "Data_Table!BS3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BT": {
+          "cell": "Data_Table!BT3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BU": {
+          "cell": "Data_Table!BU3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BV": {
+          "cell": "Data_Table!BV3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BW": {
+          "cell": "Data_Table!BW3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BX": {
+          "cell": "Data_Table!BX3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "BY": {
+          "cell": "Data_Table!BY3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "BZ": {
+          "cell": "Data_Table!BZ3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "CA": {
+          "cell": "Data_Table!CA3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "CB": {
+          "cell": "Data_Table!CB3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "CC": {
+          "cell": "Data_Table!CC3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "CD": {
+          "cell": "Data_Table!CD3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "CE": {
+          "cell": "Data_Table!CE3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "CF": {
+          "cell": "Data_Table!CF3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "CG": {
+          "cell": "Data_Table!CG3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "CH": {
+          "cell": "Data_Table!CH3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "CI": {
+          "cell": "Data_Table!CI3",
+          "raw": "µg/100g",
+          "type": "s"
+        },
+        "CJ": {
+          "cell": "Data_Table!CJ3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "CK": {
+          "cell": "Data_Table!CK3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CL": {
+          "cell": "Data_Table!CL3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CM": {
+          "cell": "Data_Table!CM3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CN": {
+          "cell": "Data_Table!CN3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CO": {
+          "cell": "Data_Table!CO3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CP": {
+          "cell": "Data_Table!CP3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CQ": {
+          "cell": "Data_Table!CQ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CR": {
+          "cell": "Data_Table!CR3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CS": {
+          "cell": "Data_Table!CS3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CT": {
+          "cell": "Data_Table!CT3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CU": {
+          "cell": "Data_Table!CU3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CV": {
+          "cell": "Data_Table!CV3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CW": {
+          "cell": "Data_Table!CW3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CX": {
+          "cell": "Data_Table!CX3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CY": {
+          "cell": "Data_Table!CY3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "CZ": {
+          "cell": "Data_Table!CZ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DA": {
+          "cell": "Data_Table!DA3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DB": {
+          "cell": "Data_Table!DB3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DC": {
+          "cell": "Data_Table!DC3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DD": {
+          "cell": "Data_Table!DD3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DE": {
+          "cell": "Data_Table!DE3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DF": {
+          "cell": "Data_Table!DF3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DG": {
+          "cell": "Data_Table!DG3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DH": {
+          "cell": "Data_Table!DH3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DI": {
+          "cell": "Data_Table!DI3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DJ": {
+          "cell": "Data_Table!DJ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DK": {
+          "cell": "Data_Table!DK3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DL": {
+          "cell": "Data_Table!DL3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DM": {
+          "cell": "Data_Table!DM3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DN": {
+          "cell": "Data_Table!DN3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DO": {
+          "cell": "Data_Table!DO3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DP": {
+          "cell": "Data_Table!DP3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DQ": {
+          "cell": "Data_Table!DQ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DR": {
+          "cell": "Data_Table!DR3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DS": {
+          "cell": "Data_Table!DS3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DT": {
+          "cell": "Data_Table!DT3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "DU": {
+          "cell": "Data_Table!DU3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DV": {
+          "cell": "Data_Table!DV3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DW": {
+          "cell": "Data_Table!DW3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DX": {
+          "cell": "Data_Table!DX3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DY": {
+          "cell": "Data_Table!DY3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "DZ": {
+          "cell": "Data_Table!DZ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EA": {
+          "cell": "Data_Table!EA3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EB": {
+          "cell": "Data_Table!EB3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EC": {
+          "cell": "Data_Table!EC3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "ED": {
+          "cell": "Data_Table!ED3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EE": {
+          "cell": "Data_Table!EE3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EF": {
+          "cell": "Data_Table!EF3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EG": {
+          "cell": "Data_Table!EG3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EH": {
+          "cell": "Data_Table!EH3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EI": {
+          "cell": "Data_Table!EI3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EJ": {
+          "cell": "Data_Table!EJ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EK": {
+          "cell": "Data_Table!EK3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EL": {
+          "cell": "Data_Table!EL3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EM": {
+          "cell": "Data_Table!EM3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EN": {
+          "cell": "Data_Table!EN3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EO": {
+          "cell": "Data_Table!EO3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EP": {
+          "cell": "Data_Table!EP3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EQ": {
+          "cell": "Data_Table!EQ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "ER": {
+          "cell": "Data_Table!ER3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "ES": {
+          "cell": "Data_Table!ES3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "ET": {
+          "cell": "Data_Table!ET3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EU": {
+          "cell": "Data_Table!EU3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EV": {
+          "cell": "Data_Table!EV3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EW": {
+          "cell": "Data_Table!EW3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EX": {
+          "cell": "Data_Table!EX3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EY": {
+          "cell": "Data_Table!EY3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "EZ": {
+          "cell": "Data_Table!EZ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FA": {
+          "cell": "Data_Table!FA3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FB": {
+          "cell": "Data_Table!FB3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FC": {
+          "cell": "Data_Table!FC3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FD": {
+          "cell": "Data_Table!FD3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FE": {
+          "cell": "Data_Table!FE3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FF": {
+          "cell": "Data_Table!FF3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FG": {
+          "cell": "Data_Table!FG3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FH": {
+          "cell": "Data_Table!FH3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FI": {
+          "cell": "Data_Table!FI3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FJ": {
+          "cell": "Data_Table!FJ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FK": {
+          "cell": "Data_Table!FK3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FL": {
+          "cell": "Data_Table!FL3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FM": {
+          "cell": "Data_Table!FM3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FN": {
+          "cell": "Data_Table!FN3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FO": {
+          "cell": "Data_Table!FO3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FP": {
+          "cell": "Data_Table!FP3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FQ": {
+          "cell": "Data_Table!FQ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FR": {
+          "cell": "Data_Table!FR3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FS": {
+          "cell": "Data_Table!FS3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FT": {
+          "cell": "Data_Table!FT3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FU": {
+          "cell": "Data_Table!FU3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FV": {
+          "cell": "Data_Table!FV3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FW": {
+          "cell": "Data_Table!FW3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FX": {
+          "cell": "Data_Table!FX3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FY": {
+          "cell": "Data_Table!FY3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "FZ": {
+          "cell": "Data_Table!FZ3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "GA": {
+          "cell": "Data_Table!GA3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "GB": {
+          "cell": "Data_Table!GB3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "GC": {
+          "cell": "Data_Table!GC3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "GD": {
+          "cell": "Data_Table!GD3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "GE": {
+          "cell": "Data_Table!GE3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "GF": {
+          "cell": "Data_Table!GF3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "GG": {
+          "cell": "Data_Table!GG3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "GH": {
+          "cell": "Data_Table!GH3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GI": {
+          "cell": "Data_Table!GI3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "GJ": {
+          "cell": "Data_Table!GJ3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GK": {
+          "cell": "Data_Table!GK3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GL": {
+          "cell": "Data_Table!GL3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GM": {
+          "cell": "Data_Table!GM3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GN": {
+          "cell": "Data_Table!GN3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GO": {
+          "cell": "Data_Table!GO3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GP": {
+          "cell": "Data_Table!GP3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GQ": {
+          "cell": "Data_Table!GQ3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GR": {
+          "cell": "Data_Table!GR3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GS": {
+          "cell": "Data_Table!GS3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GT": {
+          "cell": "Data_Table!GT3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GU": {
+          "cell": "Data_Table!GU3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GV": {
+          "cell": "Data_Table!GV3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GW": {
+          "cell": "Data_Table!GW3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GX": {
+          "cell": "Data_Table!GX3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GY": {
+          "cell": "Data_Table!GY3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "GZ": {
+          "cell": "Data_Table!GZ3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HA": {
+          "cell": "Data_Table!HA3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HB": {
+          "cell": "Data_Table!HB3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HC": {
+          "cell": "Data_Table!HC3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HD": {
+          "cell": "Data_Table!HD3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HE": {
+          "cell": "Data_Table!HE3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HF": {
+          "cell": "Data_Table!HF3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HG": {
+          "cell": "Data_Table!HG3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HH": {
+          "cell": "Data_Table!HH3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HI": {
+          "cell": "Data_Table!HI3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HJ": {
+          "cell": "Data_Table!HJ3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HK": {
+          "cell": "Data_Table!HK3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HL": {
+          "cell": "Data_Table!HL3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HM": {
+          "cell": "Data_Table!HM3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HN": {
+          "cell": "Data_Table!HN3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HO": {
+          "cell": "Data_Table!HO3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HP": {
+          "cell": "Data_Table!HP3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HQ": {
+          "cell": "Data_Table!HQ3",
+          "raw": "mg/100g",
+          "type": "s"
+        },
+        "HR": {
+          "cell": "Data_Table!HR3",
+          "raw": "g/100g",
+          "type": "s"
+        },
+        "HS": {
+          "cell": "Data_Table!HS3",
+          "raw": "%",
+          "type": "s"
+        },
+        "HT": {
+          "cell": "Data_Table!HT3",
+          "raw": "No Unit",
+          "type": "s"
+        },
+        "HU": {
+          "cell": "Data_Table!HU3",
+          "raw": "No Unit",
+          "type": "s"
+        },
+        "HV": {
+          "cell": "Data_Table!HV3",
+          "raw": "g/ml",
+          "type": "s"
+        },
+        "HW": {
+          "cell": "Data_Table!HW3",
+          "raw": "No Unit",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 4,
+      "cells": {
+        "A": {
+          "cell": "Data_Table!A4",
+          "raw": "↓FødevareNavn",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Data_Table!B4",
+          "raw": "↓FoodName",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Data_Table!C4",
+          "raw": "↓FoodID/→ParameterID",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Data_Table!D4",
+          "raw": "137",
+          "type": "n"
+        },
+        "E": {
+          "cell": "Data_Table!E4",
+          "raw": "316",
+          "type": "n"
+        },
+        "F": {
+          "cell": "Data_Table!F4",
+          "raw": "356",
+          "type": "n"
+        },
+        "G": {
+          "cell": "Data_Table!G4",
+          "raw": "359",
+          "type": "n"
+        },
+        "H": {
+          "cell": "Data_Table!H4",
+          "raw": "218",
+          "type": "n"
+        },
+        "I": {
+          "cell": "Data_Table!I4",
+          "raw": "421",
+          "type": "n"
+        },
+        "J": {
+          "cell": "Data_Table!J4",
+          "raw": "317",
+          "type": "n"
+        },
+        "K": {
+          "cell": "Data_Table!K4",
+          "raw": "170",
+          "type": "n"
+        },
+        "L": {
+          "cell": "Data_Table!L4",
+          "raw": "172",
+          "type": "n"
+        },
+        "M": {
+          "cell": "Data_Table!M4",
+          "raw": "318",
+          "type": "n"
+        },
+        "N": {
+          "cell": "Data_Table!N4",
+          "raw": "168",
+          "type": "n"
+        },
+        "O": {
+          "cell": "Data_Table!O4",
+          "raw": "141",
+          "type": "n"
+        },
+        "P": {
+          "cell": "Data_Table!P4",
+          "raw": "19",
+          "type": "n"
+        },
+        "Q": {
+          "cell": "Data_Table!Q4",
+          "raw": "327",
+          "type": "n"
+        },
+        "R": {
+          "cell": "Data_Table!R4",
+          "raw": "33",
+          "type": "n"
+        },
+        "S": {
+          "cell": "Data_Table!S4",
+          "raw": "265",
+          "type": "n"
+        },
+        "T": {
+          "cell": "Data_Table!T4",
+          "raw": "268",
+          "type": "n"
+        },
+        "U": {
+          "cell": "Data_Table!U4",
+          "raw": "12",
+          "type": "n"
+        },
+        "V": {
+          "cell": "Data_Table!V4",
+          "raw": "225",
+          "type": "n"
+        },
+        "W": {
+          "cell": "Data_Table!W4",
+          "raw": "303",
+          "type": "n"
+        },
+        "X": {
+          "cell": "Data_Table!X4",
+          "raw": "440",
+          "type": "n"
+        },
+        "Y": {
+          "cell": "Data_Table!Y4",
+          "raw": "126",
+          "type": "n"
+        },
+        "Z": {
+          "cell": "Data_Table!Z4",
+          "raw": "128",
+          "type": "n"
+        },
+        "AA": {
+          "cell": "Data_Table!AA4",
+          "raw": "127",
+          "type": "n"
+        },
+        "AB": {
+          "cell": "Data_Table!AB4",
+          "raw": "11",
+          "type": "n"
+        },
+        "AC": {
+          "cell": "Data_Table!AC4",
+          "raw": "354",
+          "type": "n"
+        },
+        "AD": {
+          "cell": "Data_Table!AD4",
+          "raw": "135",
+          "type": "n"
+        },
+        "AE": {
+          "cell": "Data_Table!AE4",
+          "raw": "276",
+          "type": "n"
+        },
+        "AF": {
+          "cell": "Data_Table!AF4",
+          "raw": "279",
+          "type": "n"
+        },
+        "AG": {
+          "cell": "Data_Table!AG4",
+          "raw": "286",
+          "type": "n"
+        },
+        "AH": {
+          "cell": "Data_Table!AH4",
+          "raw": "282",
+          "type": "n"
+        },
+        "AI": {
+          "cell": "Data_Table!AI4",
+          "raw": "277",
+          "type": "n"
+        },
+        "AJ": {
+          "cell": "Data_Table!AJ4",
+          "raw": "442",
+          "type": "n"
+        },
+        "AK": {
+          "cell": "Data_Table!AK4",
+          "raw": "164",
+          "type": "n"
+        },
+        "AL": {
+          "cell": "Data_Table!AL4",
+          "raw": "441",
+          "type": "n"
+        },
+        "AM": {
+          "cell": "Data_Table!AM4",
+          "raw": "433",
+          "type": "n"
+        },
+        "AN": {
+          "cell": "Data_Table!AN4",
+          "raw": "434",
+          "type": "n"
+        },
+        "AO": {
+          "cell": "Data_Table!AO4",
+          "raw": "435",
+          "type": "n"
+        },
+        "AP": {
+          "cell": "Data_Table!AP4",
+          "raw": "436",
+          "type": "n"
+        },
+        "AQ": {
+          "cell": "Data_Table!AQ4",
+          "raw": "437",
+          "type": "n"
+        },
+        "AR": {
+          "cell": "Data_Table!AR4",
+          "raw": "438",
+          "type": "n"
+        },
+        "AS": {
+          "cell": "Data_Table!AS4",
+          "raw": "439",
+          "type": "n"
+        },
+        "AT": {
+          "cell": "Data_Table!AT4",
+          "raw": "37",
+          "type": "n"
+        },
+        "AU": {
+          "cell": "Data_Table!AU4",
+          "raw": "36",
+          "type": "n"
+        },
+        "AV": {
+          "cell": "Data_Table!AV4",
+          "raw": "39",
+          "type": "n"
+        },
+        "AW": {
+          "cell": "Data_Table!AW4",
+          "raw": "203",
+          "type": "n"
+        },
+        "AX": {
+          "cell": "Data_Table!AX4",
+          "raw": "294",
+          "type": "n"
+        },
+        "AY": {
+          "cell": "Data_Table!AY4",
+          "raw": "40",
+          "type": "n"
+        },
+        "AZ": {
+          "cell": "Data_Table!AZ4",
+          "raw": "210",
+          "type": "n"
+        },
+        "BA": {
+          "cell": "Data_Table!BA4",
+          "raw": "42",
+          "type": "n"
+        },
+        "BB": {
+          "cell": "Data_Table!BB4",
+          "raw": "143",
+          "type": "n"
+        },
+        "BC": {
+          "cell": "Data_Table!BC4",
+          "raw": "145",
+          "type": "n"
+        },
+        "BD": {
+          "cell": "Data_Table!BD4",
+          "raw": "38",
+          "type": "n"
+        },
+        "BE": {
+          "cell": "Data_Table!BE4",
+          "raw": "47",
+          "type": "n"
+        },
+        "BF": {
+          "cell": "Data_Table!BF4",
+          "raw": "175",
+          "type": "n"
+        },
+        "BG": {
+          "cell": "Data_Table!BG4",
+          "raw": "177",
+          "type": "n"
+        },
+        "BH": {
+          "cell": "Data_Table!BH4",
+          "raw": "201",
+          "type": "n"
+        },
+        "BI": {
+          "cell": "Data_Table!BI4",
+          "raw": "165",
+          "type": "n"
+        },
+        "BJ": {
+          "cell": "Data_Table!BJ4",
+          "raw": "108",
+          "type": "n"
+        },
+        "BK": {
+          "cell": "Data_Table!BK4",
+          "raw": "184",
+          "type": "n"
+        },
+        "BL": {
+          "cell": "Data_Table!BL4",
+          "raw": "227",
+          "type": "n"
+        },
+        "BM": {
+          "cell": "Data_Table!BM4",
+          "raw": "162",
+          "type": "n"
+        },
+        "BN": {
+          "cell": "Data_Table!BN4",
+          "raw": "166",
+          "type": "n"
+        },
+        "BO": {
+          "cell": "Data_Table!BO4",
+          "raw": "274",
+          "type": "n"
+        },
+        "BP": {
+          "cell": "Data_Table!BP4",
+          "raw": "187",
+          "type": "n"
+        },
+        "BQ": {
+          "cell": "Data_Table!BQ4",
+          "raw": "117",
+          "type": "n"
+        },
+        "BR": {
+          "cell": "Data_Table!BR4",
+          "raw": "190",
+          "type": "n"
+        },
+        "BS": {
+          "cell": "Data_Table!BS4",
+          "raw": "120",
+          "type": "n"
+        },
+        "BT": {
+          "cell": "Data_Table!BT4",
+          "raw": "230",
+          "type": "n"
+        },
+        "BU": {
+          "cell": "Data_Table!BU4",
+          "raw": "20",
+          "type": "n"
+        },
+        "BV": {
+          "cell": "Data_Table!BV4",
+          "raw": "234",
+          "type": "n"
+        },
+        "BW": {
+          "cell": "Data_Table!BW4",
+          "raw": "44",
+          "type": "n"
+        },
+        "BX": {
+          "cell": "Data_Table!BX4",
+          "raw": "214",
+          "type": "n"
+        },
+        "BY": {
+          "cell": "Data_Table!BY4",
+          "raw": "142",
+          "type": "n"
+        },
+        "BZ": {
+          "cell": "Data_Table!BZ4",
+          "raw": "114",
+          "type": "n"
+        },
+        "CA": {
+          "cell": "Data_Table!CA4",
+          "raw": "46",
+          "type": "n"
+        },
+        "CB": {
+          "cell": "Data_Table!CB4",
+          "raw": "163",
+          "type": "n"
+        },
+        "CC": {
+          "cell": "Data_Table!CC4",
+          "raw": "253",
+          "type": "n"
+        },
+        "CD": {
+          "cell": "Data_Table!CD4",
+          "raw": "204",
+          "type": "n"
+        },
+        "CE": {
+          "cell": "Data_Table!CE4",
+          "raw": "174",
+          "type": "n"
+        },
+        "CF": {
+          "cell": "Data_Table!CF4",
+          "raw": "32",
+          "type": "n"
+        },
+        "CG": {
+          "cell": "Data_Table!CG4",
+          "raw": "107",
+          "type": "n"
+        },
+        "CH": {
+          "cell": "Data_Table!CH4",
+          "raw": "43",
+          "type": "n"
+        },
+        "CI": {
+          "cell": "Data_Table!CI4",
+          "raw": "260",
+          "type": "n"
+        },
+        "CJ": {
+          "cell": "Data_Table!CJ4",
+          "raw": "443",
+          "type": "n"
+        },
+        "CK": {
+          "cell": "Data_Table!CK4",
+          "raw": "146",
+          "type": "n"
+        },
+        "CL": {
+          "cell": "Data_Table!CL4",
+          "raw": "148",
+          "type": "n"
+        },
+        "CM": {
+          "cell": "Data_Table!CM4",
+          "raw": "149",
+          "type": "n"
+        },
+        "CN": {
+          "cell": "Data_Table!CN4",
+          "raw": "191",
+          "type": "n"
+        },
+        "CO": {
+          "cell": "Data_Table!CO4",
+          "raw": "179",
+          "type": "n"
+        },
+        "CP": {
+          "cell": "Data_Table!CP4",
+          "raw": "185",
+          "type": "n"
+        },
+        "CQ": {
+          "cell": "Data_Table!CQ4",
+          "raw": "228",
+          "type": "n"
+        },
+        "CR": {
+          "cell": "Data_Table!CR4",
+          "raw": "18",
+          "type": "n"
+        },
+        "CS": {
+          "cell": "Data_Table!CS4",
+          "raw": "222",
+          "type": "n"
+        },
+        "CT": {
+          "cell": "Data_Table!CT4",
+          "raw": "245",
+          "type": "n"
+        },
+        "CU": {
+          "cell": "Data_Table!CU4",
+          "raw": "417",
+          "type": "n"
+        },
+        "CV": {
+          "cell": "Data_Table!CV4",
+          "raw": "418",
+          "type": "n"
+        },
+        "CW": {
+          "cell": "Data_Table!CW4",
+          "raw": "237",
+          "type": "n"
+        },
+        "CX": {
+          "cell": "Data_Table!CX4",
+          "raw": "188",
+          "type": "n"
+        },
+        "CY": {
+          "cell": "Data_Table!CY4",
+          "raw": "160",
+          "type": "n"
+        },
+        "CZ": {
+          "cell": "Data_Table!CZ4",
+          "raw": "343",
+          "type": "n"
+        },
+        "DA": {
+          "cell": "Data_Table!DA4",
+          "raw": "344",
+          "type": "n"
+        },
+        "DB": {
+          "cell": "Data_Table!DB4",
+          "raw": "445",
+          "type": "n"
+        },
+        "DC": {
+          "cell": "Data_Table!DC4",
+          "raw": "446",
+          "type": "n"
+        },
+        "DD": {
+          "cell": "Data_Table!DD4",
+          "raw": "244",
+          "type": "n"
+        },
+        "DE": {
+          "cell": "Data_Table!DE4",
+          "raw": "243",
+          "type": "n"
+        },
+        "DF": {
+          "cell": "Data_Table!DF4",
+          "raw": "112",
+          "type": "n"
+        },
+        "DG": {
+          "cell": "Data_Table!DG4",
+          "raw": "181",
+          "type": "n"
+        },
+        "DH": {
+          "cell": "Data_Table!DH4",
+          "raw": "414",
+          "type": "n"
+        },
+        "DI": {
+          "cell": "Data_Table!DI4",
+          "raw": "415",
+          "type": "n"
+        },
+        "DJ": {
+          "cell": "Data_Table!DJ4",
+          "raw": "416",
+          "type": "n"
+        },
+        "DK": {
+          "cell": "Data_Table!DK4",
+          "raw": "123",
+          "type": "n"
+        },
+        "DL": {
+          "cell": "Data_Table!DL4",
+          "raw": "202",
+          "type": "n"
+        },
+        "DM": {
+          "cell": "Data_Table!DM4",
+          "raw": "178",
+          "type": "n"
+        },
+        "DN": {
+          "cell": "Data_Table!DN4",
+          "raw": "125",
+          "type": "n"
+        },
+        "DO": {
+          "cell": "Data_Table!DO4",
+          "raw": "192",
+          "type": "n"
+        },
+        "DP": {
+          "cell": "Data_Table!DP4",
+          "raw": "119",
+          "type": "n"
+        },
+        "DQ": {
+          "cell": "Data_Table!DQ4",
+          "raw": "209",
+          "type": "n"
+        },
+        "DR": {
+          "cell": "Data_Table!DR4",
+          "raw": "136",
+          "type": "n"
+        },
+        "DS": {
+          "cell": "Data_Table!DS4",
+          "raw": "217",
+          "type": "n"
+        },
+        "DT": {
+          "cell": "Data_Table!DT4",
+          "raw": "41",
+          "type": "n"
+        },
+        "DU": {
+          "cell": "Data_Table!DU4",
+          "raw": "208",
+          "type": "n"
+        },
+        "DV": {
+          "cell": "Data_Table!DV4",
+          "raw": "103",
+          "type": "n"
+        },
+        "DW": {
+          "cell": "Data_Table!DW4",
+          "raw": "104",
+          "type": "n"
+        },
+        "DX": {
+          "cell": "Data_Table!DX4",
+          "raw": "105",
+          "type": "n"
+        },
+        "DY": {
+          "cell": "Data_Table!DY4",
+          "raw": "48",
+          "type": "n"
+        },
+        "DZ": {
+          "cell": "Data_Table!DZ4",
+          "raw": "49",
+          "type": "n"
+        },
+        "EA": {
+          "cell": "Data_Table!EA4",
+          "raw": "50",
+          "type": "n"
+        },
+        "EB": {
+          "cell": "Data_Table!EB4",
+          "raw": "51",
+          "type": "n"
+        },
+        "EC": {
+          "cell": "Data_Table!EC4",
+          "raw": "56",
+          "type": "n"
+        },
+        "ED": {
+          "cell": "Data_Table!ED4",
+          "raw": "58",
+          "type": "n"
+        },
+        "EE": {
+          "cell": "Data_Table!EE4",
+          "raw": "63",
+          "type": "n"
+        },
+        "EF": {
+          "cell": "Data_Table!EF4",
+          "raw": "65",
+          "type": "n"
+        },
+        "EG": {
+          "cell": "Data_Table!EG4",
+          "raw": "77",
+          "type": "n"
+        },
+        "EH": {
+          "cell": "Data_Table!EH4",
+          "raw": "409",
+          "type": "n"
+        },
+        "EI": {
+          "cell": "Data_Table!EI4",
+          "raw": "89",
+          "type": "n"
+        },
+        "EJ": {
+          "cell": "Data_Table!EJ4",
+          "raw": "413",
+          "type": "n"
+        },
+        "EK": {
+          "cell": "Data_Table!EK4",
+          "raw": "100",
+          "type": "n"
+        },
+        "EL": {
+          "cell": "Data_Table!EL4",
+          "raw": "401",
+          "type": "n"
+        },
+        "EM": {
+          "cell": "Data_Table!EM4",
+          "raw": "52",
+          "type": "n"
+        },
+        "EN": {
+          "cell": "Data_Table!EN4",
+          "raw": "57",
+          "type": "n"
+        },
+        "EO": {
+          "cell": "Data_Table!EO4",
+          "raw": "59",
+          "type": "n"
+        },
+        "EP": {
+          "cell": "Data_Table!EP4",
+          "raw": "64",
+          "type": "n"
+        },
+        "EQ": {
+          "cell": "Data_Table!EQ4",
+          "raw": "66",
+          "type": "n"
+        },
+        "ER": {
+          "cell": "Data_Table!ER4",
+          "raw": "67",
+          "type": "n"
+        },
+        "ES": {
+          "cell": "Data_Table!ES4",
+          "raw": "425",
+          "type": "n"
+        },
+        "ET": {
+          "cell": "Data_Table!ET4",
+          "raw": "347",
+          "type": "n"
+        },
+        "EU": {
+          "cell": "Data_Table!EU4",
+          "raw": "78",
+          "type": "n"
+        },
+        "EV": {
+          "cell": "Data_Table!EV4",
+          "raw": "424",
+          "type": "n"
+        },
+        "EW": {
+          "cell": "Data_Table!EW4",
+          "raw": "92",
+          "type": "n"
+        },
+        "EX": {
+          "cell": "Data_Table!EX4",
+          "raw": "90",
+          "type": "n"
+        },
+        "EY": {
+          "cell": "Data_Table!EY4",
+          "raw": "101",
+          "type": "n"
+        },
+        "EZ": {
+          "cell": "Data_Table!EZ4",
+          "raw": "53",
+          "type": "n"
+        },
+        "FA": {
+          "cell": "Data_Table!FA4",
+          "raw": "60",
+          "type": "n"
+        },
+        "FB": {
+          "cell": "Data_Table!FB4",
+          "raw": "70",
+          "type": "n"
+        },
+        "FC": {
+          "cell": "Data_Table!FC4",
+          "raw": "79",
+          "type": "n"
+        },
+        "FD": {
+          "cell": "Data_Table!FD4",
+          "raw": "93",
+          "type": "n"
+        },
+        "FE": {
+          "cell": "Data_Table!FE4",
+          "raw": "71",
+          "type": "n"
+        },
+        "FF": {
+          "cell": "Data_Table!FF4",
+          "raw": "72",
+          "type": "n"
+        },
+        "FG": {
+          "cell": "Data_Table!FG4",
+          "raw": "74",
+          "type": "n"
+        },
+        "FH": {
+          "cell": "Data_Table!FH4",
+          "raw": "75",
+          "type": "n"
+        },
+        "FI": {
+          "cell": "Data_Table!FI4",
+          "raw": "76",
+          "type": "n"
+        },
+        "FJ": {
+          "cell": "Data_Table!FJ4",
+          "raw": "80",
+          "type": "n"
+        },
+        "FK": {
+          "cell": "Data_Table!FK4",
+          "raw": "82",
+          "type": "n"
+        },
+        "FL": {
+          "cell": "Data_Table!FL4",
+          "raw": "85",
+          "type": "n"
+        },
+        "FM": {
+          "cell": "Data_Table!FM4",
+          "raw": "349",
+          "type": "n"
+        },
+        "FN": {
+          "cell": "Data_Table!FN4",
+          "raw": "86",
+          "type": "n"
+        },
+        "FO": {
+          "cell": "Data_Table!FO4",
+          "raw": "87",
+          "type": "n"
+        },
+        "FP": {
+          "cell": "Data_Table!FP4",
+          "raw": "428",
+          "type": "n"
+        },
+        "FQ": {
+          "cell": "Data_Table!FQ4",
+          "raw": "410",
+          "type": "n"
+        },
+        "FR": {
+          "cell": "Data_Table!FR4",
+          "raw": "426",
+          "type": "n"
+        },
+        "FS": {
+          "cell": "Data_Table!FS4",
+          "raw": "411",
+          "type": "n"
+        },
+        "FT": {
+          "cell": "Data_Table!FT4",
+          "raw": "98",
+          "type": "n"
+        },
+        "FU": {
+          "cell": "Data_Table!FU4",
+          "raw": "412",
+          "type": "n"
+        },
+        "FV": {
+          "cell": "Data_Table!FV4",
+          "raw": "99",
+          "type": "n"
+        },
+        "FW": {
+          "cell": "Data_Table!FW4",
+          "raw": "73",
+          "type": "n"
+        },
+        "FX": {
+          "cell": "Data_Table!FX4",
+          "raw": "355",
+          "type": "n"
+        },
+        "FY": {
+          "cell": "Data_Table!FY4",
+          "raw": "24",
+          "type": "n"
+        },
+        "FZ": {
+          "cell": "Data_Table!FZ4",
+          "raw": "248",
+          "type": "n"
+        },
+        "GA": {
+          "cell": "Data_Table!GA4",
+          "raw": "247",
+          "type": "n"
+        },
+        "GB": {
+          "cell": "Data_Table!GB4",
+          "raw": "251",
+          "type": "n"
+        },
+        "GC": {
+          "cell": "Data_Table!GC4",
+          "raw": "261",
+          "type": "n"
+        },
+        "GD": {
+          "cell": "Data_Table!GD4",
+          "raw": "427",
+          "type": "n"
+        },
+        "GE": {
+          "cell": "Data_Table!GE4",
+          "raw": "340",
+          "type": "n"
+        },
+        "GF": {
+          "cell": "Data_Table!GF4",
+          "raw": "249",
+          "type": "n"
+        },
+        "GG": {
+          "cell": "Data_Table!GG4",
+          "raw": "250",
+          "type": "n"
+        },
+        "GH": {
+          "cell": "Data_Table!GH4",
+          "raw": "115",
+          "type": "n"
+        },
+        "GI": {
+          "cell": "Data_Table!GI4",
+          "raw": "300",
+          "type": "n"
+        },
+        "GJ": {
+          "cell": "Data_Table!GJ4",
+          "raw": "161",
+          "type": "n"
+        },
+        "GK": {
+          "cell": "Data_Table!GK4",
+          "raw": "180",
+          "type": "n"
+        },
+        "GL": {
+          "cell": "Data_Table!GL4",
+          "raw": "183",
+          "type": "n"
+        },
+        "GM": {
+          "cell": "Data_Table!GM4",
+          "raw": "189",
+          "type": "n"
+        },
+        "GN": {
+          "cell": "Data_Table!GN4",
+          "raw": "124",
+          "type": "n"
+        },
+        "GO": {
+          "cell": "Data_Table!GO4",
+          "raw": "211",
+          "type": "n"
+        },
+        "GP": {
+          "cell": "Data_Table!GP4",
+          "raw": "264",
+          "type": "n"
+        },
+        "GQ": {
+          "cell": "Data_Table!GQ4",
+          "raw": "258",
+          "type": "n"
+        },
+        "GR": {
+          "cell": "Data_Table!GR4",
+          "raw": "262",
+          "type": "n"
+        },
+        "GS": {
+          "cell": "Data_Table!GS4",
+          "raw": "266",
+          "type": "n"
+        },
+        "GT": {
+          "cell": "Data_Table!GT4",
+          "raw": "31",
+          "type": "n"
+        },
+        "GU": {
+          "cell": "Data_Table!GU4",
+          "raw": "159",
+          "type": "n"
+        },
+        "GV": {
+          "cell": "Data_Table!GV4",
+          "raw": "17",
+          "type": "n"
+        },
+        "GW": {
+          "cell": "Data_Table!GW4",
+          "raw": "34",
+          "type": "n"
+        },
+        "GX": {
+          "cell": "Data_Table!GX4",
+          "raw": "150",
+          "type": "n"
+        },
+        "GY": {
+          "cell": "Data_Table!GY4",
+          "raw": "153",
+          "type": "n"
+        },
+        "GZ": {
+          "cell": "Data_Table!GZ4",
+          "raw": "216",
+          "type": "n"
+        },
+        "HA": {
+          "cell": "Data_Table!HA4",
+          "raw": "231",
+          "type": "n"
+        },
+        "HB": {
+          "cell": "Data_Table!HB4",
+          "raw": "400",
+          "type": "n"
+        },
+        "HC": {
+          "cell": "Data_Table!HC4",
+          "raw": "423",
+          "type": "n"
+        },
+        "HD": {
+          "cell": "Data_Table!HD4",
+          "raw": "430",
+          "type": "n"
+        },
+        "HE": {
+          "cell": "Data_Table!HE4",
+          "raw": "431",
+          "type": "n"
+        },
+        "HF": {
+          "cell": "Data_Table!HF4",
+          "raw": "158",
+          "type": "n"
+        },
+        "HG": {
+          "cell": "Data_Table!HG4",
+          "raw": "232",
+          "type": "n"
+        },
+        "HH": {
+          "cell": "Data_Table!HH4",
+          "raw": "116",
+          "type": "n"
+        },
+        "HI": {
+          "cell": "Data_Table!HI4",
+          "raw": "263",
+          "type": "n"
+        },
+        "HJ": {
+          "cell": "Data_Table!HJ4",
+          "raw": "212",
+          "type": "n"
+        },
+        "HK": {
+          "cell": "Data_Table!HK4",
+          "raw": "221",
+          "type": "n"
+        },
+        "HL": {
+          "cell": "Data_Table!HL4",
+          "raw": "106",
+          "type": "n"
+        },
+        "HM": {
+          "cell": "Data_Table!HM4",
+          "raw": "239",
+          "type": "n"
+        },
+        "HN": {
+          "cell": "Data_Table!HN4",
+          "raw": "238",
+          "type": "n"
+        },
+        "HO": {
+          "cell": "Data_Table!HO4",
+          "raw": "255",
+          "type": "n"
+        },
+        "HP": {
+          "cell": "Data_Table!HP4",
+          "raw": "422",
+          "type": "n"
+        },
+        "HQ": {
+          "cell": "Data_Table!HQ4",
+          "raw": "121",
+          "type": "n"
+        },
+        "HR": {
+          "cell": "Data_Table!HR4",
+          "raw": "444",
+          "type": "n"
+        },
+        "HS": {
+          "cell": "Data_Table!HS4",
+          "raw": "252",
+          "type": "n"
+        },
+        "HT": {
+          "cell": "Data_Table!HT4",
+          "raw": "219",
+          "type": "n"
+        },
+        "HU": {
+          "cell": "Data_Table!HU4",
+          "raw": "140",
+          "type": "n"
+        },
+        "HV": {
+          "cell": "Data_Table!HV4",
+          "raw": "363",
+          "type": "n"
+        },
+        "HW": {
+          "cell": "Data_Table!HW4",
+          "raw": "432",
+          "type": "n"
+        },
+        "HX": {
+          "cell": "Data_Table!HX4",
+          "raw": "↓FoodGroupID",
+          "type": "s"
+        },
+        "HY": {
+          "cell": "Data_Table!HY4",
+          "raw": "↓FødevareGruppe",
+          "type": "s"
+        },
+        "HZ": {
+          "cell": "Data_Table!HZ4",
+          "raw": "↓FoodGroup",
+          "type": "s"
+        },
+        "IA": {
+          "cell": "Data_Table!IA4",
+          "raw": "↓EurofirFoodGroup",
+          "type": "s"
+        }
+      }
+    }
+  ],
+  "normalizedHeaders": [
+    {
+      "row": 1,
+      "cells": {
+        "A": {
+          "cell": "Data_Normalised!A1",
+          "raw": "FoodID",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Data_Normalised!B1",
+          "raw": "FødevareNavn",
+          "type": "s"
+        },
+        "C": {
+          "cell": "Data_Normalised!C1",
+          "raw": "FoodName",
+          "type": "s"
+        },
+        "D": {
+          "cell": "Data_Normalised!D1",
+          "raw": "ParameterID",
+          "type": "s"
+        },
+        "E": {
+          "cell": "Data_Normalised!E1",
+          "raw": "ParameterNavn",
+          "type": "s"
+        },
+        "F": {
+          "cell": "Data_Normalised!F1",
+          "raw": "ParameterName",
+          "type": "s"
+        },
+        "G": {
+          "cell": "Data_Normalised!G1",
+          "raw": "SortKey",
+          "type": "s"
+        },
+        "H": {
+          "cell": "Data_Normalised!H1",
+          "raw": "ResVal",
+          "type": "s"
+        },
+        "I": {
+          "cell": "Data_Normalised!I1",
+          "raw": "Min",
+          "type": "s"
+        },
+        "J": {
+          "cell": "Data_Normalised!J1",
+          "raw": "Max",
+          "type": "s"
+        },
+        "K": {
+          "cell": "Data_Normalised!K1",
+          "raw": "Median",
+          "type": "s"
+        },
+        "L": {
+          "cell": "Data_Normalised!L1",
+          "raw": "NumberOfDeterminations",
+          "type": "s"
+        },
+        "M": {
+          "cell": "Data_Normalised!M1",
+          "raw": "Source",
+          "type": "s"
+        },
+        "N": {
+          "cell": "Data_Normalised!N1",
+          "raw": "SourceFood",
+          "type": "s"
+        }
+      }
+    }
+  ],
+  "readme": [
+    {
+      "row": 1,
+      "cells": {
+        "A": {
+          "cell": "Readme!A1",
+          "raw": "Ophavsret og copyright",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B1",
+          "raw": "Copyright - this is a translation of the Danish text. It is the Danish text that is legally valid.",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 2,
+      "cells": {
+        "A": {
+          "cell": "Readme!A2",
+          "raw": "DTU Fødevareinstituttet stiller materialet på http://fcdb.fooddata.dk gratis til rådighed for brugerne. Der ligger mange timers arbejde bag både indhold og teknisk udformning, og det håber vi at, I som brugere værdsætter.",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B2",
+          "raw": "DTU Food Institute makes the material available at http://fcdb.fooddata.dk free of charge to users. There are many hours of work behind both content and technical design, and we hope that you, as users, appreciate this.",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 3,
+      "cells": {
+        "A": {
+          "cell": "Readme!A3",
+          "raw": "Alle tekster og al grafik i samtlige biblioteker på http://fcdb.fooddata.dk er beskyttet af gældende dansk lov om ophavsret og det europæiske direktiv om kopieringsrettigheder i informationssamfundet (EC Directive 2001/29 of May 22, 2001 on Copyright in the Information Society).",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B3",
+          "raw": "All texts and graphics in all libraries at http://fcdb.fooddata.dk are protected by the applicable Danish copyright law and the European directive on copying rights in the information society (EC Directive 2001/29 of May 22, 2001 on Copyright in the Information Society).",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 4,
+      "cells": {
+        "A": {
+          "cell": "Readme!A4",
+          "raw": "Data og tekster fra http://fcdb.fooddata.dk må ikke kopieres eller på anden måde gengives uden tydelig kildeangivelse.",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B4",
+          "raw": "Data and texts from http://fcdb.fooddata.dk may not be copied or otherwise reproduced without clear source information.",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 5,
+      "cells": {
+        "A": {
+          "cell": "Readme!A5",
+          "raw": "Forslag til kildeangivelse er:",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B5",
+          "raw": "Suggestions for reference are:",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 6,
+      "cells": {
+        "A": {
+          "cell": "Readme!A6",
+          "raw": "Lang:",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B6",
+          "raw": "Long:",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 7,
+      "cells": {
+        "A": {
+          "cell": "Readme!A7",
+          "raw": "Den Danske Fødevaredatabase (http://fcdb.fooddata.dk), version 6.1, Maj 2026\nFødevareinstituttet, Danmarks Tekniske Universitet",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B7",
+          "raw": "The Danish Food Composition Database (http://fcdb.fooddata.dk), version 6.1, May 2026\nThe Food Institute, Technical University of Denmark",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 8,
+      "cells": {
+        "A": {
+          "cell": "Readme!A8",
+          "raw": "Kort:",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B8",
+          "raw": "Short:",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 9,
+      "cells": {
+        "A": {
+          "cell": "Readme!A9",
+          "raw": "© Den Danske Fødevaredatabase (http://fcdb.fooddata.dk ),version 6.1, Maj 2026.",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B9",
+          "raw": "© The Danish Food Composition Database (http://fcdb.fooddata.dk), version 6.1, May 2026.",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 10,
+      "cells": {
+        "A": {
+          "cell": "Readme!A10",
+          "raw": "Versionsnummer og dato vil skifte som nye versioner af Fødevaredatabanken udgives.",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B10",
+          "raw": "Version number and date will change as new versions of the Food Database are published.",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 11,
+      "cells": {
+        "A": {
+          "cell": "Readme!A11",
+          "raw": "Datasæt og dokumentation for Den Danske Fødevaredatabase kan downloades fra DTU Data's repository på https://doi.org/10.11583/DTU.32312844. Datasættet udgives under open source licensen CC-BY 4.0.",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B11",
+          "raw": "Datasets and documentation for the Danish Food Composition Database can be downloaded from DTU Data's repository at https://doi.org/10.11583/DTU.32312844. The dataset is published under the open source license CC-BY 4.0.",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 12,
+      "cells": {
+        "A": {
+          "cell": "Readme!A12",
+          "raw": null,
+          "type": "n"
+        },
+        "B": {
+          "cell": "Readme!B12",
+          "raw": null,
+          "type": "n"
+        }
+      }
+    },
+    {
+      "row": 13,
+      "cells": {
+        "A": {
+          "cell": "Readme!A13",
+          "raw": "Ansvarsfraskrivelse",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B13",
+          "raw": "Disclaimer",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 14,
+      "cells": {
+        "A": {
+          "cell": "Readme!A14",
+          "raw": "DTU Fødevareinstituttet har med dette netsted til hensigt at lette borgernes adgang til information om næringsstofferne i de fødevarer, vi spiser. Det tilstræbes, at oplysningerne er så korrekte og ajourførte som muligt. Eventuelle fejl søges rettet.",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B14",
+          "raw": "DTU Food Institute intends to facilitate citizens' access to information about the nutrients in the foods we eat. The aim is that the information is as correct and up-to-date as possible. Any errors should be corrected.",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 15,
+      "cells": {
+        "A": {
+          "cell": "Readme!A15",
+          "raw": "Det er klart, at fødevaredatabasen ikke bliver til alene ved en dansk indsats, dertil er de økonomiske omkostninger alene til fødevareanalyser alt for store, selv set over en længere årrække. Der er derfor i et vist omfang hentet data fra andre landes fødevaredatabaser. Fødevareinstituttet kan derfor ikke give garantier vedrørende nøjagtigheden, rækkefølgen, betimeligheden eller fuldstændigheden af disse data.",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B15",
+          "raw": "It is clear that the food composition database does not only come about through a Danish effort, for that the economic costs alone for food analyzes are too great, even over a number of years. Data has therefore to some extent been extracted from other countries' food composition databases. The Food Institute can therefore not provide guarantees regarding the accuracy, order, timeliness or completeness of these data.",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 16,
+      "cells": {
+        "A": {
+          "cell": "Readme!A16",
+          "raw": "Fødevareinstituttet påtager sig ligeledes intet ansvar for de præsenterede data og den efterfølgende anvendelse heraf, herunder anvendelse i programmel og link fra andre databaser. Der kan således ikke gøres erstatningsansvar gældende, hverken for direkte eller indirekte tab for f.eks. driftstab og avancetab.",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B16",
+          "raw": "The Food Institute also assumes no responsibility for the data presented and the subsequent use thereof, including use in software and links from other databases. Thus, no liability can be made for either direct or indirect losses for example operating loss and loss of profit.",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 17,
+      "cells": {
+        "A": {
+          "cell": "Readme!A17",
+          "raw": "Oplysningerne i dette dokument/websted er alene beregnet til almen orientering. ",
+          "type": "s"
+        },
+        "B": {
+          "cell": "Readme!B17",
+          "raw": "The information in this document/website is for general information purposes only.",
+          "type": "s"
+        }
+      }
+    },
+    {
+      "row": 18,
+      "cells": {
+        "A": {
+          "cell": "Readme!A18",
+          "raw": null,
+          "type": "n"
+        },
+        "B": {
+          "cell": "Readme!B18",
+          "raw": null,
+          "type": "n"
+        }
+      }
+    },
+    {
+      "row": 19,
+      "cells": {
+        "A": {
+          "cell": "Readme!A19",
+          "raw": null,
+          "type": "n"
+        },
+        "B": {
+          "cell": "Readme!B19",
+          "raw": null,
+          "type": "n"
+        }
+      }
+    },
+    {
+      "row": 20,
+      "cells": {
+        "A": {
+          "cell": "Readme!A20",
+          "raw": null,
+          "type": "n"
+        },
+        "B": {
+          "cell": "Readme!B20",
+          "raw": null,
+          "type": "n"
+        }
+      }
+    }
+  ]
+}
