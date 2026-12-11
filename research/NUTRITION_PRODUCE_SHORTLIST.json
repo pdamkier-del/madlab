@@ -1,0 +1,1508 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "status": "manual identity/form shortlist; not approved nutrient mappings",
+  "source": {
+    "release": "DTU FCDB 6.1",
+    "doi": "https://doi.org/10.11583/DTU.32312844",
+    "license": "CC BY 4.0",
+    "attribution": "Langwagen, M., Jakobsen, J. & Poulsen, A. (2026), The Danish Food Composition Database, version 6.1, May 2026, National Food Institute, Technical University of Denmark.",
+    "indexRef": "750a514f961ada3093032162b8e977ac603a34bf",
+    "candidateBlob": "91744eaac0df7cb2f52b43e4f741f956a4ab7f9b"
+  },
+  "counts": {
+    "rows": 69,
+    "direct": 67,
+    "conditional": 2,
+    "approved": 0
+  },
+  "rows": [
+    {
+      "catalogId": "ing-gulerod",
+      "name": "Gulerod",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "24",
+      "sourceName": "Gulerod, uspec., rå",
+      "sourceCell": "Food!A19",
+      "reason": "Unspecified generic raw row preferred; origin/season-specific and processed variants not automatic.",
+      "otherLeads": [
+        {
+          "foodId": "559",
+          "name": "Gulerod, dansk, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "606",
+          "name": "Gulerod, importeret, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "410",
+          "name": "Gulerod, konserves",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "502",
+          "name": "Gulerod, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-pastinak",
+      "name": "Pastinak",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "937",
+      "sourceName": "Pastinak, rå",
+      "sourceCell": "Food!A664",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1752",
+          "name": "Pastinak, dansk, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1762",
+          "name": "Pastinak, importeret, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-persillerod",
+      "name": "Persillerod",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "976",
+      "sourceName": "Persillerod, rå",
+      "sourceCell": "Food!A693",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-bladselleri",
+      "name": "Bladselleri",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "13",
+      "sourceName": "Bladselleri, rå",
+      "sourceCell": "Food!A12",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-roedbede",
+      "name": "Rødbede",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "43",
+      "sourceName": "Rødbede, rå",
+      "sourceCell": "Food!A36",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1390",
+          "name": "Rødbede, dansk, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "492",
+          "name": "Rødbede, konserves, uden tilsat sukker",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "621",
+          "name": "Rødbede, konserves",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-jordskok",
+      "name": "Jordskok",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "950",
+      "sourceName": "Jordskok, rå",
+      "sourceCell": "Food!A675",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-majroe",
+      "name": "Majroe",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "381",
+      "sourceName": "Majroe, rå",
+      "sourceCell": "Food!A239",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-radise",
+      "name": "Radise",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "39",
+      "sourceName": "Radise, rå",
+      "sourceCell": "Food!A33",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kinaradise",
+      "name": "Kinaradise",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "368",
+      "sourceName": "Kinaradise, japanræddike, rå",
+      "sourceCell": "Food!A231",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kartoffel",
+      "name": "Kartoffel",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "4",
+      "sourceName": "Kartoffel, uspec., rå",
+      "sourceCell": "Food!A5",
+      "reason": "Unspecified generic raw row preferred; origin/season-specific and processed variants not automatic.",
+      "otherLeads": [
+        {
+          "foodId": "659",
+          "name": "Kartoffel, chips, fedtreducerede",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "839",
+          "name": "Kartoffel, chips (franske kartofler)",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "846",
+          "name": "Kartoffel, ny (maj til september), rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "938",
+          "name": "Kartoffel, efterår (oktober til januar), rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-soed-kartoffel",
+      "name": "Sød kartoffel",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "714",
+      "sourceName": "Batat, sød kartoffel, rå",
+      "sourceCell": "Food!A487",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "4",
+          "name": "Kartoffel, uspec., rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "220",
+          "name": "Vermouth, sød",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "232",
+          "name": "Hvidvin, sød",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "344",
+          "name": "Sherry, sød",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hvidkaal",
+      "name": "Hvidkål",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "26",
+      "sourceName": "Hvidkål, rå",
+      "sourceCell": "Food!A21",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-roedkaal",
+      "name": "Rødkål",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "44",
+      "sourceName": "Rødkål, rå",
+      "sourceCell": "Food!A37",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1750",
+          "name": "Rødkål, dansk, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "342",
+          "name": "Rødkål, konserves, uden tilsat sukker",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "629",
+          "name": "Rødkål, konserves",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-spidskaal",
+      "name": "Spidskål",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "49",
+      "sourceName": "Spidskål, rå",
+      "sourceCell": "Food!A42",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1751",
+          "name": "Spidskål, dansk, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-savoykaal",
+      "name": "Savoykål",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "752",
+      "sourceName": "Savoykål, rå",
+      "sourceCell": "Food!A520",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-groenkaal",
+      "name": "Grønkål",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "23",
+      "sourceName": "Grønkål, rå",
+      "sourceCell": "Food!A18",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "888",
+          "name": "Grønkål, frossent",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1391",
+          "name": "Grønkål, dansk, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "957",
+          "name": "Grønkål, konserves",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-rosenkaal",
+      "name": "Rosenkål",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "41",
+      "sourceName": "Rosenkål, uspec., rå",
+      "sourceCell": "Food!A35",
+      "reason": "Unspecified generic raw row preferred; origin/season-specific and processed variants not automatic.",
+      "otherLeads": [
+        {
+          "foodId": "1159",
+          "name": "Rosenkål, vinter (januar til april), rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1196",
+          "name": "Rosenkål, efterår (oktober til december), rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1825",
+          "name": "Rosenkål, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-blomkaal",
+      "name": "Blomkål",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "14",
+      "sourceName": "Blomkål, uspecificeret, rå",
+      "sourceCell": "Food!A13",
+      "reason": "Unspecified generic raw row preferred; origin/season-specific and processed variants not automatic.",
+      "otherLeads": [
+        {
+          "foodId": "799",
+          "name": "Blomkål, dansk, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1005",
+          "name": "Blomkål, importeret, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1823",
+          "name": "Blomkål, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-broccoli",
+      "name": "Broccoli",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "17",
+      "sourceName": "Broccoli, rå",
+      "sourceCell": "Food!A14",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "914",
+          "name": "Broccoli, kogt",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1824",
+          "name": "Broccoli, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "651",
+          "name": "Pizza med broccoli, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kinakaal",
+      "name": "Kinakål",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "573",
+      "sourceName": "Kinakål, rå",
+      "sourceCell": "Food!A370",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-porre",
+      "name": "Porre",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "824",
+      "sourceName": "Porre, rå",
+      "sourceCell": "Food!A577",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-foraarsloeg",
+      "name": "Forårsløg",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "740",
+      "sourceName": "Forårsløg, rå",
+      "sourceCell": "Food!A509",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-purloeg",
+      "name": "Purløg",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "930",
+      "sourceName": "Purløg, rå",
+      "sourceCell": "Food!A659",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-fennikel",
+      "name": "Fennikel",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "65",
+      "sourceName": "Fennikel, knold, rå",
+      "sourceCell": "Food!A57",
+      "reason": "Bulb only; seed rejected.",
+      "otherLeads": [
+        {
+          "foodId": "793",
+          "name": "Fennikel, frø",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-artiskok",
+      "name": "Artiskok",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "57",
+      "sourceName": "Artiskok, rå",
+      "sourceCell": "Food!A49",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-agurk",
+      "name": "Agurk",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "388",
+      "sourceName": "Agurk, rå",
+      "sourceCell": "Food!A245",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "317",
+          "name": "Agurk, syltet, uden tilsat sukker",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "404",
+          "name": "Agurk, syltet",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-aubergine",
+      "name": "Aubergine",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "69",
+      "sourceName": "Aubergine, rå",
+      "sourceCell": "Food!A60",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-voksboenner",
+      "name": "Voksbønner",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "20",
+      "sourceName": "Voksbønner, rå",
+      "sourceCell": "Food!A15",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "663",
+          "name": "Voksbønner, konserves",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-okra",
+      "name": "Okra",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "63",
+      "sourceName": "Okra, rå",
+      "sourceCell": "Food!A55",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-rucola",
+      "name": "Rucola",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1492",
+      "sourceName": "Rucola, rå",
+      "sourceCell": "Food!A989",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-broendkarse",
+      "name": "Brøndkarse",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "685",
+      "sourceName": "Brøndkarse, rå",
+      "sourceCell": "Food!A464",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-boennespirer",
+      "name": "Bønnespirer",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "conditional-proxy",
+      "foodId": "978",
+      "sourceName": "Bønnespirer, uspec., rå",
+      "sourceCell": "Food!A695",
+      "reason": "Unspecified sprout mixture, actual species must be explicit or estimated; no food safety implication.",
+      "otherLeads": [
+        {
+          "foodId": "384",
+          "name": "Bønnespirer, adzuki, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "970",
+          "name": "Bønnespirer, mung, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1317",
+          "name": "Bønnespirer, soja, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-ingefaer",
+      "name": "Ingefær",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "62",
+      "sourceName": "Ingefær, rod, rå",
+      "sourceCell": "Food!A54",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-peberrod",
+      "name": "Peberrod",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "496",
+      "sourceName": "Peberrod, rå",
+      "sourceCell": "Food!A318",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-aeble",
+      "name": "Æble",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "2",
+      "sourceName": "Æble, uspec., råt",
+      "sourceCell": "Food!A3",
+      "reason": "Unspecified generic raw row preferred; origin/season-specific and processed variants not automatic.",
+      "otherLeads": [
+        {
+          "foodId": "1166",
+          "name": "Æble, tørret",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-paere",
+      "name": "Pære",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "9",
+      "sourceName": "Pære, rå",
+      "sourceCell": "Food!A8",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1289",
+          "name": "Yoghurt med pære og banan",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "380",
+          "name": "Pære, konserves",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-blomme",
+      "name": "Blomme",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1852",
+      "sourceName": "Blomme, rå",
+      "sourceCell": "Food!A1251",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1230",
+          "name": "Æg, høne, blomme, rå",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kirsebaer",
+      "name": "Kirsebær",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1854",
+      "sourceName": "Kirsebær, rå",
+      "sourceCell": "Food!A1253",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "726",
+          "name": "Kirsebær, syltede",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1290",
+          "name": "Yoghurt med kirsebær",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-jordbaer",
+      "name": "Jordbær",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1",
+      "sourceName": "Jordbær, rå",
+      "sourceCell": "Food!A2",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "718",
+          "name": "Jordbær, syltede",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "266",
+          "name": "Ispind, jordbær",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1270",
+          "name": "Yoghurt med jordbær",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "482",
+          "name": "Jordbær, dybfrost, sukrede",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hindbaer",
+      "name": "Hindbær",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1850",
+      "sourceName": "Hindbær, rå",
+      "sourceCell": "Food!A1249",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1059",
+          "name": "Roulade, hindbær",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1927",
+          "name": "Sorbetis, hindbær",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1818",
+          "name": "Hindbær, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-blaabaer",
+      "name": "Blåbær",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1848",
+      "sourceName": "Blåbær, rå",
+      "sourceCell": "Food!A1247",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1817",
+          "name": "Blåbær, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-brombaer",
+      "name": "Brombær",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1849",
+      "sourceName": "Brombær, rå",
+      "sourceCell": "Food!A1248",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "669",
+          "name": "Brombær, syltede",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "703",
+          "name": "Brombær, dybfrost, usukrede",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-solbaer",
+      "name": "Solbær",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "11",
+      "sourceName": "Solbær, rå",
+      "sourceCell": "Food!A10",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "881",
+          "name": "Solbær, syltede",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-ribs",
+      "name": "Ribs",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "40",
+      "sourceName": "Ribs, rå",
+      "sourceCell": "Food!A34",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-stikkelsbaer",
+      "name": "Stikkelsbær",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "51",
+      "sourceName": "Stikkelsbær, rå",
+      "sourceCell": "Food!A44",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-rabarber",
+      "name": "Rabarber",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "10",
+      "sourceName": "Rabarber, rå",
+      "sourceCell": "Food!A9",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "538",
+          "name": "Rabarber, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hyldebaer",
+      "name": "Hyldebær",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "28",
+      "sourceName": "Hyldebær, rå",
+      "sourceCell": "Food!A23",
+      "reason": "Raw composition reference only; never authorize raw consumption or substitute safety review.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-havtorn",
+      "name": "Havtorn",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1708",
+      "sourceName": "Havtorn, rå",
+      "sourceCell": "Food!A1122",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-appelsin",
+      "name": "Appelsin",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "70",
+      "sourceName": "Appelsin, rå",
+      "sourceCell": "Food!A61",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mandarin",
+      "name": "Mandarin",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "560",
+      "sourceName": "Mandarin, rå",
+      "sourceCell": "Food!A361",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "452",
+          "name": "Mandarin, konserves",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-grapefrugt",
+      "name": "Grapefrugt",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1856",
+      "sourceName": "Grapefrugt, rå",
+      "sourceCell": "Food!A1255",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-lime",
+      "name": "Lime",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "464",
+      "sourceName": "Lime, rå",
+      "sourceCell": "Food!A292",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-pomelo",
+      "name": "Pomelo",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1585",
+      "sourceName": "Pomelo, rå",
+      "sourceCell": "Food!A1012",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-banan",
+      "name": "Banan",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "3",
+      "sourceName": "Banan, rå",
+      "sourceCell": "Food!A4",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1289",
+          "name": "Yoghurt med pære og banan",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-mango",
+      "name": "Mango",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1859",
+      "sourceName": "Mango, rå",
+      "sourceCell": "Food!A1258",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1828",
+          "name": "Mango, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-ananas",
+      "name": "Ananas",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1855",
+      "sourceName": "Ananas, rå",
+      "sourceCell": "Food!A1254",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "423",
+          "name": "Ananas, konserves",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "1830",
+          "name": "Ananas, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-papaya",
+      "name": "Papaya",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "510",
+      "sourceName": "Papaya, rå",
+      "sourceCell": "Food!A328",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-passionsfrugt",
+      "name": "Passionsfrugt",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1055",
+      "sourceName": "Passionsfrugt, rå",
+      "sourceCell": "Food!A756",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kiwi",
+      "name": "Kiwi",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1858",
+      "sourceName": "Kiwi, rå",
+      "sourceCell": "Food!A1257",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-granataeble",
+      "name": "Granatæble",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "632",
+      "sourceName": "Granatæble, rå",
+      "sourceCell": "Food!A419",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-vandmelon",
+      "name": "Vandmelon",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "36",
+      "sourceName": "Vandmelon, rå",
+      "sourceCell": "Food!A30",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-honningmelon",
+      "name": "Honningmelon",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1857",
+      "sourceName": "Honningmelon, rå",
+      "sourceCell": "Food!A1256",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-fersken",
+      "name": "Fersken",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1853",
+      "sourceName": "Fersken, rå",
+      "sourceCell": "Food!A1252",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1276",
+          "name": "Fersken, tørret",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "434",
+          "name": "Fersken, konserves",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-nektarin",
+      "name": "Nektarin",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "610",
+      "sourceName": "Nektarin, rå",
+      "sourceCell": "Food!A402",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-abrikos",
+      "name": "Abrikos",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "1851",
+      "sourceName": "Abrikos, rå",
+      "sourceCell": "Food!A1250",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "458",
+          "name": "Abrikos, tørret",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "962",
+          "name": "Roulade, abrikos",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "403",
+          "name": "Abrikos, konserves, let sukkerlage",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        },
+        {
+          "foodId": "421",
+          "name": "Abrikos, konserves, uden tilsat sukker",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-avocado",
+      "name": "Avocado",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "616",
+      "sourceName": "Avocado, rå",
+      "sourceCell": "Food!A407",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [
+        {
+          "foodId": "1834",
+          "name": "Avocado, dybfrost",
+          "reason": "not selected; variant/form or weaker identity, not blanket invalid for other catalog entries"
+        }
+      ],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kokosnoed",
+      "name": "Kokosnød",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "88",
+      "sourceName": "Kokosnød, rå",
+      "sourceCell": "Food!A73",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-kvaede",
+      "name": "Kvæde",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "direct-name-form-candidate",
+      "foodId": "364",
+      "sourceName": "Kvæde, rå",
+      "sourceCell": "Food!A228",
+      "reason": "Raw named commodity matches catalog identity; no automatic equivalence of purchased mass and edible analysed mass.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    },
+    {
+      "catalogId": "ing-hokkaido",
+      "name": "Hokkaido",
+      "form": "rå",
+      "unit": "g",
+      "quantityBasis": "mass_basis_unverified",
+      "decision": "conditional-proxy",
+      "foodId": "1744",
+      "sourceName": "Græskar, hokkaido, dansk, rå",
+      "sourceCell": "Food!A1145",
+      "reason": "Hokkaido named but specifically Danish source; catalog origin unknown. Label reference estimate, no actual origin inference.",
+      "otherLeads": [],
+      "approvedFoodId": null,
+      "approvedBasis": null,
+      "per100g": null
+    }
+  ],
+  "limitations": "Only raw name/form review against 1390-ID index, no new numeric source cells or exact 6.1 documentation. Need targeted extraction and edible-part metadata. Retrieval misses compounds and inflections (e.g. skin-on chicken breast is not a lean fillet, jasmin rice absent in lexical index); no global approval. Nonfood excluded."
+}
