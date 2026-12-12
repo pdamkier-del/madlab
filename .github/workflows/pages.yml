@@ -53,6 +53,7 @@ jobs:
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/pricing-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/recipe-batch-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/private-recipes-browser.cjs
+          MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/controlled-shopping-browser.cjs
   build:
     if: github.ref == 'refs/heads/main'
     needs: test

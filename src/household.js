@@ -1,3 +1,7 @@
+import {combinedShoppingNeeds} from './purchase-needs.js';
+import {planningRequest} from './week-planning-contract.js';
+import {shape,isRecord} from './contracts.js';
+import {micros} from './inventory.js';
 import {assertRecipeEquipment,isEligibleBatch} from './recipe-eligibility.js';
 import {hasBatchRecipe} from './recipe-batch.js';
 import {isPrivateRecipe,privateDish,assertPrivateSelection,applyRecipeCommand,validateRecipeBook,householdApprovals} from './private-recipes.js';
@@ -31,7 +35,7 @@ export function householdDish(state,id,portions=2,variant='',sourceVersion){
 
 // One aggregate demand: dated personal reservations precede dinners; explicit
 // weekly shared reserves remain conservative. No stock is allocated twice.
-export function materializePlan(state,slots,id,start=today()) {
+export function materializePlan(state,slots,id,start=today(),weekly=null) {
   if (!safeId(id,160) || !validDate(start) || !Array.isArray(slots) || !slots.length || slots.length>20
     || new Set(slots.map(s=>s.instanceId)).size!==slots.length) throw Error('Kontrollér planens retter.');
   const meals=slots.map((s,i)=>{
@@ -40,18 +44,18 @@ export function materializePlan(state,slots,id,start=today()) {
     return {...meal,instanceId:s.instanceId,status:s.status??'active',completedBy:s.completedBy??null,date:s.date??null,order:i};
   });
   const anchor=state.routines?.anchor&&state.routines.anchor>start?state.routines.anchor:start;
-  const projection=additionalNeeds(state,meals.filter(m=>m.status==='active'),anchor,7),missing=projection.missing;
-  const basket=Object.entries(missing).map(([item,q])=>{
-    const pack=packFor(item,state,anchor);
+  const projection=weekly?combinedShoppingNeeds(state,meals.filter(m=>m.status==='active'),anchor):additionalNeeds(state,meals.filter(m=>m.status==='active'),anchor,7),missing=projection.missing;
+  const basket=Object.entries(missing).filter(([,q])=>q!==0).map(([item,q])=>{
+    const raw=packFor(item,state,anchor),cents=raw?.price==null?null:raw.price*100;const pack=raw&&weekly?{...raw,price:cents===null||!Number.isSafeInteger(Math.round(cents))||Math.abs(cents-Math.round(cents))>1e-6?null:Math.round(cents)/100}:raw;
     // Preserve known physical packs independently of cost. Unknown pack basis
     // remains an explicit unsized demand, not a claimed purchasable package.
-    return pack?{...pack,count:Math.ceil(q/pack.pack),missing:q,reasons:projection.reasons[item]}:{item,pack:q,count:1,price:null,store:'',source:'Ukendt pris',missing:q,reasons:projection.reasons[item]};
+    return pack?{...pack,count:Math.ceil(micros(q)/micros(pack.pack)),missing:q,reasons:projection.reasons[item]}:{item,pack:q,count:1,price:null,store:'',source:'Ukendt pris',missing:q,reasons:projection.reasons[item]};
   });
-  return {id,start,demandStart:anchor,meals,basket,locked:[]};
+  return {id,start,demandStart:anchor,meals,basket,locked:[],...(weekly?{weekly:clone(weekly)}:{})};
 }
 export function refreshPlan(state) {
   if (!state.plan) return state;
-  const plan=materializePlan(state,state.plan.meals,state.plan.id,state.plan.start);return replanShopping({...state,plan:{...plan,locked:state.plan.locked.filter(id=>plan.meals.some(m=>m.id===id||m.instanceId===id))}});
+  const plan=materializePlan(state,state.plan.meals,state.plan.id,state.plan.start,state.plan.weekly?{...state.plan.weekly,changed:true}:null);return replanShopping({...state,plan:{...plan,locked:state.plan.locked.filter(id=>plan.meals.some(m=>m.id===id||m.instanceId===id))}});
 }
 function cooking(state,c) {
   const m=activeMeals(state).find(m=>m.instanceId===c.payload.instanceId);
@@ -135,7 +139,10 @@ export function applyCommand(state,command) {
     // The server derives current approvals; a client cannot approve its own proposal.
     const prior=lockedActiveMeals(next);if(prior.some(m=>isPrivateRecipe(m.id)))throw Error('Ugeforslag kan ikke erstatte en låst egen opskrift. Ophæv først låsen i Ugeplan.');
     const slots=readyWeekSlots(next,request,c.payload.plan).map((slot,i)=>({...slot,instanceId:prior.some(m=>m.instanceId===slot.instanceId)?slot.instanceId:c.id+':'+i}));
-    const plan=retainPlanLocks(next,materializePlan(next,slots,c.id,c.date));
+    const weekly={version:1,confirmedRevision:next.revision+1,request:{...clone(request),slots:request.slots.map((slot,i)=>({...slot,id:slots[i].instanceId}))},confirmedBasket:clone(c.payload.plan.basket),changed:false};
+    const plan=retainPlanLocks(next,materializePlan(next,slots,c.id,c.date,weekly));
+    const stored=plan.basket.map(l=>({item:l.item,pack:l.pack,count:l.count,priceOre:l.price===null?null:Math.round(l.price*100)})).sort((a,b)=>a.item.localeCompare(b.item));
+    const validated=[...c.payload.plan.basket].sort((a,b)=>a.item.localeCompare(b.item));if(canonical(stored)!==canonical(validated))throw Error('Indkøbskurven er ændret. Beregn ugeforslaget igen.');
     plan.locked=[...new Set([...plan.locked,...request.slots.flatMap((slot,i)=>slot.lockedId?[slots[i].instanceId]:[])])];
     next=replanShopping({...next,plan});
     next.events.push({id:c.id,type:'plan-confirmed',date:c.date,planId:c.id,planningRequest:clone(request)});
@@ -151,12 +158,12 @@ export function applyCommand(state,command) {
     next.plan.meals=next.plan.meals.map(m=>m.instanceId===c.payload.instanceId?{...m,status:'skipped'}:m);
     next.events.push({id:c.id,type:'meal-skipped',date:c.date,instanceId:c.payload.instanceId});
     next=refreshPlan(next);
-  } else if (c.kind==='purchase') next=confirmPurchases(next,{id:c.id,date:c.date,lines:c.payload.lines});
+  } else if (c.kind==='purchase'){next=confirmPurchases(next,{id:c.id,date:c.date,lines:c.payload.lines});if(next.plan?.weekly)next.plan.weekly.changed=true;}
   else if (['stock-status','manual-set','shopping-remove','shopping-check'].includes(c.kind)) {
     const before=clone(next.shopping),p=c.payload;
     if(c.kind==='stock-status')next=refreshPlan(setStockStatus(next,p.item,p.status));
-    if(c.kind==='manual-set')next=setManual(next,p.item,p.quantity,p.note,p.store);
-    if(c.kind==='shopping-remove')next=removeShopping(next,p.item);
+    if(c.kind==='manual-set'){next=setManual(next,p.item,p.quantity,p.note,p.store);if(next.plan?.weekly)next=refreshPlan(next);}
+    if(c.kind==='shopping-remove'){next=removeShopping(next,p.item);if(next.plan?.weekly)next=refreshPlan(next);}
     if(c.kind==='shopping-check'){if(typeof p.checked!=='boolean')throw Error('Ugyldig afkrydsning.');next=checkShopping(next,p.item,p.checked);}
     next.events.push({id:c.id,date:c.date,type:c.kind,beforeShopping:before});
   } else if(c.kind==='shopping-undo') {
@@ -176,20 +183,20 @@ export function applyCommand(state,command) {
   } else if(c.kind==='settings-set') {
     const fields=c.payload.fields;if(!fields||Object.keys(fields).some(k=>!['portions','notes','member','equipment','capacity'].includes(k)))throw Error('Ugyldige indstillinger.');
     next={...next,...fields};
-    if(Object.hasOwn(fields,'member')&&fields.member!==state.member)next=refreshPlan(next);
+    if(Object.hasOwn(fields,'member')&&fields.member!==state.member||next.plan?.weekly&&['equipment','capacity'].some(k=>Object.hasOwn(fields,k)))next=refreshPlan(next);
   } else if(c.kind==='staple-set') {
     const {item,quantity}=c.payload;if(!Object.hasOwn({...catalog,...next.custom},item)||!(quantity===0||positive(quantity)))throw Error('Ugyldig fast vare.');
     if(quantity)next.staples[item]=quantity;else delete next.staples[item];next=refreshPlan(next);
   } else if(c.kind==='favorite-set') {
     const {id,value}=c.payload;if(!hasBatchRecipe(id)||typeof value!=='boolean')throw Error('Ugyldig favorit.');
     next.favorites=value?[...new Set([...next.favorites,id])]:next.favorites.filter(x=>x!==id);
-  } else if(c.kind==='offer-add')next.offers=[clone(c.payload.offer),...next.offers];
+  } else if(c.kind==='offer-add'){next.offers=[clone(c.payload.offer),...next.offers];if(next.plan?.weekly)next=refreshPlan(next);}
   else if(c.kind==='journal-set') {if(typeof c.payload.text!=='string'||c.payload.text.length>50000)throw Error('Ugyldige noter.');next.journal=c.payload.text;}
   else if(c.kind==='plan-lock') {
     if(!next.plan||!Array.isArray(c.payload.ids)||!c.payload.ids.every(id=>next.plan.meals.some(m=>m.id===id||m.instanceId===id)))throw Error('Ugyldig planlås.');next.plan.locked=[...new Set(c.payload.ids)];
   } else throw Error('Ukendt hændelsestype.');
   if(!next.events.some(e=>e.id===c.id))next.events.push({id:c.id,type:c.kind,date:c.date});
-  if(anchorChanged)next=refreshPlan(next);
+  if(anchorChanged&&c.kind!=='week-confirm')next=refreshPlan(next);
   if(!['recipe-save','recipe-archive','recipe-approval'].includes(c.kind))next=latchTargets(next);
   const capacity=capacityAfter(state,next);
   next.events=next.events.map(e=>state.events.some(old=>old.id===e.id)?e:{...e,capacity});
@@ -247,6 +254,7 @@ function validHistory(e,state) {
 export function validateContract(state) {
   validateStateIds(state);
   validateRecipeBook(state);
+  if(state.plan?.weekly){const w=shape(state.plan.weekly,['version','confirmedRevision','request','confirmedBasket','changed'],['version','confirmedRevision','request','confirmedBasket','changed']);if(w.version!==1||!Number.isSafeInteger(w.confirmedRevision)||w.confirmedRevision<1||w.confirmedRevision>state.revision||typeof w.changed!=='boolean'||!isRecord(w.request)||!Number.isSafeInteger(w.request.revision)||w.request.revision<0||w.confirmedRevision!==w.request.revision+1||!Array.isArray(w.confirmedBasket)||w.confirmedBasket.length>1000||new Set(w.confirmedBasket.map(l=>l.item)).size!==w.confirmedBasket.length)throw Error('Ugyldig kontrolleret kurv.');planningRequest({...state,revision:w.request.revision},w.request);for(const l of w.confirmedBasket){shape(l,['item','pack','count','priceOre'],['item','pack','count','priceOre']);if(!Object.hasOwn({...catalog,...state.custom},l.item)||!positive(l.pack)||!Number.isSafeInteger(l.count)||l.count<1||l.count>1e6||l.priceOre!==null&&(!Number.isSafeInteger(l.priceOre)||l.priceOre<0))throw Error('Ugyldig bekræftet pakning.');}if(!w.changed){const current=state.plan.basket.map(l=>({item:l.item,pack:l.pack,count:l.count,priceOre:l.price===null?null:Math.round(l.price*100)})).sort((a,b)=>a.item.localeCompare(b.item));const original=[...w.confirmedBasket].sort((a,b)=>a.item.localeCompare(b.item));if(canonical(current)!==canonical(original))throw Error('Den uændrede kurv matcher ikke bekræftelsen.');}}
   if (!Array.isArray(state.cooked)||!state.cooked.every(id=>typeof id==='string') || state.version!==2 || !Number.isSafeInteger(state.revision)||state.revision<0
     || !Array.isArray(state.receipts)||!Array.isArray(state.history)||!state.history.every(e=>validHistory(e,state))
     || !state.receipts.every(r=>typeof r.id==='string' && typeof r.fingerprint==='string' && Number.isSafeInteger(r.revision))

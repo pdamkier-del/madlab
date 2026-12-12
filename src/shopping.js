@@ -64,11 +64,12 @@ export function shoppingRows(state) {
   }
   // Suppression only dismisses a depleted-stock request; never suppress a plan's calculated need.
   return [...rows.values()].map(row=>{
-    const total = row.manual?.quantity ?? (row.calculated || null);
+    const controlled=!!state.plan?.weekly;
+    const total = controlled?(row.manual?.quantity===null?null:row.calculated||row.manual?.quantity||null):row.manual?.quantity ?? (row.calculated || null);
     const done = s.fulfilled[row.item] ?? 0;
     const baseline=row.manual?.fulfilledBaseline ?? 0;
     const calculatedRemaining=row.liveCalculated?row.calculated:Math.max(0,row.calculated-done);
-    return {...row,total,quantity:row.manual?(total===null?null:Math.max(0,total-(done-baseline))):(row.liveCalculated?row.calculated:total===null?null:Math.max(0,total-done)),calculatedRemaining,
+    return {...row,cost:controlled&&done>0?null:row.cost,controlled,total,quantity:controlled?(total===null?null:Math.max(0,total-done)):row.manual?(total===null?null:Math.max(0,total-(done-baseline))):(row.liveCalculated?row.calculated:total===null?null:Math.max(0,total-done)),calculatedRemaining,
       note:row.manual?.note ?? '',store:row.manual?.store || row.store,
       checked:s.checked.includes(row.item),unit:products(state)[row.item].unit};
   }).filter(row=>row.quantity===null || row.quantity>1e-8);

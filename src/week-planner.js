@@ -1,3 +1,4 @@
+import {combinedShoppingNeeds} from './purchase-needs.js';
 import {searchWeekCandidates} from './week-candidate-search.js';
 import {approvalStatus} from './recipe-household-helpers.js';
 import {additionalNeeds} from './recurring.js';
@@ -7,8 +8,7 @@ import {runtimePlanningContext} from './week-planning-adapter.js';
 import {materializedWeekMeal,validateWeekPlan,validateWeekBaseline} from './week-plan-validator.js';
 export {validateWeekPlan} from './week-plan-validator.js';
 function basketForMeals(state,request,meals,context){
- const projection=additionalNeeds(state,meals,request.start,7),missing={...projection.missing};
- for(const [item,m]of Object.entries(state.shopping.manual))if(m.quantity!==null)missing[item]=Math.max(missing[item]??0,Math.max(0,m.quantity-((state.shopping.fulfilled[item]??0)-(m.fulfilledBaseline??0))));
+ const {missing}=combinedShoppingNeeds(state,meals,request.start);
  const basket=[],unknownItems=[];for(const item of Object.keys(missing).sort(cmp)){const q=missing[item],quote=context.pack(item,request.start);if(q<=0)continue;if(!quote){unknownItems.push(item);continue;}if(!Number.isFinite(quote.pack)||quote.pack<=0||quote.unit!==context.products[item]?.unit)throw Error('Pakningen har ukendt eller forkert enhed.');const count=Math.ceil(micros(q)/micros(quote.pack));basket.push({item,pack:quote.pack,count,priceOre:quote.priceOre});}
  return {basket,unknownItems};
 }

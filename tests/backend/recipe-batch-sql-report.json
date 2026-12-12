@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-12T12:19:25.345Z",
-  "sourceFingerprint": "sha256:6e060d59fea2ce82f3ee1a33ab6b389419a874a5483bcf43ee5d037ae1b2f85b",
+  "verifiedAt": "2026-12-12T15:30:45.447Z",
+  "sourceFingerprint": "sha256:25aa29fe72257299bddf17fd9353f177ddb4e9d58c58422abeec5c98a12f8ec8",
   "passed": 18,
   "checks": [
     "second isolated SQL identity reads draft favorite without stock or active plan mutation",
