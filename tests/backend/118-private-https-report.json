@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-12-12T16:07:42.219Z",
+  "sourceFingerprint": "sha256:25aa29fe72257299bddf17fd9353f177ddb4e9d58c58422abeec5c98a12f8ec8",
+  "frontendCommit": "13a2ae1ccfec6719b07d5b5c1ed8998ef79e9d3d",
+  "backendRuntimeVersion": "22",
+  "actualHttps": true,
+  "passed": 13,
+  "checks": [
+    "second authenticated HTTPS session sees private recipe and shared approval",
+    "cross-identity authorized retry is idempotent",
+    "own recipe scales to150g with pinned source version",
+    "second HTTPS session sees persisted instance lock",
+    "stale writer cannot overwrite immutable version history",
+    "private instance lock survives edit and archived snapshot",
+    "editing resets approval but preserves already selected recipe and actual stock",
+    "archived edited recipe cooks pinned version and retains exact historical ingredients",
+    "cooking replay cannot double deduct",
+    "compensating undo restores original recipe snapshot and500g stock",
+    "actual unrelated Auth identity cannot read shared state",
+    "private versioned data roundtrips application backup",
+    "isolated PostgreSQL restore preserves all versions approvals pinned plan history receipts"
+  ],
+  "scope": "Actual approved Frankfurt synthetic Supabase Auth/Edge HTTPS with three independent password sessions; exact accepted frontend verified. Separate PGlite restore target with auth.uid compatibility harness. No provider Auth restore, physical phone or food safety acceptance.",
+  "privateDataUsed": false
+}

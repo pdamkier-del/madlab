@@ -1,3 +1,15 @@
+# MADLAB-118 · faktisk testudrulning og hosted beviser klar til review · 2026-12-12
+
+Ejer frigav det tekniske trin; reservation bcd3d868 før arbejdet. Accepteret058@13a2ae1 er nu live på eksisterende gratis Render-testapp (dep-dcemtdqfngtc73dk7hvg) og Frankfurt Edge household22, matchende fingerprint25aa29fe72257299bddf17fd9353f177ddb4e9d58c58422abeec5c98a12f8ec8. AutoDeploy off, signup/anonym adgang lukket og tidligere JWT/origin-/medlemskabskontrol bevaret. Ingen runtimeændring, SQLmigration, main/Pages-merge, ny tjeneste, privatdata eller betalt plan.
+
+Faktisk bestået:112HTTPS Auth/API/shared UI,22krypteret backup/isolated restore,13private opskrifts-HTTPS+restore,13kontrolleret kurv/zero-demand HTTPS+restore,4private to-sessioners UI,4hosted headers/cache/offline,3skrivefri gammel-kode-kompatibilitetskontroller =171navngivne checks. Dertil233Node+3Python og pinned d637→13a PWA-upgrade bestået. To indledende nye UI-tests fik timeout pga testens friske revision/eksplicit genåbning efter reload; testforudsætninger rettet, ingen runtimeændring. Endelig faktisk UI-test består. Se [samlet evidens og begrænsninger](docs/SYNTHETIC_ROLLOUT_118.md).
+
+Restoremålet er separat PGlite med9ægte migrationer/auth.uid-harness, ikke provider-/SupabaseAuth-restaurering, automatisk backup eller fysisk telefon. Tidligere deployede d637 afviser ny private-recipe-plan og er ikke kompatibel rollback; ingen downgrade udført, nyere autoritativ state uændret. Bevarwrite-stop/eksport/kompatibel rollforward.0Authbrugere/0husholdninger efter oprydning16:08:16UTC.118afventer ChatGPTs uafhængige accept;021fysisk ownergate og025/022/057afhængigheder bevares. Ingen anden klar Codex-opgave i frisk plan; parkerede labs og andre claims er bevaret.
+
+Målt15:47:48–16:11:29UTC=1421s (23m41s); kumulativminimum79577s (22t06m17s). Efterfølgende publicering/CI/metadata udeladt, ingen uobserverede pauser/FPL/CPU-måling. Revideret groft restskøn6–20aktiveh inkl overlappendeM01rest2–6h plusreview/ejer/fysiske gates/pilotventetid; lavsikkerhed, ingen ubetinget18/12løfte.
+
+---
+
 # MADLAB-058 · sidste P1-nulbehov rettet til genreview · 2026-12-12
 
 [Review7654123503](https://github.com/pdamkier-del/madlab/pull/41#issuecomment-7654123503) på29f0e935 bad om én afgrænset P1-rettelse; P2 pinned season/unknown nutrition er accepteret og uændret. Bevaret058claim/branch genoptaget efter frisk privat portfolio347e882b. Ingen ny scope, main, merge, deployment, migration, privatdata, tjeneste eller udgift.
