@@ -6,6 +6,8 @@ function record(x){return x!==null&&typeof x==="object"&&!Array.isArray(x)&&(Obj
 function cmp(a,b){return a<b?-1:a>b?1:0;}
 
 function metric(x){return x===null||Number.isSafeInteger(x)&&x>=0;}
+// Waste is in grams with the inventory's six-decimal precision; cash stays integer ore.
+function wasteMetric(x){return x===null||Number.isFinite(x)&&x>=0&&Number.isSafeInteger(Math.round(x*1e6))&&Math.abs(x*1e6-Math.round(x*1e6))<=0.001;}
 
 export function searchWeekCandidates(slots,evaluate,{distinctBase=true,maxEvaluations=1000,maxNodes=20000,limit=20}={}){
  if(!Array.isArray(slots)||slots.length<1||slots.length>20||typeof evaluate!=="function"||typeof distinctBase!=="boolean"||!Number.isInteger(maxEvaluations)||maxEvaluations<1||maxEvaluations>10000||!Number.isInteger(maxNodes)||maxNodes<1||maxNodes>200000||!Number.isInteger(limit)||limit<1||limit>100)throw Error("Ugyldige søgeparametre.");
@@ -36,7 +38,7 @@ export function searchWeekCandidates(slots,evaluate,{distinctBase=true,maxEvalua
    if(counts.evaluated>=maxEvaluations){truncated=true;return;}
    const plan=rows.map(r=>({...r}));
    const result=evaluate(plan.map(r=>({...r})));
-   if(!record(result)||!["feasible","infeasible","unverified"].includes(result.status)||!metric(result.cashOre)||!metric(result.wasteG))throw Error("Ugyldigt resultat fra validator.");
+   if(!record(result)||!["feasible","infeasible","unverified"].includes(result.status)||!metric(result.cashOre)||!wasteMetric(result.wasteG))throw Error("Ugyldigt resultat fra validator.");
    counts.evaluated++;counts[result.status]++;
    const row={plan,status:result.status,cashOre:result.cashOre,wasteG:result.wasteG,key:JSON.stringify(plan.map(r=>r.id))};
    if(result.status==="feasible"){

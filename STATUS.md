@@ -1,3 +1,25 @@
+# MADLAB-053 · reviewrettelser klar til genkontrol · 2026-12-12
+
+Review [7649101897](https://github.com/pdamkier-del/madlab/pull/38#issuecomment-7649101897) af kandidat93c7f5 er fulgt inden for den frigivne rettelsesopgave. De tre fejl blev reproduceret i den faktiske planlægger før ændringerne: seks nye tests fejlede på den tidligere kode; otte endelige regressionstests består nu.
+
+- Decimalspild: validator summerer sikre heltals-mikrogram; wasteG bevarer op til seks decimaler gennem søgning og Pareto. Tests dækker 0,5g,12,345678g,0,000001g, addition af decimalrester og en mikrograms rangforskel. Heltals-øre og ugyldige præcisions-/talgrænser er fortsat afvist.
+- Låse: alle ikke-målrettede lockedId-slots indgår automatisk i baseline og kandidat med deres datoer og portioner, også ved selected={}. Delt lager, hele pakker, samlet budget, fælles godkendelse og forskellige base-ID'er genvalideres. Modstridende eksplicitte valg afvises.
+- Datoer: eksplicitte dage kontrolleres og reserveres først; fleksible slots får de resterende lovlige dage deterministisk. Begge slotrækkefølger og fravær er testet; eksplicitte dubletter/ugyldige dage og utilstrækkelig plads afvises fortsat.
+- Reviewets baselinekontrol: tom middagsbaseline bruger samme uafhængige validator som øvrige planer. Ukendt depleted-mængde, kapacitetsbrud eller ikke-gennemførlig/ikke-godkendt låst baseline giver null merpris. Offentlige ugeforespørgsler kræver fortsat1–7slots. Legacy-udstyr for de seks gamle basisretter forbliver ukendt;055 skal forklare og afklare det med gennemgåede fakta før privat pilot, ingen hold aktiveret.
+
+Faktisk genkørt på ny fingerprint a4b21e72558c199bded9e17a96415a65e6768f3b91ce455a3195bf75ee2e3662:201Node-tests +3Python; alle11browser/PWA-pakker ved390/1440, inkl. pinned d637→kandidat-opgradering og offlineimport.45isoleredeSQL-kontroller (18+14+13), alle9migrationer uændrede, syntetiske identiteter, ingen hostedAuth-påstand. Original30familiekontroller/alle216kombinationer,40kandidat-benchmark, tre datacompilere, fingerprintkontrol, staticbuild og diffcheck består. En SQL-testkommando brugte først et forkert filnavn efter den beståede18-testpakke; korrigerede filnavne recipe-sql/pricing-sql er faktisk kørt og består14/13.
+
+Ingen ændring af live-app, main/Pages, Render/Edge-deployment, SQLmigration, private data, tjenester eller udgifter. Rettet kandidat afventer eksakt CI og ChatGPTs uafhængige genreview;053 er ikke done,054/055 ikke frigivet. Målt rettelsesvindue:2026-12-12 10:44:08 UTC–2026-12-12 10:53:33 UTC=565s;053samlet minimum2674s; kumulativt minimum73914s. Tidligere pauser, FPL-analysen og efterfølgende publicerings-/CI-/metadataventetid indgår ikke i dette vindue. Resterende samlet arbejde fortsat groft10–26aktive timer inkl. overlappende M01-rest4–10h plus review/ejer/adgang/fysiske prøver; lav sikkerhed, ingen leveringsgaranti.
+
+---
+
+# MADLAB-053 · review gennemført, tre afgrænsede rettelser · 2026-12-12
+
+[Review PR38](https://github.com/pdamkier-del/madlab/pull/38#issuecomment-7649101897) @93c7f5cb90cde4cd999b169ee4969eb46d9068c6; CI48928147232 test success/build+deploy skipped. Tre konkrete blockers i eksisterende accept: decimal-wasteG afvises af integer searchmetric (eksakt search kørt 0/1 passer,0.5/12.345678 fejler); suggestWeekSlot udelader andre låste slots uden selected entry (eksakt funktion med traced stubs kørt); blandet eksplicit/fleksibel dato kan fejlagtigt kollidere (eksakt request med schema/date stubs kørt). Fix fælles præcisionskontrakt, medtag alle låse/baseline, reservér eksplicitte datoer før fleksible, regressions på fuld integration. Kontrollér også ukendt depleted baseline/marginal, legacy equipment unknown i055. Codex'193Node+3Python+11browserpacks+45isolatedSQL og216kombinationer er dokumenterede, ikke uafhængigt fuldt genkørt; fuld connector module-loader nåede tool-call grænse.053 behold blocked/claim indtil korrigeret eksakt SHA/CI/re-review; Codex kan genoptage afgrænset053 rework,054/055 afventer fortsat. Ingen scopeudvidelse, main/Pages push, deployment, privatdata, udgifter eller ændring af målt tid.
+
+
+---
+
 # MADLAB-053 · ugekerne og uafhængig validator til review · 2026-12-12 03:57:56 UTC
 
 MADLAB-045 er accepteret på5b6bb73f70a856b57147dd366ac8692bc4798b68 ([review7631763260](https://github.com/pdamkier-del/madlab/pull/33#issuecomment-7631763260));053dep-/reservation blev remote-verificeret før kode. Separat codex/madlab-053-week-planner, accepteret045base plus seks identiske additive115/116src/test/docsblobs; branchfingerprints ikke kopieret. Ingenmainwrite/Pages/Render/Edge deployment, SQLmigration, udgift, nyservice eller private data. Defaultmain stadig49473734, planbranchens seneste acceptmetadata afstemt her. Kodekandidat, ikke053done ellerrelease.

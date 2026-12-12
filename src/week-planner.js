@@ -4,7 +4,7 @@ import {additionalNeeds} from './recurring.js';
 import {micros} from './inventory.js';
 import {planningRequest,canonical,checkPreference,cmp} from './week-planning-contract.js';
 import {runtimePlanningContext} from './week-planning-adapter.js';
-import {materializedWeekMeal,validateWeekPlan} from './week-plan-validator.js';
+import {materializedWeekMeal,validateWeekPlan,validateWeekBaseline} from './week-plan-validator.js';
 export {validateWeekPlan} from './week-plan-validator.js';
 function basketForMeals(state,request,meals,context){
  const projection=additionalNeeds(state,meals,request.start,7),missing={...projection.missing};
@@ -51,11 +51,11 @@ export function suggestWeekSlot(state,rawRequest,slotId,selected={},context=runt
  const request=planningRequest(state,rawRequest),target=request.slots.find(s=>s.id===slotId);if(!target||!selected||typeof selected!=='object'||Array.isArray(selected))throw Error('Ukendt slot.');
  if(Object.keys(selected).some(id=>!request.slots.some(s=>s.id===id)||id===slotId))throw Error('Ukendt eller modstridende valgt slot.');
  if(request.slots.some(s=>Object.hasOwn(selected,s.id)&&s.lockedId!==undefined&&selected[s.id]!==s.lockedId))throw Error('Et låst valg må ikke erstattes.');
- const fixed=request.slots.filter(s=>s.id!==slotId&&Object.hasOwn(selected,s.id)).map(s=>({...s,lockedId:selected[s.id]}));
+ const fixed=request.slots.filter(s=>s.id!==slotId&&(s.lockedId!==undefined||Object.hasOwn(selected,s.id))).map(s=>({...s,lockedId:Object.hasOwn(selected,s.id)?selected[s.id]:s.lockedId}));
  const baselineRequest={...request,slots:fixed},baseline=fixed.length?constructWeekPlan(state,baselineRequest,fixed.map(s=>s.lockedId),context):null;
  // Fixed goods still belong to the baseline when no dinner is selected.
- const fixedBasket=baseline?null:basketForMeals(state,request,[],context);
- const baselineCash=baseline?validateWeekPlan(state,baselineRequest,baseline,context).cashOre:fixedBasket.unknownItems.length||Object.values(state.shopping.manual).some(m=>m.quantity===null)||fixedBasket.basket.some(l=>l.priceOre===null||context.pack(l.item,request.start).priceVerified!==true)?null:fixedBasket.basket.reduce((n,l)=>n+l.priceOre*l.count,0);
+ const baselineValidation=baseline?validateWeekPlan(state,baselineRequest,baseline,context):validateWeekBaseline(state,request,basketForMeals(state,request,[],context).basket,context);
+ const baselineCash=baselineValidation.status==='feasible'?baselineValidation.cashOre:null;
  const suggestions=[];
  for(const entry of context.entries.filter(e=>(target.lockedId===undefined||e.id===target.lockedId)&&request.eligibleRecipeIds.includes(e.id)&&e.technicalEligible===true&&approvalStatus(request.approvals,e.baseId)==='approved').sort((a,b)=>cmp(a.id,b.id))){
   const partial={...request,slots:[...fixed,{...target,lockedId:entry.id}]},plan=constructWeekPlan(state,partial,[...fixed.map(s=>s.lockedId),entry.id],context),validation=validateWeekPlan(state,partial,plan,context);

@@ -28,9 +28,17 @@ function allocation(lots,item,q,day){
 const asLots=xs=>xs.map(l=>({...l,micros:micros(l.quantity)}));
 function execute(lots,demands){const allocations=[],missing={};let consumedValueOre=0;for(const d of demands)for(const [item,q]of Object.entries(d.need)){if(q===0)continue;const a=allocation(lots,item,q,d.date);if(a.missing)missing[item]=(missing[item]??0)+a.missing;allocations.push(...a.uses.map(u=>({...u,demandId:d.id,date:d.date})));if(a.valueOre===null)consumedValueOre=null;else if(consumedValueOre!==null)consumedValueOre+=a.valueOre;}return {allocations,missing,consumedValueOre};}
 export function validateWeekPlan(state,rawRequest,plan,context){
+ return validateNormalizedWeekPlan(state,planningRequest(state,rawRequest),plan,context);
+}
+// Only the internal cash baseline may have no dinners; public requests still need 1–7 slots.
+export function validateWeekBaseline(state,rawRequest,basket,context){
+ const request={...planningRequest(state,rawRequest),slots:[]};
+ return validateNormalizedWeekPlan(state,request,{version:1,contextVersion:context.version,revision:state.revision,start:request.start,rows:[],basket},context);
+}
+function validateNormalizedWeekPlan(state,request,plan,context){
  validateInventory(state);validateShopping(state);validatePriceHistory(state,context.products);
  const inventoryTotals={};for(const l of state.lots)inventoryTotals[l.item]=add(inventoryTotals[l.item]??0,micros(l.quantity));
- const request=planningRequest(state,rawRequest),errors=[],unknown=[];const reject=(key,detail)=>errors.push({key,detail}),unverified=(key,detail)=>unknown.push({key,detail});
+ const errors=[],unknown=[];const reject=(key,detail)=>errors.push({key,detail}),unverified=(key,detail)=>unknown.push({key,detail});
  if(plan.revision!==state.revision||plan.start!==request.start||plan.contextVersion!==context.version||!Array.isArray(plan.rows)||plan.rows.length!==request.slots.length||!Array.isArray(plan.basket)||plan.basket.length>1000)return {status:'infeasible',errors:[{key:'snapshot'}],unknown:[],cashOre:null,wasteG:null};
  const bases=new Set(),rows=[],nutrients=zero();let portions=0,meatG=0;
  for(let i=0;i<request.slots.length;i++){
@@ -75,12 +83,12 @@ export function validateWeekPlan(state,rawRequest,plan,context){
  if(request.budgetOre!==undefined){if(knownCashOre>request.budgetOre)reject('budget',knownCashOre);else if(priceUnknown)unverified('budget-price');}
  const testRange=(value,r,key)=>{if(value===null)unverified(key);else if(r.min!==undefined&&value<r.min-1e-8||r.max!==undefined&&value>r.max+1e-8)reject(key,value);};
  if(request.meatG)testRange(meatG,request.meatG,'meat');
- for(const [k,r]of Object.entries(request.nutritionPerServing??{}))testRange(nutrients[k]===null?null:nutrients[k]/portions,r,'nutrition:'+k);
- const projectedExpiry=[],terminal=[],retainedFrozen=[],unknownWaste=[];let wasteG=0;
+ for(const [k,r]of Object.entries(request.nutritionPerServing??{}))testRange(nutrients[k]===null||!portions?null:nutrients[k]/portions,r,'nutrition:'+k);
+ const projectedExpiry=[],terminal=[],retainedFrozen=[],unknownWaste=[];let wasteMicros=0;
  for(const lot of simulated){if(!lot.micros)continue;const p=context.products[lot.item],food=p?.kind!=='nonfood'&&p?.food!==false;
-  if(food&&(!lot.useBy||lot.zone==='frys'||['unverified','excluded'].includes(lot.safetyStatus))){unknownWaste.push({id:lot.id,item:lot.item,reason:!lot.useBy?'no-declared-expiry':'frozen-or-unverified'});wasteG=null;}
-  if(lot.useBy&&lot.useBy>=request.start&&lot.useBy<=end){projectedExpiry.push({id:lot.id,item:lot.item,quantity:lot.quantity,unit:p?.unit});if(!food)continue;if(p?.unit!=='g'||p.edibleGrams!==true)wasteG=null;else if(wasteG!==null)wasteG+=lot.quantity;}
+  if(food&&(!lot.useBy||lot.zone==='frys'||['unverified','excluded'].includes(lot.safetyStatus))){unknownWaste.push({id:lot.id,item:lot.item,reason:!lot.useBy?'no-declared-expiry':'frozen-or-unverified'});wasteMicros=null;}
+  if(lot.useBy&&lot.useBy>=request.start&&lot.useBy<=end){projectedExpiry.push({id:lot.id,item:lot.item,quantity:lot.quantity,unit:p?.unit});if(!food)continue;if(p?.unit!=='g'||p.edibleGrams!==true)wasteMicros=null;else if(wasteMicros!==null)wasteMicros=add(wasteMicros,lot.micros);}
   else (lot.zone==='frys'?retainedFrozen:terminal).push({id:lot.id,item:lot.item,quantity:lot.quantity,unit:p?.unit});}
- if(state.shopping.unconfirmedLots.length)wasteG=null;
- return {status:errors.length?'infeasible':unknown.length?'unverified':'feasible',errors,unknown,revision:state.revision,rows,basket:structuredClone(plan.basket),cashOre:priceUnknown?null:knownCashOre,knownCashOre,estimatedCashOre,consumedValueOre,meatG,nutritionTotal:nutrients,nutritionPerServing:Object.fromEntries(nutrientNames.map(k=>[k,nutrients[k]===null?null:nutrients[k]/portions])),portions,allocations,projectedExpiry,wasteG,unknownWaste,terminal,retainedFrozen,capacityPeaks:peaks,certifiedFoodSafety:false};
+ if(state.shopping.unconfirmedLots.length)wasteMicros=null;
+ return {status:errors.length?'infeasible':unknown.length?'unverified':'feasible',errors,unknown,revision:state.revision,rows,basket:structuredClone(plan.basket),cashOre:priceUnknown?null:knownCashOre,knownCashOre,estimatedCashOre,consumedValueOre,meatG,nutritionTotal:nutrients,nutritionPerServing:Object.fromEntries(nutrientNames.map(k=>[k,nutrients[k]===null||!portions?null:nutrients[k]/portions])),portions,allocations,projectedExpiry,wasteG:wasteMicros===null?null:wasteMicros/1e6,unknownWaste,terminal,retainedFrozen,capacityPeaks:peaks,certifiedFoodSafety:false};
 }
