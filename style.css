@@ -23,3 +23,9 @@ fieldset{border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-width
 [data-nutrition] select { width:100%; min-width:0; max-width:100%; box-sizing:border-box; }
 [data-nutrition] label { min-width:0; }
 [data-nutrition] p, [data-nutrition] a { overflow-wrap:anywhere; }
+
+[data-recipe-editor] fieldset,[data-recipe-editor] label,[data-recipe-editor] select,[data-recipe-editor] input,[data-recipe-editor] textarea,[data-recipe-import] textarea{min-width:0;max-width:100%}[data-recipe-editor] textarea,[data-recipe-import] textarea{width:100%;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:.3rem;background:var(--paper)}[data-recipe-season]{display:block;margin-top:.35rem}[data-recipe-preview] li{overflow-wrap:anywhere}
+/* Native form controls must shrink inside the subordinate mobile planner. */
+#weekly-planner fieldset,#weekly-planner .row,#weekly-planner label {min-width:0;max-width:100%}
+#weekly-planner select {width:100%;min-width:0;max-width:100%}
+#weekly-planner small {display:block;overflow-wrap:anywhere}

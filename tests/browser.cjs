@@ -48,13 +48,13 @@ if(process.env.MADLAB_SCREENSHOTS)await page.screenshot({path:process.env.MADLAB
 // Complete the remaining meals, then require an explicit new-plan action.
 for(let n=3;n>0;n--){await page.getByRole('link',{name:'Retten er lavet',exact:true}).first().click();await page.getByRole('button',{name:'Bekræft faktisk tilberedning'}).click();await page.waitForFunction(count=>document.querySelectorAll('[data-meal]').length===count,n-1);}
 await page.getByRole('heading',{name:'Plads til noget godt'}).waitFor();await page.reload();assert.equal(await page.locator('[data-meal]').count(),0);await page.locator('#slot-count button').click();await page.getByRole('button',{name:'Se samlet indkøbsbehov'}).click();await page.getByRole('button',{name:'Bekræft ugeplan'}).click();await page.locator('[data-meal]').first().waitFor();assert.equal(await page.locator('[data-meal]').count(),4);
-// Retain subordinate recipe/substitution and common-basket optimizer flows.
+// Retain recipe/substitution; old automatic/common-basket entry is closed pending equivalent approval checks.
 await page.getByRole('link',{name:'Åbn kogebogen'}).click();await page.getByRole('link',{name:'Rigatoni med bagte tomater',exact:true}).first().click();await page.getByLabel('Ingrediensvalg').selectOption('tomat');await page.getByLabel('Portioner',{exact:true}).fill('4');await page.getByRole('button',{name:'Tilpas opskrift'}).click();await page.getByText('400 g passata',{exact:true}).waitFor();
-await page.goto(url+'#optimering');await page.getByRole('checkbox',{name:'Find to menuer til samme kurv'}).check();await page.getByRole('button',{name:'Find madplaner'}).click();await page.getByRole('heading',{name:'To menuer, én indkøbskurv'}).waitFor();assert.equal(await page.locator('article ol').count(),2);
-// Imported meal labels remain plain text in the subordinate planner too.
+await page.goto(url+'#optimering');assert.equal(await page.locator('#planner').count(),0);assert.equal(await page.locator('[data-action=choose]').count(),0);await page.getByRole('link',{name:'Find ugens retter',exact:true}).click();await page.getByRole('heading',{name:'Ugens forslag',exact:true}).waitFor();
+// Imported active-meal labels remain plain text.
 const payload='<img src=x onerror="window.__backupXss=true">';
 await page.evaluate(name=>{const s=JSON.parse(localStorage.getItem('madlab.household'));s.plan.meals[0].name=name;localStorage.setItem('madlab.household',JSON.stringify(s));},payload);
-await page.reload();await page.getByText(payload,{exact:false}).first().waitFor();
+await page.goto(url+'#madplan');await page.reload();await page.getByText(payload,{exact:false}).first().waitFor();
 assert.equal(await page.evaluate(()=>window.__backupXss),undefined);
 // Recovery from unreadable local data preserves the raw export and accepts a valid backup.
 await page.evaluate(()=>localStorage.setItem('madlab.household','{broken'));await page.reload();await page.getByRole('heading',{name:'Lageret kan ikke åbnes'}).waitFor();await page.getByLabel('JSON-fil').setInputFiles(await file.path());await page.getByRole('button',{name:'Indlæs sikkerhedskopi'}).click();await page.getByText('Husholdningsdata er gendannet.').waitFor();

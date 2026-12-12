@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-12T10:51:37.312Z",
-  "sourceFingerprint": "sha256:a4b21e72558c199bded9e17a96415a65e6768f3b91ce455a3195bf75ee2e3662",
+  "verifiedAt": "2026-12-12T12:19:36.156Z",
+  "sourceFingerprint": "sha256:6e060d59fea2ce82f3ee1a33ab6b389419a874a5483bcf43ee5d037ae1b2f85b",
   "passed": 13,
   "checks": [
     "old SQL household has no invented price book or observations",
