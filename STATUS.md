@@ -1,3 +1,9 @@
+# Næste milepæl · tilbud og fast gangafstand · 2026-12-12
+
+Ejer har godkendt tilbudsdrevet retvalg, maks to fysiske butikker og statisk privat gangafstandsmatrix uden live kort/GPS. [Plan](docs/OFFERS_WALKING_PLAN.md): afgrænset næste milepæl, ikke ny M01-gate. 118/119 forbliver aktive og uændrede; privat onboarding efter jul efter ejerens praktiske mulighed. Ingen valgt eller aktiveret dataleverandør, ingen ny konto, adresse, betaling, runtime eller deployment. 120/062/063/121/122/123 planlægges i frisk portfolio. 065 fleruge og øvrigt parkeret scope uændret.
+
+---
+
 # Hverdagsversion · branch-fingerprints korrigeret · 2026-12-11
 
 115/116 additive moduler: PR35 første CI48849039629 fejlede ved stale backend fingerprint før npm tests. Genskabte eksakt PR33 e35f6a3d fra29src-filer+Edge source via SHA256, beregnede ny fingerprint separat for begge branches. Kun fingerprintlinjen ændret; ingen deployment. MADLAB-115 [PR34](https://github.com/pdamkier-del/madlab/pull/34)@2f73ff699b1a28a5f1f656678360481af60134ca, [CI48849671883](https://github.com/pdamkier-del/madlab/actions/runs/48849671883) in_progress/pending; 46 standalone checks. MADLAB-116 [PR35](https://github.com/pdamkier-del/madlab/pull/35)@48a91428723eec40193ddfa6ce622a2292aca6d6, [CI48849684077](https://github.com/pdamkier-del/madlab/actions/runs/48849684077) in_progress/pending; 38 standalone checks. Begge kræver uafhængigt Codex-review og eksakt CI; behold blocked/claims. Regenerér fingerprint på samlet integration, cherry-pick ikke branch-fingerprint som releasebevis. Ingen nye SQL/HTTPS/browser- eller privatdatabeviser, ingen udgifter. 036/045 reservations unchanged.
