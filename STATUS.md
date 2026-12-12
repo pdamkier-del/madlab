@@ -1,3 +1,17 @@
+# MADLAB-058 · sidste P1-nulbehov rettet til genreview · 2026-12-12
+
+[Review7654123503](https://github.com/pdamkier-del/madlab/pull/41#issuecomment-7654123503) på29f0e935 bad om én afgrænset P1-rettelse; P2 pinned season/unknown nutrition er accepteret og uændret. Bevaret058claim/branch genoptaget efter frisk privat portfolio347e882b. Ingen ny scope, main, merge, deployment, migration, privatdata, tjeneste eller udgift.
+
+Fuld reducer-reproduktion: manuel-only100g, bekræftet pakke500g, faktisk delkøb100g og efterfølgende lager-label/volumenrettelse gav count:0 og phantom row/ugyldig backup. En anden fuld regression med tidligere kendt pakke og senere valgt ukendt pakningsgrundlag fejlede også før rettelsen. Nu fjernes kun eksakt nul fra combinedShoppingNeeds efter max-kombination; materializePlan har samme defensive nulfilter. Ingen positive mikro-mængder, ikke-nul ugyldige værdier til eksisterende guards eller eksplicit unknown manual intent slettes. Ingen valideringsregel lempet.
+
+Tre nye reducer-tests består: ingen nulkurv/phantom efter fuldt opfyldt manual, faktisk lager bevaret, backup roundtrip og ny tom-kurv-confirmation; positiv delt middagsmangel bevares; ukendt pakningsgrundlag ved nul fjernes, mens separat quantity:null stadig vises. Lagerets eksisterende eligibility og unverified ved ændring af sidste anvendelsesdato bevares; ingen automatisk sikkerhedsaccept. Browser390/1440 går gennem faktisk100g-delindkøb, lagerformular, ingen passata-række, faktisk600g totalstock, backup og ny tom-kurv-confirmation. Tre nye SQL-checks dækker anden syntetisk identitet, refresh/replay uden ekstra100g, frisk tom-kurv-confirmation og efterfølgende separat restore.
+
+Faktisk fuldt genkørt:233Node+3Python,13browser/PWA-pakker ved390/1440 og pinned d637-offlineupgrade;72isolatedSQL (13controlled+14private+18batch/planner+14recipe+13pricing). Alle fem rapporter er bundet til ny fingerprint25aa29fe72257299bddf17fd9353f177ddb4e9d58c58422abeec5c98a12f8ec8. Datacompilere, fingerprintkontrol/staticbuild/diffcheck består. En ny browserlocator blev præciseret til Hovedmenu frem for to ens links; endelig fuld kørsel består. Eksakt ny remote-CI/ChatGPT-genreview afventer. Se docs/QA_RECONCILIATION_058.md. Alle hosted/clientserver/recovery/physical/private gates og øvrige kendte begrænsninger er bevaret.
+
+Målt rettelsesvindue 2026-12-12 15:25:51 UTC–2026-12-12 15:33:28 UTC=457s (7m37s);058minimum1666s, kumulativminimum78156s (21t42m36s). Efterfølgende publicering/CI/metadata udeladt, tidligere uobserverede pauser/FPL tælles ikke, ingen CPU-måling. Restskøn fortsat8–24aktiveh inkl overlappende M01rest4–10h plus review/rework og nødvendige ejer/adgang/hosted/fysiske gates; lav sikkerhed, ingen ubetinget levering.058 er ikke done eller privat release før uafhængig accept.
+
+---
+
 # MADLAB-058 · QA-fund rettet, kandidat til ChatGPT-review · 2026-12-12
 
 055 er teknisk accepteret [7653493360](https://github.com/pdamkier-del/madlab/pull/40#issuecomment-7653493360);056 er afsluttet evaluering med afvigelser, ikke pilotaccept.058 remote-reserveret i privat portfolio dabbcb66 før kode, separat codex/madlab-058-qa-reconciliation fra accepteret a0be476. Oprindelig056-evaluering kopieret eksakt til review/QA056_REPORT.md, scope/gates bevaret.

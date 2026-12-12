@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-12T15:08:05.939Z",
-  "sourceFingerprint": "sha256:19e7469435ec534a14d91d092774408a99960c7466ace77da45aa8c4e742bf3e",
-  "passed": 10,
+  "verifiedAt": "2026-12-12T15:30:34.398Z",
+  "sourceFingerprint": "sha256:25aa29fe72257299bddf17fd9353f177ddb4e9d58c58422abeec5c98a12f8ec8",
+  "passed": 13,
   "checks": [
     "other SQL member sees exact1000g preview saved basket default shopping and40DKK quote",
     "manual notes and requested750g survive whole-pack default",
@@ -11,6 +11,9 @@
     "partial purchase replay adds exactly one250g lot",
     "refresh uses actual stock and remaining manual intent once while retaining original proof",
     "explicit new validation restores500g preview list and20DKK parity",
+    "review058 other identity sees no zero package or phantom row after100g satisfied partial request refresh",
+    "review058 replay after refresh neither restores zero demand nor adds another100g",
+    "review058 fresh empty basket confirmation matches saved list after completed manual intent",
     "unrelated identity cannot read confirmed household basket",
     "isolated restore preserves confirmed basket request manual notes actual purchases and receipts"
   ],

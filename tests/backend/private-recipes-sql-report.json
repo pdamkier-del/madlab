@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-12T15:08:13.255Z",
-  "sourceFingerprint": "sha256:19e7469435ec534a14d91d092774408a99960c7466ace77da45aa8c4e742bf3e",
+  "verifiedAt": "2026-12-12T15:30:38.585Z",
+  "sourceFingerprint": "sha256:25aa29fe72257299bddf17fd9353f177ddb4e9d58c58422abeec5c98a12f8ec8",
   "passed": 14,
   "checks": [
     "second authorized SQL identity sees private recipe and shared approval",

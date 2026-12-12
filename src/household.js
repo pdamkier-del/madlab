@@ -45,7 +45,7 @@ export function materializePlan(state,slots,id,start=today(),weekly=null) {
   });
   const anchor=state.routines?.anchor&&state.routines.anchor>start?state.routines.anchor:start;
   const projection=weekly?combinedShoppingNeeds(state,meals.filter(m=>m.status==='active'),anchor):additionalNeeds(state,meals.filter(m=>m.status==='active'),anchor,7),missing=projection.missing;
-  const basket=Object.entries(missing).map(([item,q])=>{
+  const basket=Object.entries(missing).filter(([,q])=>q!==0).map(([item,q])=>{
     const raw=packFor(item,state,anchor),cents=raw?.price==null?null:raw.price*100;const pack=raw&&weekly?{...raw,price:cents===null||!Number.isSafeInteger(Math.round(cents))||Math.abs(cents-Math.round(cents))>1e-6?null:Math.round(cents)/100}:raw;
     // Preserve known physical packs independently of cost. Unknown pack basis
     // remains an explicit unsized demand, not a claimed purchasable package.
