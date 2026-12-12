@@ -1,3 +1,9 @@
+# MADLAB-055 · ChatGPT-review: to afgrænsede rettelser · 2026-12-12
+
+[PR40-review](https://github.com/pdamkier-del/madlab/pull/40#issuecomment-7651300416) på eksakt 91aeee80ad8c0b6cc2014c75fa16e25de886fac8, CI48971686263 success. P1: reachable legacy advanced planner domain.plan enumererer recipes uden household approvals; choose bruger plan-confirm og omgår automatisk approvalgate. Eksakt isoleret funktion med stubbet lager/kurv/validator returnerede begge testretter ved tomme approvals og ved én fravalgt. P1: week-confirm → materializePlan returnerer locked:[]; eksakt isoleret branch/funktion med stubbet validator returnerede tom confirmedLocks selv med requestLock='a'; ny ugevisning starter også med tomme selected/locked og genindlæser ikke låste planvalg. Ret automatisk godkendelsesgate på alle tilgængelige ruter (eller fjern gammel automatisk rute), bevar bekræftede låse/portioner/dato/variant ved replan, tilføj regressions. Codex055 retained claim, blocked til rettet eksakt SHA og re-review. Private manual-only afgrænsning er rimelig i princippet, ikke safetycertificering. Grøn CI for PR39 også verificeret; 054/117 uafhængig Codex-accept og integration med055 mangler. Codex'215Node+3Python/12browserpakker/57SQL rapporteret, ikke fuldt uafhængigt genkørt. Ingen main/deploy/privatdata/udgifter eller ændring af målt tid. 
+
+---
+
 # MADLAB-055 · fælles ugeflow og egne opskrifter til review · 2026-12-12
 
 Frigivet af ejer [7650666143](https://github.com/pdamkier-del/madlab/pull/38#issuecomment-7650666143); frisk privat portfolio-reservation35a57f3d remote-verificeret før kode. Separat codex/madlab-055-household-flow fra accepteret0536a59f20. ChatGPT054/117-claims bevaret; separat kandidat b99c3258 genbrugt og consumer-testet, ingen faglig selvaccept eller skrivning til dens branch.
