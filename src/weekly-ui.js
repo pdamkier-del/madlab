@@ -17,7 +17,7 @@ export function restoredWeeklyRequest(state){
  if(!rows.length)return null;
  const ordered=rows.length>7?[...rows.filter(m=>protectedMeals.some(p=>p.instanceId===m.instanceId)),...rows.filter(m=>!protectedMeals.some(p=>p.instanceId===m.instanceId))]:rows;
  const slots=ordered.slice(0,7).map(m=>{const entry=ctx.entries.find(e=>e.baseId===m.id&&(e.variant??'')===(m.variant??''));return {id:m.instanceId,portions:m.portions,...(m.date?{date:m.date}:{}),...(protectedMeals.some(p=>p.instanceId===m.instanceId)?{lockedId:entry.id}:{}),hard:{},soft:{}};});
- return {version:1,start:state.plan.start,revision:state.revision,eligibleRecipeIds:ctx.entries.map(e=>e.id),approvals:householdApprovals(state),slots,away:[]};
+ const prior=state.plan.weekly?.request??{};return {...prior,version:1,start:state.plan.start,revision:state.revision,eligibleRecipeIds:ctx.entries.map(e=>e.id),approvals:householdApprovals(state),slots:slots.map(s=>{const old=prior.slots?.find(p=>p.id===s.id);return {...s,hard:old?.hard??{},soft:old?.soft??{}};}),away:prior.away??[]};
 }
 export function mountWeeklyPlanner(root,{getState,confirm}){
  let request=restoredWeeklyRequest(getState()),selected={},locked={},result=null,preview=null,error='',count=request?.slots.length??4,busy=false;

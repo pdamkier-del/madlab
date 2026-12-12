@@ -1,0 +1,19 @@
+{
+  "verifiedAt": "2026-12-12T15:08:05.939Z",
+  "sourceFingerprint": "sha256:19e7469435ec534a14d91d092774408a99960c7466ace77da45aa8c4e742bf3e",
+  "passed": 10,
+  "checks": [
+    "other SQL member sees exact1000g preview saved basket default shopping and40DKK quote",
+    "manual notes and requested750g survive whole-pack default",
+    "replayed confirmed basket does not mutate stock or revision",
+    "explicit250g partial purchase leaves750g without inventing actual cost",
+    "stale writer cannot overwrite updated shared basket intent",
+    "partial purchase replay adds exactly one250g lot",
+    "refresh uses actual stock and remaining manual intent once while retaining original proof",
+    "explicit new validation restores500g preview list and20DKK parity",
+    "unrelated identity cannot read confirmed household basket",
+    "isolated restore preserves confirmed basket request manual notes actual purchases and receipts"
+  ],
+  "scope": "Two isolated in-process PostgreSQL/PGlite0.6.3 databases; real SQL migrations/RPC plus candidate JS reducer and auth.uid compatibility fixtures. Not actual Supabase Auth, hosted Edge/HTTPS deployment, PITR or food-safety acceptance.",
+  "privateDataUsed": false
+}
