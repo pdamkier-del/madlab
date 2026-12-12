@@ -1,3 +1,4 @@
+import {planWeek,readyWeekSlots} from '../../src/week-planner.js';
 import {readFile,readdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {randomUUID} from 'node:crypto';
@@ -39,5 +40,18 @@ try{
  const exportReviewed=(await db.query('select public.madlab_export($1)as value',[hid])).rows[0].value,reviewedTarget=await database(),reviewedOwner=randomUUID();await reviewedTarget.query('insert into auth.users values($1,$2,now())',[reviewedOwner,'reviewed-owner@example.invalid']);await restorePrivate(reviewedTarget,exportReviewed,{ownerId:reviewedOwner,householdId:randomUUID()});
  const awaitedState=(await reviewedTarget.query('select state from madlab_private.households')).rows[0].state;
  check('isolated reviewed recipe recovery preserves snapshot history and compensating undo',()=>assert.deepEqual(parseBackup(JSON.stringify((awaitedState))),state));
- const fingerprint=(await readFile(new URL('../../supabase/functions/household/index.ts',import.meta.url),'utf8')).match(/^const runtimeFingerprint='([^']+)'/)[1];const report={verifiedAt:new Date().toISOString(),sourceFingerprint:fingerprint,passed:checks.length,checks,scope:'Three isolated in-process PostgreSQL/PGlite0.6.3 databases; real SQL migrations/RPC plus candidate JS reducer with synthetic auth.uid fixtures. Not actual hosted Edge/HTTPS/Auth or recipe/safety release.',privateDataUsed:false};await writeFile(new URL('recipe-batch-sql-report.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+
+ state=await read(a);const plannerBefore=JSON.stringify(state),plannerBeforeLots=structuredClone(state.lots),plannerRequest={version:1,start:'2026-12-11',revision:state.revision,eligibleRecipeIds:['ml-beef-patties'],approvals:{'ml-beef-patties':'approved'},slots:[{id:'optimized-meal',portions:3}]};
+ const proposals=planWeek(state,plannerRequest),proposal=proposals.pareto[0]??proposals.alternatives[0];
+ check('week planner reads shared SQL state without mutating stock history or revision',()=>{assert.equal(JSON.stringify(state),plannerBefore);assert.ok(proposal);assert.equal(proposal.status,'feasible');});
+ const optimizedSlots=readyWeekSlots(state,plannerRequest,proposal.plan);await command(a,'plan-confirm',{slots:optimizedSlots},'optimized-confirm');state=await read(b);
+ check('second SQL identity sees the exact independently validated planner ingredient snapshot',()=>{assert.deepEqual(state.plan.meals[0].inputs,proposal.plan.rows[0].meal.inputs);assert.deepEqual(state.lots,plannerBeforeLots);});
+ check('stale planner proof cannot reconfirm after shared household revision changes',()=>assert.throws(()=>readyWeekSlots(state,plannerRequest,proposal.plan)));
+ const optimizedCook=await command(b,'cook',{instanceId:'optimized-meal',actual:state.plan.meals[0].need,portions:3,leftover:null,basisConfirmed:true},'optimized-cook');const optimizedReplay=await send(a,optimizedCook);state=await read(a);
+ check('planner-origin SQL meal cooks and replays once through existing atomic reducer',()=>{assert.equal(optimizedReplay.replayed,true);assert.equal(state.history.filter(e=>e.id===optimizedCook.id).length,1);});
+ const optimizedExport=(await db.query('select public.madlab_export($1)as value',[hid])).rows[0].value,optimizedTarget=await database(),optimizedOwner=randomUUID();await optimizedTarget.query('insert into auth.users values($1,$2,now())',[optimizedOwner,'optimized-owner@example.invalid']);await restorePrivate(optimizedTarget,optimizedExport,{ownerId:optimizedOwner,householdId:randomUUID()});const optimizedRestored=(await optimizedTarget.query('select state from madlab_private.households')).rows[0].state;
+ check('planner-origin history and immutable inputs recover into an isolated PostgreSQL target',()=>assert.deepEqual(parseBackup(JSON.stringify(optimizedRestored)),state));
+ await command(a,'undo-cook',{eventId:optimizedCook.id},'optimized-undo');state=await read(b);
+ check('planner-origin SQL undo restores the exact source lots and active dish',()=>{assert.deepEqual(state.lots,plannerBeforeLots);assert.equal(state.plan.meals[0].status,'active');});
+ const fingerprint=(await readFile(new URL('../../supabase/functions/household/index.ts',import.meta.url),'utf8')).match(/^const runtimeFingerprint='([^']+)'/)[1];const report={verifiedAt:new Date().toISOString(),sourceFingerprint:fingerprint,passed:checks.length,checks,scope:'Four isolated in-process PostgreSQL/PGlite0.6.3 databases; real SQL migrations/RPC plus candidate JS reducer with synthetic auth.uid fixtures. Not actual hosted Edge/HTTPS/Auth or recipe/safety release.',privateDataUsed:false};await writeFile(new URL('recipe-batch-sql-report.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
 }catch(error){console.error(error);process.exitCode=1;}finally{for(const db of databases)await db.close();}

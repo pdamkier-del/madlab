@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "status": "editorial generative template pilot; preview only",
+  "familiesRef": "367c2fd8fc2efa6efa25d6457b1e8286ad29ccf6",
+  "templates": [
+    {
+      "id": "family-tomato-legume-rice",
+      "label": "Tomatgryde med bælgfrugter og ris",
+      "cuisine": "Levantinsk inspireret adaptation",
+      "basePortions": 2,
+      "slots": [
+        {
+          "id": "aromatics",
+          "family": "bulb-onion",
+          "role": "aromatisk-base",
+          "method": "sautering",
+          "form": "rå",
+          "unit": "g",
+          "amount": 100
+        },
+        {
+          "id": "protein",
+          "family": "drained-legumes",
+          "role": "bælgfrugtfyld",
+          "method": "simring",
+          "form": "drænet",
+          "unit": "g",
+          "amount": 240
+        },
+        {
+          "id": "starch",
+          "family": "dry-rice",
+          "role": "stivelsesbase",
+          "method": "kogning",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150
+        },
+        {
+          "id": "sauce",
+          "fixed": "passata",
+          "role": "tomatbase",
+          "method": "simring",
+          "form": "siet",
+          "unit": "g",
+          "amount": 250
+        },
+        {
+          "id": "fat",
+          "fixed": "olie",
+          "role": "stegning",
+          "method": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15
+        },
+        {
+          "id": "salt",
+          "fixed": "salt",
+          "role": "saltbalance",
+          "method": "smagstilsætning",
+          "form": "tør",
+          "unit": "g",
+          "amount": 2
+        },
+        {
+          "id": "spice",
+          "fixed": "spidskommen",
+          "role": "krydder-aromat",
+          "method": "simring",
+          "form": "stødt",
+          "unit": "g",
+          "amount": 3
+        }
+      ],
+      "guards": [
+        "Only verified ready-to-use drained legumes, compatible edible bases, product-specific cooking instructions; safety and allergens separately reviewed.",
+        "Whole-dish and technique review before any actionable suggestion; ratios and quantities are editorial starting points."
+      ]
+    },
+    {
+      "id": "family-mushroom-rice",
+      "label": "Ris med brunede svampe og miso",
+      "cuisine": "Japansk inspireret adaptation",
+      "basePortions": 2,
+      "slots": [
+        {
+          "id": "mushroom",
+          "family": "mushroom",
+          "role": "svampefyld",
+          "method": "stegning",
+          "form": "rå",
+          "unit": "g",
+          "amount": 250
+        },
+        {
+          "id": "starch",
+          "family": "dry-rice",
+          "role": "stivelsesbase",
+          "method": "kogning",
+          "form": "tør",
+          "unit": "g",
+          "amount": 150
+        },
+        {
+          "id": "green",
+          "fixed": "spinat",
+          "role": "grøntsag",
+          "method": "kort-opvarmning",
+          "form": "rå",
+          "unit": "g",
+          "amount": 75
+        },
+        {
+          "id": "umami",
+          "fixed": "miso",
+          "role": "umami-base",
+          "method": "smagstilsætning",
+          "form": "pasta",
+          "unit": "g",
+          "amount": 24
+        },
+        {
+          "id": "fat",
+          "fixed": "olie",
+          "role": "stegning",
+          "method": "stegning",
+          "form": "flydende",
+          "unit": "ml",
+          "amount": 15
+        },
+        {
+          "id": "finish",
+          "fixed": "sesam",
+          "role": "topping",
+          "method": "afslutning",
+          "form": "tør",
+          "unit": "g",
+          "amount": 10
+        }
+      ],
+      "guards": [
+        "Miso and sesame product declarations, rice/leftover safety and whole-dish review required; no cooking procedure inferred from profile."
+      ]
+    }
+  ],
+  "limitations": [
+    "No generated variant is an approved recipe or distinct base identity.",
+    "Candidate enumeration uses only narrow near families with exact form/unit/role/method; broader families require contextual adaptation.",
+    "Quantities are illustrative draft inputs; no basis, cooking procedure, nutrition, allergy, actual stock or price certification."
+  ]
+}

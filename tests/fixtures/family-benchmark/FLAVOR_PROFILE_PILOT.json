@@ -1,0 +1,598 @@
+{
+  "version": 1,
+  "status": "editorial candidate pilot; not production-approved",
+  "catalogRef": "99297b90d4fa4799e96403337a686b5dea296c1d",
+  "profiles": [
+    {
+      "id": "loeg",
+      "name": "Løg",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "allium",
+        "skarp"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "aromatisk-base",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "sautering"
+      ],
+      "context": "Ved sautering mildere, sødligere og blødere; intensitet afhænger af sort og proces.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-roedloeg",
+      "name": "Rødløg",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "allium",
+        "skarp"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "aromatisk-base",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "sautering"
+      ],
+      "context": "Farve og rå skarphed kan ændre udtrykket; ikke altid identisk med gult løg.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-skalotteloeg",
+      "name": "Skalotteløg",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "allium",
+        "skarp"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "aromatisk-base",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "sautering"
+      ],
+      "context": "Kandidat til aromatisk base; smag og størrelse varierer.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-foraarsloeg",
+      "name": "Forårsløg",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "allium",
+        "grøn"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "rå-topping",
+        "aromatisk-base"
+      ],
+      "methods": [
+        "rå",
+        "kort-stegning"
+      ],
+      "context": "Grøn og hvid del har forskellige funktioner; mængde og tilberedning må vurderes.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-porre",
+      "name": "Porre",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "allium",
+        "grøn"
+      ],
+      "texture": [
+        "fibret"
+      ],
+      "roles": [
+        "aromatisk-base",
+        "grøntsag"
+      ],
+      "methods": [
+        "sautering",
+        "simring"
+      ],
+      "context": "Den anvendte del og blødgøring har betydning.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "hvidloeg",
+      "name": "Hvidløg",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "allium",
+        "skarp"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "rå",
+        "sautering"
+      ],
+      "context": "Højere aromatisk intensitet end almindeligt løg; ikke 1:1 erstatning for løgmasse.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-hvidloegspulver",
+      "name": "Hvidløgspulver",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "allium"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "blanding"
+      ],
+      "context": "Tør form, koncentration og hydrering skal behandles separat.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-spidskaal",
+      "name": "Spidskål",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "kål",
+        "grøn"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "grøntsag",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "kort-stegning"
+      ],
+      "context": "Relativt fine blade; ændret snit og tilberedning kan være nødvendigt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-hvidkaal",
+      "name": "Hvidkål",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "kål",
+        "grøn"
+      ],
+      "texture": [
+        "sprød",
+        "fast"
+      ],
+      "roles": [
+        "grøntsag",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "stegning",
+        "simring"
+      ],
+      "context": "Fastere blade kan kræve finere snit eller længere tilberedning.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "citron",
+      "name": "Citron",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sur"
+      ],
+      "aroma": [
+        "citrus"
+      ],
+      "texture": [
+        "saftig"
+      ],
+      "roles": [
+        "syre"
+      ],
+      "methods": [
+        "saft",
+        "skal"
+      ],
+      "context": "Saft og skal må behandles som forskellige brugskontekster og mængdebaser.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-lime",
+      "name": "Lime",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sur"
+      ],
+      "aroma": [
+        "citrus"
+      ],
+      "texture": [
+        "saftig"
+      ],
+      "roles": [
+        "syre"
+      ],
+      "methods": [
+        "saft",
+        "skal"
+      ],
+      "context": "Aroma og syre varierer; citrusfrugtens hele masse er ikke saftmasse.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "basilikum",
+      "name": "Basilikum",
+      "form": "frisk",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "sødlig-aroma"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "frisk-urt"
+      ],
+      "methods": [
+        "rå",
+        "afslutning"
+      ],
+      "context": "Frisk profil; varme og tørring ændrer udtrykket.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-basilikum-toerret",
+      "name": "Basilikum, tørret",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Tørret form er ikke frisk garnish; særskilt mængde og trin.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-thai-basilikum",
+      "name": "Thai-basilikum",
+      "form": "frisk",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "anis"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "frisk-urt"
+      ],
+      "methods": [
+        "rå",
+        "afslutning"
+      ],
+      "context": "Anispræg og køkkenkontekst kan ændre rettens identitet.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "svamp",
+      "name": "Champignon",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "umami"
+      ],
+      "aroma": [
+        "jordet"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "svampefyld",
+        "umami-base"
+      ],
+      "methods": [
+        "stegning"
+      ],
+      "context": "Vandtab og bruning ændrer tekstur og smagsintensitet.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-portobello",
+      "name": "Portobello",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "umami"
+      ],
+      "aroma": [
+        "jordet"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "svampefyld",
+        "umami-base"
+      ],
+      "methods": [
+        "stegning"
+      ],
+      "context": "Størrelse, snit og vandtab påvirker resultat.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "pasta",
+      "name": "Rigatoni",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Kogt tekstur adskilles fra tør inputform.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-spaghettisquash",
+      "name": "Spaghettisquash",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "grøn"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "bagning"
+      ],
+      "context": "Ikke pasta trods navn eller katalogfamilie; ikke samme stivelsesfunktion.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "tomat",
+      "name": "Cherrytomater",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sur",
+        "sødlig",
+        "umami"
+      ],
+      "aroma": [
+        "tomat",
+        "grøn"
+      ],
+      "texture": [
+        "saftig"
+      ],
+      "roles": [
+        "tomatbase",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "bagning"
+      ],
+      "context": "Frisk frugt og siet sauce har forskellige roller.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "passata",
+      "name": "Passata",
+      "form": "siet",
+      "unit": "g",
+      "taste": [
+        "sur",
+        "sødlig",
+        "umami"
+      ],
+      "aroma": [
+        "tomat"
+      ],
+      "texture": [
+        "glat"
+      ],
+      "roles": [
+        "tomatbase"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Siet form erstatter ikke frisk rå topping.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    }
+  ],
+  "edges": [
+    {
+      "id": "onion-red-saute",
+      "from": "loeg",
+      "to": "ing-roedloeg",
+      "role": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "scope": "same declared edible preparation basis, ordinary savoury dish; user chooses",
+      "review": "candidate",
+      "note": "Prøv lige spiselig gramvægt som start; justér efter styrke, farve og rettens identitet."
+    },
+    {
+      "id": "red-onion-saute",
+      "from": "ing-roedloeg",
+      "to": "loeg",
+      "role": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "scope": "same declared edible preparation basis, ordinary savoury dish; user chooses",
+      "review": "candidate",
+      "note": "Særskilt retning; ikke automatisk rå garnish."
+    },
+    {
+      "id": "onion-shallot-saute",
+      "from": "loeg",
+      "to": "ing-skalotteloeg",
+      "role": "aromatisk-base",
+      "method": "sautering",
+      "ratio": 1,
+      "scope": "same declared edible preparation basis, ordinary savoury dish; user chooses",
+      "review": "candidate",
+      "note": "Kandidat med mildere aroma; ingen garanti for samme udtryk."
+    },
+    {
+      "id": "pointed-white-raw",
+      "from": "ing-spidskaal",
+      "to": "ing-hvidkaal",
+      "role": "rå-topping",
+      "method": "rå",
+      "ratio": 1,
+      "scope": "same declared edible preparation basis, ordinary savoury dish; user chooses",
+      "review": "candidate",
+      "note": "Snit tyndere; kræver godkendt ændret trin."
+    },
+    {
+      "id": "mushroom-portobello-fry",
+      "from": "svamp",
+      "to": "ing-portobello",
+      "role": "svampefyld",
+      "method": "stegning",
+      "ratio": 1,
+      "scope": "same declared edible preparation basis, ordinary savoury dish; user chooses",
+      "review": "candidate",
+      "note": "Tilpas snit og stegning til størrelse og vandtab."
+    }
+  ],
+  "limitations": [
+    "No numeric taste intensities, chemical concentrations, sensory measurement or universal taste scores.",
+    "All directions and ratios are illustrative editorial starting points, not culinary equivalence or production rules.",
+    "Only 20 profiles; other catalogue items remain unknown; non-food excluded.",
+    "Nutrition and purchase profiles remain separate, keyed to same stable ingredient ID."
+  ]
+}
