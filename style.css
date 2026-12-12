@@ -29,3 +29,30 @@ fieldset{border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-width
 #weekly-planner fieldset,#weekly-planner .row,#weekly-planner label {min-width:0;max-width:100%}
 #weekly-planner select {width:100%;min-width:0;max-width:100%}
 #weekly-planner small {display:block;overflow-wrap:anywhere}
+
+/* Everyday UI v0.3 — primary actions, compact lists, progressive disclosure. */
+.everyday-page,.simple-week{max-width:760px;margin-inline:auto;min-width:0}
+.everyday-page .everyday-toolbar{margin-block:1.2rem;align-items:center}
+.everyday-page .panel,.simple-week fieldset{border-radius:1rem}
+.everyday-page .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.everyday-page .card{padding:1.1rem;border-radius:1rem}
+.meal-options,.shopping-options{margin-top:.8rem;border-top:1px solid var(--line);padding-top:.6rem}
+.meal-options summary,.shopping-options summary,.week-extra summary{color:var(--muted);font-size:.92rem;padding:.4rem 0}
+.meal-options[open]>*:not(summary),.shopping-options[open]>*:not(summary){margin-block:.65rem}
+#kitchen-search .grow{flex:1;min-width:0}#kitchen-search .grow input{width:100%}
+.stock-zone{padding:1rem 1.15rem}.stock-zone h3{margin-bottom:.45rem}
+.stock-item{border-top:1px solid var(--line);padding:.65rem 0;overflow-wrap:anywhere}
+.stock-item summary{min-height:44px;padding:.3rem 0;cursor:pointer}
+.stock-item summary span{display:inline-flex;flex-direction:column;gap:.2rem;max-width:calc(100% - 1.4rem);vertical-align:middle}
+.stock-item small{font-size:.88rem;color:var(--muted)}.stock-actions{margin-top:.6rem}
+.stock-item .item{padding:.75rem .3rem}.stock-item .item p{margin-block:.25rem .6rem}
+.shopping-list{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:0 1rem}
+.shopping-line{padding:1rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.shopping-line:last-child{border-bottom:0}
+.shopping-line>strong{font-size:1.05rem}.shopping-line>.check{display:flex;min-height:44px;margin-top:.25rem}
+.shopping-line>p{font-size:.86rem;margin:.25rem 0}.shopping-line .shopping-options{border-top:0;margin-top:.25rem;padding-top:0}
+.simple-week fieldset{background:var(--paper);padding:1rem}.simple-week legend{font-weight:650;font-size:.95rem;color:var(--olive)}
+.simple-week fieldset>.row{align-items:flex-end}.simple-week fieldset>.row>label:last-child{flex:1;min-width:180px}
+.simple-week fieldset details{border-top:1px solid var(--line);padding-top:.55rem}
+.simple-week fieldset details[open]{display:grid;gap:.65rem}.simple-week fieldset details[open] summary{margin-bottom:.4rem}
+.week-extra[open]{display:grid;gap:.75rem}.simple-week input[type=number]{width:6rem}
+@media(max-width:480px){.simple-week fieldset>.row{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}.simple-week fieldset>.row>label:last-child{min-width:0}.everyday-page .panel{padding:1rem}.shopping-list{padding-inline:.9rem}.stock-actions>button{flex:1 1 43%}.everyday-page .actions>button{font-size:.92rem}}
