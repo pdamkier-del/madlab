@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "status": "editorial family model; candidate retrieval, no production approval",
+  "profileRef": "9dec6f906513fe4b95cf8bef04e90b4ff2f33be4",
+  "levels": {
+    "near": "narrow candidate group, not automatic swap",
+    "adapt": "requires contextual recipe adaptation",
+    "role": "shared culinary function only, not similar taste"
+  },
+  "families": [
+    {
+      "id": "bulb-onion",
+      "label": "Løg til aromatisk base",
+      "level": "near",
+      "members": [
+        "loeg",
+        "ing-roedloeg",
+        "ing-skalotteloeg"
+      ],
+      "role": "aromatisk-base",
+      "method": "sautering",
+      "note": "Samme rolle, rå form og spiselig gram; farve og styrke varierer.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "green-allium",
+      "label": "Grønne løg og porre",
+      "level": "adapt",
+      "members": [
+        "ing-foraarsloeg",
+        "ing-porre"
+      ],
+      "role": "aromatisk-base",
+      "method": null,
+      "note": "Snit, grøn/hvid del og varmetid afstemmes.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "garlic",
+      "label": "Hvidløgsaroma",
+      "level": "adapt",
+      "members": [
+        "hvidloeg",
+        "ing-hvidloegspulver"
+      ],
+      "role": "krydder-aromat",
+      "method": null,
+      "note": "Tør/frisk har forskellig styrke og vand; ingen automatisk omregning.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "head-cabbage",
+      "label": "Sprøde hovedkål",
+      "level": "adapt",
+      "members": [
+        "ing-spidskaal",
+        "ing-hvidkaal"
+      ],
+      "role": "rå-topping",
+      "method": "rå",
+      "note": "Snit og fasthed tilpasses.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "leaf-greens",
+      "label": "Bladgrøntsager",
+      "level": "adapt",
+      "members": [
+        "spinat",
+        "ing-groenkaal"
+      ],
+      "role": "grøntsag",
+      "method": null,
+      "note": "Grønkål kræver anden behandling end spinat.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "sweet-roots",
+      "label": "Sødlige rodfrugter",
+      "level": "adapt",
+      "members": [
+        "ing-gulerod",
+        "ing-pastinak",
+        "ing-roedbede"
+      ],
+      "role": "grøntsag",
+      "method": null,
+      "note": "Farve, jordet aroma, sødme og tilberedning ændres.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "mild-vegetables",
+      "label": "Milde grøntsager til varme retter",
+      "level": "adapt",
+      "members": [
+        "squash",
+        "ing-aubergine",
+        "ing-spaghettisquash",
+        "ing-broccoli",
+        "ing-asparges-groen",
+        "ing-peberfrugt-roed"
+      ],
+      "role": "grøntsag",
+      "method": null,
+      "note": "Bred rollegruppe, ikke nær sensorisk lighed.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "raw-crunch",
+      "label": "Sprødt råt tilbehør",
+      "level": "adapt",
+      "members": [
+        "ing-agurk",
+        "ing-radise",
+        "ing-gulerod",
+        "ing-peberfrugt-roed",
+        "ing-spidskaal",
+        "ing-hvidkaal"
+      ],
+      "role": "rå-topping",
+      "method": "rå",
+      "note": "Vand, skarphed og snit afstemmes.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "sweet-green-frozen",
+      "label": "Frosne sødlige grøntsager",
+      "level": "adapt",
+      "members": [
+        "ing-aerter-frosne",
+        "ing-majs-frossen"
+      ],
+      "role": "grøntsag",
+      "method": "tilberedning",
+      "note": "Korn/bælgfrugt, smag og tilberedning varierer.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "mushroom",
+      "label": "Brunede svampe",
+      "level": "near",
+      "members": [
+        "svamp",
+        "ing-portobello"
+      ],
+      "role": "svampefyld",
+      "method": "stegning",
+      "note": "Snit, vandtab og bruningsgrad afstemmes.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "citrus",
+      "label": "Citrussyre",
+      "level": "adapt",
+      "members": [
+        "citron",
+        "ing-lime"
+      ],
+      "role": "syre",
+      "method": "saft",
+      "note": "Brug faktisk saftbasis, ikke hel frugtmasse; aroma varierer.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "acid",
+      "label": "Syregivere",
+      "level": "role",
+      "members": [
+        "citron",
+        "ing-lime",
+        "ing-riseddike",
+        "yoghurt"
+      ],
+      "role": "syre",
+      "method": null,
+      "note": "Ingen 1:1, forskellige enheder, surhedsgrad og tekstur.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "tomato",
+      "label": "Tomatbase",
+      "level": "adapt",
+      "members": [
+        "tomat",
+        "passata"
+      ],
+      "role": "tomatbase",
+      "method": null,
+      "note": "Frisk bagt og siet simret kræver forskellige trin.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "dry-rice",
+      "label": "Tørre ris",
+      "level": "near",
+      "members": [
+        "ris",
+        "ing-basmatiris",
+        "ing-jasminris"
+      ],
+      "role": "stivelsesbase",
+      "method": "kogning",
+      "note": "Sort og væske-/kogeforhold efter pakning.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "dry-pasta",
+      "label": "Tør hvedepasta",
+      "level": "near",
+      "members": [
+        "pasta",
+        "ing-penne",
+        "ing-spaghetti"
+      ],
+      "role": "stivelsesbase",
+      "method": "kogning",
+      "note": "Form og kogetid ændres; deklaration kontrolleres.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "dry-noodles",
+      "label": "Tørre nudler",
+      "level": "adapt",
+      "members": [
+        "ing-aegnudler-toerre",
+        "ing-soba-toerre"
+      ],
+      "role": "stivelsesbase",
+      "method": "kogning",
+      "note": "Korn, æg/allergener og kogning varierer.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "grain",
+      "label": "Kornbaseret mæthedsbase",
+      "level": "role",
+      "members": [
+        "ris",
+        "ing-basmatiris",
+        "ing-jasminris",
+        "ing-bulgur",
+        "ing-couscous",
+        "ing-perlebyg",
+        "ing-havregryn"
+      ],
+      "role": "stivelsesbase",
+      "method": null,
+      "note": "Væske, tekstur, allergener og mængder kræver opskriftsspecifik vurdering.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "potato",
+      "label": "Kartoffelbaseret stivelse",
+      "level": "role",
+      "members": [
+        "ing-kartoffel"
+      ],
+      "role": "stivelsesbase",
+      "method": null,
+      "note": "Enkelt medlem i pilot; ingen erstatning påstået.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "flatbread",
+      "label": "Fladbrød",
+      "level": "adapt",
+      "members": [
+        "pita",
+        "ing-majstortilla",
+        "ing-lavash",
+        "ing-naan"
+      ],
+      "role": "brød",
+      "method": "lun-op",
+      "note": "Lomme, rullefunktion, tykkelse og gluten varierer.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "bread",
+      "label": "Brød til servering",
+      "level": "role",
+      "members": [
+        "ing-rugbroed",
+        "ing-surdejsbroed",
+        "pita",
+        "ing-lavash",
+        "ing-naan",
+        "ing-majstortilla"
+      ],
+      "role": "brød",
+      "method": null,
+      "note": "Ikke samme sandwich-/fyldningsfunktion.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "drained-legumes",
+      "label": "Drænede bælgfrugter",
+      "level": "near",
+      "members": [
+        "kikaert",
+        "boenne",
+        "ing-sorte-boenner-draenet",
+        "ing-kidneyboenner-draenet"
+      ],
+      "role": "bælgfrugtfyld",
+      "method": "simring",
+      "note": "Kun verificeret færdigtilberedte produkter; tekstur og smag afstemmes.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "dry-lentil",
+      "label": "Tør linsebase",
+      "level": "role",
+      "members": [
+        "linser"
+      ],
+      "role": "bælgfrugtbase",
+      "method": "simring",
+      "note": "Tørre linser er ikke drænet bønne; sikkerhedsprocedure særskilt.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "poultry",
+      "label": "Mildt fjerkræ",
+      "level": "role",
+      "members": [
+        "ing-kyllingebryst"
+      ],
+      "role": "proteinbase",
+      "method": "tilberedning",
+      "note": "Enkelt medlem; konkret sikkerhedsgate.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "mince",
+      "label": "Fars til varme retter",
+      "level": "adapt",
+      "members": [
+        "ing-hakket-oksekoed-8-12",
+        "ing-svinefars"
+      ],
+      "role": "proteinbase",
+      "method": "tilberedning",
+      "note": "Fedt, smag, kødmål og procedure skal genvurderes.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "beef-cut",
+      "label": "Oksekødsudskæring",
+      "level": "role",
+      "members": [
+        "ing-flanksteak"
+      ],
+      "role": "proteinbase",
+      "method": "tilberedning",
+      "note": "Ikke samme som fars.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "fish",
+      "label": "Fisk til tilberedning",
+      "level": "adapt",
+      "members": [
+        "ing-torsk-filet",
+        "ing-laks-filet"
+      ],
+      "role": "proteinbase",
+      "method": "tilberedning",
+      "note": "Fedme, flager og sikkerhed forskellig.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "fish-ready",
+      "label": "Forarbejdet fisketopping",
+      "level": "role",
+      "members": [
+        "ing-makrel-i-tomat"
+      ],
+      "role": "topping",
+      "method": "kold-servering",
+      "note": "Produkt med sauce; ingen rå fisk substitution.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "firm-protein",
+      "label": "Faste proteinblokke",
+      "level": "adapt",
+      "members": [
+        "ing-tofu-fast",
+        "ing-paneer",
+        "ing-halloumi"
+      ],
+      "role": "proteinbase",
+      "method": "stegning",
+      "note": "Soja/mælk, salt, varmefasthed og næring varierer.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "creamy-cold",
+      "label": "Kold cremet fedme",
+      "level": "adapt",
+      "members": [
+        "yoghurt",
+        "ing-ricotta",
+        "ing-avocado"
+      ],
+      "role": "fedme",
+      "method": null,
+      "note": "Syre, vand, fedt, allergener og tekstur varierer.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "sauce-rich",
+      "label": "Cremet saucebase",
+      "level": "role",
+      "members": [
+        "ing-kokosmaelk-konserves",
+        "ing-letmaelk",
+        "ing-madlavningsfloede",
+        "ing-tahini",
+        "ing-peanutbutter"
+      ],
+      "role": "saucebase",
+      "method": null,
+      "note": "Forskellig fedt, protein, emulsion og allergener.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "salty-cheese",
+      "label": "Salt ostetopping",
+      "level": "adapt",
+      "members": [
+        "parmesan",
+        "ing-feta",
+        "ing-halloumi"
+      ],
+      "role": "topping",
+      "method": null,
+      "note": "Lagret, smuldrende og stegt ost er forskellige funktioner.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "umami",
+      "label": "Umamibærende ingredienser",
+      "level": "role",
+      "members": [
+        "miso",
+        "ing-sojasauce-lys",
+        "parmesan",
+        "svamp",
+        "ing-portobello",
+        "ing-gochujang"
+      ],
+      "role": "umami-base",
+      "method": null,
+      "note": "Aroma, salt, væske og intensitet er ikke ens; ingen direkte bytte.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "salt",
+      "label": "Saltgivere",
+      "level": "role",
+      "members": [
+        "salt",
+        "miso",
+        "ing-sojasauce-lys",
+        "ing-feta"
+      ],
+      "role": "saltbalance",
+      "method": null,
+      "note": "Kræver produktdata og konkret mængde; salt ikke smagsækvivalent.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "fresh-herbs",
+      "label": "Friske urter",
+      "level": "adapt",
+      "members": [
+        "basilikum",
+        "ing-thai-basilikum",
+        "ing-dild",
+        "ing-koriander-frisk",
+        "ing-persille-bredbladet"
+      ],
+      "role": "frisk-urt",
+      "method": "afslutning",
+      "note": "Aromafamilier og køkkenidentitet varierer.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "dry-herbs",
+      "label": "Tørrede urter",
+      "level": "adapt",
+      "members": [
+        "ing-basilikum-toerret",
+        "ing-timian-toerret",
+        "ing-oregano-toerret"
+      ],
+      "role": "krydder-aromat",
+      "method": "simring",
+      "note": "Dosering og aroma afhænger af ret.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "warm-spices",
+      "label": "Varme krydderier",
+      "level": "role",
+      "members": [
+        "spidskommen",
+        "ing-gurkemeje-stoedt",
+        "ing-garam-masala",
+        "ing-berbere",
+        "ing-ingefaer"
+      ],
+      "role": "krydder-aromat",
+      "method": null,
+      "note": "Ikke identisk smag, farve eller styrke; blandinger særskilt.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "paprika",
+      "label": "Paprika",
+      "level": "adapt",
+      "members": [
+        "ing-paprika-roeget",
+        "ing-paprika-soed"
+      ],
+      "role": "krydder-aromat",
+      "method": "simring",
+      "note": "Røg er særskilt; ikke samme smag.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "chili-pastes",
+      "label": "Krydrede pastaer",
+      "level": "role",
+      "members": [
+        "ing-karrypasta-groen",
+        "ing-karrypasta-roed",
+        "ing-gochujang"
+      ],
+      "role": "krydder-aromat",
+      "method": "simring",
+      "note": "Køkken, styrke og produktallergener; ikke direkte bytte.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "mustard",
+      "label": "Sennepsaroma",
+      "level": "role",
+      "members": [
+        "ing-dijonsennep"
+      ],
+      "role": "krydder-aromat",
+      "method": "dressing",
+      "note": "Enkelt medlem; emulsion og allergen særskilt.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "cooking-fat",
+      "label": "Fedt til madlavning",
+      "level": "adapt",
+      "members": [
+        "olie",
+        "ing-smoer-usaltet"
+      ],
+      "role": "fedt",
+      "method": null,
+      "note": "Smør er ikke samme basis, vand og varmeegenskaber.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "aromatic-oil",
+      "label": "Aromatisk olie",
+      "level": "role",
+      "members": [
+        "ing-sesamolie-ristet",
+        "olie"
+      ],
+      "role": "fedt",
+      "method": null,
+      "note": "Ristet sesamolie er ikke automatisk neutral stegeolie.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "nuts-seeds",
+      "label": "Sprød nødde-/frøtopping",
+      "level": "adapt",
+      "members": [
+        "sesam",
+        "ing-valnoedder"
+      ],
+      "role": "topping",
+      "method": "afslutning",
+      "note": "Allergener og tekstur varierer.",
+      "review": "editorial-candidate"
+    },
+    {
+      "id": "thickening",
+      "label": "Jævning",
+      "level": "role",
+      "members": [
+        "linser",
+        "ing-havregryn",
+        "ing-majsstivelse"
+      ],
+      "role": "jævning",
+      "method": null,
+      "note": "Helt forskellige doser og mekanismer; ingen direkte bytte.",
+      "review": "editorial-candidate"
+    }
+  ],
+  "coverage": {
+    "profiles": 103,
+    "covered": 103,
+    "families": 43,
+    "memberships": 128
+  },
+  "limitations": [
+    "All labels and levels editorial, not measured similarity scores.",
+    "Families overlap; no transitive equivalence, no automatic ratios, safety or production approval.",
+    "Role labels are coarse family descriptors, not proof every member matches a concrete slot. Context validation remains mandatory."
+  ]
+}

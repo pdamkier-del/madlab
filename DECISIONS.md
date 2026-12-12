@@ -131,3 +131,7 @@ Existing Render site now serves current meta-CSP plus header-only frame-ancestor
 ## 2026-12-11 — immutable bounded base eligibility
 
 Keep raw80 previews held and separate a three-ID ordinary-base-v1 registry after pinned whole-dish review. Reuse dish/materialized snapshots through manual plan, purchase, cook, undo/history/backup; require actual equipment and raw/drained stock basis confirmation. Pin revised procedure metadata and retain old materializers for future versions. Integrate accepted036 with a small explicit scaled edible-reference preset subset; unknown full totals stay null. Exact40 source membership/provenance replaces structural-only release claims. No new automatic solver, production safety certification or deployment. See docs/RECIPE_ELIGIBILITY.md.
+
+## 2026-12-12 — bounded weekly search and independent simulation (MADLAB-053 candidate)
+
+Integrate accepted115/116 additive code without their branch fingerprints. Separate proposal construction from independent integer-quantity allocation/package/capacity/constraint validation; explicit trusted eligible set and shared base-ID approval, no held fallback. Use evaluated-set waste/cash Pareto, never a global/time-price claim. Keep raw/edible/unit, unknown objective/constraint and manual/fixed-demand boundaries explicit. One aggregate start purchase and provisional model dates, not mandatory weekday UX. Return current-revision confirmation inputs only;055 retains authenticated persistence/UI and final preview workflow. No actual stock mutation or deployment. See docs/WEEK_PLANNER.md.

@@ -1,0 +1,1401 @@
+{
+  "version": 1,
+  "status": "editorial candidate supplement, not production-approved",
+  "catalogRef": "99297b90d4fa4799e96403337a686b5dea296c1d",
+  "recipeRef": "9a348bea86a8766536cbdc0bd07477aa081cab51",
+  "previousPilots": [
+    "FLAVOR_PROFILE_PILOT.json",
+    "FLAVOR_PROFILE_BATCH_B.json"
+  ],
+  "profiles": [
+    {
+      "id": "ing-asparges-groen",
+      "name": "Asparges, grøn",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn",
+        "vegetal"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "kort-opvarmning",
+        "stegning"
+      ],
+      "context": "Stilkens træede ende og tilberedning ændrer spiselig masse og tekstur.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-dild",
+      "name": "Dild",
+      "form": "frisk",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "anisagtig"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "frisk-urt"
+      ],
+      "methods": [
+        "rå",
+        "afslutning"
+      ],
+      "context": "Fin aroma; varme ændrer udtrykket, ikke automatisk persille.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-garam-masala",
+      "name": "Garam masala",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "varm-krydret"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "smagstilsætning",
+        "simring"
+      ],
+      "context": "Blandingens sammensætning og styrke afhænger af produkt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-hakket-oksekoed-8-12",
+      "name": "Hakket oksekød, 8–12 %",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "kød",
+        "brunet"
+      ],
+      "texture": [
+        "formbar"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Tilberedt udtryk; fedtprocent, bruning og gennemstegning særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-jasminris",
+      "name": "Jasminris",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "aromatisk"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Kogt konsistens og væskebehov varierer fra andre rissorter.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-kokosmaelk-konserves",
+      "name": "Kokosmælk, konserves",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "kokos"
+      ],
+      "texture": [
+        "cremet"
+      ],
+      "roles": [
+        "fedme",
+        "saucebase"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Fedtprocent og emulsion produktspecifik; ikke kokosdrik.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-koriander-frisk",
+      "name": "Koriander, frisk",
+      "form": "frisk",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "citrusagtig"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "frisk-urt"
+      ],
+      "methods": [
+        "rå",
+        "afslutning"
+      ],
+      "context": "Individuel oplevelse varierer; frø har anden aromaprofil.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-majs-frossen",
+      "name": "Majs, frossen",
+      "form": "frossen",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "korn",
+        "grøn"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Frossen form kræver passende tilberedning; ikke rå pynt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-majstortilla",
+      "name": "Majstortilla",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "majs",
+        "bagt"
+      ],
+      "texture": [
+        "bøjelig"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "lun-op"
+      ],
+      "context": "Størrelse og fleksibilitet afgør fyldningsfunktion.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-paprika-roeget",
+      "name": "Paprika, røget",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "røget",
+        "peberfrugt"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "smagstilsætning",
+        "simring"
+      ],
+      "context": "Røg og chilistyrke varierer; sød paprika bevarer ikke røgaroma.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-perlebyg",
+      "name": "Perlebyg",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning",
+        "simring"
+      ],
+      "context": "Tilberedt sejhed og væskeoptagelse afviger fra ris.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-persille-bredbladet",
+      "name": "Persille, bredbladet",
+      "form": "frisk",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "grøn"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "frisk-urt"
+      ],
+      "methods": [
+        "rå",
+        "afslutning"
+      ],
+      "context": "Frisk grøn aroma; ikke samme udtryk som koriander.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-sesamolie-ristet",
+      "name": "Sesamolie, ristet",
+      "form": "flydende",
+      "unit": "ml",
+      "taste": [],
+      "aroma": [
+        "ristet",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "flydende"
+      ],
+      "roles": [
+        "krydder-aromat",
+        "fedt"
+      ],
+      "methods": [
+        "afslutning",
+        "smagstilsætning"
+      ],
+      "context": "Intensiv aroma; ikke automatisk neutral stegeolie.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-sorte-boenner-draenet",
+      "name": "Sorte bønner, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "bælgfrugt",
+        "jordet"
+      ],
+      "texture": [
+        "fast",
+        "cremet"
+      ],
+      "roles": [
+        "bælgfrugtfyld",
+        "proteinbase"
+      ],
+      "methods": [
+        "opvarmning",
+        "simring"
+      ],
+      "context": "Drænet masse; produktets egnethed kontrolleres.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-tahini",
+      "name": "Tahini",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "sesam",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "fedme",
+        "saucebase"
+      ],
+      "methods": [
+        "blanding"
+      ],
+      "context": "Kan være bitter; konsistens og fortyndingsbehov varierer.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-torsk-filet",
+      "name": "Torsk, filet",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mild-fisk"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Tilberedt flageform; fisketype og sikkerhed særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-aegnudler-toerre",
+      "name": "Ægnudler, tørre",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Æg og hvede er produkt-/allergenrelevante; ikke samme som risnudler.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-aerter-frosne",
+      "name": "Ærter, frosne",
+      "form": "frossen",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "grøn"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Frossen form og tilberedning særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-avocado",
+      "name": "Avocado",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "cremet"
+      ],
+      "roles": [
+        "fedme",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå"
+      ],
+      "context": "Modenhed ændrer tekstur og brug; ikke samme som olie.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-berbere",
+      "name": "Berbere",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "varm-krydret",
+        "chili"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Blanding med variabel styrke og sammensætning.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-bulgur",
+      "name": "Bulgur",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Kornstørrelse og forbehandling styrer væskebehov.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-couscous",
+      "name": "Couscous",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Partikelstørrelse og produktanvisning styrer hydrering.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-flanksteak",
+      "name": "Flanksteak",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "kød",
+        "brunet"
+      ],
+      "texture": [
+        "fibret"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Tilberedt udtryk; snitretning og sikkerhed særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-groenkaal",
+      "name": "Grønkål",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn",
+        "kål"
+      ],
+      "texture": [
+        "fibret"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Blad og stilk kræver forskellig håndtering; ikke spinat 1:1.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-gurkemeje-stoedt",
+      "name": "Gurkemeje, stødt",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "jordet",
+        "varm-krydret"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring",
+        "smagstilsætning"
+      ],
+      "context": "Farve og aromastyrke er del af funktionen.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-halloumi",
+      "name": "Halloumi",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [
+        "salt"
+      ],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "proteinbase",
+        "topping"
+      ],
+      "methods": [
+        "stegning"
+      ],
+      "context": "Varmefasthed og salt varierer; ikke generisk ostealternativ.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-havregryn",
+      "name": "Havregryn",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase",
+        "jævning"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Hydrering og grynstørrelse påvirker tekstur.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-karrypasta-groen",
+      "name": "Karrypasta, grøn",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "chili",
+        "varm-krydret"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "krydder-aromat",
+        "saucebase"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Produktets ingredienser, styrke og allergener skal kontrolleres.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-karrypasta-roed",
+      "name": "Karrypasta, rød",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "chili",
+        "varm-krydret"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "krydder-aromat",
+        "saucebase"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Ikke samme aromaprofil eller styrke som grøn karrypasta.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-kidneyboenner-draenet",
+      "name": "Kidneybønner, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "bælgfrugt",
+        "jordet"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "bælgfrugtfyld",
+        "proteinbase"
+      ],
+      "methods": [
+        "opvarmning",
+        "simring"
+      ],
+      "context": "Drænet form; klar-til-brug produkt kræves; tørre bønner er anden variant.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-laks-filet",
+      "name": "Laks, filet",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "fisk"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Tilberedt fedme og flager; ikke mager fisk 1:1.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-lavash",
+      "name": "Lavash",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "bagt"
+      ],
+      "texture": [
+        "bøjelig"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "lun-op"
+      ],
+      "context": "Størrelse, fugt og fleksibilitet afgør fyldningsfunktion.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-letmaelk",
+      "name": "Letmælk",
+      "form": "flydende",
+      "unit": "ml",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "flydende"
+      ],
+      "roles": [
+        "væske",
+        "saucebase"
+      ],
+      "methods": [
+        "blanding",
+        "opvarmning"
+      ],
+      "context": "Fedt og protein påvirker sauce; ml-omregning separat.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-madlavningsfloede",
+      "name": "Madlavningsfløde",
+      "form": "flydende",
+      "unit": "ml",
+      "taste": [],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "flydende",
+        "cremet"
+      ],
+      "roles": [
+        "fedme",
+        "saucebase"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Fedtprocent og stabilisatorer afhænger af produkt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-majsstivelse",
+      "name": "Majsstivelse",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mild"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "jævning"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Jævnefunktion afhænger af temperatur, væske og mængde.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-makrel-i-tomat",
+      "name": "Makrel i tomat",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [
+        "sur",
+        "umami"
+      ],
+      "aroma": [
+        "fisk",
+        "tomat"
+      ],
+      "texture": [
+        "blød"
+      ],
+      "roles": [
+        "proteinbase",
+        "topping"
+      ],
+      "methods": [
+        "kold-servering"
+      ],
+      "context": "Produkt er sammensat; sauce, salt og ingredienser skal verificeres.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-naan",
+      "name": "Naan",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "bagt"
+      ],
+      "texture": [
+        "blød"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "lun-op"
+      ],
+      "context": "Tykkelse og ingredienser varierer fra andre fladbrød.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-oregano-toerret",
+      "name": "Oregano, tørret",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "varm-krydret"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Tørret aroma; frisk urt er særskilt form.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-paneer",
+      "name": "Paneer",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "stegning",
+        "simring"
+      ],
+      "context": "Varmefasthed og fugt varierer; ikke halloumi 1:1.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-paprika-soed",
+      "name": "Paprika, sød",
+      "form": "tør",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "peberfrugt"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring",
+        "smagstilsætning"
+      ],
+      "context": "Ikke samme røgprofil som røget paprika; styrke produktspecifik.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-pastinak",
+      "name": "Pastinak",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "jordet",
+        "aromatisk"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "bagning",
+        "kogning"
+      ],
+      "context": "Sødme og tekstur afhænger af tilberedning.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-peanutbutter",
+      "name": "Peanutbutter",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "ristet",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "fedme",
+        "saucebase"
+      ],
+      "methods": [
+        "blanding"
+      ],
+      "context": "Tilsat sukker/salt og konsistens varierer; allergener selvstændig gate.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-penne",
+      "name": "Penne",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Form påvirker saucefastholdelse og kogetid.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-radise",
+      "name": "Radise",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "skarp",
+        "grøn"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "rå-topping",
+        "grøntsag"
+      ],
+      "methods": [
+        "rå"
+      ],
+      "context": "Skarphed og størrelse varierer.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-ricotta",
+      "name": "Ricotta",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "blød",
+        "cremet"
+      ],
+      "roles": [
+        "fedme",
+        "topping"
+      ],
+      "methods": [
+        "kold-servering",
+        "tilberedning"
+      ],
+      "context": "Fugt og fasthed varierer; ikke lagret ost.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-roedbede",
+      "name": "Rødbede",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "jordet"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Farve, jordet aroma og tekstur ændres ved tilberedning.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-rugbroed",
+      "name": "Rugbrød",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [
+        "sur"
+      ],
+      "aroma": [
+        "korn",
+        "bagt"
+      ],
+      "texture": [
+        "tæt"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "servering"
+      ],
+      "context": "Syrlighed, frø og sammensætning varierer; ikke alle rugbrød er ens.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-smoer-usaltet",
+      "name": "Smør, usaltet",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "fedme"
+      ],
+      "methods": [
+        "smeltning",
+        "stegning"
+      ],
+      "context": "Vand og mælkestoffer påvirker opvarmning; ikke olie 1:1.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-soba-toerre",
+      "name": "Soba, tørre",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Boghvedeandel og hvedeindhold afhænger af produkt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-spaghetti",
+      "name": "Spaghetti",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Lang form ændrer sauce- og portionshåndtering.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-surdejsbroed",
+      "name": "Surdejsbrød",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [
+        "sur"
+      ],
+      "aroma": [
+        "korn",
+        "bagt"
+      ],
+      "texture": [
+        "sprød",
+        "blød"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "servering"
+      ],
+      "context": "Skorpe og krumme har forskellig funktion; varierer efter brød.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-svinefars",
+      "name": "Svinefars",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "kød",
+        "brunet"
+      ],
+      "texture": [
+        "formbar"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Tilberedt udtryk, fedtprocent og gennemstegning særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-valnoedder",
+      "name": "Valnødder",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "nøddeagtig"
+      ],
+      "texture": [
+        "fast",
+        "sprød"
+      ],
+      "roles": [
+        "topping",
+        "fedme"
+      ],
+      "methods": [
+        "afslutning",
+        "ristning"
+      ],
+      "context": "Bitterhed og aroma kan variere; allergen gate særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    }
+  ],
+  "coverage": {
+    "profilesCombined": 103,
+    "baseRecipeUniqueIngredients": 95,
+    "baseRecipeUniqueCovered": 95,
+    "baseRecipeIncidences": 344,
+    "baseRecipeIncidencesCovered": 344,
+    "baseRecipesFullyTagged": 40,
+    "baseRecipeCount": 40
+  },
+  "limitations": [
+    "Coverage counts editorial records only, not validated flavor or substitution eligibility.",
+    "Base ingredients only; alternatives not included in coverage denominator.",
+    "No external sensory measurements, scores or approved substitution edges."
+  ]
+}

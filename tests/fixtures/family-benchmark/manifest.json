@@ -1,0 +1,11 @@
+{
+  "ref": "f4efccf44207ef443ce5b22a06d75bedb00b9c09",
+  "files": {
+    "INGREDIENT_FAMILIES.json": "20e1d0e3aaef4f211273437fe17bff08fac3fbc7",
+    "FAMILY_RECIPE_TEMPLATES.json": "061c53077ec6d6c5863fc5c6492437f10ce117f7",
+    "FLAVOR_PROFILE_PILOT.json": "fefc1245d71dff77ba82a23b9aa81aa23dbcc426",
+    "FLAVOR_PROFILE_BATCH_B.json": "cb205a56722f18fd9da86e20d215c839ef723a57",
+    "FLAVOR_PROFILE_BATCH_C.json": "0db1078b5d525ae04d72336f2e908872c17284de"
+  },
+  "referenceSourceBlob": "ead94c042dc0f41c79303ebb08492d981c968972"
+}
