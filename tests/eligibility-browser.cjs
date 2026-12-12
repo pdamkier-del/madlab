@@ -1,15 +1,16 @@
+const {reveal}=require('./disclosure-helper.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox']});try{
 for(const width of [390,1440]){const context=await browser.newContext({viewport:{width,height:950}}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
 const url=process.env.MADLAB_URL??'http://localhost:3000/';await page.goto(url);
 await page.evaluate(async()=>{const {blank}=await import('./src/storage.js');const s=blank();s.equipment=['Ovn','Pande','Komfur','Stegetermometer'];localStorage.setItem('madlab.household',JSON.stringify(s));});await page.reload();
-await page.locator('#slot-count [name=count]').fill('1');await page.locator('#slot-count button').click();
+await reveal(page.locator('#manual-week'));await page.locator('#slot-count [name=count]').fill('1');await page.locator('#slot-count button').click();
 await page.locator('#slot-plan [name=recipe]').selectOption('ml-beef-patties');await page.getByLabel('Portioner 1',{exact:true}).fill('3');await page.getByRole('button',{name:'Se samlet indkøbsbehov',exact:true}).click();await page.getByRole('button',{name:'Bekræft ugeplan',exact:true}).click();
 await page.waitForFunction(()=>JSON.parse(localStorage.getItem('madlab.household')).plan!==null).catch(async e=>{console.log((await page.locator('main').innerText()).slice(0,2000));throw e;});
 const planned=await page.evaluate(()=>JSON.parse(localStorage.getItem('madlab.household')).plan.meals[0]);assert.equal(planned.id,'ml-beef-patties');assert.equal(planned.portions,3);
 await page.getByRole('link',{name:'Indkøb',exact:true}).click();await page.getByRole('heading',{name:'Indkøb',exact:true}).waitFor();await page.locator('[data-shopping-row]').first().waitFor();
-for(let n=0;await page.locator('[data-shopping-row]').count();n++){assert.ok(n<12);const row=page.locator('[data-shopping-row]').first(),item=await row.getAttribute('data-shopping-row');await row.getByText('Registrér delkøb eller vælg opbevaring',{exact:true}).click();const form=row.locator('#partial-purchase');await form.locator('[name=zone]').selectOption('køl');await form.locator('button').click();await page.locator('[data-shopping-row="'+item+'"]').waitFor({state:'detached'});}
+for(let n=0;await page.locator('[data-shopping-row]').count();n++){assert.ok(n<12);const row=page.locator('[data-shopping-row]').first(),item=await row.getAttribute('data-shopping-row');await reveal(row.locator('.shopping-options'));await row.getByText('Registrér delkøb eller vælg opbevaring',{exact:true}).click();const form=row.locator('#partial-purchase');await form.locator('[name=zone]').selectOption('køl');await form.locator('button').click();await page.locator('[data-shopping-row="'+item+'"]').waitFor({state:'detached'});}
 const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('madlab.household')).lots);
 await page.getByRole('link',{name:'Ugeplan',exact:true}).click();await page.getByRole('link',{name:'Retten er lavet',exact:true}).click();await page.locator('[name=basisConfirmed]').check();await page.getByRole('button',{name:'Bekræft faktisk tilberedning',exact:true}).click();await page.getByText('Måltidet er registreret, og lageret er opdateret.',{exact:true}).waitFor().catch(async e=>{console.log((await page.locator('main').innerText()).slice(0,2000));throw e;});
 let state=await page.evaluate(()=>JSON.parse(localStorage.getItem('madlab.household')));assert.equal(state.history.length,1);assert.deepEqual(state.history[0].meal.inputs,planned.inputs);assert.equal(state.plan.meals[0].status,'completed');
