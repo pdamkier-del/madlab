@@ -23,8 +23,10 @@ try{
  const replay=await send(b,created);check('cross-identity authorized retry is idempotent',()=>{assert.equal(replay.replayed,true);assert.equal(Object.keys(replay.state.recipeBook.recipes).length,1);});
  await command(b,'plan-confirm',{slots:[{id:rid,instanceId:'own-sql-meal',portions:3,recipeVersion:1}],manualRecipeAcknowledged:true},'own-sql-plan');state=await read(a);const pinned=structuredClone(state.plan.meals[0]);
  check('own recipe scales to150g with pinned source version',()=>{assert.equal(pinned.need.pasta,150);assert.equal(pinned.recipeVersion,1);});
+ await command(a,'plan-lock',{ids:['own-sql-meal']},'own-sql-lock');state=await read(b);check('second SQL identity sees persisted instance lock',()=>assert.deepEqual(state.plan.locked,['own-sql-meal']));
  const stale={id:'stale-edit',kind:'recipe-save',date:'2026-12-11',expectedRevision:state.revision,payload:{id:rid,expectedVersion:1,input:raw.replace('100','200')}};
  await command(a,'recipe-save',{id:rid,expectedVersion:1,input:raw.replace('100','200')},'own-sql-edit');await assert.rejects(send(b,stale));checks.push('stale writer cannot overwrite immutable version history');state=await read(b);
+ check('private instance lock survives edit and archived snapshot',()=>assert.deepEqual(state.plan.locked,['own-sql-meal']));
  check('editing resets approval but preserves already selected recipe and actual stock',()=>{assert.equal(state.recipeBook.recipes[rid].version,2);assert.equal(state.recipeBook.approvals[rid].status,'pending');assert.deepEqual(state.plan.meals[0],pinned);assert.equal(state.lots.length,0);});
  await command(b,'recipe-archive',{id:rid,expectedVersion:2,archived:true},'own-sql-archive');await command(a,'purchase',{lines:[{item:'pasta',quantity:500,zone:'skab',price:null}]},'own-sql-purchase');
  const cooked=await command(b,'cook',{instanceId:'own-sql-meal',actual:{pasta:150},portions:3,leftover:null,basisConfirmed:true},'own-sql-cook');state=await read(a);

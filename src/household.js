@@ -16,6 +16,12 @@ const canonical = value => JSON.stringify(value,(_,v)=>v && !Array.isArray(v) &&
 const positive = q => Number.isFinite(q) && q>0 && q<=1e9;
 const validDate = d => typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
 export const activeMeals = state => (state.plan?.meals ?? []).filter(m=>m.status==='active');
+export const lockedActiveMeals=state=>activeMeals(state).filter(m=>state.plan.locked.includes(m.instanceId)||state.plan.locked.includes(m.id));
+function retainPlanLocks(state,plan){
+ const prior=lockedActiveMeals(state),keys=['id','variant','portions','date','sourceVersion','recipeVersion','inputs','need'];
+ for(const old of prior){const next=plan.meals.find(m=>m.instanceId===old.instanceId);if(!next||keys.some(k=>canonical(next[k]??null)!==canonical(old[k]??null)))throw Error('En låst ret må ikke erstattes eller ændres. Ophæv først låsen i Ugeplan.');}
+ return {...plan,locked:prior.map(m=>m.instanceId)};
+}
 export function householdDish(state,id,portions=2,variant='',sourceVersion){
  if(!isPrivateRecipe(id))return dish(id,portions,variant,sourceVersion);
  if(variant!=='')throw Error('Egne opskrifter har ikke automatisk godkendte varianter.');
@@ -45,7 +51,7 @@ export function materializePlan(state,slots,id,start=today()) {
 }
 export function refreshPlan(state) {
   if (!state.plan) return state;
-  const plan=materializePlan(state,state.plan.meals,state.plan.id,state.plan.start);return replanShopping({...state,plan:{...plan,locked:state.plan.locked.filter(id=>plan.meals.some(m=>m.id===id))}});
+  const plan=materializePlan(state,state.plan.meals,state.plan.id,state.plan.start);return replanShopping({...state,plan:{...plan,locked:state.plan.locked.filter(id=>plan.meals.some(m=>m.id===id||m.instanceId===id))}});
 }
 function cooking(state,c) {
   const m=activeMeals(state).find(m=>m.instanceId===c.payload.instanceId);
@@ -127,13 +133,16 @@ export function applyCommand(state,command) {
     const request={...c.payload.request,approvals:householdApprovals(next)};
     if(c.date!==request.start)throw Error('Planens startdato er ændret. Kontrollér forslaget igen.');
     // The server derives current approvals; a client cannot approve its own proposal.
-    const slots=readyWeekSlots(next,request,c.payload.plan).map((slot,i)=>({...slot,instanceId:c.id+':'+i}));
-    next=replanShopping({...next,plan:materializePlan(next,slots,c.id,c.date)});
+    const prior=lockedActiveMeals(next);if(prior.some(m=>isPrivateRecipe(m.id)))throw Error('Ugeforslag kan ikke erstatte en låst egen opskrift. Ophæv først låsen i Ugeplan.');
+    const slots=readyWeekSlots(next,request,c.payload.plan).map((slot,i)=>({...slot,instanceId:prior.some(m=>m.instanceId===slot.instanceId)?slot.instanceId:c.id+':'+i}));
+    const plan=retainPlanLocks(next,materializePlan(next,slots,c.id,c.date));
+    plan.locked=[...new Set([...plan.locked,...request.slots.flatMap((slot,i)=>slot.lockedId?[slots[i].instanceId]:[])])];
+    next=replanShopping({...next,plan});
     next.events.push({id:c.id,type:'plan-confirmed',date:c.date,planId:c.id,planningRequest:clone(request)});
   }
   else if (c.kind==='plan-confirm') {
     c.payload.slots.forEach(s=>{if(isPrivateRecipe(s.id))assertPrivateSelection(next,s,c.payload.manualRecipeAcknowledged);else{if(s.recipeVersion!==undefined)throw Error('Ukendt offentlig opskriftsversion.');assertRecipeEquipment(next,s);}});
-    next=replanShopping({...next,plan:materializePlan(next,c.payload.slots.map(s=>({...s,status:'active',completedBy:null})),c.id,c.date)});
+    next=replanShopping({...next,plan:retainPlanLocks(next,materializePlan(next,c.payload.slots.map(s=>({...s,status:'active',completedBy:null})),c.id,c.date))});
     next.events.push({id:c.id,type:'plan-confirmed',date:c.date,planId:c.id});
   } else if (c.kind==='cook') next=cooking(next,c);
   else if (c.kind==='undo-cook') next=undoCooking(next,c);
@@ -177,7 +186,7 @@ export function applyCommand(state,command) {
   } else if(c.kind==='offer-add')next.offers=[clone(c.payload.offer),...next.offers];
   else if(c.kind==='journal-set') {if(typeof c.payload.text!=='string'||c.payload.text.length>50000)throw Error('Ugyldige noter.');next.journal=c.payload.text;}
   else if(c.kind==='plan-lock') {
-    if(!next.plan||!Array.isArray(c.payload.ids)||!c.payload.ids.every(id=>next.plan.meals.some(m=>m.id===id)))throw Error('Ugyldig planlås.');next.plan.locked=[...new Set(c.payload.ids)];
+    if(!next.plan||!Array.isArray(c.payload.ids)||!c.payload.ids.every(id=>next.plan.meals.some(m=>m.id===id||m.instanceId===id)))throw Error('Ugyldig planlås.');next.plan.locked=[...new Set(c.payload.ids)];
   } else throw Error('Ukendt hændelsestype.');
   if(!next.events.some(e=>e.id===c.id))next.events.push({id:c.id,type:c.kind,date:c.date});
   if(anchorChanged)next=refreshPlan(next);

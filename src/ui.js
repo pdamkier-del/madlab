@@ -13,11 +13,11 @@ import {safeHref,routeParts} from './contracts.js';
 import {volumeAt} from './inventory.js';
 import {createSync} from './sync.js';
 import {renderAccountPanel,setAccountCallbacks} from './auth-ui.js';
-import {activeMeals,materializePlan,applyCommand,refreshPlan} from './household.js';
+import {activeMeals,lockedActiveMeals,materializePlan,applyCommand,refreshPlan} from './household.js';
 import {catalog,recipes as legacyRecipes,cuisines} from './data.js';
 import {eligibleBatchRecipes} from './recipe-eligibility.js';
 const recipes=[...legacyRecipes,...eligibleBatchRecipes()];
-import {today,dateOffset,dish,zones,take,plan,cash,basketLots,validatePlan} from './domain.js';
+import {today,dateOffset,dish,zones,take,cash,basketLots,validatePlan} from './domain.js';
 import {load,save,parseBackup,serializeBackup} from './storage.js';
 import {availableLots,confirmLotQuantity,stockStatuses,shoppingRows,setStockStatus,setManual,removeShopping,checkShopping} from './shopping.js';
 import {sources,evidence,rules,techniques,datasets} from './research.js';
@@ -123,31 +123,12 @@ function recipePage(id,givenSwap,givenPortions) {
     ${meal.researchRule?'<details class="panel"><summary>Hvorfor passer udskiftningen her?</summary>'+explainRule(meal.researchRule)+'</details>':''}
     <section>${activeMeals(state).filter(m=>m.id===id && m.portions===portions && m.variant===swap).map(m=>link('#maaltid/'+encodeURIComponent(m.instanceId),'Retten er lavet')).join('') || link('#madplan','Vælg retten i en ugeplan')}</section>`);
 }
-function advancedWeek() {
-  const active = state.plan;
-  return page('Ugens madplan','Find forskellige middage, og vælg den menu, der passer til ugen.',
-    `${active ? '<section class="panel"><h2>Din valgte menu</h2>'+active.meals.map(meal=>'<div class="item row spread"><span>'+(meal.date?esc(day(meal.date)):'Valgfri dag')+' · <a href="'+href(meal.id,meal.variant,meal.portions)+'">'+esc(meal.name)+'</a></span>'+ (state.cooked.includes(meal.id) ? '<span>Tilberedt</span>' : '<label class="check"><input type="checkbox" data-lock="'+esc(meal.id)+'"'+(active.locked.includes(meal.id)?' checked':'')+'> Behold retten</label>')+'</div>').join('')+'<p><a href="#indkoeb">Åbn indkøbslisten →</a></p></section>' : ''}
-    <form id="planner" class="panel stack">
-    <div class="row"><label>Middage<input name="count" type="number" required min="1" max="${recipes.length}" value="${active?.meals.length ?? 3}"></label>
-    <label>Portioner pr. ret<input name="portions" type="number" required min="1" max="20" value="${state.portions}"></label>
-    <label>Startdato<input name="start" type="date" required value="${active?.start ?? today()}"></label>
-    <label>Budget (kr.)<input type="number" name="budget" min="0" step=".01"></label></div>
-    <details><summary>Dage ude</summary><div class="row">${Array.from({length:7},(_,i)=>'<label class="check"><input type="checkbox" name="away" value="'+i+'"> Dag '+(i+1)+'</label>').join('')}</div></details>
-    <label class="check"><input type="checkbox" name="same"> Find to menuer til samme kurv</label>
-    <div><button>Find madplaner</button></div></form>
-    ${alternatives.length ? '<section><h2>'+ (alternatives[0].basket === alternatives[1]?.basket ? 'To menuer, én indkøbskurv' : 'Vælg en menu')+'</h2><div class="cards">'+alternatives.map((entry,i)=>`<article class="card"><h3>Menu ${i+1}</h3>
-      <ol>${entry.meals.map(meal=>'<li><a href="'+href(meal.id,meal.variant,meal.portions)+'">'+esc(meal.name)+'</a> · '+meal.portions+' port.</li>').join('')}</ol>
-      <p>${money(cash(entry.basket))} i indkøb</p><details><summary>Kurv og beregning</summary><ul>${entry.basket.map(line=>'<li>'+line.count+' × '+esc(product(line.item).name)+' ('+esc(line.source)+')</li>').join('')}</ul>
-      <p>Råvareforbrug: ${money(entry.check.value)}${entry.check.unknownValue?' for varer med kendt pris':''} · ${money(entry.check.value / entry.meals.reduce((sum,meal)=>sum+meal.portions,0))} pr. portion${entry.check.unknownValue?' med kendte priser':''}.</p>
-      <p>${entry.check.expiring.length} resterende lagerpartier med sidste anvendelsesdato i perioden. Kcal og makroer afventer verificerede data.</p>
-      ${entry.check.capacityUnknown?'<p>Kapacitet delvist beregnet. Nogle volumener mangler.</p>':''}</details>
-      <p>${action('choose','Vælg menu',i)}</p></article>`).join('')+'</div></section>' : ''}`);
-}
+function advancedWeek(){return page('Ugens forslag','Automatiske forslag bruger fælles godkendelser og den uafhængige ugevalidator. Den tidligere automatiske fælles-kurv-visning er lukket, indtil den har samme kontrol.',link('#ugeforslag','Find ugens retter'));}
 function week() {
   const remaining=activeMeals(state);
   return page('Ugeplan','Dine valgte retter, klar når det passer jer. Ingen faste ugedage.',`
     <div class="actions">${link('#opskrifter','Åbn kogebogen','secondary')}${link('#ugeforslag','Find ugens retter')}${link('#indkoeb','Se indkøbslisten','secondary')}</div>
-    ${remaining.length?'<section class="cards">'+remaining.map(m=>'<article class="card" data-meal="'+esc(m.instanceId)+'"><p class="eyebrow">'+m.portions+' portioner · '+esc(m.time)+' min.</p><h2><a href="'+href(m.id,m.variant,m.portions,m.recipeVersion)+'">'+esc(m.name)+'</a></h2><p>'+esc(m.description)+'</p><div class="actions">'+link('#maaltid/'+encodeURIComponent(m.instanceId),'Retten er lavet')+action('skip-meal','Fjern uden tilberedning',m.instanceId,'secondary')+'</div></article>').join('')+'</section>':'<section class="empty-plan"><h2>Plads til noget godt</h2><p>Alle retter er færdige, eller der er endnu ingen plan. Vælg selv næste runde nedenfor.</p></section>'}
+    ${remaining.length?'<section class="cards">'+remaining.map(m=>'<article class="card" data-meal="'+esc(m.instanceId)+'"><p class="eyebrow">'+m.portions+' portioner · '+(m.time==null?'Tid ukendt':esc(m.time)+' min.')+'</p><h2><a href="'+href(m.id,m.variant,m.portions,m.recipeVersion)+'">'+esc(m.name)+'</a></h2><p>'+esc(m.description)+'</p><div class="actions">'+link('#maaltid/'+encodeURIComponent(m.instanceId),'Retten er lavet')+'<label class="check"><input type="checkbox" data-lock="'+esc(m.instanceId)+'"'+(lockedActiveMeals(state).some(l=>l.instanceId===m.instanceId)?' checked':'')+'> Behold retten ved genplanlægning</label>'+action('skip-meal','Fjern uden tilberedning',m.instanceId,'secondary')+'</div></article>').join('')+'</section>':'<section class="empty-plan"><h2>Plads til noget godt</h2><p>Alle retter er færdige, eller der er endnu ingen plan. Vælg selv næste runde nedenfor.</p></section>'}
     <details class="panel" ${remaining.length?'':'open'}><summary>${remaining.length?'Lav en ny plan':'Opret næste ugeplan'}</summary>
       <p>Vælg antal retter og dernæst en opskrift og portioner til hver. Det ændrer ikke lageret. Egne godkendte opskrifter kan vælges manuelt. Find ugens retter giver forslag med ønsker og fælles indkøb.</p>
       <form id="slot-count" class="row"><label>Antal retter<input name="count" type="number" min="1" max="20" required value="${draft.length||4}"></label><button>Vælg retter</button></form>
@@ -280,10 +261,7 @@ function gastro() {
       '<p><a href="'+esc(safeHref(sources[dataset.source].url))+'">'+sources[dataset.source].title+'</a><br>'+dataset.scope+
       (dataset.status==='pending-download'?' Import afventer kortlægning af råvarer.':' Import afventer licensgennemgang.')+'</p>').join('')+'</details></section>');
 }
-function model() {
-  return page('Model Lab','Sammenlign to portionsstørrelser med samme lager, dato og retter.',
-    '<form id="model" class="panel row"><label>Portioner A<input name="a" type="number" min="1" max="20" required value="2"></label><label>Portioner B<input name="b" type="number" min="1" max="20" required value="4"></label><button>Sammenlign</button></form><div id="comparison"></div>');
-}
+function model(){return page('Model Lab','Konkrete menu- og portionsvalg beregnes i Ugens forslag med fælles godkendelser. Tid indgår ikke som penge eller rangscore.',link('#ugeforslag','Find ugens retter'));}
 function privateLibrary(){
  const approvals=householdApprovals(state),own=privateRecipes(state);
  return page('Vores kogebog','Fælles valg styrer kommende forslag. Egne opskrifter er personlige udkast, uden faglig godkendelse.',link('#egen-opskrift','Opret egen opskrift')+'<section class="stack"><h2>Egne opskrifter</h2>'+own.map(r=>'<article class="panel"><h3>'+link(href(r.id),r.name,'secondary')+'</h3><p>Version '+r.version+(r.archived?' · Arkiveret':'')+'</p>'+link('#rediger-opskrift/'+encodeURIComponent(r.id),'Ret opskrift','secondary')+action('archive-recipe',r.archived?'Gendan til kogebog':'Arkivér opskrift',r.id,'secondary')+renderRecipeApproval({id:r.id,approvals,technicalEligible:false,archived:r.archived})+'</article>').join('')+'</section><section class="stack"><h2>Madlabs opskrifter</h2>'+recipeBatch.templates.map(r=>'<article class="panel"><h3>'+esc(r.name)+'</h3>'+link(recipes.some(v=>v.id===r.id)?href(r.id):batchHref(r.id),'Læs opskriften','secondary')+renderRecipeApproval({id:r.id,approvals,technicalEligible:recipes.some(v=>v.id===r.id)})+'</article>').join('')+'</section>');
@@ -299,8 +277,8 @@ function mountPrivateEditor(id){
  const existing=()=>privateRecipes(state),current=id?existing().find(r=>r.id===id):null;
  disposeWorkspace=mountRecipeWorkspace(document.querySelector('#private-workspace'),{editingId:id,initialDraft:current,approvalId:id,getSnapshot:()=>({revision:state.revision,catalog:products(),existing:existing(),approvals:householdApprovals(state),technicalIds:recipes.map(r=>r.id),knownIds:[...recipeBatch.templates.map(r=>r.id),...existing().map(r=>r.id)]}),onSave:async intent=>{
   const payload={expectedVersion:intent.editingId?state.recipeBook.recipes[intent.editingId].version:0,input:recipeDraftInput(intent.drafts),timing:intent.timing,approval:intent.requestedApproval,...(intent.editingId?{id:intent.editingId}:{})};
-  await runCommand({id:crypto.randomUUID(),date:today(),kind:'recipe-save',expectedRevision:intent.expectedRevision,payload});notify('Opskriften er gemt i jeres kogebog.');document.querySelector('#status').innerHTML=status();
- },onApproval:async intent=>{await runCommand({id:crypto.randomUUID(),date:today(),kind:'recipe-approval',expectedRevision:intent.expectedRevision,payload:{id:intent.id,status:intent.status}});}});
+  await recipeCommand({id:crypto.randomUUID(),date:today(),kind:'recipe-save',expectedRevision:intent.expectedRevision,payload});notify('Opskriften er gemt i jeres kogebog.');document.querySelector('#status').innerHTML=status();
+ },onApproval:async intent=>{await recipeCommand({id:crypto.randomUUID(),date:today(),kind:'recipe-approval',expectedRevision:intent.expectedRevision,payload:{id:intent.id,status:intent.status}});}});
 }
 function render() {
   disposeWorkspace?.();disposeWorkspace=null;
@@ -327,6 +305,11 @@ async function commit(next) {
   lastUndo = null;
   state = saved;
   alternatives = [];
+}
+async function recipeCommand(c){
+ if(shared&&(shared.snapshot.access!=='verified'||shared.snapshot.status!=='synced'||shared.snapshot.pending))throw Error('Opskriftsvalg kræver bekræftet fælles forbindelse. Vent på synkronisering, og behold kladden.');
+ await runCommand(c);
+ if(shared&&(shared.snapshot.status!=='synced'||shared.snapshot.pending))throw Error('Gem afventer fælles bekræftelse. Kladden bevares; vent på synkronisering før et nyt forsøg.');
 }
 async function command(kind,payload,remember=false){const c={id:crypto.randomUUID(),date:today(),kind,expectedRevision:state.revision,payload};await runCommand(c);if(remember)lastUndo=c.id;}
 async function runCommand(c){
@@ -367,6 +350,7 @@ main.addEventListener('submit',async e=>{
       case 'routine-exception':{const old=state.routines?.exceptions[str('date')+'@'+str('person')];const quantities={...old?.quantities};if(str('habit')){if(!str('quantity'))throw Error('Angiv mængden for den valgte vane.');quantities[str('habit')]=num('quantity');}await command('exception-set',{date:str('date'),person:str('person'),away:data.has('away'),quantities});notify('Undtagelsen er gemt.');break;}
       case 'stock-target':await command('target-set',{item:str('item'),min:num('minimum'),target:num('target')});notify('Lagermålet er gemt uden lagerforbrug.');break;
       case 'slot-count': {
+        if(lockedActiveMeals(state).length)throw Error('Brug Ugens forslag til at bevare låste retter, eller ophæv først deres lås i Ugeplan.');
         const count=num('count'); if (!Number.isInteger(count)||count<1||count>20) throw Error('Vælg 1–20 retter.');
         draft=Array.from({length:count},(_,i)=>draft[i]??{instanceId:crypto.randomUUID(),id:recipes[i%recipes.length].id,portions:state.portions});preview=null;break;
       }
@@ -442,15 +426,7 @@ main.addEventListener('submit',async e=>{
         notify('Reserverede varer opdateret.');
         break;
       }
-      case 'planner': {
-        const previous = state.plan;
-        const locked = previous?.meals.filter(meal=>previous.locked.includes(meal.id) && !state.cooked.includes(meal.id)) ?? [];
-        alternatives = plan({...state,lots:availableLots(state)},{count:num('count'),portions:num('portions'),start:str('start'),
-          budget:str('budget')?num('budget'):Infinity,locked,same:data.has('same'),
-          away:data.getAll('away').map(i=>dateOffset(str('start'),Number(i)))});
-        if (!alternatives.length) notify('Ingen menu passer til dine valg. Prøv færre middage, et andet budget eller at frigive en låst ret.',true);
-        break;
-      }
+      case 'planner':throw Error('Brug Ugens forslag med fælles godkendelser.');
       case 'price-sku':{
         const item=str('item'),entry=product(item);if(!entry)throw Error('Vælg en råvare.');
         const sku={id:crypto.randomUUID(),item,label:str('label'),form:entry.form??null,unit:entry.unit,net:{quantity:num('netQuantity'),unit:str('netUnit')},drained:str('drainedQuantity')?{quantity:num('drainedQuantity'),unit:str('drainedUnit')}:null,basis:str('basis')};
@@ -475,14 +451,7 @@ main.addEventListener('submit',async e=>{
         notify('Husholdningsdata er gendannet.');
         break;
       }
-      case 'model': {
-        const fixed = recipes.slice(0,2).map((recipe,i)=>({id:recipe.id,date:dateOffset(today(),i)}));
-        document.querySelector('#comparison').innerHTML = [num('a'),num('b')].map(n=>{
-          const [result] = plan({...state,lots:availableLots(state)},{count:2,portions:n,locked:fixed.map(entry=>({...entry,portions:n,variant:''}))});
-          return '<p>'+n+' portioner pr. ret · '+(result ? money(cash(result.basket))+' i indkøb' : 'Ingen gennemførlig plan')+'</p>';
-        }).join('');
-        return;
-      }
+      case 'model':throw Error('Beregn konkrete madplaner i Ugens forslag, hvor fælles godkendelser kontrolleres.');
     }
   } catch (issue) {notify(issue.message,true);const box=document.querySelector('#status');if(box)box.outerHTML=status();return;}
   render();
@@ -492,7 +461,7 @@ main.addEventListener('change',async e=>{
   if (!lock && !purchase) return;
   notify('');
   try {
-    const field = lock ? state.plan.locked : state.shopping.checked;
+    const field = lock ? lockedActiveMeals(state).map(m=>m.instanceId) : state.shopping.checked;
     const value = lock || purchase;
     const values = e.target.checked ? [...new Set([...field,value])] : field.filter(id=>id!==value);
     if (lock) await command('plan-lock',{ids:values});
@@ -533,14 +502,7 @@ main.addEventListener('click',async e=>{
     if(name==='remove-container'){if(!confirm('Fjern den tomme beholder fra din registrerede plads?'))return;await command('container-set',{id,remove:true});notify('Den tomme beholder er fjernet.');}
     if(name==='open-lot'){if(!confirm('Registrér at partiet faktisk er åbnet i dag? Det forlænger ikke holdbarheden.'))return;await command('lot-open',{id});notify('Åbning er registreret. Afklar tilstand og datoer før automatisk planbrug.');}
     if (name==='favorite') await command('favorite-set',{id,value:!state.favorites.includes(id)});
-    if (name==='choose') {
-      const selected = alternatives[Number(id)];
-      if (!selected || !validatePlan({...state,lots:availableLots(state)},selected.meals,selected.basket,selected.start).ok) throw Error('Lageret har ændret sig. Find nye madplaner.');
-      const locked = (state.plan?.locked ?? []).filter(lockedId=>selected.meals.some(meal=>meal.id===lockedId));
-      await runCommand({id:crypto.randomUUID(),date:selected.start,kind:'plan-confirm',expectedRevision:state.revision,payload:{slots:selected.meals.map(m=>({id:m.id,portions:m.portions,variant:m.variant??'',date:m.date??null,instanceId:crypto.randomUUID()}))}});
-      location.hash = 'indkoeb';
-      notify('Menuen er valgt. Her er din indkøbsliste.');
-    }
+    if(name==='choose')throw Error('Den gamle automatiske planvælger er lukket. Brug Ugens forslag.');
     if (name==='undo-shopping' && lastUndo) {
       const eventId=lastUndo;await command('shopping-undo',{eventId});notify('Listeændringen er fortrudt.');
     }

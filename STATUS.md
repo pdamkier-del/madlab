@@ -1,3 +1,19 @@
+# MADLAB-055 · to P1-reviewrettelser klar til genreview · 2026-12-12
+
+[ChatGPT-review7651300416](https://github.com/pdamkier-del/madlab/pull/40#issuecomment-7651300416) er ikke en godkendelse af055. Begge fund er rettet på bevaret claim/branch; ingen main/deploy/udgift/privatdata. Legacy automatic/common-basket-vælger og Model Labs gamle automatiske menuflow er lukket med forklaring/link til godkendelseskontrolleret Ugens forslag. Ingen reachable gammel choose-rute; eksplicit manuel planlægning bevares. Den rene fælles-kurv-kerne og dens constraints/tests er bevaret, men gammel UI er begrænset, indtil tilsvarende servergodkendelser kan opfyldes.
+
+Låse persisteres på konkret måltidsinstans i plan.locked; legacy recipe-ID-låse læses/normaliseres konservativt. Begge planbekræftelser afviser server-side tab/ændring af eksisterende aktive låses instance/recipe/variant/portion/date/source/inputs/need. Ugevisningen gendanner aktive valg, låse, portioner og datoer efter genåbning/genindlæsning. Gemte låse er readonly dér og ophæves eksplicit i Ugeplan. Låste egne opskrifter blokerer automatisk replan indtil eksplicit unlock. Actual stock, manuelle poster, historik, pinned private versioner, cook/skip og kompensations-undo er bevaret.
+
+Reproduktion: to nye reelle reducer-tests fejlede før ændringerne: locked=[] efter week-confirm og manglende afvisning af manuel replacement. Nu består tre lockregressioner inkl legacy variant/3portioner/dato/backup/refresh samt automatic blank/pending/rejected/revoked/held/common-basket-tests. Browser dækker lukket legacyrute, persistent lock efter reload, låste egne retter og fortsat manuel cyklus. Caller for standalone117-editor kræver nu verified/synced fælles forbindelse og returnerer ikke success ved uafklaret baggrundskø; kladde og eksisterende outbox bevares ved tabt svar.
+
+Faktisk fuldt genkørt:219Node+3Python, tre datacompilere,12browser/PWA-pakker ved390/1440, pinned d637-offlineupgrade, fingerprintkontrol/staticbuild/diffcheck.59 isolerede PostgreSQL/PGlite0.6.3-kontroller (14 private+18batch/planner+14recipe+13pricing) på endelig fingerprint6e060d59fea2ce82f3ee1a33ab6b389419a874a5483bcf43ee5d037ae1b2f85b; den ekstra private SQL-kontrol dækker fælles persisted instance-lock efter edit. Syntetiske identiteter, ingen hosted-login/private-releasepåstand. Ny eksakt remote-CI afventer.
+
+Uafhængig afgrænset Codex-accept af054/117: PR39 @28d1541fb9aaa1f15933733a115cf1ba4fdc2a0e, eksakt CI48968612450 success. Fire runtimeblobs/Node-test identiske med genbrugt055; manglende udvidede stale/invalid/retry-browserkontroller og integrationsvejledning kopieret identisk, faktisk genkørt. Ingen findings inden for ren054/117-levering; se docs/RECIPE_WORKSPACE_REVIEW.md. Det er ikke Codex-selvaccept af055,056-QA, merge eller deployment.
+
+Målt minimum:12:09:55–12:19:16UTC=561s til første færdige SQL-rapport, plus14:33:28–14:35:11UTC=103s =>664s. Hele12:19:16–14:33:28 er konservativt udeladt som uobserveret/afbrudt interval, også selvom resterende tests blev færdige; efterfølgende publicering/CI/metadata udeladt.055minimum2576s inkl tidligere1912s; kumulativminimum76490s.054/117-review indgår i samme vindue, ikke dobbeltregnet eller CPU-målt. Samlet restskøn fortsat9–25aktiveh inkl overlappende M01rest4–10h plus review/rework/adgang/ejer/fysiske gates, lav sikkerhed.055 afventer ChatGPT-genreview;056 fortsat ikke startet. Ingen ændring af tekniske holds, ukendte fakta, SQLmigration, main/Pages/Render/Edge eller udgifter.
+
+---
+
 # MADLAB-055 · fælles ugeflow og egne opskrifter til review · 2026-12-12
 
 Frigivet af ejer [7650666143](https://github.com/pdamkier-del/madlab/pull/38#issuecomment-7650666143); frisk privat portfolio-reservation35a57f3d remote-verificeret før kode. Separat codex/madlab-055-household-flow fra accepteret0536a59f20. ChatGPT054/117-claims bevaret; separat kandidat b99c3258 genbrugt og consumer-testet, ingen faglig selvaccept eller skrivning til dens branch.
