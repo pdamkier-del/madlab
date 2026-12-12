@@ -1,0 +1,40 @@
+import {readFile,readdir,writeFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {randomUUID} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {applyCommand} from '../../src/household.js';
+import {parseBackup,serializeBackup} from '../../src/storage.js';
+import {recipeDraftInput} from '../../src/private-recipes.js';
+import {catalog} from '../../src/data.js';
+import {shoppingRows} from '../../src/shopping.js';
+import {restorePrivate} from '../../scripts/restore-private.mjs';
+const root=pathToFileURL(process.env.MADLAB_TEST_PGLITE).href,{PGlite}=await import(root+'/dist/index.js'),{pgcrypto}=await import(root+'/dist/contrib/pgcrypto.js');
+const databases=[],checks=[],check=(name,fn)=>{fn();checks.push(name);};
+async function database(){const db=new PGlite({extensions:{pgcrypto}});databases.push(db);await db.exec("create role anon;create role authenticated;create role service_role;create schema auth;create schema extensions;create extension pgcrypto with schema extensions;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);create function auth.uid()returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;");for(const f of(await readdir(new URL('../../supabase/migrations/',import.meta.url))).sort())await db.exec(await readFile(new URL('../../supabase/migrations/'+f,import.meta.url),'utf8'));return db;}
+try{
+ const db=await database(),a=randomUUID(),b=randomUUID(),outsider=randomUUID();for(const id of[a,b,outsider])await db.query('insert into auth.users values($1,$2,now())',[id,id+'@example.invalid']);
+ const identify=id=>db.query("select set_config('request.jwt.claim.sub',$1,false)",[id]);await identify(a);const hid=(await db.query("select public.madlab_create_household('synthetic recipe')as id")).rows[0].id;await db.query("insert into madlab_private.members values($1,$2,'member')",[hid,b]);
+ const read=async id=>{await identify(id);return (await db.query('select public.madlab_read($1)as value',[hid])).rows[0].value.state;};
+ const send=async(id,c)=>{const s=await read(id),next=applyCommand(parseBackup(JSON.stringify(s)),c);return (await db.query('select public.madlab_commit($1,$2,$3,$4,$5,$6)as value',[hid,id,c.id,JSON.stringify({kind:c.kind,date:c.date,payload:c.payload}),c.expectedRevision,JSON.stringify(next)])).rows[0].value;};
+ const command=async(id,kind,payload,key)=>{const c={id:key,kind,date:'2026-12-11',expectedRevision:(await read(id)).revision,payload};await send(id,c);return c;};
+ const raw=JSON.stringify({version:1,recipes:[{name:'Synthetic private SQL meal',basePortions:2,ingredients:[{item:'pasta',amount:100,unit:'g',form:catalog.pasta.form}],steps:['Synthetic ordinary preparation.']}]});
+ const created=await command(a,'recipe-save',{input:raw,expectedVersion:0,approval:'approved'},'private-sql-save');let state=await read(b),rid='private-private-sql-save-0';
+ check('second authorized SQL identity sees private recipe and shared approval',()=>{assert.equal(state.recipeBook.recipes[rid].version,1);assert.equal(state.recipeBook.approvals[rid].status,'approved');assert.equal(state.plan,null);assert.equal(state.lots.length,0);});
+ const replay=await send(b,created);check('cross-identity authorized retry is idempotent',()=>{assert.equal(replay.replayed,true);assert.equal(Object.keys(replay.state.recipeBook.recipes).length,1);});
+ await command(b,'plan-confirm',{slots:[{id:rid,instanceId:'own-sql-meal',portions:3,recipeVersion:1}],manualRecipeAcknowledged:true},'own-sql-plan');state=await read(a);const pinned=structuredClone(state.plan.meals[0]);
+ check('own recipe scales to150g with pinned source version',()=>{assert.equal(pinned.need.pasta,150);assert.equal(pinned.recipeVersion,1);});
+ const stale={id:'stale-edit',kind:'recipe-save',date:'2026-12-11',expectedRevision:state.revision,payload:{id:rid,expectedVersion:1,input:raw.replace('100','200')}};
+ await command(a,'recipe-save',{id:rid,expectedVersion:1,input:raw.replace('100','200')},'own-sql-edit');await assert.rejects(send(b,stale));checks.push('stale writer cannot overwrite immutable version history');state=await read(b);
+ check('editing resets approval but preserves already selected recipe and actual stock',()=>{assert.equal(state.recipeBook.recipes[rid].version,2);assert.equal(state.recipeBook.approvals[rid].status,'pending');assert.deepEqual(state.plan.meals[0],pinned);assert.equal(state.lots.length,0);});
+ await command(b,'recipe-archive',{id:rid,expectedVersion:2,archived:true},'own-sql-archive');await command(a,'purchase',{lines:[{item:'pasta',quantity:500,zone:'skab',price:null}]},'own-sql-purchase');
+ const cooked=await command(b,'cook',{instanceId:'own-sql-meal',actual:{pasta:150},portions:3,leftover:null,basisConfirmed:true},'own-sql-cook');state=await read(a);
+ check('archived edited recipe cooks pinned version and retains exact historical ingredients',()=>{assert.deepEqual(state.history.at(-1).meal,pinned);assert.equal(state.lots[0].quantity,350);});
+ const cookedReplay=await send(a,cooked);check('cooking replay cannot double deduct',()=>{assert.equal(cookedReplay.replayed,true);assert.equal(cookedReplay.state.lots[0].quantity,350);});
+ await command(a,'undo-cook',{eventId:cooked.id},'own-sql-undo');state=await read(b);check('compensating undo restores original recipe snapshot and500g stock',()=>{assert.equal(state.lots[0].quantity,500);assert.deepEqual(state.plan.meals[0],pinned);});
+ await identify(outsider);await assert.rejects(db.query('select public.madlab_read($1)',[hid]),/Forbidden/);await assert.rejects(db.query('select public.madlab_commit($1,$2,$3,$4,$5,$6)',[hid,outsider,'forbidden',JSON.stringify({kind:'recipe-approval',date:'2026-12-11',payload:{id:rid,status:'approved'}}),state.revision,JSON.stringify(state)]));checks.push('unrelated identity cannot read or commit household recipes');
+ await db.query('delete from madlab_private.members where household_id=$1 and user_id=$2',[hid,b]);await identify(b);await assert.rejects(db.query('select public.madlab_read($1)',[hid]),/Forbidden/);checks.push('revoked member loses recipe access');await identify(a);
+ check('private versioned data roundtrips application backup',()=>assert.deepEqual(parseBackup(serializeBackup(state)),state));
+ const backup=(await db.query('select public.madlab_export($1)as value',[hid])).rows[0].value,target=await database(),owner=randomUUID(),newHid=randomUUID();await target.query('insert into auth.users values($1,$2,now())',[owner,'new-owner@example.invalid']);await restorePrivate(target,backup,{ownerId:owner,householdId:newHid});
+ const restored=(await target.query('select state from madlab_private.households')).rows[0].state;check('isolated PostgreSQL restore preserves all versions approvals pinned plan history receipts',()=>assert.deepEqual(parseBackup(JSON.stringify(restored)),state));
+ const fingerprint=(await readFile(new URL('../../supabase/functions/household/index.ts',import.meta.url),'utf8')).match(/^const runtimeFingerprint='([^']+)'/)[1];const report={verifiedAt:new Date().toISOString(),sourceFingerprint:fingerprint,passed:checks.length,checks,scope:'Two isolated in-process PostgreSQL/PGlite0.6.3 databases; real SQL migrations/RPC plus candidate JS reducer and auth.uid compatibility fixtures. Not actual Supabase Auth, hosted Edge/HTTPS deployment, PITR or food-safety acceptance.',privateDataUsed:false};await writeFile(new URL('private-recipes-sql-report.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+}catch(error){console.error(error);process.exitCode=1;}finally{for(const db of databases)await db.close();}

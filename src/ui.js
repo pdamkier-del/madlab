@@ -1,3 +1,8 @@
+import {mountRecipeWorkspace,renderRecipeApproval} from './recipe-editor-ui.js';
+import {privateRecipes,householdApprovals,recipeDraftInput,isPrivateRecipe,privateDish} from './private-recipes.js';
+import {recipeBatch} from './recipe-batch.js';
+import {mountWeeklyPlanner} from './weekly-ui.js';
+import {seasonBadge} from './recipe-seasons.js';
 import {renderBatchLibrary,renderBatchDetail,batchHref} from './recipe-batch-ui.js';
 import {renderPriceBook} from './pricing-ui.js';
 import {priceBook,centsFromInput} from './pricing.js';
@@ -32,9 +37,9 @@ let recipeKey = '';
 let portions = state?.portions ?? 2;
 let swap = '';
 let filter = '';
-let batchEquipment='',favoritesOnly=false;
+let batchEquipment='',favoritesOnly=false,seasonOnly=false;
 let kitchenQuery=''; let kitchenZone=''; let kitchenStatus='';
-let draft=[]; let preview=null;
+let draft=[]; let preview=null; let disposeWorkspace=null;
 const equipment = ['Ovn','Komfur','Gryde','Pande','Airfryer','Vakuumpakker','Stavblender','Fermenteringsglas','Køkkenbrænder','Sous vide','Blender','Foodprocessor','Stegetermometer','pH-meter','Pastamaskine','Espressomaskine'];
 const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const fmt = new Intl.NumberFormat('da-DK',{maximumFractionDigits:2});
@@ -43,7 +48,7 @@ const day = date => new Intl.DateTimeFormat('da-DK',{weekday:'long',day:'numeric
 const products = () => ({...catalog,...state.custom});
 const product = id => products()[id];
 const amount = (id,q) => fmt.format(q) + ' ' + product(id).unit;
-const href = (id,variant='',servings='') => '#opskrift/' + encodeURIComponent(id) + (variant || servings ? '/' + encodeURIComponent(variant) + '/' + encodeURIComponent(servings) : '');
+const href = (id,variant='',servings='',version='') => isPrivateRecipe(id)?'#egen-ret/'+encodeURIComponent(id)+'/'+encodeURIComponent(servings||state.portions)+'/'+encodeURIComponent(version):'#opskrift/' + encodeURIComponent(id) + (variant || servings ? '/' + encodeURIComponent(variant) + '/' + encodeURIComponent(servings) : '');
 const option = (value,label,selected=false) => '<option value="' + esc(value) + '"' + (selected ? ' selected' : '') + '>' + esc(label) + '</option>';
 const suggestions=selected=>suggestedCatalog(products(),{legacyIds:Object.keys(legacyCatalog),customIds:Object.keys(state.custom),usedIds:[...state.lots.map(l=>l.item),...Object.keys(state.shopping.statuses),...Object.keys(state.staples)],selected});
 const itemOptions=rows=>rows.map(item=>option(item.id,item.name+' ('+item.unit+')')).join('');
@@ -74,7 +79,7 @@ function home() {
 }
 function library() {
   return page('Opskrifter &amp; køkkener','Vælg en eksisterende ret eller se de nye udkast.',
-    `${renderBatchLibrary({query:filter,equipment:batchEquipment,favoritesOnly,state,legacy:recipes,card})}
+    `<div class="actions">${link('#kogebog','Vores kogebog','secondary')}${link('#egen-opskrift','Opret egen opskrift')}</div>${renderBatchLibrary({query:filter,equipment:batchEquipment,favoritesOnly,seasonOnly,date:today(),state,legacy:recipes,card})}
     <section class="band"><h2>Verdens køkkener</h2><div class="stack">${cuisines.map(([region,title,description]) => {
       const dishes = recipes.filter(recipe=>recipe.region===region);
       const ready = dishes.filter(recipe => ['',...Object.keys(recipe.swap ?? {})].some(alternative =>
@@ -105,6 +110,7 @@ function recipePage(id,givenSwap,givenPortions) {
   const reserve = take(take(availableLots(state),state.staples,dateOffset(today(),6)).lots,meal.need,today());
   return page(esc(meal.name),meal.description,`
     <p class="meta">${meal.label} · ${meal.time==null?'Tid ikke angivet':meal.time+' min.'} · Original Madlab-opskrift${swap?' · Tilpasset variant':''}</p>
+    ${seasonBadge(id,today())}
     ${id === 'rigatoni' && !swap ? '<img class="recipe-photo" src="./assets/rigatoni.webp" alt="Rigatoni med tomater, parmesan og basilikum">' : ''}
     <form id="recipe" class="row"><label>Portioner<input name="portions" type="number" min="1" max="20" required value="${portions}"></label>
     ${Object.keys(template.swap??{}).length ? '<label>Ingrediensvalg<select name="swap">'+option('','Som i opskriften',!swap)+Object.entries(template.swap).map(([key,rule])=>option(key,product(rule.id).name+' i stedet for '+product(key).name.toLowerCase(),swap===key)).join('')+'</select></label>' : ''}
@@ -140,13 +146,13 @@ function advancedWeek() {
 function week() {
   const remaining=activeMeals(state);
   return page('Ugeplan','Dine valgte retter, klar når det passer jer. Ingen faste ugedage.',`
-    <div class="actions">${link('#opskrifter','Åbn kogebogen','secondary')}${link('#indkoeb','Se indkøbslisten','secondary')}</div>
-    ${remaining.length?'<section class="cards">'+remaining.map(m=>'<article class="card" data-meal="'+esc(m.instanceId)+'"><p class="eyebrow">'+m.portions+' portioner · '+esc(m.time)+' min.</p><h2><a href="'+href(m.id,m.variant,m.portions)+'">'+esc(m.name)+'</a></h2><p>'+esc(m.description)+'</p><div class="actions">'+link('#maaltid/'+encodeURIComponent(m.instanceId),'Retten er lavet')+action('skip-meal','Fjern uden tilberedning',m.instanceId,'secondary')+'</div></article>').join('')+'</section>':'<section class="empty-plan"><h2>Plads til noget godt</h2><p>Alle retter er færdige, eller der er endnu ingen plan. Vælg selv næste runde nedenfor.</p></section>'}
+    <div class="actions">${link('#opskrifter','Åbn kogebogen','secondary')}${link('#ugeforslag','Find ugens retter')}${link('#indkoeb','Se indkøbslisten','secondary')}</div>
+    ${remaining.length?'<section class="cards">'+remaining.map(m=>'<article class="card" data-meal="'+esc(m.instanceId)+'"><p class="eyebrow">'+m.portions+' portioner · '+esc(m.time)+' min.</p><h2><a href="'+href(m.id,m.variant,m.portions,m.recipeVersion)+'">'+esc(m.name)+'</a></h2><p>'+esc(m.description)+'</p><div class="actions">'+link('#maaltid/'+encodeURIComponent(m.instanceId),'Retten er lavet')+action('skip-meal','Fjern uden tilberedning',m.instanceId,'secondary')+'</div></article>').join('')+'</section>':'<section class="empty-plan"><h2>Plads til noget godt</h2><p>Alle retter er færdige, eller der er endnu ingen plan. Vælg selv næste runde nedenfor.</p></section>'}
     <details class="panel" ${remaining.length?'':'open'}><summary>${remaining.length?'Lav en ny plan':'Opret næste ugeplan'}</summary>
-      <p>Vælg antal retter og dernæst en opskrift og portioner til hver. Det ændrer ikke lageret. De seks gennemgåede opskrifter kan vælges manuelt; avancerede præferencefiltre kommer senere.</p>
+      <p>Vælg antal retter og dernæst en opskrift og portioner til hver. Det ændrer ikke lageret. Egne godkendte opskrifter kan vælges manuelt. Find ugens retter giver forslag med ønsker og fælles indkøb.</p>
       <form id="slot-count" class="row"><label>Antal retter<input name="count" type="number" min="1" max="20" required value="${draft.length||4}"></label><button>Vælg retter</button></form>
-      ${draft.length?'<form id="slot-plan" class="stack">'+draft.map((m,i)=>'<fieldset><legend>Ret '+(i+1)+'</legend><input name="slot" type="hidden" value="'+esc(m.instanceId)+'"><div class="row"><label>Opskrift '+(i+1)+'<select name="recipe">'+recipes.map(r=>option(r.id,r.name,r.id===m.id)).join('')+'</select></label><label>Portioner '+(i+1)+'<input name="servings" type="number" min="1" max="20" required value="'+m.portions+'"></label></div></fieldset>').join('')+'<button>Se samlet indkøbsbehov</button></form>':''}
-      ${preview?'<section class="panel" id="plan-preview"><h3>'+preview.meals.length+' retter · '+preview.meals.reduce((n,m)=>n+m.portions,0)+' portioner</h3><p>Behovet er samlet med faste varer. Lageret tæller kun én gang. Uden maddato regnes kun med lager, der kan bruges gennem de næste syv dage.</p><ul>'+preview.basket.map(l=>'<li>'+amount(l.item,l.pack*l.count)+' '+esc(product(l.item).name)+' · '+esc(l.source)+'</li>').join('')+'</ul><p>Illustrative standardpriser er ikke aktuelle butikspriser. Kapacitet kan ikke bekræftes uden volumen på de faktiske køb.</p>'+action('confirm-plan','Bekræft ugeplan')+'</section>':''}
+      ${draft.length?'<form id="slot-plan" class="stack">'+draft.map((m,i)=>'<fieldset><legend>Ret '+(i+1)+'</legend><input name="slot" type="hidden" value="'+esc(m.instanceId)+'"><div class="row"><label>Opskrift '+(i+1)+'<select name="recipe">'+[...recipes,...privateRecipes(state).filter(r=>!r.archived&&householdApprovals(state)[r.id]==='approved')].map(r=>option(r.id,r.name+(isPrivateRecipe(r.id)?' · egen, ikke fagligt kontrolleret':''),r.id===m.id)).join('')+'</select></label><label>Portioner '+(i+1)+'<input name="servings" type="number" min="1" max="20" required value="'+m.portions+'"></label></div></fieldset>').join('')+'<button>Se samlet indkøbsbehov</button></form>':''}
+      ${preview?'<section class="panel" id="plan-preview"><h3>'+preview.meals.length+' retter · '+preview.meals.reduce((n,m)=>n+m.portions,0)+' portioner</h3><p>Behovet er samlet med faste varer. Lageret tæller kun én gang. Uden maddato regnes kun med lager, der kan bruges gennem de næste syv dage.</p><ul>'+preview.basket.map(l=>'<li>'+amount(l.item,l.pack*l.count)+' '+esc(product(l.item).name)+' · '+esc(l.source)+'</li>').join('')+'</ul><p>Illustrative standardpriser er ikke aktuelle butikspriser. Kapacitet kan ikke bekræftes uden volumen på de faktiske køb.</p>'+(preview.meals.some(m=>isPrivateRecipe(m.id))?'<label class="check"><input id="private-plan-ack" type="checkbox"> Jeg har selv kontrolleret egne opskrifters ingredienser, mængder, udstyr og tilberedning. De er ikke fagligt frigivet af Madlab.</label>':'')+action('confirm-plan','Bekræft ugeplan')+'</section>':''}
     </details>
     <details class="panel"><summary>Historik</summary>${state.history.map(e=>'<div class="item"><strong>'+esc(e.meal?.name??e.recipe??'Tidligere måltid')+'</strong><p>'+esc(e.date)+' · '+(e.undoneBy?'Fortrudt':e.legacy?'Tidligere registrering':'Tilberedt · '+e.portions+' portioner')+'</p>'+(!e.legacy&&!e.undoneBy?action('undo-cook','Fortryd tilberedning',e.id,'secondary'):'')+'</div>').join('')||'<p>Ingen tilberedninger registreret endnu.</p>'}</details>
     <p>${link('#optimering','Avancerede menuer og fælles kurv','secondary')}</p>`);
@@ -155,13 +161,13 @@ function cookingPage(instanceId) {
   const m=activeMeals(state).find(m=>m.instanceId===instanceId);
   if (!m) return page('Måltidet er ikke aktivt','Se resterende retter eller historikken.',link('#madplan','Til ugeplan'));
   return page(esc(m.name),'Bekræft det, I faktisk brugte. Lager og historik gemmes samlet.',`
-    <p>${link(href(m.id,m.variant,m.portions),'Læs opskriften','secondary')}</p>
+    <p>${link(href(m.id,m.variant,m.portions,m.recipeVersion),'Læs opskriften','secondary')}</p>
     <form id="cook-confirm" class="panel stack"><input type="hidden" name="instance" value="${esc(instanceId)}"><input type="hidden" name="commandId" value="${crypto.randomUUID()}">
       <label>Faktiske portioner<input name="portions" type="number" required min="1" max="20" value="${m.portions}"></label><p>Ingredienserne nedenfor er planens mængder. Ret dem til det faktiske forbrug; et ændret portionsantal ændrer ikke dine indtastede mængder.</p>
       ${m.inputBasisText?'<p>'+esc(m.inputBasisText)+'</p>':''}
       <div class="row">${Object.entries(m.need).map(([id,q])=>'<label>'+esc(product(id).name)+' ('+product(id).unit+')<input name="actual-'+esc(id)+'" type="number" required min="0" max="1000000000" step="any" value="'+q+'"></label>').join('')}</div>
       <details><summary>Registrér rester</summary><p>Rester registreres særskilt og afventer lagerrettelse før brug i nye retter. Appen tildeler ingen holdbarhed eller sikkerhedsstatus.</p><div class="row"><label>Restportioner<input name="leftovers" type="number" min="0" step=".5" value="0"></label><label>Resternes opbevaring<select name="leftoverZone"><option value="køl">Køleskab</option><option value="frys">Fryser</option></select></label></div></details>
-      ${m.inputBasisPolicy?'<label class="check"><input type="checkbox" name="basisConfirmed" required> Jeg har afstemt faktisk lagertræk på opskriftens rå/drænede grundlag. Ingen brutto-/saft-/udbytteomregning er antaget.</label>':''}
+      ${m.inputBasisPolicy||isPrivateRecipe(m.id)?'<label class="check"><input type="checkbox" name="basisConfirmed" required> Jeg har afstemt faktisk lagertræk på opskriftens rå/drænede grundlag. Ingen brutto-/saft-/udbytteomregning er antaget.</label>':''}
       <button>Bekræft faktisk tilberedning</button></form>`);
 }
 function kitchen() {
@@ -278,18 +284,39 @@ function model() {
   return page('Model Lab','Sammenlign to portionsstørrelser med samme lager, dato og retter.',
     '<form id="model" class="panel row"><label>Portioner A<input name="a" type="number" min="1" max="20" required value="2"></label><label>Portioner B<input name="b" type="number" min="1" max="20" required value="4"></label><button>Sammenlign</button></form><div id="comparison"></div>');
 }
+function privateLibrary(){
+ const approvals=householdApprovals(state),own=privateRecipes(state);
+ return page('Vores kogebog','Fælles valg styrer kommende forslag. Egne opskrifter er personlige udkast, uden faglig godkendelse.',link('#egen-opskrift','Opret egen opskrift')+'<section class="stack"><h2>Egne opskrifter</h2>'+own.map(r=>'<article class="panel"><h3>'+link(href(r.id),r.name,'secondary')+'</h3><p>Version '+r.version+(r.archived?' · Arkiveret':'')+'</p>'+link('#rediger-opskrift/'+encodeURIComponent(r.id),'Ret opskrift','secondary')+action('archive-recipe',r.archived?'Gendan til kogebog':'Arkivér opskrift',r.id,'secondary')+renderRecipeApproval({id:r.id,approvals,technicalEligible:false,archived:r.archived})+'</article>').join('')+'</section><section class="stack"><h2>Madlabs opskrifter</h2>'+recipeBatch.templates.map(r=>'<article class="panel"><h3>'+esc(r.name)+'</h3>'+link(recipes.some(v=>v.id===r.id)?href(r.id):batchHref(r.id),'Læs opskriften','secondary')+renderRecipeApproval({id:r.id,approvals,technicalEligible:recipes.some(v=>v.id===r.id)})+'</article>').join('')+'</section>');
+}
+function privateEditor(id=null){
+ if(id&&!state.recipeBook?.recipes[id])return page('Opskriften findes ikke','Åbn den fra kogebogen.',link('#kogebog','Vores kogebog'));
+ return page(id?'Ret egen opskrift':'Opret egen opskrift','Indtast selv, eller indsæt struktureret JSON fra ChatGPT. Billeder og links importeres ikke automatisk. Eksisterende planer beholder deres opskriftsversion.','<p>'+link('#kogebog','Vores kogebog','secondary')+'</p><div id="private-workspace"></div>');
+}
+function privateRecipePage(id,portions,version){
+ try{const m=privateDish(state,id,Number(portions)||state.portions,version?Number(version):undefined);return page(esc(m.name),'Egen opskrift · ikke fagligt kontrolleret · version '+m.recipeVersion,'<p>'+link('#rediger-opskrift/'+encodeURIComponent(id),'Ret nyeste version','secondary')+'</p><ul>'+m.inputs.map(i=>'<li>'+esc(i.quantity)+' '+esc(i.unit)+' · '+esc(products()[i.item]?.name??i.item)+'</li>').join('')+'</ul><ol>'+m.steps.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol><p>'+esc(m.equipment.join(', '))+'</p><p>'+[['activeMinutes','Aktiv tid'],['elapsedMinutes','Samlet tid'],['leadMinutes','Forberedelse før start']].map(([key,label])=>label+': '+(m[key]===null?'ukendt':esc(m[key])+' min.')).join(' · ')+'</p>');}catch(e){return page('Opskriften kan ikke åbnes',esc(e.message),link('#kogebog','Vores kogebog'));}
+}
+function mountPrivateEditor(id){
+ const existing=()=>privateRecipes(state),current=id?existing().find(r=>r.id===id):null;
+ disposeWorkspace=mountRecipeWorkspace(document.querySelector('#private-workspace'),{editingId:id,initialDraft:current,approvalId:id,getSnapshot:()=>({revision:state.revision,catalog:products(),existing:existing(),approvals:householdApprovals(state),technicalIds:recipes.map(r=>r.id),knownIds:[...recipeBatch.templates.map(r=>r.id),...existing().map(r=>r.id)]}),onSave:async intent=>{
+  const payload={expectedVersion:intent.editingId?state.recipeBook.recipes[intent.editingId].version:0,input:recipeDraftInput(intent.drafts),timing:intent.timing,approval:intent.requestedApproval,...(intent.editingId?{id:intent.editingId}:{})};
+  await runCommand({id:crypto.randomUUID(),date:today(),kind:'recipe-save',expectedRevision:intent.expectedRevision,payload});notify('Opskriften er gemt i jeres kogebog.');document.querySelector('#status').innerHTML=status();
+ },onApproval:async intent=>{await runCommand({id:crypto.randomUUID(),date:today(),kind:'recipe-approval',expectedRevision:intent.expectedRevision,payload:{id:intent.id,status:intent.status}});}});
+}
 function render() {
+  disposeWorkspace?.();disposeWorkspace=null;
   const [route='madplan',id,variant,servings] = routeParts(location.hash);
   for (const link of document.querySelectorAll('nav a')) {
-    if (link.hash === '#'+(['opskriftsudkast','opskrift','opskrifter','maaltid','optimering','i-dag'].includes(route)?'madplan':route)) link.setAttribute('aria-current','page');
+    if (link.hash === '#'+(['opskriftsudkast','opskrift','opskrifter','maaltid','optimering','i-dag','kogebog','egen-opskrift','rediger-opskrift','egen-ret','ugeforslag'].includes(route)?'madplan':route)) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  const routes = {'i-dag':week,optimering:advancedWeek,maaltid:()=>cookingPage(id),opskrifter:library,opskriftsudkast:()=>renderBatchDetail(id,variant,servings,state,today()),opskrift:()=>recipePage(id,variant,servings),madplan:week,
+  const routes = {kogebog:privateLibrary,'egen-opskrift':()=>privateEditor(), 'rediger-opskrift':()=>privateEditor(id),'egen-ret':()=>privateRecipePage(id,variant,servings),ugeforslag:()=>page('Ugens forslag','Planlæg fælles med jeres godkendte opskrifter.','<div id="weekly-planner"></div>'),'i-dag':week,optimering:advancedWeek,maaltid:()=>cookingPage(id),opskrifter:library,opskriftsudkast:()=>renderBatchDetail(id,variant,servings,state,today()),opskrift:()=>recipePage(id,variant,servings),madplan:week,
     koekken:kitchen,indkoeb:shopping,husstand:household,oekonomi:economy,gastro,model};
   main.innerHTML = status() + (route==='husstand'&&!state?'<div class="page"><h1>Husstand</h1><section id="account-panel"></section></div>':state ? (Object.hasOwn(routes,route)?routes[route]():week())
     : shared?page('Fælles data er låst','Log ind igen eller kontrollér dit medlemskab i Husstand.',link('#husstand','Åbn Husstand')):page('Lageret kan ikke åbnes','Hent de eksisterende data, før du prøver at gendanne en gyldig sikkerhedskopi.',
       action('recover','Hent eksisterende data')+'<form id="import"><label>JSON-fil<input type="file" name="file" accept=".json" required></label> <button>Indlæs sikkerhedskopi</button></form>'));
   renderAccountPanel();formDirty=false;paintSync();
+  if(state&&document.querySelector('#private-workspace'))mountPrivateEditor(route==='rediger-opskrift'?id:null);
+  if(state&&document.querySelector('#weekly-planner'))disposeWorkspace=mountWeeklyPlanner(document.querySelector('#weekly-planner'),{getState:()=>state,confirm:async(request,plan)=>{await runCommand({id:crypto.randomUUID(),date:request.start,kind:'week-confirm',expectedRevision:request.revision,payload:{request,plan}});notify('Ugeplanen er gemt. Lageret er uændret.');location.hash='#madplan';}});
 }
 
 async function commit(next) {
@@ -343,9 +370,10 @@ main.addEventListener('submit',async e=>{
         const count=num('count'); if (!Number.isInteger(count)||count<1||count>20) throw Error('Vælg 1–20 retter.');
         draft=Array.from({length:count},(_,i)=>draft[i]??{instanceId:crypto.randomUUID(),id:recipes[i%recipes.length].id,portions:state.portions});preview=null;break;
       }
+      case 'private-recipe-approval':await command('recipe-approval',{id:str('recipeId'),status:str('approval')});notify('Fælles opskriftsvalg er gemt.');break;
       case 'slot-plan': {
         const ids=data.getAll('recipe'),servings=data.getAll('servings'),slots=data.getAll('slot');
-        draft=ids.map((id,i)=>({id,instanceId:slots[i],portions:Number(servings[i]),variant:''}));
+        draft=ids.map((id,i)=>({id,instanceId:slots[i],portions:Number(servings[i]),variant:'',...(isPrivateRecipe(id)?{recipeVersion:state.recipeBook?.recipes[id]?.version}:{})}));
         preview=materializePlan(state,draft,crypto.randomUUID()); break;
       }
       case 'kitchen-search': kitchenQuery=str('query');kitchenZone=str('zone');kitchenStatus=str('status');break;
@@ -355,7 +383,7 @@ main.addEventListener('submit',async e=>{
         const actual=Object.fromEntries(Object.keys(meal.need).map(id=>[id,num('actual-'+id)]));
         const basisConfirmed=data.has('basisConfirmed');
         const leftover=num('leftovers')?{quantity:num('leftovers'),zone:str('leftoverZone')}:null;
-        await runCommand({id:str('commandId'),kind:'cook',date:today(),expectedRevision:state.revision,payload:{instanceId:meal.instanceId,actual,portions:num('portions'),leftover,...(meal.inputBasisPolicy?{basisConfirmed}:{})}});
+        await runCommand({id:str('commandId'),kind:'cook',date:today(),expectedRevision:state.revision,payload:{instanceId:meal.instanceId,actual,portions:num('portions'),leftover,...(meal.inputBasisPolicy||isPrivateRecipe(meal.id)?{basisConfirmed}:{})}});
         location.hash='madplan';notify('Måltidet er registreret, og lageret er opdateret.'); break;
       }
       case 'quick-stock':
@@ -374,7 +402,7 @@ main.addEventListener('submit',async e=>{
         notify('Købet er registreret. Et eventuelt restbehov bliver på listen.');
         break;
       }
-      case 'search': filter=str('query'); batchEquipment=str('batchEquipment'); favoritesOnly=data.has('favoritesOnly'); break;
+      case 'search': filter=str('query'); batchEquipment=str('batchEquipment'); favoritesOnly=data.has('favoritesOnly'); seasonOnly=data.has('seasonOnly'); break;
       case 'batch-preview': location.hash=batchHref(str('batchId'),str('variant'),num('portions')); break;
       case 'nutrition-reference': nutritionSelections=Object.fromEntries(data); break;
       case 'recipe': portions=num('portions'); swap=str('swap'); break;
@@ -532,10 +560,11 @@ main.addEventListener('click',async e=>{
       await runCommand({id:crypto.randomUUID(),date:today(),kind:'purchase',expectedRevision:state.revision,payload:{lines:picked.map(row=>({item:row.item,quantity:row.quantity,zone:product(row.item).zone??'skab',price:null}))}});
       notify(shoppingRows(state).length?'De valgte varer er lagt på lager. Resten står på listen.':'Varerne er lagt på lager.');
     }
+    if(name==='archive-recipe'){const r=state.recipeBook?.recipes[id];if(!r)throw Error('Opskriften findes ikke.');await command('recipe-archive',{id,expectedVersion:r.version,archived:!r.archived});notify('Kogebogen er opdateret. Tidligere planer er bevaret.');}
     if (name==='confirm-plan') {
       if (!preview) throw Error('Vis først planens behov.');
       // Freshly recompute at confirmation; never commit stale preview quantities.
-      await runCommand({id:preview.id,date:preview.start,kind:'plan-confirm',expectedRevision:state.revision,payload:{slots:draft}});
+      await runCommand({id:preview.id,date:preview.start,kind:'plan-confirm',expectedRevision:state.revision,payload:{slots:draft,...(draft.some(m=>isPrivateRecipe(m.id))?{manualRecipeAcknowledged:document.querySelector('#private-plan-ack')?.checked===true}:{})}});
       preview=null;draft=[];notify('Ugeplanen er gemt. Lageret er uændret.');
     }
     if (name==='skip-meal') {

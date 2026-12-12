@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-12T10:51:29.932Z",
-  "sourceFingerprint": "sha256:a4b21e72558c199bded9e17a96415a65e6768f3b91ce455a3195bf75ee2e3662",
+  "verifiedAt": "2026-12-12T11:53:29.099Z",
+  "sourceFingerprint": "sha256:9802df0db13769aa5c1c4f4af6501a62f95a8ad8614b97ad40c6f72399ceef8f",
   "passed": 14,
   "checks": [
     "integrated SQL600g materialized variant demand uses two known500g SKU packs at12DKK each",

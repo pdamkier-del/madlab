@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-12T11:53:15.132Z",
+  "sourceFingerprint": "sha256:9802df0db13769aa5c1c4f4af6501a62f95a8ad8614b97ad40c6f72399ceef8f",
+  "passed": 12,
+  "checks": [
+    "second authorized SQL identity sees private recipe and shared approval",
+    "cross-identity authorized retry is idempotent",
+    "own recipe scales to150g with pinned source version",
+    "stale writer cannot overwrite immutable version history",
+    "editing resets approval but preserves already selected recipe and actual stock",
+    "archived edited recipe cooks pinned version and retains exact historical ingredients",
+    "cooking replay cannot double deduct",
+    "compensating undo restores original recipe snapshot and500g stock",
+    "unrelated identity cannot read or commit household recipes",
+    "revoked member loses recipe access",
+    "private versioned data roundtrips application backup",
+    "isolated PostgreSQL restore preserves all versions approvals pinned plan history receipts"
+  ],
+  "scope": "Two isolated in-process PostgreSQL/PGlite0.6.3 databases; real SQL migrations/RPC plus candidate JS reducer and auth.uid compatibility fixtures. Not actual Supabase Auth, hosted Edge/HTTPS deployment, PITR or food-safety acceptance.",
+  "privateDataUsed": false
+}
