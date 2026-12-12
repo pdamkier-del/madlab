@@ -1,3 +1,9 @@
+# MADLAB-058 · uafhængigt review · 2026-12-12
+
+[Review PR41](https://github.com/pdamkier-del/madlab/pull/41#issuecomment-7654123503) eksakt 29f0e9353011778e9bcdc4a4589cdbbbff818e73; CI48990055701 success, testjob150682287567 log 230/230 Node,3Python, 216/11-portionsoracle, kontrolleret browser390/1440. Fem oprindelige kurvscenarier genberegnet med eksakte source slices og syntetiske stubs, nu paritet. P2 private detail accepteret. 69 SQL rapporteret, ikke selvstændigt genkørt. Ny snæver P1: manuelt100g, intet beregnet behov, standardpakke500g, delkøb100g, refresh giver combined missing=0 → materialize count=0 → phantom shopping quantity=null; validateContract kræver positive pack/count. Eksakt source-reproduktion, ikke fuld reducer/browser. Codex skal fjerne nulbehov konsekvent, bevare ukendt og positiv mangel, genkøre full-reducer/browser/SQL/backup inkl replan og genbekræftelse. 058 fortsat blocked på bevaret claim; ingen hosted/private/physical/releaseaccept, merge/deploy/udgift eller ændring af tidsmåling.
+
+---
+
 # MADLAB-058 · QA-fund rettet, kandidat til ChatGPT-review · 2026-12-12
 
 055 er teknisk accepteret [7653493360](https://github.com/pdamkier-del/madlab/pull/40#issuecomment-7653493360);056 er afsluttet evaluering med afvigelser, ikke pilotaccept.058 remote-reserveret i privat portfolio dabbcb66 før kode, separat codex/madlab-058-qa-reconciliation fra accepteret a0be476. Oprindelig056-evaluering kopieret eksakt til review/QA056_REPORT.md, scope/gates bevaret.
