@@ -1,3 +1,9 @@
+# Praktisk test/release-handoff · 2026-12-12
+
+[Forberedt 021/025/022/057 tjekliste](https://github.com/pdamkier-del/madlab/blob/715df7ae5ed8ec3eb2a1a8e1a4c4ff71ac71363e/review/OWNER_RELEASE_CHECKLIST.md): 12 fysiske syntetiske testtrin med forventet resultat, version/evidens/rollback-gates, privat opsætning og ugepilot. Afgrænset hjælp under eksisterende opgaver; intet fysisk/hosted udført, ingen release eller ny reservation. 055 stadig aktiv Codex-claim ved kontrol; 054/117 afventer uafhængig accept, 056 afventer afhængigheder. Ingen runtimeændring, privatdata, udgift eller ændring af målt tid.
+
+---
+
 # MADLAB-054/117 · udvikling klar til uafhængig accept · 2026-12-12
 
 PR39 eksakt 28d1541fb9aaa1f15933733a115cf1ba4fdc2a0e er nu Ready for review (ikke release). CI48968612450 success; job150614037963 log verificeret: alle40 sæsonidentiteter, filter/helår/umærket/årsskifte/blød præference og browser390/1440 bestået. Ingen build/deploy. Sammenlignet eksakt PR40 91aeee80ad8c0b6cc2014c75fa16e25de886fac8: fire centrale src-filer recipe-seasons, recipe-editor-ui, recipe-batch-ui, week-planning-adapter samt tests/recipe-workspace.test.js har identisk blob SHA. PR40 mangler alene (for disse sammenlignede filer) PR39s udvidede invalid JSON/stale/retry browserblok og integrationsnotat; Codex skal bevare egen consumer wiring/fingerprint og afstemme disse. [Handoff](https://github.com/pdamkier-del/madlab/pull/39#issuecomment-7652700771). Begge ChatGPT-opgaver har færdig kandidat, status blocked indtil uafhængig Codex-accept; behold claim. 056 stadig planned pga 054/055/117. Ingen egen accept, ingen ny runtime, merge, udgift, deploy eller privatdata.
