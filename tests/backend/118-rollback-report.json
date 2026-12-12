@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-12-12T16:06:35.396Z",
+  "frontendCommit": "13a2ae1ccfec6719b07d5b5c1ed8998ef79e9d3d",
+  "previousCommit": "d637343a9bccb20043d65f83f628e2fff760c3fb",
+  "backendRuntimeVersion": "22",
+  "passed": 3,
+  "checks": [
+    "pinned previous deployed parser rejects new private recipe plan copy",
+    "accepted parser preserves exact newer authoritative state",
+    "actual HTTPS authoritative source is unchanged by local rollback probe"
+  ],
+  "rollbackToPreviousCompatible": false,
+  "previousVersionDeployed": false,
+  "newStateSha256": "fc9f8aa1acf5d281abb43a8d78e19654310db810f9ec89ca4464cdfd866a2b4a",
+  "scope": "Read-only compatibility probe on disposable actual HTTPS synthetic state copy; no server downgrade, no production failover or provider Auth restore.",
+  "privateDataUsed": false
+}

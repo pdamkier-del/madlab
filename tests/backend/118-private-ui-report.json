@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-12-12T16:11:29.442Z",
+  "frontendCommit": "13a2ae1ccfec6719b07d5b5c1ed8998ef79e9d3d",
+  "backendRuntimeVersion": "22",
+  "backendFingerprint": "sha256:25aa29fe72257299bddf17fd9353f177ddb4e9d58c58422abeec5c98a12f8ec8",
+  "passed": 4,
+  "tests": [
+    "desktop explicit save/approval is polled into independently authenticated phone-size recipe UI without stock change",
+    "phone-size member explicitly confirms acknowledged own recipe with independent3 portions and pinned version",
+    "actual reload retains shared version2 pending approval and selected immutable version1 recipe",
+    "390/1440 layouts retain three primary destinations without horizontal overflow or page errors"
+  ],
+  "actualHttps": true,
+  "independentBrowserSessions": 2,
+  "physicalPhone": false,
+  "privateDataUsed": false
+}
