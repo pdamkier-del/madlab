@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {recipeBatch} from '../src/recipe-batch-core.js';
+import {recipeSeasonTags,recipeSeasonInfo,filterSeasonRecipes,seasonPreferenceForSlot,seasonBadge} from '../src/recipe-seasons.js';
+import {runtimePlanningContext} from '../src/week-planning-adapter.js';
+import {blank} from '../src/storage.js';
+import {recipeCatalogMatches,previewManualRecipe,prepareManualRecipe,renderRecipeEditor,renderRecipeImport,renderRecipeDraftPreview,renderRecipeApproval,readRecipeApproval} from '../src/recipe-editor-ui.js';
+const cat={rice:{name:'Ris',kind:'food',form:'tør',unit:'g',aliases:['basmati']},oil:{name:'Olie',kind:'food',form:'flydende',unit:'ml'},soap:{name:'Sæbe',kind:'nonfood',form:'fast',unit:'g'}};
+const fields=()=>({name:['Test <img>'],basePortions:['2'],'ingredient-item':['rice','oil'],'ingredient-name':['',''],'ingredient-amount':['150','12,5'],'ingredient-unit':['g','ml'],steps:['Kog ris.\nVend olie.'],seasons:['sommer','foraar'],equipment:['Gryde, Komfur'],activeMinutes:['5'],elapsedMinutes:['20'],leadMinutes:['']});
+const fd=f=>({get:k=>f[k]?.[0]??null,getAll:k=>f[k]??[]});
+test('all 40 editorial identities have valid season metadata; no new technical candidates',()=>{
+ assert.equal(recipeBatch.templates.length,40);for(const r of recipeBatch.templates)assert.ok(recipeSeasonTags(r.id).length>0);
+ const ctx=runtimePlanningContext(blank());assert.equal(new Set(ctx.entries.map(e=>e.baseId)).size,9);assert.ok(ctx.entries.every(e=>JSON.stringify(e.metadata.seasons)===JSON.stringify(recipeSeasonTags(e.baseId))));assert.ok(!ctx.entries.some(e=>e.baseId==='ml-potato-leek'));
+});
+test('optional season filter, untagged, helår, year boundary and soft preference',()=>{
+ const rows=[{id:'rigatoni'},{id:'ml-beef-chili'},{id:'ml-beef-patties'},{id:'new'}];
+ assert.equal(filterSeasonRecipes(rows,'2026-12-12').length,4);
+ assert.deepEqual(filterSeasonRecipes(rows,'2026-12-12',true).map(r=>r.id),['ml-beef-chili','ml-beef-patties']);
+ assert.ok(recipeSeasonInfo('ml-beef-chili','2027-01-01').preferred);
+ assert.ok(recipeSeasonInfo('rigatoni','2026-06-01').preferred);
+ assert.equal(recipeSeasonInfo('new','2026-12-12').label,'Ikke årstidsmærket');
+ assert.deepEqual(recipeSeasonTags('rigatoni',{rigatoni:[]}),[]);
+ assert.throws(()=>recipeSeasonTags('rigatoni',{rigatoni:['helaar','sommer']}));
+ assert.deepEqual(seasonPreferenceForSlot('2026-12-12'),{seasons:['vinter']});
+ assert.match(seasonBadge('ml-beef-chili','2026-12-12'),/Passer til årstiden/);
+});
+test('manual draft preview uses accepted validation; escaped content and explicit save only',()=>{
+ const f=fields(),data=fd(f),p=previewManualRecipe(data,cat);
+ assert.equal(p.preview.canSave,true);assert.equal(p.preview.drafts[0].ingredients[1].amount,12.5);assert.equal(p.timing.elapsedMinutes,20);
+ const markup=renderRecipeDraftPreview(p.preview);assert.match(markup,/&lt;img&gt;/);assert.ok(!markup.includes('<img>'));
+ assert.throws(()=>prepareManualRecipe(data,cat,[],null,false));
+ const saved=prepareManualRecipe(data,cat,[],null,true);assert.equal(saved.drafts[0].technicalEligible,false);assert.equal(saved.drafts[0].approval,'pending');
+ assert.equal(previewManualRecipe(data,cat,[{id:'old',name:'Test <img>'}]).preview.canSave,false);
+ assert.equal(previewManualRecipe(data,cat,[{id:'old',name:'Test <img>'}],'old').preview.canSave,true);
+ assert.throws(()=>prepareManualRecipe(data,cat,[],'missing',true));
+ assert.match(renderRecipeDraftPreview(p.preview,{allowApproval:true}),/data-approve-on-save/);
+ assert.ok(!renderRecipeDraftPreview(p.preview).includes('data-approve-on-save'));
+ for(const patch of [{'ingredient-unit':['ml','ml']},{'ingredient-amount':['-1','1']},{'ingredient-item':['soap','oil']},{seasons:['helaar','sommer']},{activeMinutes:['21']}])assert.throws(()=>previewManualRecipe(fd({...f,...patch}),cat));
+ const missing=previewManualRecipe(fd({...f,'ingredient-amount':['','12,5']}),cat);assert.equal(missing.preview.canSave,false);assert.match(renderRecipeDraftPreview(missing.preview),/disabled/);
+});
+test('catalog search, nonfood exclusion, selected row, safe approval intent and import markup',()=>{
+ assert.deepEqual(recipeCatalogMatches(cat,'basmati').map(r=>r.id),['rice']);assert.ok(!recipeCatalogMatches(cat).some(r=>r.id==='soap'));assert.equal(recipeCatalogMatches(cat,'no match','rice')[0].id,'rice');
+ assert.match(renderRecipeApproval({id:'rice',approvals:{rice:'approved'},technicalEligible:false}),/Teknisk afventer/);
+ assert.match(renderRecipeApproval({id:'rice',approvals:{rice:'approved'},technicalEligible:true}),/Godkendt til nye forslag/);
+ assert.match(renderRecipeApproval({id:'rice',approvals:{rice:'approved'},technicalEligible:true,archived:true}),/Arkiveret/);
+ assert.deepEqual(readRecipeApproval(fd({recipeId:['rice'],approval:['approved']}),{},['rice']),{id:'rice',status:'approved'});
+ assert.throws(()=>readRecipeApproval(fd({recipeId:['rice'],approval:['approved']}),{},[]));
+ assert.match(renderRecipeImport('</textarea><img>'),/&lt;\/textarea&gt;&lt;img&gt;/);
+ assert.match(renderRecipeEditor({catalog:cat}),/data-recipe-intent="add-ingredient"/);
+});
