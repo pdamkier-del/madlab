@@ -1,3 +1,11 @@
+# MADLAB-119 · UX implementation handed to Codex · 2026-12-12
+
+Owner explicitly asks ChatGPT to do more then Codex finish. First draft162ef4e3ee1a9df9aacc4b7f9a999eeb352690b3 exact CI48997035644 job150704907291 green: 233/233 Node, 3 Python, all 13 browser/PWA packs including 390/1440, pinned previous upgrade, stock/cooking/backup and direct-choice assertions. Final polish: live portion total, invalid count/portions guarded, open preference details survive render, secondary plan action hidden; regression for mixed explicit+automatic choice and no accidental persistent lock. Source fingerprint sha256:c18a12aad7f4cb23efaf0c9612bee778b8ecceee0f8408be1d0efb8c6c12a27b regenerated from exact CI computation; final code/test candidate632b62fe684076d6c2e8a1959c08e0b3da63158d latest exact CI48997372884 pending at checkpoint. No full test or visual acceptance of latest revision yet. [Handoff PR43](https://github.com/pdamkier-del/madlab/pull/43#issuecomment-7655523543). Codex takes remaining verification, fixes, independent acceptance of ChatGPT authored changes (ChatGPT reviews substantive Codex fixes), combined hosted version/cache/fingerprint verification after relevant authorization. No merge/deploy or new private data/cost.
+
+118 review on exact1f3c6bc: evidence of actual HTTPS login/sync and isolated restore accepted within reported synthetic scope; 171 named checks, CI green. Remaining compatible rollback acceptance not demonstrated (old d637 explicitly incompatible; no downgrade). [Review PR42](https://github.com/pdamkier-del/madlab/pull/42#issuecomment-7655518846). Keep 118 claim and finish safe compatible rollback/recovery path, never overwrite authoritative state. 021 waits both 118 and 119. 025/022/057 unchanged. No physical/private acceptance.
+
+---
+
 # MADLAB-119 · forenklet hverdags-UX · kladde under udvikling · 2026-12-12
 
 Owner approved 119 after 058 acceptance. Separate branch from exact accepted 058 13a2ae1ccfec6719b07d5b5c1ed8998ef79e9d3d, [draft PR43](https://github.com/pdamkier-del/madlab/pull/43). Do not merge/deploy. 118 synthetic rollout remains separate, active Codex reservation retained. 021 requires accepted119 plus relevant integrated hosted re-verification.
