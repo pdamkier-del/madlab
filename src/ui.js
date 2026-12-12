@@ -1,3 +1,4 @@
+import {seasonBadge} from './recipe-seasons.js';
 import {renderBatchLibrary,renderBatchDetail,batchHref} from './recipe-batch-ui.js';
 import {renderPriceBook} from './pricing-ui.js';
 import {priceBook,centsFromInput} from './pricing.js';
@@ -32,7 +33,7 @@ let recipeKey = '';
 let portions = state?.portions ?? 2;
 let swap = '';
 let filter = '';
-let batchEquipment='',favoritesOnly=false;
+let batchEquipment='',favoritesOnly=false,seasonOnly=false;
 let kitchenQuery=''; let kitchenZone=''; let kitchenStatus='';
 let draft=[]; let preview=null;
 const equipment = ['Ovn','Komfur','Gryde','Pande','Airfryer','Vakuumpakker','Stavblender','Fermenteringsglas','Køkkenbrænder','Sous vide','Blender','Foodprocessor','Stegetermometer','pH-meter','Pastamaskine','Espressomaskine'];
@@ -74,7 +75,7 @@ function home() {
 }
 function library() {
   return page('Opskrifter &amp; køkkener','Vælg en eksisterende ret eller se de nye udkast.',
-    `${renderBatchLibrary({query:filter,equipment:batchEquipment,favoritesOnly,state,legacy:recipes,card})}
+    `${renderBatchLibrary({query:filter,equipment:batchEquipment,favoritesOnly,seasonOnly,date:today(),state,legacy:recipes,card})}
     <section class="band"><h2>Verdens køkkener</h2><div class="stack">${cuisines.map(([region,title,description]) => {
       const dishes = recipes.filter(recipe=>recipe.region===region);
       const ready = dishes.filter(recipe => ['',...Object.keys(recipe.swap ?? {})].some(alternative =>
@@ -105,6 +106,7 @@ function recipePage(id,givenSwap,givenPortions) {
   const reserve = take(take(availableLots(state),state.staples,dateOffset(today(),6)).lots,meal.need,today());
   return page(esc(meal.name),meal.description,`
     <p class="meta">${meal.label} · ${meal.time==null?'Tid ikke angivet':meal.time+' min.'} · Original Madlab-opskrift${swap?' · Tilpasset variant':''}</p>
+    ${seasonBadge(id,today())}
     ${id === 'rigatoni' && !swap ? '<img class="recipe-photo" src="./assets/rigatoni.webp" alt="Rigatoni med tomater, parmesan og basilikum">' : ''}
     <form id="recipe" class="row"><label>Portioner<input name="portions" type="number" min="1" max="20" required value="${portions}"></label>
     ${Object.keys(template.swap??{}).length ? '<label>Ingrediensvalg<select name="swap">'+option('','Som i opskriften',!swap)+Object.entries(template.swap).map(([key,rule])=>option(key,product(rule.id).name+' i stedet for '+product(key).name.toLowerCase(),swap===key)).join('')+'</select></label>' : ''}
@@ -374,7 +376,7 @@ main.addEventListener('submit',async e=>{
         notify('Købet er registreret. Et eventuelt restbehov bliver på listen.');
         break;
       }
-      case 'search': filter=str('query'); batchEquipment=str('batchEquipment'); favoritesOnly=data.has('favoritesOnly'); break;
+      case 'search': filter=str('query'); batchEquipment=str('batchEquipment'); favoritesOnly=data.has('favoritesOnly'); seasonOnly=data.has('seasonOnly'); break;
       case 'batch-preview': location.hash=batchHref(str('batchId'),str('variant'),num('portions')); break;
       case 'nutrition-reference': nutritionSelections=Object.fromEntries(data); break;
       case 'recipe': portions=num('portions'); swap=str('swap'); break;
