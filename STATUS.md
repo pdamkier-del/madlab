@@ -1,3 +1,9 @@
+# MADLAB-056 · teknisk evaluering afsluttet, pilot ikke accepteret · 2026-12-12
+
+[QA-rapport](https://github.com/pdamkier-del/madlab/blob/8e38445c1ca2f10cb7d2d213d1fc604dbc174175/review/QA056_REPORT.md) · [overdragelse](https://github.com/pdamkier-del/madlab/pull/40#issuecomment-7653557706). Pinned PR40 a0be476f358441f26784012db6e9f94f887bb503; CI48986448524 joblog219/219 +3Python, browser390/1440, 216-kombinations- og 11-portionsoracle; tidligere uafhængige41 assertions, uændret fixtureblob. 59 fingerprintbundne isolerede SQL-checks gennemgået, ikke selvstændigt genkørt. Nye18 isolerede source assertions reproducerer QA-058-A P1: valideret samlet kurv gemmes ikke konsistent med manuel indkøbsmængde; 500g preview, 100g default shopping. QA-058-B P2: egne retters næring/årstid mangler visning; behold ukendt, ingen nye kilder. Kendt begrænsning: runtime-edible basis og tid ukendt, gammel common-basket UI lukket. Evalueringskrav gennemgået og fejl overdraget; 056 done for teknisk evaluering, 058 skal rette/genverificere før pilot. Ingen selvstændig fuld Node/browser/SQL/hosted genkørsel; eksisterende actual hosted, fysisk021, 025/022/057 gates bevares. Ingen merge/deploy, privatdata, udgift eller ændring af Codex-tidsmåling.
+
+---
+
 # MADLAB-055 · to P1-reviewrettelser klar til genreview · 2026-12-12
 
 [ChatGPT-review7651300416](https://github.com/pdamkier-del/madlab/pull/40#issuecomment-7651300416) er ikke en godkendelse af055. Begge fund er rettet på bevaret claim/branch; ingen main/deploy/udgift/privatdata. Legacy automatic/common-basket-vælger og Model Labs gamle automatiske menuflow er lukket med forklaring/link til godkendelseskontrolleret Ugens forslag. Ingen reachable gammel choose-rute; eksplicit manuel planlægning bevares. Den rene fælles-kurv-kerne og dens constraints/tests er bevaret, men gammel UI er begrænset, indtil tilsvarende servergodkendelser kan opfyldes.
