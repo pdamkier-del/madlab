@@ -1,3 +1,9 @@
+# Ejerprioritet · Codex055 frigives nu · 2026-12-12
+
+[Overdragelse](https://github.com/pdamkier-del/madlab/pull/38#issuecomment-7650666143).053 accepteret @6a59f20a5eaecec3cb962d8a1bb1bf67fcb295e9. ChatGPT pauser054/117 på separat [kandidat](https://github.com/pdamkier-del/madlab/tree/b99c3258a4586b06424915f1b81153bc61506913) med sæsonvisning/adapter, editor/import/godkendelsescontroller, tests og branchfingerprint;26 tidligere målrettede checks, senere kode ikke fuldt genkørt, ingen CI/browseraccept. Codex055 kan reservere straks og arbejde med autentificeret persistens, commands/synk, ugeflow og integration uden at vente på117. 117 flyttes fra055 startgate til056 slut-QA-gate;054 stadig056-gate. Alle originale055 acceptkrav bevaret; brug/review UI-kandidat, ikke dobbeltudvikling, regenerér samlet fingerprint. ChatGPT claims pauset/bevaret; ingen parallel writes. Ingen main/Pages push, deploy, udgifter eller privatdata.
+
+---
+
 # MADLAB-053 · korrigeret kandidat accepteret / ejer godkendt ny arbejdsdeling · 2026-12-12
 
 [Review PR38](https://github.com/pdamkier-del/madlab/pull/38#issuecomment-7650506135) @6a59f20a5eaecec3cb962d8a1bb1bf67fcb295e9; CI48965711682 success/test, build/deploy skipped.19/19 målrettede selvstændige kontroller af eksakte funktioner (request/suggest med stubs),8 integrerede regressioner læst. Decimalspild/implicitte låse/blandede datoer/depleted baseline rettet.201Node+3Python+11browser/PWA+45isolatedSQL rapporteret, ikke fuld selvstændig genkørsel.053 afgrænset teknisk accepteret. Ejer godkendt ChatGPT overtager054 og afgrænset editor/import/godkendelses-UI i ny117; Codex beholder055 autentificeret persistens/synk/ugeflow, uafhængig review, alle oprindelige gates. 058 afgrænsede rettelser deles efter056, ikke aktiv claim. Ingen main/Pages push, deploy, udgifter eller privatdata; STATUS planbranch.
