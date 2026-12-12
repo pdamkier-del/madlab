@@ -1,3 +1,11 @@
+# MADLAB-054 / 117 · genoptaget og klar til uafhængig kandidatkontrol · 2026-12-12
+
+Ejerens nye instruktion om at fortsætte ChatGPT-arbejdet er fulgt; begge oprindelige claims genaktiveret i frisk privat portfolio. 053 allerede accepteret ved 6a59f20a5eaecec3cb962d8a1bb1bf67fcb295e9, eksakt CI48965711682 success. 055 kan fortsætte selvstændigt; ingen ændring i Codex-branch/claim/acceptkrav.
+
+Den tidligere pauserede kandidat b99c3258 er gennemgået. 39 faktisk kørte standalone JS assertions i tre eksisterende testgrupper (årstider, manuel kladde, katalog/godkendelse); ikke Node eller browser. Den fjerde testgruppe for 40 corpus-ID'er og faktiske adapterdata afventer CI. Browserfixture udvidet med ugyldig JSON, ændret revision mellem preview/gem, genkontrol og eksplicit retry uden implicit callback; ikke lokalt genkørt. Tilslutningskontrakt i docs/RECIPE_WORKSPACE_INTEGRATION.md; herunder revision, timing, teknisk hold, separate approval-intents og afgrænsning mod 055. Ingen app-persistens eller autentificeret to-sessioners test her. Uafhængigt Codex-review og eksakt CI før 054/117 done. Ingen main/Pages/Render/Edge deployment, private data, SQL-migration, tjenester eller udgifter.
+
+---
+
 # MADLAB-053 · reviewrettelser klar til genkontrol · 2026-12-12
 
 Review [7649101897](https://github.com/pdamkier-del/madlab/pull/38#issuecomment-7649101897) af kandidat93c7f5 er fulgt inden for den frigivne rettelsesopgave. De tre fejl blev reproduceret i den faktiske planlægger før ændringerne: seks nye tests fejlede på den tidligere kode; otte endelige regressionstests består nu.
