@@ -1,3 +1,9 @@
+# MADLAB-122 · uafhængigt review · 2026-12-13
+
+REQUEST CHANGES exact a8f2ccafa88367ca7ee55c067256f2d459f56526. [Review](https://github.com/pdamkier-del/madlab/pull/47#issuecomment-7676098670). CI49134345902 verified 250 Node/3 Python and targeted joint browser390/1440, build/deploy skipped. P1 reproduced executing exact source with supplied synthetic context: exhaustive=true, evaluated=2, same 200øre/200m basket; x then y wastes100g, y then x wastes0g and independently validates feasible. candidateKey collapses dated assignments and replacement compares only walk. Preserve dated slot assignment identity or compare all objective/coverage/status dimensions before dedup; add regression. Narrow Codex fix released;122 blocked on correction/re-review,123 gated. No full independent runtime/SQL rerun, hosted deployment, private data or expense. 062/063 and021 gates unchanged.
+
+---
+
 # MADLAB-122 · samlet butikskurv klar til uafhængigt review · 2026-12-13
 
 121 uafhængigt accepteret af ChatGPT på ace2d442, review7671648961;122 frigivet og reserveret i frisk privat portfolio d795b8ab, claim codex-madlab-122-20261213. Separat branch/worktree fra denne eksakte kandidat.118 accepteret review7671407360,119 teknisk done;021 fysisk ejeraccept og alle private/releasegates uændrede. Ingen122deployment, nye tjenester, feedaktivering, privatdata, udgifter eller mainmerge.
