@@ -1,0 +1,46 @@
+{
+  "verifiedAt": "2026-12-13T09:33:04.905Z",
+  "passed": 8,
+  "tests": [
+    "actual newer frontend/Edge accepts combined private recipeBook and controlled weekly state",
+    "newer authenticated phone UI persists one real IndexedDB offline command without server mutation",
+    "actual compatible frontend/Edge rollback preserves authoritative revision all receipts recipeBook weekly stock and valid Auth sessions",
+    "rollback keeps foreign household denied and pending durable command unchanged",
+    "offline command commits exactly once on rolled-back Edge; explicit retry replays without extra revision or stock mutation",
+    "actual fallback SW activation/reload and fresh UI login retain committed queue and another tab unfinished form",
+    "actual roll-forward exact frontend/Edge and SW cache preserve same authoritative state receipts Auth and unfinished other tab",
+    "final exact newer parser and owner export preserve combined state with isolation still enforced"
+  ],
+  "phases": [
+    {
+      "stage": "ready-for-fallback",
+      "at": "2026-12-13T09:30:56.232Z"
+    },
+    {
+      "stage": "ready-for-rollforward",
+      "at": "2026-12-13T09:31:54.852Z"
+    }
+  ],
+  "frontendSequence": [
+    "8de3888a5e9de8e3f887f84ecfeebdca58c1d31c",
+    "13a2ae1ccfec6719b07d5b5c1ed8998ef79e9d3d",
+    "8de3888a5e9de8e3f887f84ecfeebdca58c1d31c"
+  ],
+  "fingerprintSequence": [
+    "sha256:c18a12aad7f4cb23efaf0c9612bee778b8ecceee0f8408be1d0efb8c6c12a27b",
+    "sha256:25aa29fe72257299bddf17fd9353f177ddb4e9d58c58422abeec5c98a12f8ec8",
+    "sha256:c18a12aad7f4cb23efaf0c9612bee778b8ecceee0f8408be1d0efb8c6c12a27b"
+  ],
+  "baselineRevision": 15,
+  "finalRevision": 16,
+  "baselineStateSha256": "64e5290cd84c03521b3d5f6a609cdbf0299ab11f17023ba7839d55afa6ec4386",
+  "afterFallbackStateSha256": "9cc0264b56148434a0f2239350d5c169e2c5f571f94b93005d80bd3e97a944fc",
+  "finalStateSha256": "9cc0264b56148434a0f2239350d5c169e2c5f571f94b93005d80bd3e97a944fc",
+  "actualHostedRollback": true,
+  "actualHostedRollforward": true,
+  "actualHttps": true,
+  "independentAuthenticatedBrowserSessions": 2,
+  "physicalPhone": false,
+  "providerAuthRestore": false,
+  "privateDataUsed": false
+}

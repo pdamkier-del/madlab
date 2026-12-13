@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-12-12T16:07:46.279Z",
+  "sourceFingerprint": "sha256:25aa29fe72257299bddf17fd9353f177ddb4e9d58c58422abeec5c98a12f8ec8",
+  "frontendCommit": "13a2ae1ccfec6719b07d5b5c1ed8998ef79e9d3d",
+  "backendRuntimeVersion": "22",
+  "actualHttps": true,
+  "passed": 13,
+  "checks": [
+    "other HTTPS member sees exact1000g preview saved basket default shopping and40DKK quote",
+    "manual notes and requested750g survive whole-pack default",
+    "replayed confirmed basket does not mutate stock or revision",
+    "explicit250g partial purchase leaves750g without inventing actual cost",
+    "stale writer cannot overwrite updated shared basket intent",
+    "partial purchase replay adds exactly one250g lot",
+    "refresh uses actual stock and remaining manual intent once while retaining original proof",
+    "explicit new validation restores500g preview list and20DKK parity",
+    "review058 other identity sees no zero package or phantom row after100g satisfied partial request refresh",
+    "review058 replay after refresh neither restores zero demand nor adds another100g",
+    "review058 fresh empty basket confirmation matches saved list after completed manual intent",
+    "actual unrelated Auth identity cannot read shared state",
+    "isolated restore preserves confirmed basket request manual notes actual purchases and receipts"
+  ],
+  "scope": "Actual approved Frankfurt synthetic Supabase Auth/Edge HTTPS with three independent password sessions; exact accepted frontend verified. Separate PGlite restore target with auth.uid compatibility harness. No provider Auth restore, physical phone or food safety acceptance.",
+  "privateDataUsed": false
+}

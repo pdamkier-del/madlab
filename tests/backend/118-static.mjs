@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {writeFile} from 'node:fs/promises';
+const {chromium}=createRequire(import.meta.url)('playwright'),url=process.env.MADLAB_TEST_BROWSER_URL,commit=process.env.MADLAB_TEST_EXPECTED_FRONTEND;
+if(url!=='https://madlab-household-test.onrender.com/'||!commit)throw Error('Explicit approved static test site and commit required');
+const checks=[];let browser;
+try{
+ const response=await fetch(url);assert.equal(response.status,200);assert.equal(response.headers.get('x-frame-options'),'DENY');assert.equal(response.headers.get('x-content-type-options'),'nosniff');assert.equal(response.headers.get('referrer-policy'),'no-referrer');const csp=response.headers.get('content-security-policy');assert.match(csp,/default-src 'none'/);assert.match(csp,/frame-ancestors 'none'/);assert.ok(!csp.includes('unsafe-inline')&&!csp.includes('unsafe-eval'));checks.push('actual HTTPS serves strict CSP, DENY, nosniff and no-referrer');
+ assert.equal((await (await fetch(url+'version.json',{cache:'no-store'})).json()).commit,commit);checks.push('actual public version.json exactly matches reviewed source commit');
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM});const context=await browser.newContext(),page=await context.newPage();await page.goto(url);await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+ const cache=await page.evaluate(async()=>{const names=await caches.keys();return {names,urls:(await Promise.all(names.map(async n=>(await(await caches.open(n)).keys()).map(r=>r.url)))).flat()};});assert.ok(cache.names.includes('madlab-shell-'+commit));assert.ok(cache.urls.some(x=>x.endsWith('/src/purchase-needs.js')));assert.ok(cache.urls.every(x=>x.startsWith(locationOrigin())&&!/supabase|auth\/v1|functions\/v1/.test(x)));function locationOrigin(){return new URL(url).origin;}checks.push('installed hosted SW uses exact commit cache including corrected purchase helper and no backend responses');
+ await context.setOffline(true);await page.goto(url);await page.getByRole('navigation',{name:'Hovedmenu'}).waitFor();await page.getByRole('navigation',{name:'Hovedmenu'}).getByRole('link',{name:'Mit køkken',exact:true}).click();await page.getByRole('heading',{name:'Mit køkken',exact:true}).waitFor();checks.push('actual hosted shell and kitchen route reopen offline without network');
+ await context.setOffline(false);const report={verifiedAt:new Date().toISOString(),frontendCommit:commit,passed:checks.length,checks,actualHttps:true,physicalInstall:false,privateDataUsed:false};await writeFile(new URL('118-static-report.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+}catch(error){console.error(error.message);process.exitCode=1;}finally{await browser?.close();}

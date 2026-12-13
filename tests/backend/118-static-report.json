@@ -1,0 +1,14 @@
+{
+  "verifiedAt": "2026-12-12T16:07:14.747Z",
+  "frontendCommit": "13a2ae1ccfec6719b07d5b5c1ed8998ef79e9d3d",
+  "passed": 4,
+  "checks": [
+    "actual HTTPS serves strict CSP, DENY, nosniff and no-referrer",
+    "actual public version.json exactly matches reviewed source commit",
+    "installed hosted SW uses exact commit cache including corrected purchase helper and no backend responses",
+    "actual hosted shell and kitchen route reopen offline without network"
+  ],
+  "actualHttps": true,
+  "physicalInstall": false,
+  "privateDataUsed": false
+}
