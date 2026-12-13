@@ -1,3 +1,9 @@
+# MADLAB-121 · uafhængigt review · 2026-12-13
+
+REQUEST CHANGES on exact8b301f3f1a23046951d67fef13e9fa17c40d8eae. [Review](https://github.com/pdamkier-del/madlab/pull/46#issuecomment-7671406741). CI49098010235 success (238 Node,3 Python,390/1440 walking browser); nine isolated SQL checks inspected, not rerun. Independent exact module/contract execution checked480 directed ordinary cases with deleted edges, all match. P1 valid ID toString collides with inherited field: missing home→toString yields function-valued leg, string total and no missingEdges, not null/incomplete. UI edit also uses inherited row when missing. Require own-property reads and writes (or consistent rejection of all colliding IDs), regression absent row/edge, null/zero/real numeric edge and import/backup/browser editing. Codex authorized narrow correction, exact CI and re-review. 122 remains gated. No runtime change or deployment by reviewer.
+
+---
+
 # MADLAB-121 · tværplatforms-CI-opfølgning · 2026-12-13
 
 Første eksakte CI49097201930 på3df34b2c fejlede i walking-browserens samlede dokumentbreddeassert på Linux/Chrome; Python,238Node, fingerprint/datacompilere og de13eksisterende browserpakker var grønne. Den lokale Windows-kørsel var bestået, så CI-fundet er bevaret særskilt og ikke skjult som bestået.
