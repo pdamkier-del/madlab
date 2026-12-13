@@ -1,3 +1,35 @@
+# MADLAB-122 P1 dated assignment correction · 2026-12-13
+
+ChatGPT review7676098670 requested changes on a8f2ccaf. Reproduced exact dated two-meal fixture in the actual runtime module: exhaustive2 candidates, equal200ore/200m, old implementation returns100g waste while swapped dated assignment is feasible0g. Regression failed before correction (100 !== 0), passed afterward.
+
+Candidate and search-dedup identity now retain slotId, model date, exact candidateId and portions in request order, plus source SKU basket. Different dated allocations, variants or slot preferences cannot merge by sorted base recipe set. Opposite walking orders may still merge only for this identical assignment and basket, retaining the shorter known tour. No ranking/schema/authorization/stock/UI or deployment change.
+
+Actually252Node+3Python, source compilers/fingerprint/diff checks,9isolated PostgreSQL/RPC/encryptedbackup/separate9migrationrestore checks rerun at fingerprint ed69f290161ffa7b0e82f84d742fd108030aa198de41ebe504a2ab68b3a7d4bd. Targeted real browser price/choice/preview/confirmation/groupedshopping/offline/no-external-requests passed390/1440. New regressions cover exact counterexample, reversed dated slot order, reversed candidate search order, measured-vs-unknown edible waste at identical cash/walk (8 cases), and both asymmetric tour choices with no identical dated-plan duplicates. SQL remains auth.uid harness, not hostedSupabaseAuth. Full exact remoteCI pending at this checkpoint.
+
+Measured continuous work/test window16:38:59–16:42:18UTC=199s;122documented minimum now562s, cumulative minimum83376s. Earlier measurement gap remains excluded; later metadata/CI wait excluded. Remaining estimate6–20activeh incl overlapping M01rest1–4h and122review/rework1–4h, low confidence plusQA/owner/physical/pilotwait.
+
+122in_progress pending independent re-review,123/063/062 and physical021 gates unchanged. Existing testapp8de/Edge29 unchanged; no deployment/mainmerge/newprovider/feed/private data/expense.
+
+---
+
+# MADLAB-122 · samlet butikskurv klar til uafhængigt review · 2026-12-13
+
+121 uafhængigt accepteret af ChatGPT på ace2d442, review7671648961;122 frigivet og reserveret i frisk privat portfolio d795b8ab, claim codex-madlab-122-20261213. Separat branch/worktree fra denne eksakte kandidat.118 accepteret review7671407360,119 teknisk done;021 fysisk ejeraccept og alle private/releasegates uændrede. Ingen122deployment, nye tjenester, feedaktivering, privatdata, udgifter eller mainmerge.
+
+Nyt samlet valg af godkendte retter/individuelle portioner og heltalspakker i højst2fysiske butikker, begge rettede gangture. Manuelle prisobservationer kan valgfrit knyttes eksplicit til en fysisk butik med pakningsopbevaring/volumen/oplyst sidste anvendelsesdato og mængdetilbud. Kædepris er aldrig lokal tilgængelighed. Nyeste gyldige unknown kan afløse kendt pris; dato/medlemskab/form/enhed og kildehistorik kontrolleres. Samlet behov omfatter faste reservationer, minimum/targets og manuelle ønsker uden dobbelttildeling. Separate SKU-partier bevarer udløb og kapacitetspeak i den uafhængige ugevalidator.
+
+Måleligt spild minimeres først blandt det undersøgte validerede felt, derefter separate Pareto-mål for kontantpris og samlet gang. Ukendt spild sammenlignes ikke som0med målt spild. Højst3distinctalternativer: korteste, midterste gangafstandsrang, billigste; samme krav/dataklasse. Ingen kr/km/tidsvægt eller globaloptimalitetsclaim. Søgegrænse vises eksplicit. Hård dato/budget/lås/approval/portionskontrol bevares. Ingen automatisk lagerændring; atomisk joint-week-confirm med eksisterende CAS/receipt/outbox, egen SKU/ruteproof i backup, grouped shopping i eksisterende Indkøb. Aktuel ændring af matrix/pris/indkøb markerer historisk beregning som ændret; kræver ny validering. Tre primære faner bevares; detaljer foldes væk.
+
+Faktisk250Node+3Python, datacompilere og fingerprintcheck. Nye10joint-tests inkl12syntetiske pris-oracles mod separat brute force, multibuy/mixedSKU,2/3/5portioner, faste varer/manueltmax/lagersaldo, lockedvalg, expired/member/unknown/chainonly, tredje butik, budget/krav, perSKUdato/volumen, backup-tampering og actualpurchase/cook/undo/replay.17sync-tests inkl ny mistet-svar/restart/offlineconflict.9isolated PostgreSQL/PGlite0.6.3/RPC checks med9reelle migrationer: to identiteter, CAS/replay/forged price/isolation/revocation/encrypted export/separate restore. SQL er auth.uid compatibility harness, ikke hostedSupabaseAuth/providerrestore. Endeligt fingerprint97ac89eac72dafcfe7cce33c745187f42beb2a39d8f7c04311c7631b172f3077.
+
+Nye faktiske browserforløb390/1440: lokale prisfelter, valg/preview/confirmation, grouped shopping, uændret lager, offlinecache/nul eksterne requests og ingen dokumentoverløb. Screenshots visuelt gennemset; lange pakningslister flyttet bag details. Eksisterende browserpakker genkørt; en lokal import af controlled-weekfixture fejlede trods200respons og blev genkørt sekventielt, sidste pakkecheckpoint kan suppleres i PR. Første nye expiredfixture havde from>to og blev rettet; første prisformularprøve brugte forkert #okonomi i stedet for faktisk #oekonomi. Ingen fejlede forsøg kaldt bestået. Eksakt remoteCI afventer ved dette skrivecheckpoint. Se docs/JOINT_BASKET.md.
+
+Tidsmåling: reservation11:50:34UTC, senere stabilt checkpoint16:20:20UTC. Der er et målehul mellem disse; hele det lange interval indregnes IKKE som dokumenteret aktivtid. Dokumenteret konservativt arbejds-/testinterval16:20:20–16:26:23UTC363s (6m03s),122minimum363s og kumulativminimum83177s (23h06m17s). Dette er kun en nedre grænse og kan ikke bruges som fuld122hastighedskalibrering; ingen opdigtet aktivtid. Senere metadata/CI-ventetid udeladt. Revideret rest for udvidet aktiv kø6–20aktiveh inkl overlappende M01rest1–4h,122review/rework1–4h plus uafhængig QA/ejer/telefon/pilotventetid; lav sikkerhed, ingen leveringsgaranti.
+
+122in_progress, ikke selvaccepteret. ChatGPTreview ønskes på eksakt ny kandidat;123samletQA og063feedafhængigheder ændres ikke. Ingen hosted/fysisk/privat/finalreleaseaccept påstås.
+
+---
+
 # MADLAB-121 P1 own-property correction · 2026-12-13
 
 Independent ChatGPT review7671406741 requested changes on8b301f3f: permitted prototype-named store IDs could resolve inherited rows/edges. Narrow correction explicitly released; existing claim retained. Both route reads and UI row listing use own-property helpers; UI creates an own row before editing, never writes an inherited function. Valid existing identifiers stay compatible. Missing/null remains unknown, zero stays numeric, directed routes unchanged. Regression covers every Object.prototype name allowed by safeId: absent row/edge, null, zero, numeric own edge and backup; browser imports toString with absent row and edits its return edge without mutating Object.prototype. No deployment/new service/private data/expense.

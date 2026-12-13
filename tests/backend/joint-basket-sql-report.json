@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-12-13T16:41:05.750Z",
+  "sourceFingerprint": "sha256:ed69f290161ffa7b0e82f84d742fd108030aa198de41ebe504a2ab68b3a7d4bd",
+  "passed": 9,
+  "checks": [
+    "second SQL identity sees identical validated joint recipe SKU basket and route",
+    "confirmation leaves actual inventory and prior history untouched",
+    "receipt replay does not duplicate plan revision or purchases",
+    "stale second device cannot overwrite joint plan",
+    "forged cash aggregate rejected before SQL mutation",
+    "foreign SQL identity cannot read private stores prices or plan",
+    "revoked member loses joint plan access",
+    "encrypted owner backup preserves private offer metadata matrix plan and receipts",
+    "isolated nine migration restore retains whole validated joint household projection"
+  ],
+  "scope": "Two isolated in-process PostgreSQL/PGlite0.6.3 databases; real9migrations/RPC plus candidate reducer and auth.uid compatibility identities. Not actual Supabase Auth or hosted deployment.",
+  "privateDataUsed": false
+}

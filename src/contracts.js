@@ -12,6 +12,7 @@ const zone=v=>{if(!['køl','frys','skab'].includes(v))fail();};
 const list=(v,validate,max=1024)=>{if(!Array.isArray(v)||v.length>max)fail();v.forEach(validate);};
 export const payloadKeys={
  'walking-set':['profile'],
+ 'joint-week-confirm':['request','plan'],
  'week-confirm':['request','plan'],
  'plan-confirm':['slots','manualRecipeAcknowledged'],'cook':['instanceId','actual','portions','leftover','basisConfirmed'],'undo-cook':['eventId'],'skip':['instanceId'],'purchase':['lines'],
  'recipe-save':['id','expectedVersion','input','timing','approval'],'recipe-archive':['id','expectedVersion','archived'],'recipe-approval':['id','status'],
@@ -26,7 +27,7 @@ export function validateCommand(c){
  for(const key of['item','instanceId','eventId','id'])if(Object.hasOwn(p,key))identifier(p[key]);
  switch(c.kind){
   case 'walking-set':shape(p,['profile'],['profile']);if(p.profile!==null&&!isRecord(p.profile))fail();break;
-  case 'week-confirm':if(!isRecord(p.request)||!isRecord(p.plan))fail();break;
+  case 'joint-week-confirm':case 'week-confirm':if(!isRecord(p.request)||!isRecord(p.plan))fail();break;
   case 'plan-confirm':if(p.manualRecipeAcknowledged!==undefined)boolean(p.manualRecipeAcknowledged);list(p.slots,s=>{shape(s,['id','instanceId','portions','variant','date','recipeVersion'],['id','instanceId','portions']);identifier(s.id);if(!safeId(s.instanceId,160)||!Number.isInteger(s.portions)||s.portions<1||s.portions>20||(s.variant!==undefined&&!text(s.variant,160))||(s.date!=null&&!calendarDate(s.date))||s.recipeVersion!==undefined&&(!Number.isInteger(s.recipeVersion)||s.recipeVersion<1||s.recipeVersion>30))fail();},20);if(!p.slots.length)fail();break;
   case 'recipe-save':if(!Number.isInteger(p.expectedVersion)||p.expectedVersion<0||p.expectedVersion>30||!text(p.input,200000)||!p.input.length||p.id!==undefined&&!safeId(p.id,160)||p.approval!==undefined&&!['approved','pending'].includes(p.approval))fail();if(p.timing!=null)shape(p.timing,['activeMinutes','elapsedMinutes','leadMinutes']);break;
   case 'recipe-archive':if(!safeId(p.id,160)||!Number.isInteger(p.expectedVersion)||p.expectedVersion<1)fail();boolean(p.archived);break;
@@ -69,7 +70,7 @@ export function validateCommand(c){
   case 'price-record':{
    shape(p,['sku','observation','select'],['sku','observation','select']);
    const s=shape(p.sku,['id','item','label','form','unit','net','drained','basis'],['id','item','label','form','unit','net','drained','basis']);
-   const o=shape(p.observation,['id','skuId','store','priceCents','currency','observedOn','from','to','member','reference','sourceType'],['id','skuId','store','priceCents','currency','observedOn','from','to','member','reference','sourceType']);
+   const o=shape(p.observation,['id','skuId','store','priceCents','currency','observedOn','from','to','member','reference','sourceType','local'],['id','skuId','store','priceCents','currency','observedOn','from','to','member','reference','sourceType']);
    for(const id of[s.id,s.item,o.id,o.skuId])identifier(id);boolean(p.select);boolean(o.member);
    shape(s.net,['quantity','unit'],['quantity','unit']);if(s.drained!==null)shape(s.drained,['quantity','unit'],['quantity','unit']);break;
   }

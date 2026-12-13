@@ -34,8 +34,9 @@ export function validateSku(sku,products){
  return sku;
 }
 export function validateObservation(o){
- shape(o,['id','skuId','store','priceCents','currency','observedOn','from','to','member','reference','sourceType'],['id','skuId','store','priceCents','currency','observedOn','from','to','member','reference','sourceType']);
+ shape(o,['id','skuId','store','priceCents','currency','observedOn','from','to','member','reference','sourceType','local'],['id','skuId','store','priceCents','currency','observedOn','from','to','member','reference','sourceType']);
  if(!safeId(o.id,160)||!safeId(o.skuId,160)||!text(o.store,200)||!(o.priceCents===null||Number.isSafeInteger(o.priceCents)&&o.priceCents>=0&&o.priceCents<=1e11)||o.currency!=='DKK'||![o.observedOn,o.from,o.to].every(calendarDate)||o.from>o.to||typeof o.member!=='boolean'||!text(o.reference,500)||o.sourceType!=='manual')fail('Kontrollér pris, datoer, medlemskab og manuel kilde.');
+ if(o.local!==undefined){const l=o.local;shape(l,['storeId','zone','useBy','litresPerPack','multibuy'],['storeId','zone','useBy','litresPerPack']);if(!safeId(l.storeId,80)||!['køl','frys','skab'].includes(l.zone)||l.useBy!==''&&!calendarDate(l.useBy)||!(l.litresPerPack===null||Number.isFinite(l.litresPerPack)&&l.litresPerPack>=0&&l.litresPerPack<=1e6))fail('Kontrollér den fysiske butik og pakningsfakta.');if(l.multibuy!==undefined){shape(l.multibuy,['count','priceCents'],['count','priceCents']);if(!Number.isInteger(l.multibuy.count)||l.multibuy.count<2||l.multibuy.count>100||!Number.isSafeInteger(l.multibuy.priceCents)||l.multibuy.priceCents<0||l.multibuy.priceCents>1e11)fail('Kontrollér mængdetilbuddet.');}}
  return o;
 }
 export function validatePriceBook(book,products){
