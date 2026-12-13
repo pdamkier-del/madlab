@@ -1,3 +1,4 @@
+import {mountWalkingSettings} from './walking-ui.js';
 import {mountRecipeWorkspace,renderRecipeApproval} from './recipe-editor-ui.js';
 import {privateRecipes,householdApprovals,recipeDraftInput,isPrivateRecipe,privateDish} from './private-recipes.js';
 import {recipeBatch} from './recipe-batch.js';
@@ -238,6 +239,7 @@ function household() {
     <section class="panel"><h2>Ugentlige fællesreserver</h2><p>Dette ligger ud over personvaner; skriv kun samme behov ét sted. Angiv den mængde, der skal reserveres til husstanden pr. uge. Sæt mængden til 0 for at fjerne reservationen.</p>
     <form id="staple" class="row">${itemPicker('Vare')}<label>Mængde pr. uge<input name="quantity" type="number" min="0" step="any" required></label><button>Gem fast vare</button></form>
     <ul>${Object.entries(state.staples).map(([id,q])=>'<li>'+esc(product(id).name)+' · '+amount(id,q)+'</li>').join('')}</ul></section>
+    <section id="walking-settings"></section>
     ${routinePanel()}
     <section class="panel"><h2>Sikkerhedskopi</h2><p>Eksportér husholdningsdata som JSON. Import er kun tilgængelig i lokal tilstand; fælles restore afprøves separat.</p>
     ${shared?'':action('export','Hent sikkerhedskopi','','secondary')}${shared?'':'<form id="import" class="row"><label>JSON-fil<input name="file" type="file" accept=".json,application/json" required></label><button>Indlæs sikkerhedskopi</button></form>'}</section>`);
@@ -297,6 +299,7 @@ function render() {
       action('recover','Hent eksisterende data')+'<form id="import"><label>JSON-fil<input type="file" name="file" accept=".json" required></label> <button>Indlæs sikkerhedskopi</button></form>'));
   renderAccountPanel();formDirty=false;paintSync();
   if(state&&document.querySelector('#private-workspace'))mountPrivateEditor(route==='rediger-opskrift'?id:null);
+  if(state&&document.querySelector('#walking-settings'))disposeWorkspace=mountWalkingSettings(document.querySelector('#walking-settings'),{getState:()=>state,save:async profile=>{await command('walking-set',{profile});notify('Gangindstillinger gemt.');paintSync();}});
   if(state&&document.querySelector('#weekly-planner'))disposeWorkspace=mountWeeklyPlanner(document.querySelector('#weekly-planner'),{getState:()=>state,confirm:async(request,plan)=>{await runCommand({id:crypto.randomUUID(),date:request.start,kind:'week-confirm',expectedRevision:request.revision,payload:{request,plan}});notify('Ugeplanen er gemt. Lageret er uændret.');location.hash='#madplan';}});
 }
 

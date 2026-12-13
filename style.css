@@ -56,3 +56,16 @@ fieldset{border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-width
 .simple-week fieldset details[open]{display:grid;gap:.65rem}.simple-week fieldset details[open] summary{margin-bottom:.4rem}
 .week-extra[open]{display:grid;gap:.75rem}.simple-week input[type=number]{width:6rem}
 @media(max-width:480px){.simple-week fieldset>.row{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}.simple-week fieldset>.row>label:last-child{min-width:0}.everyday-page .panel{padding:1rem}.shopping-list{padding-inline:.9rem}.stock-actions>button{flex:1 1 43%}.everyday-page .actions>button{font-size:.92rem}}
+
+/* Private walking settings must fit native selects and long escaped labels. */
+#walking-settings,#walking-panel,#walking-settings form{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#walking-settings .row>label{flex:1 1 11rem;min-width:0}
+#walking-settings input,#walking-settings select,#walking-settings textarea{width:100%;min-width:0;max-width:100%}
+#walking-settings button{max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+#walking-settings input[type=checkbox]{width:1.15rem;height:1.15rem;flex:0 0 1.15rem}
+#walking-settings .check{display:flex;align-items:center;gap:.65rem;min-height:44px}
+#walking-settings .stack{grid-template-columns:minmax(0,1fr)}
+#walking-settings label{min-width:0;max-width:100%}
+/* Native file controls also have platform-specific intrinsic widths. */
+#import label{min-width:0;max-width:100%}
+#import input[type=file]{width:100%;min-width:0;max-width:100%}

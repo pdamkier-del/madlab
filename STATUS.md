@@ -1,3 +1,41 @@
+# MADLAB-121 P1 own-property correction · 2026-12-13
+
+Independent ChatGPT review7671406741 requested changes on8b301f3f: permitted prototype-named store IDs could resolve inherited rows/edges. Narrow correction explicitly released; existing claim retained. Both route reads and UI row listing use own-property helpers; UI creates an own row before editing, never writes an inherited function. Valid existing identifiers stay compatible. Missing/null remains unknown, zero stays numeric, directed routes unchanged. Regression covers every Object.prototype name allowed by safeId: absent row/edge, null, zero, numeric own edge and backup; browser imports toString with absent row and edits its return edge without mutating Object.prototype. No deployment/new service/private data/expense.
+
+Actually239Node and3Python pass; compiler/fingerprint/diff checks pass;9isolated PostgreSQL/RPC/encrypted backup/separate restore checks rerun with fingerprint sha256:35415f11838a3c8fd074d21ffce9420e9bd7a3ef23127c52e5189c6fa1011d8e. SQL remains an auth.uid harness, not hosted provider Auth. Full browser regression and final exact CI pending at this checkpoint. Initial test enumerated identifiers excluded by safeId; narrowed to valid IDs. Browser import-open setup refined without weakening assertions; interrupted diagnostic attempts are not full passes.
+
+MADLAB-118 independently accepted on4b845c7 by review7671407360;119 remains technically accepted, physical021 still owner gate.121 is not accepted;122 awaits independent re-review. Existing testapp8de/Edge29 unchanged. Actual conservative rework11:36:50–11:42:01UTC311s;121 minimum1891s (31m31s), cumulative82814s (23h00m14s). Later CI/publication wait excluded. Remaining estimate8–24 active hours incl overlapping M01rest1–4h and122about2–5h, low confidence plus independent review/physical/owner waits.
+
+---
+
+# MADLAB-121 · tværplatforms-CI-opfølgning · 2026-12-13
+
+Første eksakte CI49097201930 på3df34b2c fejlede i walking-browserens samlede dokumentbreddeassert på Linux/Chrome; Python,238Node, fingerprint/datacompilere og de13eksisterende browserpakker var grønne. Den lokale Windows-kørsel var bestået, så CI-fundet er bevaret særskilt og ikke skjult som bestået.
+
+7e20e1f021994cbe68bc8b609b2dffd4e5dd425c afgrænser grid/labels/native controls og det eksisterende native JSON-filinput til tilgængelig bredde; ingen kontrol/assertion lempet. Tilføjet konkret element-/bredde-diagnose ved overflow. Samme walking-browser er faktisk genkørt390/1440 på Windows og består, inkl offline/stale/backup/zero external requests. Backendfingerprintc8b218e... og SQLrapport er uændrede, fordi kun CSS/testdiagnoser ændredes. Ny eksakt kode-CI49097641349 afventer ved dette skrivecheckpoint. Ingen121deployment eller ændring af testapp8de/Edge29.
+
+Ekstra målt rettelsesvindue10:19:39–10:23:04UTC205s (3m25s);121minimum nu1580s (26m20s), kumulativminimum82503s (22t55m03s). Tidligere CI-/metadata-ventetid10:02:35–10:19:39 og senere metadata er konservativt udeladt; dette supplerer, ikke dobbelttæller, det oprindelige1375s-vindue.121forbliver in_progress/afventer uafhængig ChatGPT-accept;122ogM01gates bevares.
+
+---
+
+# MADLAB-121 · privat statisk gangmatrix klar til ChatGPT-review · 2026-12-13
+
+Næste klare opgave efter119 reserveret i frisk privat portfolio460bea02, claim codex-madlab-121-20261213, separat codex/madlab-121-walking-matrix fra teknisk accepteret119@8de3888. Owner-contract OFFERS_WALKING_PLAN@0237b0de. Kandidat alene; eksisterende testapp8de/Edge29 og118review er uændrede, ingen deployment, nye udgifter, private adresser eller ny tjeneste.
+
+Valgfri walking v1 i eksisterende statev2: privat hjem/butik metadata med stabile IDs, op til20 butikker, rettet heltalsmetermatrix, kilde/egenkontroldato. Ingen symmetri, GPS, live routing, telemetri, bil eller kr/km-score. Eksakt1/2butiksruteenumeration med begge rækkefølger, ukendte kanter og ukendt total særskilt fra kendt delsum.30syntetiske4butiksprofiler×16ruter sammenlignet mod uafhængig bitmask/permutationsoracle. Intet tilbudsfeed/kurv-/retvalg i121;122 og062/063bevares.
+
+Husstand har fold-ud-indstilling med separat kladde/eksplicit gem, butiksedit/fjern, rettet afstand, kontrolleret JSONimport og højst2butiksrutevisning. Ingen fjerde primærfane. Ændret startadresse/butik/afstand nulstiller egenkontroldato; en dato er brugerens erklæring, ikke providerverifikation. Walking-set følger eksisterende commandrevision/receipt/outbox/Auth/RLS og rører ikke lager, måltider, kurv eller rutineanker. Clear fjerner aktive indstillinger, ikke historiske receipts/backups. Strictschema og backup validerer walking; to moduler i offlinecache.
+
+Faktisk238Node+3Python,14browser/PWA-pakker390/1440+pinned d637-upgrade bestået i samlet regression; efter sidste snævre startadressevagt er ny walking-browser genkørt i begge størrelser og238Node/Python genkørt.9isolated PostgreSQL/PGlitechecks med9ægte migrationer: anden identitet, replay/stale/invalid/isolation/revocation, krypteret export og separat restore. Kilde-fingerprint c8b218e07c23526621ff913b2b02da4bb4c760a6e871c0a8f331dbb42af7625b. SQLrapport tests/backend/walking-sql-report.json; datacompilere/fingerprint/diffcheck består. Eksakt remoteCI afventer. Se docs/WALKING_MATRIX.md.
+
+Faktisk formularprøve fandt id-clobbering fra hidden name=id, der gav global formsubmit/nulstillet kladde. Rettet til storeId og getAttribute(id). Layoutoverløb og for bred checkbox rettet med scopet CSS; syntetisk HTML i labels forbliver inert. Første lokale fanetest forventede automatisk profilrefresh; den eksisterende beskyttede lokale adfærd kræver reload og stale-saveafvisning, nu begge faktisk prøvet. Importlocator præciseret til unik summary. En serverlogfyldt pipe bremsede security-test; rolig fil-logserver og endelig fuld regression bestået. Ingen fejlede forsøg skjult. Skærmbilleder390/1440 visuelt gennemset uden overflow; ny test prøver offline og nul eksterne requests.
+
+121afventer uafhængigt ChatGPT-review, ikke done eller hosted/Auth-provider/fysisk/releaseaccept.122afventer121accept.118rollbackbeviser4b845c7/CI49093672027fortsat til uafhængigt review;119done.021/025/022/057bevares. Ingen overtagelse af parkerede labs eller ejer062.
+
+Målt12109:39:40–10:02:35UTC=1375s (22m55s); kumulativminimum82298s (22t51m38s). Efterfølgende docs/publicering/CI udenfor; tidligere uobserveret natinterval og FPL ikke medregnet. Groft revideret rest for udvidet aktiv kø8–24aktiveh inkl nyt M05scope, med overlappendeM01rest1–4h,121review/rework0,5–2h og122ca2–5h; lav sikkerhed plus ejer/review/fysisk/pilotventetid, ingen leveringsgaranti.
+
+---
+
 # MADLAB-119 · UX implementation handed to Codex · 2026-12-12
 
 Owner explicitly asks ChatGPT to do more then Codex finish. First draft162ef4e3ee1a9df9aacc4b7f9a999eeb352690b3 exact CI48997035644 job150704907291 green: 233/233 Node, 3 Python, all 13 browser/PWA packs including 390/1440, pinned previous upgrade, stock/cooking/backup and direct-choice assertions. Final polish: live portion total, invalid count/portions guarded, open preference details survive render, secondary plan action hidden; regression for mixed explicit+automatic choice and no accidental persistent lock. Source fingerprint sha256:c18a12aad7f4cb23efaf0c9612bee778b8ecceee0f8408be1d0efb8c6c12a27b regenerated from exact CI computation; final code/test candidate632b62fe684076d6c2e8a1959c08e0b3da63158d latest exact CI48997372884 pending at checkpoint. No full test or visual acceptance of latest revision yet. [Handoff PR43](https://github.com/pdamkier-del/madlab/pull/43#issuecomment-7655523543). Codex takes remaining verification, fixes, independent acceptance of ChatGPT authored changes (ChatGPT reviews substantive Codex fixes), combined hosted version/cache/fingerprint verification after relevant authorization. No merge/deploy or new private data/cost.
