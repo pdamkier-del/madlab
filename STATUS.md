@@ -1,3 +1,13 @@
+# MADLAB-121 · tværplatforms-CI-opfølgning · 2026-12-13
+
+Første eksakte CI49097201930 på3df34b2c fejlede i walking-browserens samlede dokumentbreddeassert på Linux/Chrome; Python,238Node, fingerprint/datacompilere og de13eksisterende browserpakker var grønne. Den lokale Windows-kørsel var bestået, så CI-fundet er bevaret særskilt og ikke skjult som bestået.
+
+7e20e1f021994cbe68bc8b609b2dffd4e5dd425c afgrænser grid/labels/native controls og det eksisterende native JSON-filinput til tilgængelig bredde; ingen kontrol/assertion lempet. Tilføjet konkret element-/bredde-diagnose ved overflow. Samme walking-browser er faktisk genkørt390/1440 på Windows og består, inkl offline/stale/backup/zero external requests. Backendfingerprintc8b218e... og SQLrapport er uændrede, fordi kun CSS/testdiagnoser ændredes. Ny eksakt kode-CI49097641349 afventer ved dette skrivecheckpoint. Ingen121deployment eller ændring af testapp8de/Edge29.
+
+Ekstra målt rettelsesvindue10:19:39–10:23:04UTC205s (3m25s);121minimum nu1580s (26m20s), kumulativminimum82503s (22t55m03s). Tidligere CI-/metadata-ventetid10:02:35–10:19:39 og senere metadata er konservativt udeladt; dette supplerer, ikke dobbelttæller, det oprindelige1375s-vindue.121forbliver in_progress/afventer uafhængig ChatGPT-accept;122ogM01gates bevares.
+
+---
+
 # MADLAB-121 · privat statisk gangmatrix klar til ChatGPT-review · 2026-12-13
 
 Næste klare opgave efter119 reserveret i frisk privat portfolio460bea02, claim codex-madlab-121-20261213, separat codex/madlab-121-walking-matrix fra teknisk accepteret119@8de3888. Owner-contract OFFERS_WALKING_PLAN@0237b0de. Kandidat alene; eksisterende testapp8de/Edge29 og118review er uændrede, ingen deployment, nye udgifter, private adresser eller ny tjeneste.

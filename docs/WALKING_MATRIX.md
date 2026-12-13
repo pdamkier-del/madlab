@@ -22,3 +22,8 @@ Kendte fejl under udvikling er rettet og genprøvet: hidden input name=id clobbe
 Kandidaten er fra accepteret1198de3888 og ændrer **ikke** den eksisterende testapp8de/Edge29.121forbliver in_progress indtil uafhængigt ChatGPT-review;122venter121. M01gates og118/119-reservationer/accept bevares. Senere rollout skal binde eksakt klient/Edgefingerprint og afprøve ny schemafunktionalitet; de gamle hosted rapporter må ikke genbruges som121hostedbevis.
 
 Målt12109:39:40–10:02:35UTC1375s, kumulativminimum82298s. Metadata/publicering/CI eftercheckpoint udeladt. Udvidet aktiv kø groft8–24h inkl nytM05scope, overlappendeM01rest1–4h,121review0,5–2h og122ca2–5h; lav sikkerhed plus review/ejer/fysisk/pilotventetid.
+
+
+### Tværplatforms-CI-opfølgning
+
+Første eksakte CI49097201930@3df34b2c fejlede alene i ny walking-browser-documentbreddeassert på Linux/Chrome;238Node,3Python,compiler/fingerprint og13eksisterende browserpakker bestod. Windows havde bestået. CSS afgrænser nu grid/labels/native controls og eksisterende JSON-filinput til tilgængelig bredde; tilføjet elementdiagnoser uden svækket assert. Lokal walking-browser390/1440 er faktisk genkørt og består. Kodekandidat7e20e1f/fingerprintc8b218e uændret backendfunktionalitet; CI49097641349 kører ved dette checkpoint. Ekstra målt205s (10:19:39–10:23:04UTC),121minimum1580s og kumulativminimum82503s. Tidligere CI-/metadata-interval udeladt, ingen dobbelttælling. Ingen deployment eller privatdata.
