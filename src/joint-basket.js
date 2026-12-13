@@ -37,7 +37,10 @@ export function validateJointPlan(state,rawRequest,plan,base=runtimePlanningCont
  const v=validateWeekPlan(state,{...request,purchaseFacts:{}},plan,b.context);const unknown=[...v.unknown];if(v.cashOre===null)unknown.push({key:'local-price-unknown'});for(const [item,facts]of Object.entries(request.purchaseFacts)){const q=b.context.pack(item);for(const k of ['zone','useBy','litresPerUnit','fixedLitres'])if(Object.hasOwn(facts,k)&&facts[k]!==q?.[k])v.errors.push({key:'purchase-facts-conflict',detail:item});}if(route.totalMetres===null)unknown.push({key:'walking-unknown'});else if(route.status==='unverified')unknown.push({key:'walking-not-confirmed'});
  return {...v,status:v.errors.length?'infeasible':unknown.length?'unverified':'feasible',unknown,route,storeBasket:b.details,coverage:{price:v.cashOre!==null,distance:route.totalMetres!==null,waste:v.wasteG!==null},globalOptimalityClaim:false};
 }
-function candidateKey(plan){return canonical([plan.rows.map(r=>[r.meal.baseIdentity??r.meal.id,r.meal.portions]).sort((a,b)=>cmp(canonical(a),canonical(b))),plan.storeBasket]);}
+// A date/slot assignment changes expiry allocations, coverage and preferences.
+// Keep it in identity; only the two walking orders of this exact plan may merge.
+const datedAssignments=rows=>rows.map(r=>[r.slotId,r.date,r.candidateId,r.meal.portions]);
+function candidateKey(plan){return canonical([datedAssignments(plan.rows),plan.storeBasket]);}
 export function planJointWeek(state,rawRequest,base=runtimePlanningContext(state)){
  const request=planningRequest(state,rawRequest),offers=localOffers(state,request.start,base.products),routes=state.walking?walkingRoutes(state.walking):[],reports=[],seen=new Set(),rejections=[];let nodes=0,evaluated=0,truncated=false;
  const tick=()=>{if(nodes>=request.maxNodes){truncated=true;return false;}nodes++;return true;};
@@ -45,7 +48,7 @@ export function planJointWeek(state,rawRequest,base=runtimePlanningContext(state
  function baskets(rows){const {missing}=combinedShoppingNeeds(state,rows.map(r=>({...r.meal,date:r.date})),request.start),items=Object.keys(missing).filter(k=>missing[k]>0).sort(cmp);if(!items.length){evaluate(rows,[],[]);return;}
   // Every unordered subset is visited once; both directed tours are evaluated later.
   for(const route of routes){if(route.storeIds.length===2&&route.storeIds[0]>route.storeIds[1])continue;if(truncated)return;const storeSet=new Set(route.storeIds);const choices=items.map(item=>offers.filter(o=>o.sku.item===item&&storeSet.has(o.observation.local.storeId)));if(choices.some(xs=>!xs.length))continue;
-   function itemVisit(i,lines){if(truncated||!tick())return;if(i===items.length){const used=[...new Set(lines.map(l=>offers.find(o=>o.observation.id===l.observationId).observation.local.storeId))].sort(cmp),key=canonical([rows.map(r=>r.candidateId),lines]);if(seen.has(key))return;seen.add(key);for(const tour of used.length===2?[used,[...used].reverse()]:[used]){evaluate(rows,lines,tour);if(truncated)return;}return;}
+   function itemVisit(i,lines){if(truncated||!tick())return;if(i===items.length){const used=[...new Set(lines.map(l=>offers.find(o=>o.observation.id===l.observationId).observation.local.storeId))].sort(cmp),key=canonical([datedAssignments(rows),lines]);if(seen.has(key))return;seen.add(key);for(const tour of used.length===2?[used,[...used].reverse()]:[used]){evaluate(rows,lines,tour);if(truncated)return;}return;}
     const xs=choices[i],need=micros(missing[items[i]]),maxPack=Math.max(...xs.map(o=>micros(o.quantity))),maxExtra=Math.max(maxPack,...xs.map(o=>(o.observation.local.multibuy?.count??1)*micros(o.quantity)));
     function packVisit(j,amount,picks){if(truncated||!tick())return;if(j===xs.length){if(amount>=need&&amount<need+maxExtra)itemVisit(i+1,[...lines,...picks]);return;}const o=xs[j],q=micros(o.quantity),upper=Math.min(1e6,Math.ceil((need+maxExtra-1)/q));for(let count=0;count<=upper&&amount+q*count<need+maxExtra;count++){packVisit(j+1,amount+q*count,count?[...picks,{observationId:o.observation.id,count}]:picks);if(truncated)return;}}
     packVisit(0,0,[]);

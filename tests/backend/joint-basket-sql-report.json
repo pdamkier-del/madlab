@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-13T16:25:16.929Z",
-  "sourceFingerprint": "sha256:97ac89eac72dafcfe7cce33c745187f42beb2a39d8f7c04311c7631b172f3077",
+  "verifiedAt": "2026-12-13T16:41:05.750Z",
+  "sourceFingerprint": "sha256:ed69f290161ffa7b0e82f84d742fd108030aa198de41ebe504a2ab68b3a7d4bd",
   "passed": 9,
   "checks": [
     "second SQL identity sees identical validated joint recipe SKU basket and route",

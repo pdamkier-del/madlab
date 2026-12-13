@@ -57,3 +57,18 @@ test('122 newer explicit unknown supersedes price; membership and hard budget/pr
 test('122 backup proof rejects changed route status dates and aggregate SKU quantities',()=>{
  const f=runtimeFixture(),p=planJointWeek(f.state,f.request).alternatives[0].plan,s=applyCommand(f.state,{id:'proof',kind:'joint-week-confirm',date,expectedRevision:f.state.revision,payload:{request:f.request,plan:p}});for(const mutate of [s=>s.plan.weekly.joint.details[0].count++,s=>s.plan.weekly.joint.details[0].from='invalid',s=>s.plan.weekly.joint.route.totalMetres++,s=>s.plan.weekly.joint.route.status='unverified']){const bad=structuredClone(s);mutate(bad);assert.throws(()=>parseBackup(JSON.stringify(bad)));}
 });
+
+test('review122 dated assignment retains minimum measured waste at identical basket cash and walk',()=>{
+ for(const reverseSlots of [false,true])for(const reverseIds of [false,true])for(const unknownEdible of [false,true]){
+  const f=fixture();f.request.slots=[{id:'s1',portions:2,date:start},{id:'s2',portions:2,date:'2026-12-14'}];if(reverseSlots)f.request.slots.reverse();
+  f.state.lots=[{id:'old-y',item:'y',quantity:100,zone:'køl',acquired:start,useBy:start,litresPerUnit:0}];if(unknownEdible)f.context.products.y.edibleGrams=false;
+  f.offer('xa','x','a',200,100);f.offer('ya','y','a',200,100);
+  if(reverseIds){f.context.entries=f.context.entries.map(e=>({...e,id:e.baseId==='meal-y'?'a-y':'z-x'}));f.request.eligibleRecipeIds=f.context.entries.map(e=>e.id);}
+  const result=planJointWeek(f.state,f.request,f.context);assert.equal(result.exhaustive,true);assert.equal(result.evaluated,2);assert.ok(result.alternatives.length);for(const best of result.alternatives){assert.equal(best.status,'feasible');assert.equal(best.cashOre,200);assert.equal(best.route.totalMetres,200);assert.equal(best.wasteG,0);assert.equal(best.coverage.waste,true);assert.equal(best.rows.find(r=>r.date===start).meal.id,'meal-y');assert.equal(best.rows.find(r=>r.date==='2026-12-14').meal.id,'meal-x');}
+ }
+});
+test('review122 deduplicates only opposite routes for the same exact dated assignment',()=>{
+ for(const reverse of [false,true]){const f=fixture();f.request.slots=[{id:'s1',portions:2,date:start,lockedId:'meal-x'},{id:'s2',portions:2,date:'2026-12-14',lockedId:'meal-y'}];f.offer('xa','x','a',200,100);f.offer('yb','y','b',200,100);if(reverse){f.state.walking.metres.a.b=300;f.state.walking.metres.b.a=250;}
+  const result=planJointWeek(f.state,f.request,f.context);assert.equal(result.exhaustive,true);assert.equal(result.evaluated,2);assert.equal(result.alternatives.length,1);const best=result.alternatives[0];assert.equal(best.route.totalMetres,750);assert.deepEqual(best.plan.storeOrder,reverse?['b','a']:['a','b']);assert.equal(new Set([...result.alternatives,...result.unverified].map(v=>v.key)).size,result.alternatives.length+result.unverified.length);
+ }
+});
