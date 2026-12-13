@@ -64,3 +64,8 @@ fieldset{border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-width
 #walking-settings button{max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px}
 #walking-settings input[type=checkbox]{width:1.15rem;height:1.15rem;flex:0 0 1.15rem}
 #walking-settings .check{display:flex;align-items:center;gap:.65rem;min-height:44px}
+#walking-settings .stack{grid-template-columns:minmax(0,1fr)}
+#walking-settings label{min-width:0;max-width:100%}
+/* Native file controls also have platform-specific intrinsic widths. */
+#import label{min-width:0;max-width:100%}
+#import input[type=file]{width:100%;min-width:0;max-width:100%}
