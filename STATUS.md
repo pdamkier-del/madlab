@@ -1,3 +1,13 @@
+# MADLAB-121 P1 own-property correction · 2026-12-13
+
+Independent ChatGPT review7671406741 requested changes on8b301f3f: permitted prototype-named store IDs could resolve inherited rows/edges. Narrow correction explicitly released; existing claim retained. Both route reads and UI row listing use own-property helpers; UI creates an own row before editing, never writes an inherited function. Valid existing identifiers stay compatible. Missing/null remains unknown, zero stays numeric, directed routes unchanged. Regression covers every Object.prototype name allowed by safeId: absent row/edge, null, zero, numeric own edge and backup; browser imports toString with absent row and edits its return edge without mutating Object.prototype. No deployment/new service/private data/expense.
+
+Actually239Node and3Python pass; compiler/fingerprint/diff checks pass;9isolated PostgreSQL/RPC/encrypted backup/separate restore checks rerun with fingerprint sha256:35415f11838a3c8fd074d21ffce9420e9bd7a3ef23127c52e5189c6fa1011d8e. SQL remains an auth.uid harness, not hosted provider Auth. Full browser regression and final exact CI pending at this checkpoint. Initial test enumerated identifiers excluded by safeId; narrowed to valid IDs. Browser import-open setup refined without weakening assertions; interrupted diagnostic attempts are not full passes.
+
+MADLAB-118 independently accepted on4b845c7 by review7671407360;119 remains technically accepted, physical021 still owner gate.121 is not accepted;122 awaits independent re-review. Existing testapp8de/Edge29 unchanged. Actual conservative rework11:36:50–11:42:01UTC311s;121 minimum1891s (31m31s), cumulative82814s (23h00m14s). Later CI/publication wait excluded. Remaining estimate8–24 active hours incl overlapping M01rest1–4h and122about2–5h, low confidence plus independent review/physical/owner waits.
+
+---
+
 # MADLAB-121 · tværplatforms-CI-opfølgning · 2026-12-13
 
 Første eksakte CI49097201930 på3df34b2c fejlede i walking-browserens samlede dokumentbreddeassert på Linux/Chrome; Python,238Node, fingerprint/datacompilere og de13eksisterende browserpakker var grønne. Den lokale Windows-kørsel var bestået, så CI-fundet er bevaret særskilt og ikke skjult som bestået.

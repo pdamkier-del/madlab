@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-13T10:01:09.897Z",
-  "sourceFingerprint": "sha256:c8b218e07c23526621ff913b2b02da4bb4c760a6e871c0a8f331dbb42af7625b",
+  "verifiedAt": "2026-12-13T11:39:59.294Z",
+  "sourceFingerprint": "sha256:35415f11838a3c8fd074d21ffce9420e9bd7a3ef23127c52e5189c6fa1011d8e",
   "passed": 9,
   "checks": [
     "second SQL identity sees exact private directed matrix and address metadata",

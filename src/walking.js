@@ -1,5 +1,8 @@
 import {shape,safeId,calendarDate} from './contracts.js';
 export const HOME='home';
+// Matrix keys are data, including valid Object.prototype names. Never inherit edges.
+export const walkingRow=(profile,from)=>Object.hasOwn(profile.metres,from)?profile.metres[from]:{};
+export const walkingMetres=(profile,from,to)=>{const row=walkingRow(profile,from);return Object.hasOwn(row,to)?row[to]:null;};
 const fail=()=>{throw Error('Kontrollér gangafstande, butikker og matrixformat.');};
 const text=(v,max)=>typeof v==='string'&&v.length<=max&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v);
 export const emptyWalking=()=>({version:1,mode:'walking',home:{label:'Hjem',address:''},stores:[],metres:{},source:'',verifiedOn:null});
@@ -16,7 +19,7 @@ export function validateWalking(p){
 }
 export function walkingRoute(profile,order){
  validateWalking(profile);if(!profile||!Array.isArray(order)||order.length<1||order.length>2||new Set(order).size!==order.length||!order.every(id=>profile.stores.some(s=>s.id===id)))fail();
- const nodes=[HOME,...order,HOME],legs=nodes.slice(1).map((to,i)=>({from:nodes[i],to,metres:profile.metres[nodes[i]]?.[to]??null})),missingEdges=legs.filter(l=>l.metres===null).map(l=>({from:l.from,to:l.to}));
+ const nodes=[HOME,...order,HOME],legs=nodes.slice(1).map((to,i)=>({from:nodes[i],to,metres:walkingMetres(profile,nodes[i],to)})),missingEdges=legs.filter(l=>l.metres===null).map(l=>({from:l.from,to:l.to}));
  const knownMetres=legs.reduce((n,l)=>n+(l.metres??0),0),complete=missingEdges.length===0;
  return {storeIds:[...order],nodes,legs,knownMetres,totalMetres:complete?knownMetres:null,status:!complete?'incomplete':profile.verifiedOn===null?'unverified':'user-confirmed',verifiedOn:profile.verifiedOn,missingEdges};
 }

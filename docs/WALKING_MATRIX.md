@@ -27,3 +27,14 @@ Målt12109:39:40–10:02:35UTC1375s, kumulativminimum82298s. Metadata/publicerin
 ### Tværplatforms-CI-opfølgning
 
 Første eksakte CI49097201930@3df34b2c fejlede alene i ny walking-browser-documentbreddeassert på Linux/Chrome;238Node,3Python,compiler/fingerprint og13eksisterende browserpakker bestod. Windows havde bestået. CSS afgrænser nu grid/labels/native controls og eksisterende JSON-filinput til tilgængelig bredde; tilføjet elementdiagnoser uden svækket assert. Lokal walking-browser390/1440 er faktisk genkørt og består. Kodekandidat7e20e1f/fingerprintc8b218e uændret backendfunktionalitet; CI49097641349 kører ved dette checkpoint. Ekstra målt205s (10:19:39–10:23:04UTC),121minimum1580s og kumulativminimum82503s. Tidligere CI-/metadata-interval udeladt, ingen dobbelttælling. Ingen deployment eller privatdata.
+
+## Independent P1 correction
+
+# MADLAB-121 P1 own-property correction · 2026-12-13
+
+Independent ChatGPT review7671406741 requested changes on8b301f3f: permitted prototype-named store IDs could resolve inherited rows/edges. Narrow correction explicitly released; existing claim retained. Both route reads and UI row listing use own-property helpers; UI creates an own row before editing, never writes an inherited function. Valid existing identifiers stay compatible. Missing/null remains unknown, zero stays numeric, directed routes unchanged. Regression covers every Object.prototype name allowed by safeId: absent row/edge, null, zero, numeric own edge and backup; browser imports toString with absent row and edits its return edge without mutating Object.prototype. No deployment/new service/private data/expense.
+
+Actually239Node and3Python pass; compiler/fingerprint/diff checks pass;9isolated PostgreSQL/RPC/encrypted backup/separate restore checks rerun with fingerprint sha256:35415f11838a3c8fd074d21ffce9420e9bd7a3ef23127c52e5189c6fa1011d8e. SQL remains an auth.uid harness, not hosted provider Auth. Full browser regression and final exact CI pending at this checkpoint. Initial test enumerated identifiers excluded by safeId; narrowed to valid IDs. Browser import-open setup refined without weakening assertions; interrupted diagnostic attempts are not full passes.
+
+MADLAB-118 independently accepted on4b845c7 by review7671407360;119 remains technically accepted, physical021 still owner gate.121 is not accepted;122 awaits independent re-review. Existing testapp8de/Edge29 unchanged. Actual conservative rework11:36:50–11:42:01UTC311s;121 minimum1891s (31m31s), cumulative82814s (23h00m14s). Later CI/publication wait excluded. Remaining estimate8–24 active hours incl overlapping M01rest1–4h and122about2–5h, low confidence plus independent review/physical/owner waits.
+
