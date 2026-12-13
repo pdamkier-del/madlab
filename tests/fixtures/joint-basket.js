@@ -1,0 +1,11 @@
+import {blank} from '../../src/storage.js';
+import {emptyRoutines} from '../../src/recurring.js';
+export const start='2026-12-13';
+export function fixture(){
+ const state=blank();state.routines={...emptyRoutines(),anchor:start};state.walking={version:1,mode:'walking',home:{label:'Synthetic home',address:''},stores:['a','b','c'].map(id=>({id,label:'Synthetic '+id,chain:'Synthetic',address:''})),metres:{home:{a:100,b:400,c:900},a:{home:100,b:250,c:800},b:{home:400,a:300,c:500},c:{home:900,a:700,b:600}},source:'Synthetic manual fixture',verifiedOn:start};
+ const products=Object.fromEntries(['x','y'].map(id=>[id,{id,name:'Synthetic '+id,unit:'g',form:'synthetic',food:true,kind:'food',edibleGrams:true}]));state.custom=structuredClone(products);state.priceBook={version:1,skus:{},observations:[],selected:{}};
+ const context={version:'synthetic-joint-v1',products,pack:()=>null,entries:['x','y'].map(id=>({id:'meal-'+id,baseId:'meal-'+id,technicalEligible:true,metadata:{equipment:[],cuisines:['synthetic']},materialize:portions=>({id:'meal-'+id,name:'Synthetic '+id,baseIdentity:'meal-'+id,variant:'',portions,inputs:[{slotId:'main',item:id,unit:'g',form:'synthetic',quantity:100*portions}],need:{[id]:100*portions},meatG:0,nutrition:{kcal:null,protein:null,fat:null,availableCarbs:null,fiber:null}})}))};
+ const request={version:1,start,revision:0,slots:[{id:'slot',portions:2}],eligibleRecipeIds:context.entries.map(e=>e.id),approvals:{'meal-x':'approved','meal-y':'approved'}};
+ function offer(id,item,store,quantity,cents,extra={}){const sku={id:'sku-'+id,item,label:'Synthetic '+id,form:'synthetic',unit:'g',net:{quantity,unit:'g'},drained:null,basis:'net'},observation={id,skuId:sku.id,store:'Synthetic '+store,priceCents:cents,currency:'DKK',observedOn:start,from:start,to:'2027-01-01',member:false,reference:'Synthetic only',sourceType:'manual',local:{storeId:store,zone:'køl',useBy:'2027-01-01',litresPerPack:0,...extra}};state.priceBook.skus[sku.id]=sku;state.priceBook.observations.push(observation);state.events.push({id:'event-'+id,type:'price-observed',date:start,sku:structuredClone(sku),observation:structuredClone(observation)});return observation;}
+ return {state,request,context,offer};
+}

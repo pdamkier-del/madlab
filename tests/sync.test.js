@@ -7,8 +7,8 @@ import {blank,parseBackup} from '../src/storage.js';
 import {shoppingRows} from '../src/shopping.js';
 const clone=structuredClone;
 const cmd=(state,kind,payload,id=crypto.randomUUID())=>({id,kind,payload,date:'2026-12-09',expectedRevision:state.revision});
-function fixture(){
- let state=blank(),connected=true,deny=false,expired=false,lose=false,chain=Promise.resolve();const rows=new Map(),calls=[];
+function fixture(initial=blank()){
+ let state=structuredClone(initial),connected=true,deny=false,expired=false,lose=false,chain=Promise.resolve();const rows=new Map(),calls=[];
  const storage={read:async k=>clone(rows.get(k)??null),write:async(k,v)=>{rows.set(k,clone(v));}};
  const lock=fn=>{const result=chain.then(fn);chain=result.catch(()=>{});return result;};
  const client={async call(body){calls.push(body.action);if(expired)throw Object.assign(Error('expired'),{status:401});if(deny)throw Object.assign(Error('revoked'),{status:403});if(!connected)throw TypeError('offline');
@@ -105,4 +105,11 @@ import {fixture as walkingFixture} from './fixtures/walking.js';
 test('121 isolated sync fixture retains private matrix after lost response and makes offline conflict explicit',async()=>{
  const f=fixture(),a=f.engine();await a.start();const profile=walkingFixture();f.lose();await a.submit(cmd(a.snapshot.state,'walking-set',{profile},'walking-sync'));assert.equal(a.snapshot.pending,1);a.stop();const b=f.engine();await b.start();assert.equal(b.snapshot.pending,0);assert.deepEqual(b.snapshot.state.walking,profile);assert.equal(f.state.revision,1);
  f.offline();const pending=structuredClone(profile);pending.metres.home.a=999;await b.submit(cmd(b.snapshot.state,'walking-set',{profile:pending},'walking-pending'));const foreign=structuredClone(profile);foreign.metres.home.a=777;f.remote('walking-set',{profile:foreign});f.offline(false);await b.refresh();assert.equal(b.snapshot.status,'conflict');assert.equal(b.snapshot.pending,1);assert.equal(f.state.walking.metres.home.a,777);await b.discardPending();assert.equal(b.snapshot.state.walking.metres.home.a,777);b.stop();
+});
+
+import {runtimeFixture as jointFixture,date as jointDate} from './fixtures/runtime-joint.js';
+import {planJointWeek} from '../src/joint-basket.js';
+test('122 isolated sync double-session receipt replay and offline conflict preserve household offer plan',async()=>{
+ const initial=jointFixture(),f=fixture(initial.state),a=f.engine();await a.start();const plan=planJointWeek(a.snapshot.state,initial.request).alternatives[0].plan,command={id:'joint-sync',kind:'joint-week-confirm',date:jointDate,expectedRevision:a.snapshot.state.revision,payload:{request:initial.request,plan}};f.lose();await a.submit(command);assert.equal(a.snapshot.pending,1);a.stop();const b=f.engine();await b.start();assert.equal(b.snapshot.pending,0);assert.equal(f.state.revision,initial.state.revision+1);assert.ok(b.snapshot.state.plan.weekly.joint);
+ f.offline();await b.submit({...cmd(b.snapshot.state,'walking-set',{profile:initial.state.walking},'pending-walk'),date:jointDate});f.remote('journal-set',{text:'Synthetic concurrent change'});f.offline(false);await b.refresh();assert.equal(b.snapshot.status,'conflict');assert.equal(b.snapshot.pending,1);assert.ok(f.state.plan.weekly.joint);await b.discardPending();assert.ok(b.snapshot.state.plan.weekly.joint);b.stop();
 });

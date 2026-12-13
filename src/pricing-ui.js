@@ -4,9 +4,10 @@ const fmt=new Intl.NumberFormat('da-DK',{maximumFractionDigits:6}),money=new Int
 const statuses={current:'Gyldig manuel pris',future:'Gælder senere',expired:'Udløbet','membership-required':'Kræver medlemskab','unknown-price':'Ukendt pris','not-yet-observed':'Endnu ikke observeret'};
 const units=(values)=>values.map(v=>'<option>'+v+'</option>').join('');
 const measurement=v=>fmt.format(v.quantity)+' '+esc(v.unit);
-export function priceObservationFields(date){
+export function priceObservationFields(date,state={}){
  return `<div class="row"><label>Butik<input name="store" maxlength="200" required></label><label>Pakkepris (kr.)<input type="number" name="price" min="0" max="1000000000" step=".01"></label></div>
  <p>En tom pris betyder ukendt, ikke gratis. Prisen er din egen registrering, ikke et live tilbud.</p>
+ <details><summary>Fysisk butik og samlet ugekurv (valgfrit)</summary><p>Vælg kun en konkret butik, hvor denne pakning og pris er kontrolleret. Ingen kædepris antages lokalt.</p><label>Fysisk butik<select name="localStore"><option value="">Ikke lokalt bekræftet</option>${(state.walking?.stores??[]).map(s=>'<option value="'+esc(s.id)+'">'+esc(s.label)+'</option>').join('')}</select></label><div class="row"><label>Opbevaring<select name="localZone">${units(['køl','frys','skab'])}</select></label><label>Oplyst sidste anvendelsesdato<input name="localUseBy" type="date"></label><label>Pakningsrumfang (liter, tomt = ukendt)<input name="localLitres" type="number" min="0" max="1000000" step=".000001"></label></div><div class="row"><label>Antal pakker i mængdetilbud<input name="dealCount" type="number" min="2" max="100"></label><label>Samlet pris for dette antal (kr.)<input name="dealPrice" type="number" min="0" step=".01"></label></div><p>Mængdetilbud gælder hele grupper, resten koster enkeltprisen. Tom pris eller volumen er ukendt.</p></details>
  <label>Kilde eller note<input name="reference" maxlength="500" required></label>
  <details><summary>Datoer og medlemskab</summary><div class="row"><label>Observeret<input type="date" name="observedOn" value="${esc(date)}" required></label><label>Fra<input type="date" name="from" value="${esc(date)}" required></label><label>Til og med<input type="date" name="to" value="${esc(date)}" required></label></div>
  <label class="check"><input type="checkbox" name="member"> Kræver medlemskab</label></details>`;
@@ -22,7 +23,7 @@ export function renderPriceBook(state,products,date,picker){
  <div class="row"><label>Nettomængde<input type="number" name="netQuantity" min=".000001" max="1000000000" step=".000001" required></label><label>Enhed på pakken<select name="netUnit">${units(['g','kg','ml','l','stk'])}</select></label></div>
  <details><summary>Drænet vægt og sammenlignelig mængde</summary><div class="row"><label>Drænet vægt, hvis oplyst<input type="number" name="drainedQuantity" min=".000001" max="1000000000" step=".000001"></label><label>Enhed for drænet vægt<select name="drainedUnit">${units(['g','kg'])}</select></label></div>
  <label>Mængde til beregning<select name="basis"><option value="net">Nettomængden svarer til råvarens form</option><option value="drained">Brug drænet vægt</option><option value="unknown">Ukendt · kan ikke sammenlignes endnu</option></select></label><p>Dåsevæske tæller ikke som drænede bønner. Vægt, rumfang og antal omregnes ikke til hinanden.</p></details>
- ${priceObservationFields(date)}<label class="check"><input type="checkbox" name="select" checked> Brug produktet til indkøbsberegning</label><div><button>Gem produkt og pris</button></div></form>
+ ${priceObservationFields(date,state)}<label class="check"><input type="checkbox" name="select" checked> Brug produktet til indkøbsberegning</label><div><button>Gem produkt og pris</button></div></form>
  <section class="stack"><h2>Produkter og prishistorik</h2>${Object.values(book.skus).map(s=>{
   const selected=book.selected[s.item]===s.id,observations=book.observations.filter(o=>o.skuId===s.id),current=currentObservation(book,s.id,date,state.member);
   return '<article class="panel stack" data-price-sku="'+esc(s.id)+'"><h3>'+esc(s.label)+'</h3><p>'+esc(products[s.item].name)+(s.form?' · '+esc(s.form):'')+' · '+measurement(s.net)+' netto'+(s.drained?' · '+measurement(s.drained)+' drænet':'')+'</p>'
@@ -30,6 +31,6 @@ export function renderPriceBook(state,products,date,picker){
   +(selected&&(!current||current.priceCents===null||s.basis==='unknown')?'<p>Indkøbsprisen er ukendt. Der bruges ikke en illustrativ pris i stedet.</p>':'')
   +'<div class="actions"><button type="button" class="secondary" data-action="'+(selected?'price-clear':'price-use')+'" data-id="'+esc(s.id)+'">'+(selected?'Fjern produktvalg':'Brug produktet')+'</button></div>'
   +'<details data-price-history><summary>Prishistorik ('+observations.length+')</summary>'+observations.slice().reverse().map(o=>'<div class="item">'+quote(s,o,date,state.member)+'</div>').join('')+'</details>'
-  +'<details><summary>Tilføj en prisobservation</summary><form data-price-observation class="stack"><input type="hidden" name="skuId" value="'+esc(s.id)+'">'+priceObservationFields(date)+'<div><button>Gem ny pris</button></div></form></details></article>';
+  +'<details><summary>Tilføj en prisobservation</summary><form data-price-observation class="stack"><input type="hidden" name="skuId" value="'+esc(s.id)+'">'+priceObservationFields(date,state)+'<div><button>Gem ny pris</button></div></form></details></article>';
  }).join('')||'<p>Du har endnu ikke registreret produkter med pakningsdetaljer.</p>'}</section>`;
 }
