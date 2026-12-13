@@ -1,3 +1,9 @@
+# MADLAB-118 · uafhængigt rollback-genreview · 2026-12-13
+
+ACCEPTED technical synthetic rollout exact4b845c787d640ffcfdcf0c94071fee883414ec72. [Review](https://github.com/pdamkier-del/madlab/pull/42#issuecomment-7671407360). Verified CI49093672027 success (build/deploy skipped); inspected rollback script, hosted fingerprint enforcement and four sanitized reports, 126 named hosted checks. Compatible B8de→A13a→B8de, revision15→16 solely queued321g, receipt replay, after-fallback/final hash equal, two authenticated contexts, SW activation/reload and preserved unfinished form. Reported hosted/SQL tests not independently rerun. No provider/Auth restore, automatic backup, physical acceptance or final release. 021 may proceed on accepted8de/Edge29 synthetic version when owners ready;025/022/057 unchanged. No deployment, costs or private data in review.
+
+---
+
 # MADLAB-118/119 · kompatibel hosted rollback og samlet UX verificeret · 2026-12-13
 
 119: uafhængigt Codex-review accepterer præcis ChatGPT-kandidat8de3888a5e9de8e3f887f84ecfeebdca58c1d31c, review7655972580 på PR43. Eksakt CI48997498940 grøn; faktisk233Node+3Python,13browser/PWA-pakker390/1440+pinned d637-upgrade genkørt. Visuelt ugeplan, retvalg, indkøb og køkken gennemset i begge størrelser; ekstra to-partiers300g/status-only/edit-actions-kontrol består. Ingen Codex-runtimeændringer. Relevant samlet hosted verifikation er nu faktisk bestået;119leverance teknisk accepteret, ikke fysisk021 eller endelig release.
