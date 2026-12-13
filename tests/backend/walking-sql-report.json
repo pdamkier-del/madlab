@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-12-13T10:01:09.897Z",
+  "sourceFingerprint": "sha256:c8b218e07c23526621ff913b2b02da4bb4c760a6e871c0a8f331dbb42af7625b",
+  "passed": 9,
+  "checks": [
+    "second SQL identity sees exact private directed matrix and address metadata",
+    "walking save leaves actual inventory plan and prior history unchanged",
+    "authorized cross-session receipt replay adds no new revision",
+    "stale matrix cannot overwrite another household member edit",
+    "invalid profile is rejected atomically without state mutation",
+    "unrelated SQL identity cannot read private home store or matrix fields",
+    "revoked member loses matrix access",
+    "encrypted owner backup preserves matrix and contains no plaintext synthetic address",
+    "isolated nine-migration restore retains complete matrix receipts and explicit unknown edges"
+  ],
+  "scope": "Two isolated in-process PostgreSQL/PGlite0.6.3 databases; real9migrations/RPC plus candidate reducer and auth.uid compatibility identities. Not actual Supabase Auth or hosted deployment.",
+  "privateDataUsed": false
+}

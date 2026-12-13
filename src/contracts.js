@@ -11,6 +11,7 @@ const boolean=v=>{if(typeof v!=='boolean')fail();};
 const zone=v=>{if(!['køl','frys','skab'].includes(v))fail();};
 const list=(v,validate,max=1024)=>{if(!Array.isArray(v)||v.length>max)fail();v.forEach(validate);};
 export const payloadKeys={
+ 'walking-set':['profile'],
  'week-confirm':['request','plan'],
  'plan-confirm':['slots','manualRecipeAcknowledged'],'cook':['instanceId','actual','portions','leftover','basisConfirmed'],'undo-cook':['eventId'],'skip':['instanceId'],'purchase':['lines'],
  'recipe-save':['id','expectedVersion','input','timing','approval'],'recipe-archive':['id','expectedVersion','archived'],'recipe-approval':['id','status'],
@@ -24,6 +25,7 @@ export function validateCommand(c){
  const p=shape(c.payload,payloadKeys[c.kind]);
  for(const key of['item','instanceId','eventId','id'])if(Object.hasOwn(p,key))identifier(p[key]);
  switch(c.kind){
+  case 'walking-set':shape(p,['profile'],['profile']);if(p.profile!==null&&!isRecord(p.profile))fail();break;
   case 'week-confirm':if(!isRecord(p.request)||!isRecord(p.plan))fail();break;
   case 'plan-confirm':if(p.manualRecipeAcknowledged!==undefined)boolean(p.manualRecipeAcknowledged);list(p.slots,s=>{shape(s,['id','instanceId','portions','variant','date','recipeVersion'],['id','instanceId','portions']);identifier(s.id);if(!safeId(s.instanceId,160)||!Number.isInteger(s.portions)||s.portions<1||s.portions>20||(s.variant!==undefined&&!text(s.variant,160))||(s.date!=null&&!calendarDate(s.date))||s.recipeVersion!==undefined&&(!Number.isInteger(s.recipeVersion)||s.recipeVersion<1||s.recipeVersion>30))fail();},20);if(!p.slots.length)fail();break;
   case 'recipe-save':if(!Number.isInteger(p.expectedVersion)||p.expectedVersion<0||p.expectedVersion>30||!text(p.input,200000)||!p.input.length||p.id!==undefined&&!safeId(p.id,160)||p.approval!==undefined&&!['approved','pending'].includes(p.approval))fail();if(p.timing!=null)shape(p.timing,['activeMinutes','elapsedMinutes','leadMinutes']);break;

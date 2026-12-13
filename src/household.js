@@ -1,3 +1,4 @@
+import {validateWalking} from './walking.js';
 import {combinedShoppingNeeds} from './purchase-needs.js';
 import {planningRequest} from './week-planning-contract.js';
 import {shape,isRecord} from './contracts.js';
@@ -112,7 +113,7 @@ function undoCooking(state,c) {
   state.events.push({id:c.id,type:'meal-cooking-undone',date:c.date,compensates:entry.id});
   return refreshPlan(state);
 }
-export const commandKinds=['week-confirm','recipe-save','recipe-archive','recipe-approval','plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','lot-open','container-set','custom-add','settings-set','staple-set','favorite-set','offer-add','price-record','price-select','journal-set','plan-lock','person-set','habit-set','exception-set','target-set','period-roll','habit-consume','habit-undo'];
+export const commandKinds=['walking-set','week-confirm','recipe-save','recipe-archive','recipe-approval','plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','lot-open','container-set','custom-add','settings-set','staple-set','favorite-set','offer-add','price-record','price-select','journal-set','plan-lock','person-set','habit-set','exception-set','target-set','period-roll','habit-consume','habit-undo'];
 export function applyCommand(state,command) {
   validateCommand(command);
   const c=clone(command);
@@ -126,9 +127,10 @@ export function applyCommand(state,command) {
   if(state.events.some(e=>e.id===c.id))throw Error('Hændelses-ID er allerede brugt.');
   if (c.expectedRevision!==state.revision) throw Error('Data er ændret i en anden fane. Genindlæs og kontrollér handlingen.');
   let next=clone(state);
-  const priceOnly=['recipe-save','recipe-archive','recipe-approval','price-record','price-select'].includes(c.kind)||c.kind==='settings-set'&&Object.hasOwn(c.payload.fields,'member');
+  const priceOnly=['walking-set','recipe-save','recipe-archive','recipe-approval','price-record','price-select'].includes(c.kind)||c.kind==='settings-set'&&Object.hasOwn(c.payload.fields,'member');
   const anchorChanged=!priceOnly&&!!next.routines&&c.date>next.routines.anchor;if(anchorChanged)next.routines.anchor=c.date;
-  if(['recipe-save','recipe-archive','recipe-approval'].includes(c.kind))next=applyRecipeCommand(next,c);
+  if(c.kind==='walking-set'){if(c.payload.profile===null)delete next.walking;else{validateWalking(c.payload.profile);next.walking=clone(c.payload.profile);}next.events.push({id:c.id,type:'walking-profile-set',date:c.date});}
+  else if(['recipe-save','recipe-archive','recipe-approval'].includes(c.kind))next=applyRecipeCommand(next,c);
   else if(['price-record','price-select'].includes(c.kind)){const result=applyPriceCommand(next,c,{...catalog,...next.custom});next.priceBook=result.book;next.events.push(result.event);next=refreshPlan(next);}
   else if(['person-set','habit-set','exception-set','target-set','period-roll'].includes(c.kind))next=refreshPlan(editRoutine(next,c));
   else if(c.kind==='habit-consume')next=refreshPlan(consumeRoutine(next,c));
@@ -254,6 +256,7 @@ function validHistory(e,state) {
 export function validateContract(state) {
   validateStateIds(state);
   validateRecipeBook(state);
+  validateWalking(state.walking);
   if(state.plan?.weekly){const w=shape(state.plan.weekly,['version','confirmedRevision','request','confirmedBasket','changed'],['version','confirmedRevision','request','confirmedBasket','changed']);if(w.version!==1||!Number.isSafeInteger(w.confirmedRevision)||w.confirmedRevision<1||w.confirmedRevision>state.revision||typeof w.changed!=='boolean'||!isRecord(w.request)||!Number.isSafeInteger(w.request.revision)||w.request.revision<0||w.confirmedRevision!==w.request.revision+1||!Array.isArray(w.confirmedBasket)||w.confirmedBasket.length>1000||new Set(w.confirmedBasket.map(l=>l.item)).size!==w.confirmedBasket.length)throw Error('Ugyldig kontrolleret kurv.');planningRequest({...state,revision:w.request.revision},w.request);for(const l of w.confirmedBasket){shape(l,['item','pack','count','priceOre'],['item','pack','count','priceOre']);if(!Object.hasOwn({...catalog,...state.custom},l.item)||!positive(l.pack)||!Number.isSafeInteger(l.count)||l.count<1||l.count>1e6||l.priceOre!==null&&(!Number.isSafeInteger(l.priceOre)||l.priceOre<0))throw Error('Ugyldig bekræftet pakning.');}if(!w.changed){const current=state.plan.basket.map(l=>({item:l.item,pack:l.pack,count:l.count,priceOre:l.price===null?null:Math.round(l.price*100)})).sort((a,b)=>a.item.localeCompare(b.item));const original=[...w.confirmedBasket].sort((a,b)=>a.item.localeCompare(b.item));if(canonical(current)!==canonical(original))throw Error('Den uændrede kurv matcher ikke bekræftelsen.');}}
   if (!Array.isArray(state.cooked)||!state.cooked.every(id=>typeof id==='string') || state.version!==2 || !Number.isSafeInteger(state.revision)||state.revision<0
     || !Array.isArray(state.receipts)||!Array.isArray(state.history)||!state.history.every(e=>validHistory(e,state))

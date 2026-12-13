@@ -1,0 +1,2 @@
+import {emptyWalking} from '../../src/walking.js';
+export function fixture(){const p=emptyWalking();p.stores=['a','b','c','d'].map(id=>({id,label:'Synthetic '+id,chain:'Synthetic',address:'Synthetic location '+id}));p.source='Synthetic manual fixture';p.verifiedOn='2026-12-13';const ids=['home','a','b','c','d'];for(let i=0;i<ids.length;i++){p.metres[ids[i]]={};for(let j=0;j<ids.length;j++)if(i!==j)p.metres[ids[i]][ids[j]]=50+13*i+7*j+5*i*j*j;}return p;}
