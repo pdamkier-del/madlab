@@ -1,3 +1,19 @@
+# MADLAB-118/119 · kompatibel hosted rollback og samlet UX verificeret · 2026-12-13
+
+119: uafhængigt Codex-review accepterer præcis ChatGPT-kandidat8de3888a5e9de8e3f887f84ecfeebdca58c1d31c, review7655972580 på PR43. Eksakt CI48997498940 grøn; faktisk233Node+3Python,13browser/PWA-pakker390/1440+pinned d637-upgrade genkørt. Visuelt ugeplan, retvalg, indkøb og køkken gennemset i begge størrelser; ekstra to-partiers300g/status-only/edit-actions-kontrol består. Ingen Codex-runtimeændringer. Relevant samlet hosted verifikation er nu faktisk bestået;119leverance teknisk accepteret, ikke fysisk021 eller endelig release.
+
+118: resterende kompatible rollback-gate er nu udført, klar til uafhængigt ChatGPT-genreview. Faktisk eksisterende Render/Frankfurt B→A→B:8de3888→13a2ae1→8de3888; Edge27→28→29, fingerprintc18a12...→25aa29...→c18a12... .8checks består med samme autentificerede syntetiske husholdning, recipeBook+weekly, eksakt revision/receipts/lager, vedvarende offlinekø, idempotent retry, faktisk SW-aktivering/reload og ufærdig formular i anden session. Revision15→16 kun for den tilsigtede321g-manualhandling; efter-fallback og slutstate har identisk SHA256. Aldrig d637 eller schema/data-downgrade.
+
+På endelig8de/Edge29 desuden faktisk92HTTPS API/Auth,22krypteret export+isolated9migration restore,4egne-opskrift-to-browser-UI bestået. Ingen SupabaseAuth/provider restore, automatisk backup, fysisk telefon eller privatpilot påstås. Tidligere171checks er historiske på13a, ikke nye uafhængige checks på8de. Se [samlet nyt bevis](docs/COMPATIBLE_ROLLOUT_118_119.md) og de fire nye rapporter.
+
+Indledende øvelsesforsøg stoppede på forkert testforventning om uændret kurv efter en manuel vare; rettet til forventet reducer-projektion og bevarede originale planbeviser. Andet forsøg havde ingen SW-kontrolleret side, så forventet opdateringsknap manglede; testen genindlæser nu og kræver controller før øvelsen. Ingen produktkode ændret. Automatisk review afviste først uklart rollbackmål; verificeret via API og konkret deployside før ny godkendt handling. Senere quota-stop udførte ikke klikket; genoptaget13Dec efter ny kontrol. Ingen uobserveret natlig aktivitet medregnet.
+
+Slutmiljø09:34:29UTC: eksisterende free Frankfurt ACTIVE_HEALTHY, Edge29 ACTIVE, signup/anonym lukket,0Authbrugere/0husholdninger; Render live dep-dcf6cbutlv9c73chomo0 på8de, AutoDeploy off, ingen nye tjenester, betalt plan, private data, main/Pages-merge eller SQLmigration.118forbliver in_progress/afventer uafhængig accept;021fysisk ownergate og025/022/057afhængigheder bevares.
+
+Målt konservativt12Dec16:47:53–17:01:22UTC809s +13Dec09:25:32–09:34:29UTC537s =1346s (22m26s), fælles118/119arbejde tælles én gang; kumulativminimum80923s (22t28m43s). Hele uobserverede interval17:01:22–09:25:32 udeladt, også faktisk senere12Decarbejde, ingen natlig aktivitet antaget. Efterfølgende docs/publicering/CI udenfor dette minimum. Restskøn fortsatgroft6–20aktiveh med M01rest nu1–4h overlappende plusreview/rework/ejer/fysisk/pilotventetid, lavsikkerhed og ingen ubetinget levering.
+
+---
+
 # MADLAB-118 · faktisk testudrulning og hosted beviser klar til review · 2026-12-12
 
 Ejer frigav det tekniske trin; reservation bcd3d868 før arbejdet. Accepteret058@13a2ae1 er nu live på eksisterende gratis Render-testapp (dep-dcemtdqfngtc73dk7hvg) og Frankfurt Edge household22, matchende fingerprint25aa29fe72257299bddf17fd9353f177ddb4e9d58c58422abeec5c98a12f8ec8. AutoDeploy off, signup/anonym adgang lukket og tidligere JWT/origin-/medlemskabskontrol bevaret. Ingen runtimeændring, SQLmigration, main/Pages-merge, ny tjeneste, privatdata eller betalt plan.
