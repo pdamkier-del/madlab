@@ -1,3 +1,9 @@
+# MADLAB-120 · tilbudskildereview · 2026-12-13
+
+[Beslutningsgrundlag](research/OFFER_SOURCE_DECISION_120.md): Goma first candidate for read-only permission check (all five chains, free OAuth assistant access, independent backend/cache permission and quota unverified); Prej limited free evaluation only; ShelfAtlas personal free but gaps/stale coverage in key chains and unsafe fuzzy matches. No approved permanent zero-cost feed; manual fallback documented. No accounts, secrets, private location, live API/import, scraping, cost or deployment. 062 owner gate remains. 121/122 synthetic model can proceed when their dependencies are done. No changes to active118/119 claims or M01 release.
+
+---
+
 # Næste milepæl · tilbud og fast gangafstand · 2026-12-12
 
 Ejer har godkendt tilbudsdrevet retvalg, maks to fysiske butikker og statisk privat gangafstandsmatrix uden live kort/GPS. [Plan](docs/OFFERS_WALKING_PLAN.md): afgrænset næste milepæl, ikke ny M01-gate. 118/119 forbliver aktive og uændrede; privat onboarding efter jul efter ejerens praktiske mulighed. Ingen valgt eller aktiveret dataleverandør, ingen ny konto, adresse, betaling, runtime eller deployment. 120/062/063/121/122/123 planlægges i frisk portfolio. 065 fleruge og øvrigt parkeret scope uændret.
