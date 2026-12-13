@@ -1,3 +1,9 @@
+# MADLAB-121 · uafhængigt genreview · 2026-12-13
+
+ACCEPTED exact ace2d442e87dac7f3a8adfe3063bb6f249618701. [Review](https://github.com/pdamkier-del/madlab/pull/46#issuecomment-7671648961). Own-property P1 closed; independently executed1752 directed route results (480 ordinary,192 single prototype-ID and JSON roundtrip,1080 mixed prototype-ID) against explicit reference legs/missing/known sum/total/status, all passed. Exact CI49105310493 success,239Node+3Python+full browser/PWA, walking390/1440, build/deploy skipped. Nine isolated SQL checks at fingerprint35415f inspected, not independently rerun. Release122 synthetic/manual price optimization from accepted candidate;063 provider gate062 unchanged. No hosted121, private data, physical acceptance, deployment or new costs.
+
+---
+
 # MADLAB-121 P1 own-property correction · 2026-12-13
 
 Independent ChatGPT review7671406741 requested changes on8b301f3f: permitted prototype-named store IDs could resolve inherited rows/edges. Narrow correction explicitly released; existing claim retained. Both route reads and UI row listing use own-property helpers; UI creates an own row before editing, never writes an inherited function. Valid existing identifiers stay compatible. Missing/null remains unknown, zero stays numeric, directed routes unchanged. Regression covers every Object.prototype name allowed by safeId: absent row/edge, null, zero, numeric own edge and backup; browser imports toString with absent row and edits its return edge without mutating Object.prototype. No deployment/new service/private data/expense.
