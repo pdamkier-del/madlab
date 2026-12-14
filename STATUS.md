@@ -1,3 +1,11 @@
+# 2026-12-14 — MADLAB-122 independent technical acceptance
+
+[ChatGPT re-review](https://github.com/pdamkier-del/madlab/pull/47#issuecomment-7698381807) ACCEPT on exact dcc45005d06b82b9faf50723610b4bd1ab1a310d. Prior P1 measured-waste-first collision closed: dated slot/date/exact candidate/portions in both dedup keys; identical assignment/basket opposite routes still merge. Exact source/patch/fixture reviewed, six isolated JS identity checks pass (copied expression, not full runtime). [CI49135813746](https://github.com/pdamkier-del/madlab/actions/runs/49135813746) verified success, both new regression tests and actual 390/1440 joint browser/offline/no-external-request and pinned upgrade logs inspected; 252 Node/3 Python/full browser suite documented. Nine isolated SQL checks reported, not independently rerun; no hosted Auth or physical device proof. Technical candidate acceptance only, no global-optimum or live release claim.
+
+122 may be marked done in fresh private portfolio; 123 still awaits 063, which awaits owner062 source/manual decision. Owner021 physical test remains ready and independently gates025/022. No new Codex implementation task is released by 122 alone. No merge/deploy, feed/provider activation, private data, spending or changes to measured Codex time; existing test app unchanged.
+
+---
+
 # 2026-12-14 — Codex queue/review check; no released implementation task
 
 Owner requested continuation after unrelated local work. Fresh private portfolio, coordination instructions, Madlab AGENTS/MASTERPLAN/shared-household contract, main STATUS and exact 122 branch STATUS/PR were inspected. No Codex hold for Madlab; no planned Codex task has all dependencies done. Parked tasks and owner/ChatGPT tasks remain unchanged.
