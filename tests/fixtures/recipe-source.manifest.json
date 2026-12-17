@@ -1,0 +1,109 @@
+{
+  "status": "test-only editorial research; no runtime promotion",
+  "sources": [
+    {
+      "commit": "99297b90d4fa4799e96403337a686b5dea296c1d",
+      "path": "research/RECIPE_VARIANT_REVIEW.json",
+      "gitBlob": "38da30431511ae6b168beaf561bfc69215e9a090",
+      "sha256": "8e33b501030f0d6f4e64ff137ede33230c86181d4857de0cd19d61c382b855ec"
+    },
+    {
+      "commit": "6e328c863b544d3337a4a077883fe0f16a1d8814",
+      "path": "research/FLAVOR_PROFILE_PILOT.json",
+      "gitBlob": "fefc1245d71dff77ba82a23b9aa81aa23dbcc426",
+      "sha256": "4a7486813ea344e2e6d91954a1fe9897d31df77889aa678947c81254cc7afd4f"
+    },
+    {
+      "commit": "6e328c863b544d3337a4a077883fe0f16a1d8814",
+      "path": "research/FLAVOR_PROFILE_BATCH_B.json",
+      "gitBlob": "cb205a56722f18fd9da86e20d215c839ef723a57",
+      "sha256": "6ef23fa3b4a7eeab3a0f14a398632fade3a5d179a48ed80696aa3a525dd79600"
+    },
+    {
+      "commit": "6e328c863b544d3337a4a077883fe0f16a1d8814",
+      "path": "research/FLAVOR_PROFILE_BATCH_C.json",
+      "gitBlob": "0db1078b5d525ae04d72336f2e908872c17284de",
+      "sha256": "3feef4b4c78cd4abad7bef7d0dc9d43da91ae2508cd958b306f2fd0d4591545e"
+    },
+    {
+      "commit": "6e328c863b544d3337a4a077883fe0f16a1d8814",
+      "path": "research/INGREDIENT_FAMILIES.json",
+      "gitBlob": "20e1d0e3aaef4f211273437fe17bff08fac3fbc7",
+      "sha256": "f727e656b12d3519d399d67ba2d40aa72399221334e60ef1a382b77090006153"
+    },
+    {
+      "commit": "6e328c863b544d3337a4a077883fe0f16a1d8814",
+      "path": "research/FAMILY_RECIPE_TEMPLATES.json",
+      "gitBlob": "061c53077ec6d6c5863fc5c6492437f10ce117f7",
+      "sha256": "bdb3fb35170a9bdea950fca016ff93548f1e6dc108a8386bff20b6e12c4895f4"
+    },
+    {
+      "commit": "6e328c863b544d3337a4a077883fe0f16a1d8814",
+      "path": "research/CUISINE_FAMILY_RECIPE_REGISTRY.json",
+      "gitBlob": "8a5905216aa7152f158ca18d2b19672c0fd79e5f",
+      "sha256": "169bc3359ac5fc6ab42e10d95d2d2292f24c6255dad06fbb6008c962bb705025"
+    }
+  ],
+  "compatibilityOverrides": [
+    {
+      "recipe": "linser",
+      "kind": "base",
+      "component": "stew",
+      "item": "spidskommen",
+      "sourceForm": "tør",
+      "effectiveForm": "stødt",
+      "reason": "Preserve existing ground legacy identity; dry treatment does not establish whole-seed physical form."
+    },
+    {
+      "recipe": "pita",
+      "kind": "base",
+      "component": "filling",
+      "item": "spidskommen",
+      "sourceForm": "tør",
+      "effectiveForm": "stødt",
+      "reason": "Preserve existing ground legacy identity; dry treatment does not establish whole-seed physical form."
+    },
+    {
+      "recipe": "pita",
+      "kind": "alternative",
+      "component": "filling",
+      "item": "spidskommen",
+      "sourceForm": "tør",
+      "effectiveForm": "stødt",
+      "reason": "Preserve existing ground legacy identity; dry treatment does not establish whole-seed physical form."
+    },
+    {
+      "recipe": "ris",
+      "kind": "base",
+      "component": "rice-sauce",
+      "item": "spidskommen",
+      "sourceForm": "tør",
+      "effectiveForm": "stødt",
+      "reason": "Preserve existing ground legacy identity; dry treatment does not establish whole-seed physical form."
+    },
+    {
+      "recipe": "ml-dal-carrot",
+      "kind": "registry-slot",
+      "slot": "meal:7",
+      "sourceForm": "tør",
+      "effectiveForm": "stødt",
+      "reason": "Preserve existing ground legacy identity."
+    },
+    {
+      "recipe": "ml-black-bean-tacos",
+      "kind": "registry-slot",
+      "slot": "meal:6",
+      "sourceForm": "tør",
+      "effectiveForm": "stødt",
+      "reason": "Preserve existing ground legacy identity."
+    },
+    {
+      "recipe": "ml-lemon-chicken-bulgur",
+      "kind": "registry-slot",
+      "slot": "meal:6",
+      "sourceForm": "tør",
+      "effectiveForm": "stødt",
+      "reason": "Preserve existing ground legacy identity."
+    }
+  ]
+}

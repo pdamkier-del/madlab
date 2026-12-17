@@ -1,0 +1,2543 @@
+{
+  "version": "0.1",
+  "task": "MADLAB-040",
+  "status": "editorial-research-only",
+  "date": "2026-12-08",
+  "notes": "Ten reviewed examples, six derived from current Madlab base recipes and four original drafts. Every positive example is a plausible editorial adaptation, not a cooking-tested recipe, approved safety protocol, objective taste claim or production rule. Quantity ranges and ratios are design hypotheses; no price/nutrition/yield inference. Negative cases are acceptance fixtures, not runtime test results.",
+  "checks": {
+    "structuralCases": 20,
+    "negativeCases": 10,
+    "templates": 10
+  },
+  "cases": [
+    {
+      "id": "rigatoni",
+      "name": "Rigatoni med bagte tomater",
+      "origin": "src/data.js:rigatoni",
+      "identity": "Italiensk inspireret",
+      "basePortions": 2,
+      "servingScale": "ingredient amounts scale linearly initially; check equipment, pan loading, seasoning and liquid separately",
+      "components": [
+        {
+          "id": "pasta",
+          "role": "stivelsesbase",
+          "equipment": [
+            "pot",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "pasta",
+              "role": "stivelse",
+              "unit": "g",
+              "form": "tør",
+              "amount": 180,
+              "min": 180,
+              "max": 180,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Kog pasta efter pakningen; gem eventuelt lidt kogevand."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "sauce",
+          "role": "tomatbase",
+          "equipment": [
+            "oven",
+            "oven-safe-dish"
+          ],
+          "needs": [
+            {
+              "id": "olie",
+              "role": "stegning/fedme",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 15,
+              "min": 15,
+              "max": 15,
+              "optional": false
+            },
+            {
+              "id": "salt",
+              "role": "saltbalance",
+              "unit": "g",
+              "form": "tør",
+              "amount": 2,
+              "min": 2,
+              "max": 2,
+              "optional": false
+            },
+            {
+              "id": "tomat",
+              "role": "tomatbase",
+              "unit": "g",
+              "form": "rå",
+              "amount": 250,
+              "min": 200,
+              "max": 300,
+              "optional": false
+            },
+            {
+              "id": "hvidloeg",
+              "role": "aroma",
+              "unit": "g",
+              "form": "rå",
+              "amount": 8,
+              "min": 8,
+              "max": 8,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Ovnbag tomater, hvidløg, olie og salt til blød konsistens."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "finish",
+          "role": "samling",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "parmesan",
+              "role": "umami/fedme",
+              "unit": "g",
+              "form": "lagret",
+              "amount": 30,
+              "min": 30,
+              "max": 30,
+              "optional": false
+            },
+            {
+              "id": "basilikum",
+              "role": "frisk aroma",
+              "unit": "g",
+              "form": "frisk",
+              "amount": 8,
+              "min": 4,
+              "max": 10,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Vend sauce og pasta; tilsæt parmesan, justér med kogevand og afslut med basilikum."
+          ],
+          "dependsOn": [
+            "pasta",
+            "sauce"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "rigatoni-passata",
+          "label": "Rigatoni med simret tomatsauce",
+          "identity": "adapted",
+          "replace": [
+            "sauce"
+          ],
+          "component": {
+            "id": "sauce",
+            "role": "tomatbase",
+            "equipment": [
+              "pan",
+              "stove"
+            ],
+            "needs": [
+              {
+                "id": "olie",
+                "role": "stegning/fedme",
+                "unit": "ml",
+                "form": "flydende",
+                "amount": 15,
+                "min": 15,
+                "max": 15,
+                "optional": false
+              },
+              {
+                "id": "salt",
+                "role": "saltbalance",
+                "unit": "g",
+                "form": "tør",
+                "amount": 2,
+                "min": 2,
+                "max": 2,
+                "optional": false
+              },
+              {
+                "id": "passata",
+                "role": "tomatbase",
+                "unit": "g",
+                "form": "siet",
+                "amount": 200,
+                "min": 160,
+                "max": 240,
+                "optional": false
+              },
+              {
+                "id": "hvidloeg",
+                "role": "aroma",
+                "unit": "g",
+                "form": "rå",
+                "amount": 8,
+                "min": 8,
+                "max": 8,
+                "optional": false
+              }
+            ],
+            "steps": [
+              "Sautér hvidløg og simr passata til passende konsistens."
+            ],
+            "dependsOn": [],
+            "output": {
+              "kind": "immediate-serving-component",
+              "yield": null,
+              "yieldBasis": "unknown; do not infer weight or storage"
+            }
+          },
+          "ratioRule": {
+            "from": "tomat",
+            "to": "passata",
+            "factor": 0.8,
+            "basis": "amount in the same explicitly declared catalog unit; not a nutritional or yield equivalence"
+          },
+          "reason": "Bevarer tomat som saucens base, men fjerner de bagte tomaters tekstur. Den nye titel og teknik er nødvendige.",
+          "seasonIntent": "Tomatens dokumenterede sommerpotentiale er kun en præference. Passata kan bruges hele året og får ikke friskhøstscore.",
+          "seasonEvidence": [
+            {
+              "ingredientId": "hvidloeg",
+              "profileId": "hvidloeg",
+              "scope": "group estimate; date check at planning time, no actual origin inference"
+            }
+          ],
+          "negative": {
+            "input": "Passata som rå tomattopping eller ovnbagt cherrytomat uden ændrede trin",
+            "expected": "reject",
+            "reason": "Forkert fysisk form og metode."
+          },
+          "guards": [],
+          "approval": "editorial-reviewed; not production-approved"
+        }
+      ],
+      "review": "De to varianter har samme grundidentitet, men forskellig sauce. Ikke en global tomat-til-passata-regel.",
+      "evidence": [
+        {
+          "kind": "existing-madlab-template",
+          "locator": "src/data.js#rigatoni",
+          "claim": "Baseline and directional substitution already present; reviewed here in context."
+        },
+        {
+          "kind": "editorial-review",
+          "locator": "research/RECIPE_VARIANT_REVIEW.json",
+          "claim": "Whole-dish plausibility review; not a controlled tasting study or safety validation."
+        }
+      ],
+      "processWater": [
+        {
+          "component": "pasta",
+          "purpose": "kogning",
+          "amount": null,
+          "unit": "ml"
+        }
+      ],
+      "safetyGate": "Ordinary cooking; no food-safety claim from season.",
+      "approval": "editorial-reviewed; implementation and practical review pending",
+      "sourceVersion": "r04-0.1@99297b90d4fa4799e96403337a686b5dea296c1d+legacy-ground-cumin-v1"
+    },
+    {
+      "id": "linser",
+      "name": "Citronlinser med spinat",
+      "origin": "src/data.js:linser",
+      "identity": "Levantinsk inspireret",
+      "basePortions": 2,
+      "servingScale": "ingredient amounts scale linearly initially; check equipment, pan loading, seasoning and liquid separately",
+      "components": [
+        {
+          "id": "stew",
+          "role": "bælgfrugtbase",
+          "equipment": [
+            "pot",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "olie",
+              "role": "stegning/fedme",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 15,
+              "min": 15,
+              "max": 15,
+              "optional": false
+            },
+            {
+              "id": "salt",
+              "role": "saltbalance",
+              "unit": "g",
+              "form": "tør",
+              "amount": 2,
+              "min": 2,
+              "max": 2,
+              "optional": false
+            },
+            {
+              "id": "linser",
+              "role": "bælgfrugt",
+              "unit": "g",
+              "form": "tør",
+              "amount": 150,
+              "min": 150,
+              "max": 150,
+              "optional": false
+            },
+            {
+              "id": "loeg",
+              "role": "aroma",
+              "unit": "g",
+              "form": "rå",
+              "amount": 100,
+              "min": 100,
+              "max": 100,
+              "optional": false
+            },
+            {
+              "id": "spidskommen",
+              "role": "krydderi",
+              "unit": "g",
+              "form": "stødt",
+              "amount": 3,
+              "min": 3,
+              "max": 3,
+              "optional": false,
+              "sourceForm": "tør"
+            }
+          ],
+          "steps": [
+            "Sautér løg og krydderi; tilsæt skyllede linser og vand, og simr til møre efter pakning."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "greens",
+          "role": "varmt bladgrønt",
+          "equipment": [
+            "pot"
+          ],
+          "needs": [
+            {
+              "id": "spinat",
+              "role": "bladgrønt",
+              "unit": "g",
+              "form": "rå",
+              "amount": 75,
+              "min": 60,
+              "max": 100,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Vend spinat i mod slutningen."
+          ],
+          "dependsOn": [
+            "stew"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "finish",
+          "role": "syre og cremet afslutning",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "citron",
+              "role": "syre",
+              "unit": "g",
+              "form": "rå",
+              "amount": 40,
+              "min": 40,
+              "max": 40,
+              "optional": false
+            },
+            {
+              "id": "yoghurt",
+              "role": "fedme",
+              "unit": "g",
+              "form": "fermenteret",
+              "amount": 80,
+              "min": 80,
+              "max": 80,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Smag til med citron og servér yoghurt separat eller ovenpå."
+          ],
+          "dependsOn": [
+            "greens"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "linser-groenkaal",
+          "label": "Citronlinser med grønkål",
+          "identity": "adapted",
+          "replace": [
+            "greens"
+          ],
+          "component": {
+            "id": "greens",
+            "role": "varmt bladgrønt",
+            "equipment": [
+              "pot"
+            ],
+            "needs": [
+              {
+                "id": "ing-groenkaal",
+                "role": "bladgrønt",
+                "unit": "g",
+                "form": "rå",
+                "amount": 90,
+                "min": 72,
+                "max": 120,
+                "optional": false
+              }
+            ],
+            "steps": [
+              "Fjern grove stilke, snit grønkål og kom i gryden tidligere end spinat. Kontrollér mørhed før afslutning."
+            ],
+            "dependsOn": [
+              "stew"
+            ],
+            "output": {
+              "kind": "immediate-serving-component",
+              "yield": null,
+              "yieldBasis": "unknown; do not infer weight or storage"
+            }
+          },
+          "ratioRule": {
+            "from": "spinat",
+            "to": "ing-groenkaal",
+            "factor": 1.2,
+            "basis": "amount in the same explicitly declared catalog unit; not a nutritional or yield equivalence"
+          },
+          "reason": "Robust kål kræver længere tilberedning; syre og fedme bevares. Forholdet er et redaktionelt startpunkt.",
+          "seasonIntent": "Vintergrønt; tjek grønkålsprofilens dokumenterede måneder.",
+          "seasonEvidence": [
+            {
+              "ingredientId": "ing-groenkaal",
+              "profileId": "groenkaal",
+              "scope": "group estimate; date check at planning time, no actual origin inference"
+            }
+          ],
+          "negative": {
+            "input": "Grønkål med spinatens uændrede korte tilberedning eller som direkte erstatning i rå pita",
+            "expected": "reject",
+            "reason": "Konsistens og kontekst er ikke den samme."
+          },
+          "guards": [],
+          "approval": "editorial-reviewed; not production-approved"
+        }
+      ],
+      "review": "Grønkål giver mere struktur og er plausibel i en simreret, ikke universel erstatning.",
+      "evidence": [
+        {
+          "kind": "existing-madlab-template",
+          "locator": "src/data.js#linser",
+          "claim": "Baseline template present; new alternative is a Madlab editorial hypothesis."
+        },
+        {
+          "kind": "editorial-review",
+          "locator": "research/RECIPE_VARIANT_REVIEW.json",
+          "claim": "Whole-dish plausibility review; not a controlled tasting study or safety validation."
+        }
+      ],
+      "processWater": [
+        {
+          "component": "stew",
+          "purpose": "simring",
+          "amount": 450,
+          "unit": "ml",
+          "adjustable": true
+        }
+      ],
+      "safetyGate": "No actionable food safety timing inferred.",
+      "approval": "editorial-reviewed; implementation and practical review pending",
+      "sourceVersion": "r04-0.1@99297b90d4fa4799e96403337a686b5dea296c1d+legacy-ground-cumin-v1"
+    },
+    {
+      "id": "pita",
+      "name": "Sprøde kikærter i lune pita",
+      "origin": "src/data.js:pita",
+      "identity": "Levantinsk inspireret",
+      "basePortions": 2,
+      "servingScale": "ingredient amounts scale linearly initially; check equipment, pan loading, seasoning and liquid separately",
+      "components": [
+        {
+          "id": "filling",
+          "role": "bælgfrugtfyld",
+          "equipment": [
+            "pan",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "olie",
+              "role": "stegning/fedme",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 15,
+              "min": 15,
+              "max": 15,
+              "optional": false
+            },
+            {
+              "id": "salt",
+              "role": "saltbalance",
+              "unit": "g",
+              "form": "tør",
+              "amount": 2,
+              "min": 2,
+              "max": 2,
+              "optional": false
+            },
+            {
+              "id": "kikaert",
+              "role": "bælgfrugtfyld",
+              "unit": "g",
+              "form": "drænet",
+              "amount": 240,
+              "min": 200,
+              "max": 280,
+              "optional": false
+            },
+            {
+              "id": "spidskommen",
+              "role": "krydderi",
+              "unit": "g",
+              "form": "stødt",
+              "amount": 3,
+              "min": 3,
+              "max": 3,
+              "optional": false,
+              "sourceForm": "tør"
+            }
+          ],
+          "steps": [
+            "Dup de drænede kikærter og steg dem til ønsket overflade."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "bread",
+          "role": "brødbase",
+          "equipment": [
+            "stove-or-oven"
+          ],
+          "needs": [
+            {
+              "id": "pita",
+              "role": "brød",
+              "unit": "g",
+              "form": "bagt",
+              "amount": 160,
+              "min": 160,
+              "max": 160,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Lun efter pakningen."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "sauce",
+          "role": "kold sauce",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "citron",
+              "role": "syre",
+              "unit": "g",
+              "form": "rå",
+              "amount": 40,
+              "min": 40,
+              "max": 40,
+              "optional": false
+            },
+            {
+              "id": "yoghurt",
+              "role": "fedme",
+              "unit": "g",
+              "form": "fermenteret",
+              "amount": 100,
+              "min": 100,
+              "max": 100,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Rør citron og yoghurt."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "assembly",
+          "role": "frisk komponent og samling",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "spinat",
+              "role": "frisk bladgrønt",
+              "unit": "g",
+              "form": "rå",
+              "amount": 60,
+              "min": 60,
+              "max": 60,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Saml de lune brød med fyld, grønt og sauce."
+          ],
+          "dependsOn": [
+            "filling",
+            "bread",
+            "sauce"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "pita-boenne",
+          "label": "Pita med krydrede hvide bønner",
+          "identity": "adapted",
+          "replace": [
+            "filling"
+          ],
+          "component": {
+            "id": "filling",
+            "role": "bælgfrugtfyld",
+            "equipment": [
+              "pan",
+              "stove"
+            ],
+            "needs": [
+              {
+                "id": "olie",
+                "role": "stegning/fedme",
+                "unit": "ml",
+                "form": "flydende",
+                "amount": 15,
+                "min": 15,
+                "max": 15,
+                "optional": false
+              },
+              {
+                "id": "salt",
+                "role": "saltbalance",
+                "unit": "g",
+                "form": "tør",
+                "amount": 2,
+                "min": 2,
+                "max": 2,
+                "optional": false
+              },
+              {
+                "id": "boenne",
+                "role": "bælgfrugtfyld",
+                "unit": "g",
+                "form": "drænet",
+                "amount": 240,
+                "min": 200,
+                "max": 280,
+                "optional": false
+              },
+              {
+                "id": "spidskommen",
+                "role": "krydderi",
+                "unit": "g",
+                "form": "stødt",
+                "amount": 3,
+                "min": 3,
+                "max": 3,
+                "optional": false,
+                "sourceForm": "tør"
+              }
+            ],
+            "steps": [
+              "Brug drænede, færdigtilberedte bønner og varm skånsomt efter produktanvisning; undgå at kræve kikærternes sprødhed."
+            ],
+            "dependsOn": [],
+            "output": {
+              "kind": "immediate-serving-component",
+              "yield": null,
+              "yieldBasis": "unknown; do not infer weight or storage"
+            }
+          },
+          "ratioRule": {
+            "from": "kikaert",
+            "to": "boenne",
+            "factor": 1,
+            "basis": "amount in the same explicitly declared catalog unit; not a nutritional or yield equivalence"
+          },
+          "reason": "Samme fyldrolle, anden struktur. Titel skal ikke love sprøde kikærter.",
+          "seasonIntent": "Ikke en friskhøstvariant; begge drænede varer er sæsonneutrale.",
+          "seasonEvidence": [],
+          "negative": {
+            "input": "Tørre hvide bønner med samme gram og tid som drænede bønner",
+            "expected": "reject",
+            "reason": "Uens form og spiselig basis; separat dokumenteret tilberedning kræves."
+          },
+          "guards": [
+            "Kun færdigtilberedte bønner med verificeret produktform; drænet alene er ikke bevis."
+          ],
+          "approval": "editorial-reviewed; not production-approved"
+        }
+      ],
+      "review": "Eksisterende regel bevares i sin snævre kontekst.",
+      "evidence": [
+        {
+          "kind": "existing-madlab-template",
+          "locator": "src/data.js#pita",
+          "claim": "Baseline and directional substitution already present; reviewed here in context."
+        },
+        {
+          "kind": "editorial-review",
+          "locator": "research/RECIPE_VARIANT_REVIEW.json",
+          "claim": "Whole-dish plausibility review; not a controlled tasting study or safety validation."
+        }
+      ],
+      "processWater": [],
+      "safetyGate": "Review actual ready-to-eat legume label before enabling.",
+      "approval": "editorial-reviewed; implementation and practical review pending",
+      "sourceVersion": "r04-0.1@99297b90d4fa4799e96403337a686b5dea296c1d+legacy-ground-cumin-v1"
+    },
+    {
+      "id": "misoris",
+      "name": "Misoris med gyldne svampe",
+      "origin": "src/data.js:misoris",
+      "identity": "Japansk inspireret",
+      "basePortions": 2,
+      "servingScale": "ingredient amounts scale linearly initially; check equipment, pan loading, seasoning and liquid separately",
+      "components": [
+        {
+          "id": "rice",
+          "role": "stivelsesbase",
+          "equipment": [
+            "pot",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "ris",
+              "role": "stivelse",
+              "unit": "g",
+              "form": "tør",
+              "amount": 150,
+              "min": 150,
+              "max": 150,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Kog ris efter pakningen."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "mushroom",
+          "role": "umami-komponent",
+          "equipment": [
+            "pan",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "olie",
+              "role": "stegning/fedme",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 15,
+              "min": 15,
+              "max": 15,
+              "optional": false
+            },
+            {
+              "id": "salt",
+              "role": "saltbalance",
+              "unit": "g",
+              "form": "tør",
+              "amount": 2,
+              "min": 2,
+              "max": 2,
+              "optional": false
+            },
+            {
+              "id": "svamp",
+              "role": "umami/tekstur",
+              "unit": "g",
+              "form": "rå",
+              "amount": 250,
+              "min": 250,
+              "max": 250,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Brun de skiveskårne svampe."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "vegetables",
+          "role": "varmt grønt",
+          "equipment": [
+            "pan"
+          ],
+          "needs": [
+            {
+              "id": "spinat",
+              "role": "grønt",
+              "unit": "g",
+              "form": "rå",
+              "amount": 75,
+              "min": 60,
+              "max": 100,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Vend spinat i mod slutningen."
+          ],
+          "dependsOn": [
+            "mushroom"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "finish",
+          "role": "miso og topping",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "miso",
+              "role": "salt/umami",
+              "unit": "g",
+              "form": "pasta",
+              "amount": 24,
+              "min": 24,
+              "max": 24,
+              "optional": false
+            },
+            {
+              "id": "sesam",
+              "role": "tekstur/aroma",
+              "unit": "g",
+              "form": "tør",
+              "amount": 10,
+              "min": 10,
+              "max": 10,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Rør miso ud i lidt varmt vand og saml med ris, grønt og svampe; afslut med sesam."
+          ],
+          "dependsOn": [
+            "rice",
+            "vegetables"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "misoris-asparges",
+          "label": "Misoris med svampe og grønne asparges",
+          "identity": "adapted",
+          "replace": [
+            "vegetables"
+          ],
+          "component": {
+            "id": "vegetables",
+            "role": "varmt grønt",
+            "equipment": [
+              "pan",
+              "stove"
+            ],
+            "needs": [
+              {
+                "id": "ing-asparges-groen",
+                "role": "grøntsagskomponent",
+                "unit": "g",
+                "form": "rå",
+                "amount": 120,
+                "min": 96,
+                "max": 160,
+                "optional": false
+              }
+            ],
+            "steps": [
+              "Skær asparges og steg separat til ønsket mørhed, vend dem sammen med svampene."
+            ],
+            "dependsOn": [
+              "mushroom"
+            ],
+            "output": {
+              "kind": "immediate-serving-component",
+              "yield": null,
+              "yieldBasis": "unknown; do not infer weight or storage"
+            }
+          },
+          "ratioRule": {
+            "from": "spinat",
+            "to": "ing-asparges-groen",
+            "factor": 1.6,
+            "basis": "amount in the same explicitly declared catalog unit; not a nutritional or yield equivalence"
+          },
+          "reason": "Asparges er en anden varm grøntsagskomponent, ikke bladgrønt. Miso, ris og svampe bevarer rettens balance.",
+          "seasonIntent": "Forårsvariant; aspargesprofil gælder som gruppeestimat.",
+          "seasonEvidence": [
+            {
+              "ingredientId": "ing-asparges-groen",
+              "profileId": "asparges",
+              "scope": "group estimate; date check at planning time, no actual origin inference"
+            }
+          ],
+          "negative": {
+            "input": "Asparges erstatter miso",
+            "expected": "reject",
+            "reason": "Grøntsagsrolle kan ikke opfylde misoens salt-/umamifunktion."
+          },
+          "guards": [],
+          "approval": "editorial-reviewed; not production-approved"
+        }
+      ],
+      "review": "Mængde er et forslag til grønt tilbehør, ikke identisk ernæring eller udbytte.",
+      "evidence": [
+        {
+          "kind": "existing-madlab-template",
+          "locator": "src/data.js#misoris",
+          "claim": "Baseline template present; new alternative is a Madlab editorial hypothesis."
+        },
+        {
+          "kind": "editorial-review",
+          "locator": "research/RECIPE_VARIANT_REVIEW.json",
+          "claim": "Whole-dish plausibility review; not a controlled tasting study or safety validation."
+        }
+      ],
+      "processWater": [
+        {
+          "component": "rice",
+          "purpose": "kogning",
+          "amount": null,
+          "unit": "ml"
+        },
+        {
+          "component": "finish",
+          "purpose": "opløse miso",
+          "amount": null,
+          "unit": "ml"
+        }
+      ],
+      "safetyGate": "Ordinary cooking; rice handling and leftovers require separate safety rules.",
+      "approval": "editorial-reviewed; implementation and practical review pending",
+      "sourceVersion": "r04-0.1@99297b90d4fa4799e96403337a686b5dea296c1d+legacy-ground-cumin-v1"
+    },
+    {
+      "id": "ris",
+      "name": "Tomatris med kikærter og citron",
+      "origin": "src/data.js:ris",
+      "identity": "Levantinsk inspireret",
+      "basePortions": 2,
+      "servingScale": "ingredient amounts scale linearly initially; check equipment, pan loading, seasoning and liquid separately",
+      "components": [
+        {
+          "id": "rice-sauce",
+          "role": "ris og tomatbase",
+          "equipment": [
+            "pot",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "olie",
+              "role": "stegning/fedme",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 15,
+              "min": 15,
+              "max": 15,
+              "optional": false
+            },
+            {
+              "id": "salt",
+              "role": "saltbalance",
+              "unit": "g",
+              "form": "tør",
+              "amount": 2,
+              "min": 2,
+              "max": 2,
+              "optional": false
+            },
+            {
+              "id": "ris",
+              "role": "stivelse",
+              "unit": "g",
+              "form": "tør",
+              "amount": 150,
+              "min": 150,
+              "max": 150,
+              "optional": false
+            },
+            {
+              "id": "passata",
+              "role": "tomatbase",
+              "unit": "g",
+              "form": "siet",
+              "amount": 250,
+              "min": 250,
+              "max": 250,
+              "optional": false
+            },
+            {
+              "id": "loeg",
+              "role": "aroma",
+              "unit": "g",
+              "form": "rå",
+              "amount": 100,
+              "min": 100,
+              "max": 100,
+              "optional": false
+            },
+            {
+              "id": "spidskommen",
+              "role": "krydderi",
+              "unit": "g",
+              "form": "stødt",
+              "amount": 3,
+              "min": 3,
+              "max": 3,
+              "optional": false,
+              "sourceForm": "tør"
+            }
+          ],
+          "steps": [
+            "Sautér løg og krydderi; simr ris med passata og justér vand efter pakning og konsistens."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "legumes",
+          "role": "bælgfrugtfyld",
+          "equipment": [
+            "pot"
+          ],
+          "needs": [
+            {
+              "id": "kikaert",
+              "role": "bælgfrugt",
+              "unit": "g",
+              "form": "drænet",
+              "amount": 240,
+              "min": 200,
+              "max": 280,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Vend de drænede, færdigtilberedte kikærter i og varm igennem."
+          ],
+          "dependsOn": [
+            "rice-sauce"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "finish",
+          "role": "syre",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "citron",
+              "role": "syre",
+              "unit": "g",
+              "form": "rå",
+              "amount": 40,
+              "min": 40,
+              "max": 40,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Smag til med citron."
+          ],
+          "dependsOn": [
+            "legumes"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "ris-kidneyboenne",
+          "label": "Tomatris med kidneybønner og citron",
+          "identity": "adapted",
+          "replace": [
+            "legumes"
+          ],
+          "component": {
+            "id": "legumes",
+            "role": "bælgfrugtfyld",
+            "equipment": [
+              "pot"
+            ],
+            "needs": [
+              {
+                "id": "ing-kidneyboenner-draenet",
+                "role": "bælgfrugt",
+                "unit": "g",
+                "form": "drænet",
+                "amount": 240,
+                "min": 200,
+                "max": 280,
+                "optional": false
+              }
+            ],
+            "steps": [
+              "Vend drænede, færdigtilberedte dåsebønner i mod slutningen efter produktanvisning."
+            ],
+            "dependsOn": [
+              "rice-sauce"
+            ],
+            "output": {
+              "kind": "immediate-serving-component",
+              "yield": null,
+              "yieldBasis": "unknown; do not infer weight or storage"
+            }
+          },
+          "ratioRule": {
+            "from": "kikaert",
+            "to": "ing-kidneyboenner-draenet",
+            "factor": 1,
+            "basis": "amount in the same explicitly declared catalog unit; not a nutritional or yield equivalence"
+          },
+          "reason": "Bevarer mæthedsrolle; anden tekstur og identitet. Brug kun verificeret færdigtilberedt form.",
+          "seasonIntent": "Ikke friskhøst; ingen sæsonbonus for konserves.",
+          "seasonEvidence": [],
+          "negative": {
+            "input": "Rå eller tørre kidneybønner bruges direkte",
+            "expected": "reject",
+            "reason": "Forkert behandling og sikkerhedsstatus."
+          },
+          "guards": [
+            "Produktets tilberedningsstatus skal være kendt; form drænet er utilstrækkelig."
+          ],
+          "approval": "editorial-reviewed; not production-approved"
+        }
+      ],
+      "review": "Forslag til ny variant, ikke eksisterende substitutionsregel.",
+      "evidence": [
+        {
+          "kind": "existing-madlab-template",
+          "locator": "src/data.js#ris",
+          "claim": "Baseline template present; new alternative is a Madlab editorial hypothesis."
+        },
+        {
+          "kind": "editorial-review",
+          "locator": "research/RECIPE_VARIANT_REVIEW.json",
+          "claim": "Whole-dish plausibility review; not a controlled tasting study or safety validation."
+        }
+      ],
+      "processWater": [
+        {
+          "component": "rice-sauce",
+          "purpose": "simring",
+          "amount": null,
+          "unit": "ml"
+        }
+      ],
+      "safetyGate": "Requires verified prepared bean product; no dry-bean procedure in this reference.",
+      "approval": "editorial-reviewed; implementation and practical review pending",
+      "sourceVersion": "r04-0.1@99297b90d4fa4799e96403337a686b5dea296c1d+legacy-ground-cumin-v1"
+    },
+    {
+      "id": "boenner",
+      "name": "Hvide bønner med tomat og squash",
+      "origin": "src/data.js:boenner",
+      "identity": "Italiensk inspireret",
+      "basePortions": 2,
+      "servingScale": "ingredient amounts scale linearly initially; check equipment, pan loading, seasoning and liquid separately",
+      "components": [
+        {
+          "id": "vegetables",
+          "role": "varmt grønt",
+          "equipment": [
+            "pan",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "olie",
+              "role": "stegning",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 15,
+              "min": 15,
+              "max": 15,
+              "optional": false
+            },
+            {
+              "id": "squash",
+              "role": "grøntsagskomponent",
+              "unit": "g",
+              "form": "rå",
+              "amount": 300,
+              "min": 240,
+              "max": 360,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Steg squash i tern til ønsket farve."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "stew",
+          "role": "tomatsauce med bælgfrugt",
+          "equipment": [
+            "pan",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "boenne",
+              "role": "bælgfrugt",
+              "unit": "g",
+              "form": "drænet",
+              "amount": 240,
+              "min": 240,
+              "max": 240,
+              "optional": false
+            },
+            {
+              "id": "passata",
+              "role": "tomatbase",
+              "unit": "g",
+              "form": "siet",
+              "amount": 250,
+              "min": 250,
+              "max": 250,
+              "optional": false
+            },
+            {
+              "id": "hvidloeg",
+              "role": "aroma",
+              "unit": "g",
+              "form": "rå",
+              "amount": 8,
+              "min": 8,
+              "max": 8,
+              "optional": false
+            },
+            {
+              "id": "salt",
+              "role": "saltbalance",
+              "unit": "g",
+              "form": "tør",
+              "amount": 2,
+              "min": 2,
+              "max": 2,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Tilsæt hvidløg, passata og salt; lad saucen samle sig og varm færdigtilberedte bønner igennem."
+          ],
+          "dependsOn": [
+            "vegetables"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "finish",
+          "role": "brød og aroma",
+          "equipment": [
+            "stove-or-oven"
+          ],
+          "needs": [
+            {
+              "id": "basilikum",
+              "role": "frisk aroma",
+              "unit": "g",
+              "form": "frisk",
+              "amount": 8,
+              "min": 4,
+              "max": 10,
+              "optional": false
+            },
+            {
+              "id": "pita",
+              "role": "brød",
+              "unit": "g",
+              "form": "bagt",
+              "amount": 160,
+              "min": 160,
+              "max": 160,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Lun brødet efter pakningen og afslut med basilikum."
+          ],
+          "dependsOn": [
+            "stew"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "boenner-hokkaido",
+          "label": "Hvide bønner med tomat og hokkaido",
+          "identity": "adapted",
+          "replace": [
+            "vegetables"
+          ],
+          "component": {
+            "id": "vegetables",
+            "role": "varmt grønt",
+            "equipment": [
+              "oven",
+              "oven-safe-dish"
+            ],
+            "needs": [
+              {
+                "id": "olie",
+                "role": "stegning",
+                "unit": "ml",
+                "form": "flydende",
+                "amount": 15,
+                "min": 15,
+                "max": 15,
+                "optional": false
+              },
+              {
+                "id": "ing-hokkaido",
+                "role": "grøntsagskomponent",
+                "unit": "g",
+                "form": "rå",
+                "amount": 300,
+                "min": 240,
+                "max": 360,
+                "optional": false
+              }
+            ],
+            "steps": [
+              "Skær hokkaido i mindre tern, bag separat til mørhed, tilsæt til tomatsauce; justér væske efter konsistens."
+            ],
+            "dependsOn": [],
+            "output": {
+              "kind": "immediate-serving-component",
+              "yield": null,
+              "yieldBasis": "unknown; do not infer weight or storage"
+            }
+          },
+          "ratioRule": {
+            "from": "squash",
+            "to": "ing-hokkaido",
+            "factor": 1,
+            "basis": "amount in the same explicitly declared catalog unit; not a nutritional or yield equivalence"
+          },
+          "reason": "Sødere og fastere grøntsag; tomatbasen bevares, og teknik ændres.",
+          "seasonIntent": "Efterårs- og lagerpotentiale; hokkaidoens profil er vejledende.",
+          "seasonEvidence": [
+            {
+              "ingredientId": "ing-hokkaido",
+              "profileId": "hokkaido",
+              "scope": "group estimate; date check at planning time, no actual origin inference"
+            }
+          ],
+          "negative": {
+            "input": "Hokkaido erstatter både passata og squash uden særskilt sauce",
+            "expected": "reject",
+            "reason": "Tomatens rolle som syrlig væskebase fjernes."
+          },
+          "guards": [],
+          "approval": "editorial-reviewed; not production-approved"
+        }
+      ],
+      "review": "Alternativet kræver ovn; hvis ingen ovn, kan en senere gennemgået pandevariant være et særskilt valg, ikke automatisk fallback.",
+      "evidence": [
+        {
+          "kind": "existing-madlab-template",
+          "locator": "src/data.js#boenner",
+          "claim": "Baseline template present; new alternative is a Madlab editorial hypothesis."
+        },
+        {
+          "kind": "editorial-review",
+          "locator": "research/RECIPE_VARIANT_REVIEW.json",
+          "claim": "Whole-dish plausibility review; not a controlled tasting study or safety validation."
+        }
+      ],
+      "processWater": [],
+      "safetyGate": "Ordinary cooking; verify ready-to-eat beans.",
+      "approval": "editorial-reviewed; implementation and practical review pending",
+      "sourceVersion": "r04-0.1@99297b90d4fa4799e96403337a686b5dea296c1d+legacy-ground-cumin-v1"
+    },
+    {
+      "id": "draft-gochujang-bowl",
+      "name": "Gochujang-kylling med ris og sommergrønt",
+      "origin": "editorial:new",
+      "identity": "Koreansk inspireret fusion",
+      "basePortions": 2,
+      "servingScale": "ingredient amounts scale linearly initially; check equipment, pan loading, seasoning and liquid separately",
+      "components": [
+        {
+          "id": "rice",
+          "role": "stivelsesbase",
+          "equipment": [
+            "pot",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "ris",
+              "role": "stivelse",
+              "unit": "g",
+              "form": "tør",
+              "amount": 150,
+              "min": 150,
+              "max": 150,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Kog ris efter pakningen."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "chicken",
+          "role": "protein og glaze",
+          "equipment": [
+            "pan",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "ing-kyllingebryst",
+              "role": "protein",
+              "unit": "g",
+              "form": "rå",
+              "amount": 300,
+              "min": 280,
+              "max": 340,
+              "optional": false
+            },
+            {
+              "id": "olie",
+              "role": "stegning",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 10,
+              "min": 10,
+              "max": 10,
+              "optional": false
+            },
+            {
+              "id": "ing-gochujang",
+              "role": "krydret fermenteret sauce",
+              "unit": "g",
+              "form": "forarbejdet",
+              "amount": 25,
+              "min": 15,
+              "max": 30,
+              "optional": false
+            },
+            {
+              "id": "ing-sojasauce-lys",
+              "role": "salt/umami",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 12,
+              "min": 8,
+              "max": 15,
+              "optional": false
+            },
+            {
+              "id": "ing-ingefaer",
+              "role": "aroma",
+              "unit": "g",
+              "form": "rå",
+              "amount": 8,
+              "min": 8,
+              "max": 8,
+              "optional": false
+            },
+            {
+              "id": "hvidloeg",
+              "role": "aroma",
+              "unit": "g",
+              "form": "rå",
+              "amount": 6,
+              "min": 6,
+              "max": 6,
+              "optional": false
+            },
+            {
+              "id": "ing-lime",
+              "role": "syre",
+              "unit": "g",
+              "form": "rå",
+              "amount": 20,
+              "min": 20,
+              "max": 20,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Hold rå kylling og serveringskomponenter adskilt. Tilbered kylling efter verificeret, gældende sikker procedure; saml med frisktilberedt glaze. Rå kontaktmarinade genbruges ikke som ubehandlet sauce."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "vegetables",
+          "role": "grøntsagskomponent",
+          "equipment": [
+            "pan",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "ing-agurk",
+              "role": "frisk sprødhed",
+              "unit": "g",
+              "form": "rå",
+              "amount": 120,
+              "min": 90,
+              "max": 150,
+              "optional": false
+            },
+            {
+              "id": "squash",
+              "role": "varmt grønt",
+              "unit": "g",
+              "form": "rå",
+              "amount": 180,
+              "min": 150,
+              "max": 210,
+              "optional": false
+            },
+            {
+              "id": "olie",
+              "role": "stegning",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 5,
+              "min": 5,
+              "max": 5,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Steg squash separat og servér agurk frisk."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "finish",
+          "role": "samling",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "sesam",
+              "role": "topping",
+              "unit": "g",
+              "form": "tør",
+              "amount": 8,
+              "min": 0,
+              "max": 10,
+              "optional": true
+            }
+          ],
+          "steps": [
+            "Servér komponenterne sammen; sesam er valgfrit og kræver allergen-/præferencekontrol."
+          ],
+          "dependsOn": [
+            "rice",
+            "chicken",
+            "vegetables"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "bowl-winter",
+          "label": "Gochujang-kylling med ris, kål og gulerod",
+          "identity": "adapted",
+          "replace": [
+            "vegetables"
+          ],
+          "component": {
+            "id": "vegetables",
+            "role": "grøntsagskomponent",
+            "equipment": [
+              "pan",
+              "stove"
+            ],
+            "needs": [
+              {
+                "id": "ing-hvidkaal",
+                "role": "varmt grønt",
+                "unit": "g",
+                "form": "rå",
+                "amount": 180,
+                "min": 150,
+                "max": 210,
+                "optional": false
+              },
+              {
+                "id": "ing-gulerod",
+                "role": "varmt grønt",
+                "unit": "g",
+                "form": "rå",
+                "amount": 120,
+                "min": 90,
+                "max": 150,
+                "optional": false
+              },
+              {
+                "id": "olie",
+                "role": "stegning",
+                "unit": "ml",
+                "form": "flydende",
+                "amount": 5,
+                "min": 5,
+                "max": 5,
+                "optional": false
+              }
+            ],
+            "steps": [
+              "Snit kål og gulerod, steg til ønsket konsistens, servér separat."
+            ],
+            "dependsOn": [],
+            "output": {
+              "kind": "immediate-serving-component",
+              "yield": null,
+              "yieldBasis": "unknown; do not infer weight or storage"
+            }
+          },
+          "ratioRule": null,
+          "reason": "Udskift hele grøntsagskomponenten, ikke uafhængige 1:1-regler; beholder glaze, protein og ris.",
+          "seasonIntent": "Vinterpotentiale: kål og gulerod fra dokumenterede lagermåneder eller høst, oprindelse ukendt.",
+          "seasonEvidence": [
+            {
+              "ingredientId": "ing-hvidkaal",
+              "profileId": "hvidkaal",
+              "scope": "group estimate; date check at planning time, no actual origin inference"
+            },
+            {
+              "ingredientId": "ing-gulerod",
+              "profileId": "gulerod",
+              "scope": "group estimate; date check at planning time, no actual origin inference"
+            }
+          ],
+          "negative": {
+            "input": "Erstat kylling eller ris med kål for at få højere sæsonscore",
+            "expected": "reject",
+            "reason": "Protein-/stivelsesroller og ernæringskrav ændres."
+          },
+          "guards": [
+            "Sikkerhedsreview af kyllingeproces og adskillelse fra serveringsgrønt kræves før aktivering."
+          ],
+          "approval": "editorial-reviewed; not production-approved"
+        }
+      ],
+      "review": "En original Madlab-fusion; ingen traditionel koreansk identitet påstås. Konkrete tilberedningsparametre skal valideres.",
+      "evidence": [
+        {
+          "kind": "editorial-original",
+          "locator": "research/RECIPE_VARIANT_REVIEW.json",
+          "claim": "Original draft recipe architecture; not a sourced traditional recipe, cooked test or quantitative taste claim."
+        }
+      ],
+      "processWater": [
+        {
+          "component": "rice",
+          "purpose": "kogning",
+          "amount": null,
+          "unit": "ml"
+        }
+      ],
+      "safetyGate": "Safety-gated: poultry; no automated instructions or time-temperature schedule until reviewed.",
+      "approval": "editorial-reviewed; implementation and practical review pending",
+      "sourceVersion": "r04-0.1@99297b90d4fa4799e96403337a686b5dea296c1d+legacy-ground-cumin-v1"
+    },
+    {
+      "id": "draft-chickpea-salad",
+      "name": "Græsk inspireret kikærtesalat",
+      "origin": "editorial:new",
+      "identity": "Græsk inspireret tilpasning",
+      "basePortions": 2,
+      "servingScale": "ingredient amounts scale linearly initially; check equipment, pan loading, seasoning and liquid separately",
+      "components": [
+        {
+          "id": "protein",
+          "role": "bælgfrugt og ost",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "kikaert",
+              "role": "bælgfrugt",
+              "unit": "g",
+              "form": "drænet",
+              "amount": 240,
+              "min": 240,
+              "max": 240,
+              "optional": false
+            },
+            {
+              "id": "ing-feta",
+              "role": "salt/fedme",
+              "unit": "g",
+              "form": "forarbejdet",
+              "amount": 80,
+              "min": 60,
+              "max": 100,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Brug færdigtilberedte drænede kikærter og feta."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "vegetables",
+          "role": "sprød og saftig komponent",
+          "equipment": [
+            "knife"
+          ],
+          "needs": [
+            {
+              "id": "ing-agurk",
+              "role": "sprødhed",
+              "unit": "g",
+              "form": "rå",
+              "amount": 180,
+              "min": 150,
+              "max": 210,
+              "optional": false
+            },
+            {
+              "id": "tomat",
+              "role": "saft/syre",
+              "unit": "g",
+              "form": "rå",
+              "amount": 150,
+              "min": 120,
+              "max": 180,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Skær grønt."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "dressing",
+          "role": "syre/fedt",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "citron",
+              "role": "syre",
+              "unit": "g",
+              "form": "rå",
+              "amount": 35,
+              "min": 25,
+              "max": 45,
+              "optional": false
+            },
+            {
+              "id": "olie",
+              "role": "fedme",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 15,
+              "min": 10,
+              "max": 20,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Vend citron og olie med grøntsager."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "finish",
+          "role": "samling",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "ing-persille-bredbladet",
+              "role": "aroma",
+              "unit": "g",
+              "form": "frisk",
+              "amount": 10,
+              "min": 0,
+              "max": 15,
+              "optional": true
+            }
+          ],
+          "steps": [
+            "Bland med kikærter og feta; persille er valgfri."
+          ],
+          "dependsOn": [
+            "protein",
+            "vegetables",
+            "dressing"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "salad-winter",
+          "label": "Græsk inspireret kikærtesalat med kål og gulerod",
+          "identity": "adapted",
+          "replace": [
+            "vegetables"
+          ],
+          "component": {
+            "id": "vegetables",
+            "role": "sprød komponent",
+            "equipment": [
+              "knife",
+              "grater"
+            ],
+            "needs": [
+              {
+                "id": "ing-hvidkaal",
+                "role": "sprødhed",
+                "unit": "g",
+                "form": "rå",
+                "amount": 180,
+                "min": 150,
+                "max": 210,
+                "optional": false
+              },
+              {
+                "id": "ing-gulerod",
+                "role": "sprødhed/sødme",
+                "unit": "g",
+                "form": "rå",
+                "amount": 100,
+                "min": 80,
+                "max": 120,
+                "optional": false
+              }
+            ],
+            "steps": [
+              "Snit kål fint, riv gulerod. Vend med dressing og justér syre efter smag; ingen tomatsaft forventes."
+            ],
+            "dependsOn": [],
+            "output": {
+              "kind": "immediate-serving-component",
+              "yield": null,
+              "yieldBasis": "unknown; do not infer weight or storage"
+            }
+          },
+          "ratioRule": null,
+          "reason": "Kål og gulerod giver ny struktur; feta, citron og olie bevarer retning. Ny titel som kålsalat, ikke horiatiki.",
+          "seasonIntent": "Dokumenteret vinterlagerpotentiale; agurk og tomat er sommer-drivhuspotentiale.",
+          "seasonEvidence": [
+            {
+              "ingredientId": "ing-hvidkaal",
+              "profileId": "hvidkaal",
+              "scope": "group estimate; date check at planning time, no actual origin inference"
+            },
+            {
+              "ingredientId": "ing-gulerod",
+              "profileId": "gulerod",
+              "scope": "group estimate; date check at planning time, no actual origin inference"
+            }
+          ],
+          "negative": {
+            "input": "Behold autentisk horiatiki-label efter fjernelse af tomat og agurk",
+            "expected": "reject",
+            "reason": "Retten skifter kulinarisk identitet."
+          },
+          "guards": [],
+          "approval": "editorial-reviewed; not production-approved"
+        }
+      ],
+      "review": "Original, græsk inspireret salat; ingen påstand om traditionel opskrift. Mængdeintervaller kulinariske startpunkter.",
+      "evidence": [
+        {
+          "kind": "editorial-original",
+          "locator": "research/RECIPE_VARIANT_REVIEW.json",
+          "claim": "Original draft recipe architecture; not a sourced traditional recipe, cooked test or quantitative taste claim."
+        }
+      ],
+      "processWater": [],
+      "safetyGate": "Ordinary hygiene and prepared product checks required.",
+      "approval": "editorial-reviewed; implementation and practical review pending",
+      "sourceVersion": "r04-0.1@99297b90d4fa4799e96403337a686b5dea296c1d+legacy-ground-cumin-v1"
+    },
+    {
+      "id": "draft-tofu-curry",
+      "name": "Thai-inspireret rød karry med tofu og broccoli",
+      "origin": "editorial:new",
+      "identity": "Thai-inspireret tilpasning",
+      "basePortions": 2,
+      "servingScale": "ingredient amounts scale linearly initially; check equipment, pan loading, seasoning and liquid separately",
+      "components": [
+        {
+          "id": "rice",
+          "role": "stivelsesbase",
+          "equipment": [
+            "pot",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "ing-basmatiris",
+              "role": "stivelse",
+              "unit": "g",
+              "form": "tør",
+              "amount": 150,
+              "min": 150,
+              "max": 150,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Kog ris efter pakningen."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "curry",
+          "role": "karrysauce og protein",
+          "equipment": [
+            "pot",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "ing-tofu-fast",
+              "role": "protein",
+              "unit": "g",
+              "form": "forarbejdet",
+              "amount": 250,
+              "min": 200,
+              "max": 300,
+              "optional": false
+            },
+            {
+              "id": "ing-kokosmaelk-konserves",
+              "role": "væskebase/fedme",
+              "unit": "g",
+              "form": "forarbejdet",
+              "amount": 300,
+              "min": 300,
+              "max": 300,
+              "optional": false
+            },
+            {
+              "id": "ing-karrypasta-roed",
+              "role": "aroma/styrke",
+              "unit": "g",
+              "form": "forarbejdet",
+              "amount": 25,
+              "min": 10,
+              "max": 30,
+              "optional": false
+            },
+            {
+              "id": "olie",
+              "role": "stegning",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 8,
+              "min": 8,
+              "max": 8,
+              "optional": false
+            },
+            {
+              "id": "ing-lime",
+              "role": "syre",
+              "unit": "g",
+              "form": "rå",
+              "amount": 20,
+              "min": 20,
+              "max": 20,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Rør karrypasta i saucen og tilbered tofu efter pakningen; produktets styrke og allergener skal være kendt. Afslut med lime."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "vegetables",
+          "role": "varmt grønt",
+          "equipment": [
+            "pot"
+          ],
+          "needs": [
+            {
+              "id": "ing-broccoli",
+              "role": "grøntsagskomponent",
+              "unit": "g",
+              "form": "rå",
+              "amount": 200,
+              "min": 160,
+              "max": 240,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Del broccoli i buketter og lad den blive mør i saucen."
+          ],
+          "dependsOn": [
+            "curry"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "finish",
+          "role": "servering",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "ing-koriander-frisk",
+              "role": "frisk aroma",
+              "unit": "g",
+              "form": "frisk",
+              "amount": 8,
+              "min": 0,
+              "max": 12,
+              "optional": true
+            }
+          ],
+          "steps": [
+            "Servér med ris og eventuelt koriander."
+          ],
+          "dependsOn": [
+            "rice",
+            "vegetables"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "tofu-curry-blomkaal",
+          "label": "Thai-inspireret rød karry med tofu og blomkål",
+          "identity": "adapted",
+          "replace": [
+            "vegetables"
+          ],
+          "component": {
+            "id": "vegetables",
+            "role": "varmt grønt",
+            "equipment": [
+              "pot"
+            ],
+            "needs": [
+              {
+                "id": "ing-blomkaal",
+                "role": "grøntsagskomponent",
+                "unit": "g",
+                "form": "rå",
+                "amount": 200,
+                "min": 160,
+                "max": 240,
+                "optional": false
+              }
+            ],
+            "steps": [
+              "Del blomkål i mindre buketter; simr til mørhed og justér væske. Timing er ikke identisk med broccoli."
+            ],
+            "dependsOn": [
+              "curry"
+            ],
+            "output": {
+              "kind": "immediate-serving-component",
+              "yield": null,
+              "yieldBasis": "unknown; do not infer weight or storage"
+            }
+          },
+          "ratioRule": {
+            "from": "ing-broccoli",
+            "to": "ing-blomkaal",
+            "factor": 1,
+            "basis": "amount in the same explicitly declared catalog unit; not a nutritional or yield equivalence"
+          },
+          "reason": "Bevarer grøntsagsfunktion, men konsistens og tilberedning ændres. Karrypasta og kokosmælk er selvstændige funktioner.",
+          "seasonIntent": "Begge har dokumenteret sommer-/efterårspotentiale; ingen falsk sæsonfordel mellem dem.",
+          "seasonEvidence": [
+            {
+              "ingredientId": "ing-blomkaal",
+              "profileId": "blomkaal",
+              "scope": "group estimate; date check at planning time, no actual origin inference"
+            }
+          ],
+          "negative": {
+            "input": "Blomkål erstatter karrypasta, fordi de begge er grøntsagsrelaterede",
+            "expected": "reject",
+            "reason": "Aromatisk, stærk saucebase forsvinder."
+          },
+          "guards": [
+            "Karrypasta kan indeholde fisk/skaldyr eller andre allergener; læs produktdata før vegetar-/allergenclaim."
+          ],
+          "approval": "editorial-reviewed; not production-approved"
+        }
+      ],
+      "review": "Original inspiration, ikke autentisk regional karry. Ingen garanti om vegetarisk status uden konkret karrypasta.",
+      "evidence": [
+        {
+          "kind": "editorial-original",
+          "locator": "research/RECIPE_VARIANT_REVIEW.json",
+          "claim": "Original draft recipe architecture; not a sourced traditional recipe, cooked test or quantitative taste claim."
+        }
+      ],
+      "processWater": [
+        {
+          "component": "rice",
+          "purpose": "kogning",
+          "amount": null,
+          "unit": "ml"
+        },
+        {
+          "component": "curry",
+          "purpose": "konsistensjustering",
+          "amount": null,
+          "unit": "ml"
+        }
+      ],
+      "safetyGate": "Review prepared tofu and product composition; no safety claim.",
+      "approval": "editorial-reviewed; implementation and practical review pending",
+      "sourceVersion": "r04-0.1@99297b90d4fa4799e96403337a686b5dea296c1d+legacy-ground-cumin-v1"
+    },
+    {
+      "id": "draft-salmon-potato",
+      "name": "Laks, kartofler og grønne asparges",
+      "origin": "editorial:new",
+      "identity": "Nordisk inspireret",
+      "basePortions": 2,
+      "servingScale": "ingredient amounts scale linearly initially; check equipment, pan loading, seasoning and liquid separately",
+      "components": [
+        {
+          "id": "potatoes",
+          "role": "stivelsesbase",
+          "equipment": [
+            "pot",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "ing-kartoffel",
+              "role": "stivelsesbase",
+              "unit": "g",
+              "form": "rå",
+              "amount": 400,
+              "min": 350,
+              "max": 450,
+              "optional": false
+            },
+            {
+              "id": "salt",
+              "role": "saltbalance",
+              "unit": "g",
+              "form": "tør",
+              "amount": 2,
+              "min": 2,
+              "max": 2,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Kog kartofler til ønsket konsistens."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "fish",
+          "role": "protein",
+          "equipment": [
+            "pan",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "ing-laks-filet",
+              "role": "protein",
+              "unit": "g",
+              "form": "rå",
+              "amount": 300,
+              "min": 260,
+              "max": 340,
+              "optional": false
+            },
+            {
+              "id": "olie",
+              "role": "stegning",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 10,
+              "min": 10,
+              "max": 10,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Tilbered fisken efter verificeret procedure, produktanvisning og almindelig køkkenhygiejne."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "vegetables",
+          "role": "varmt grønt",
+          "equipment": [
+            "pan",
+            "stove"
+          ],
+          "needs": [
+            {
+              "id": "ing-asparges-groen",
+              "role": "grøntsagskomponent",
+              "unit": "g",
+              "form": "rå",
+              "amount": 160,
+              "min": 120,
+              "max": 200,
+              "optional": false
+            },
+            {
+              "id": "olie",
+              "role": "stegning",
+              "unit": "ml",
+              "form": "flydende",
+              "amount": 5,
+              "min": 5,
+              "max": 5,
+              "optional": false
+            }
+          ],
+          "steps": [
+            "Steg asparges separat til ønsket mørhed."
+          ],
+          "dependsOn": [],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        },
+        {
+          "id": "finish",
+          "role": "syre og samling",
+          "equipment": [],
+          "needs": [
+            {
+              "id": "citron",
+              "role": "syre",
+              "unit": "g",
+              "form": "rå",
+              "amount": 35,
+              "min": 25,
+              "max": 45,
+              "optional": false
+            },
+            {
+              "id": "ing-dild",
+              "role": "aroma",
+              "unit": "g",
+              "form": "frisk",
+              "amount": 8,
+              "min": 0,
+              "max": 12,
+              "optional": true
+            }
+          ],
+          "steps": [
+            "Anret og afslut med citron og eventuelt dild."
+          ],
+          "dependsOn": [
+            "fish",
+            "potatoes",
+            "vegetables"
+          ],
+          "output": {
+            "kind": "immediate-serving-component",
+            "yield": null,
+            "yieldBasis": "unknown; do not infer weight or storage"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "salmon-porre",
+          "label": "Laks, kartofler og sauterede porrer",
+          "identity": "adapted",
+          "replace": [
+            "vegetables"
+          ],
+          "component": {
+            "id": "vegetables",
+            "role": "varmt grønt",
+            "equipment": [
+              "pan",
+              "stove"
+            ],
+            "needs": [
+              {
+                "id": "ing-porre",
+                "role": "grøntsagskomponent",
+                "unit": "g",
+                "form": "rå",
+                "amount": 160,
+                "min": 120,
+                "max": 200,
+                "optional": false
+              },
+              {
+                "id": "olie",
+                "role": "stegning",
+                "unit": "ml",
+                "form": "flydende",
+                "amount": 5,
+                "min": 5,
+                "max": 5,
+                "optional": false
+              }
+            ],
+            "steps": [
+              "Rens og snit porre; sautér separat til mørhed. Bevar citronafslutningen."
+            ],
+            "dependsOn": [],
+            "output": {
+              "kind": "immediate-serving-component",
+              "yield": null,
+              "yieldBasis": "unknown; do not infer weight or storage"
+            }
+          },
+          "ratioRule": {
+            "from": "ing-asparges-groen",
+            "to": "ing-porre",
+            "factor": 1,
+            "basis": "amount in the same explicitly declared catalog unit; not a nutritional or yield equivalence"
+          },
+          "reason": "Skifter grøntsagskomponent og struktur; fisk og kartofler uændrede.",
+          "seasonIntent": "Forårsasparges kontra dokumenterede porremåneder, sæsonvalg er en præference.",
+          "seasonEvidence": [
+            {
+              "ingredientId": "ing-porre",
+              "profileId": "porre",
+              "scope": "group estimate; date check at planning time, no actual origin inference"
+            }
+          ],
+          "negative": {
+            "input": "Porre erstatter laks eller rå fisk serveres automatisk",
+            "expected": "reject",
+            "reason": "Proteinrolle eller sikkerhedsgate brydes."
+          },
+          "guards": [],
+          "approval": "editorial-reviewed; not production-approved"
+        }
+      ],
+      "review": "Nordisk inspireret, original skitse; fiskens proces må ikke afledes af grøntsagsvariant.",
+      "evidence": [
+        {
+          "kind": "editorial-original",
+          "locator": "research/RECIPE_VARIANT_REVIEW.json",
+          "claim": "Original draft recipe architecture; not a sourced traditional recipe, cooked test or quantitative taste claim."
+        }
+      ],
+      "processWater": [
+        {
+          "component": "potatoes",
+          "purpose": "kogning",
+          "amount": null,
+          "unit": "ml"
+        }
+      ],
+      "safetyGate": "Safety-gated: fish; no validated time-temperature procedure included.",
+      "approval": "editorial-reviewed; implementation and practical review pending",
+      "sourceVersion": "r04-0.1@99297b90d4fa4799e96403337a686b5dea296c1d+legacy-ground-cumin-v1"
+    }
+  ]
+}
