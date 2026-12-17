@@ -1,3 +1,17 @@
+# 2026-12-11 · Explicit manual package basis and immutable price observations
+
+Keep product/package identity separate from ingredient variant identity. Use an
+optional versioned price book, integer DKK cents, explicit net/drained/unknown basis
+and append-only observations linked to event snapshots. No inferred density, edible
+fraction or nutrition. Selected unknown/expired prices suppress silent illustrative
+fallback; clearing selection is explicit. Price edits reprice plans, never actual
+stock or historical purchases. Preserve old backups without inventing observations.
+Keep current state/receipt quotas plus100-product/1000-observation limits and no
+silent cleanup. No live providers, new service, expense or private-data rollout.
+Details and release/rollback gates: docs/MANUAL_PRICES.md.
+
+---
+
 # Arkitekturbeslutninger
 
 ## 012 · Lagerhændelser med mikroenheder og eksplicit peak-plads
