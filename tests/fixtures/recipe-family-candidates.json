@@ -1,0 +1,5274 @@
+{
+  "profiles": [
+    {
+      "id": "loeg",
+      "name": "Løg",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "allium",
+        "skarp"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "aromatisk-base",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "sautering"
+      ],
+      "context": "Ved sautering mildere, sødligere og blødere; intensitet afhænger af sort og proces.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-roedloeg",
+      "name": "Rødløg",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "allium",
+        "skarp"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "aromatisk-base",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "sautering"
+      ],
+      "context": "Farve og rå skarphed kan ændre udtrykket; ikke altid identisk med gult løg.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-skalotteloeg",
+      "name": "Skalotteløg",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "allium",
+        "skarp"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "aromatisk-base",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "sautering"
+      ],
+      "context": "Kandidat til aromatisk base; smag og størrelse varierer.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-foraarsloeg",
+      "name": "Forårsløg",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "allium",
+        "grøn"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "rå-topping",
+        "aromatisk-base"
+      ],
+      "methods": [
+        "rå",
+        "kort-stegning"
+      ],
+      "context": "Grøn og hvid del har forskellige funktioner; mængde og tilberedning må vurderes.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-porre",
+      "name": "Porre",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "allium",
+        "grøn"
+      ],
+      "texture": [
+        "fibret"
+      ],
+      "roles": [
+        "aromatisk-base",
+        "grøntsag"
+      ],
+      "methods": [
+        "sautering",
+        "simring"
+      ],
+      "context": "Den anvendte del og blødgøring har betydning.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "hvidloeg",
+      "name": "Hvidløg",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "allium",
+        "skarp"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "rå",
+        "sautering"
+      ],
+      "context": "Højere aromatisk intensitet end almindeligt løg; ikke 1:1 erstatning for løgmasse.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-hvidloegspulver",
+      "name": "Hvidløgspulver",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "allium"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "blanding"
+      ],
+      "context": "Tør form, koncentration og hydrering skal behandles separat.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-spidskaal",
+      "name": "Spidskål",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "kål",
+        "grøn"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "grøntsag",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "kort-stegning"
+      ],
+      "context": "Relativt fine blade; ændret snit og tilberedning kan være nødvendigt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-hvidkaal",
+      "name": "Hvidkål",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "kål",
+        "grøn"
+      ],
+      "texture": [
+        "sprød",
+        "fast"
+      ],
+      "roles": [
+        "grøntsag",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "stegning",
+        "simring"
+      ],
+      "context": "Fastere blade kan kræve finere snit eller længere tilberedning.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "citron",
+      "name": "Citron",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sur"
+      ],
+      "aroma": [
+        "citrus"
+      ],
+      "texture": [
+        "saftig"
+      ],
+      "roles": [
+        "syre"
+      ],
+      "methods": [
+        "saft",
+        "skal"
+      ],
+      "context": "Saft og skal må behandles som forskellige brugskontekster og mængdebaser.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-lime",
+      "name": "Lime",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sur"
+      ],
+      "aroma": [
+        "citrus"
+      ],
+      "texture": [
+        "saftig"
+      ],
+      "roles": [
+        "syre"
+      ],
+      "methods": [
+        "saft",
+        "skal"
+      ],
+      "context": "Aroma og syre varierer; citrusfrugtens hele masse er ikke saftmasse.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "basilikum",
+      "name": "Basilikum",
+      "form": "frisk",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "sødlig-aroma"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "frisk-urt"
+      ],
+      "methods": [
+        "rå",
+        "afslutning"
+      ],
+      "context": "Frisk profil; varme og tørring ændrer udtrykket.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-basilikum-toerret",
+      "name": "Basilikum, tørret",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Tørret form er ikke frisk garnish; særskilt mængde og trin.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-thai-basilikum",
+      "name": "Thai-basilikum",
+      "form": "frisk",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "anis"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "frisk-urt"
+      ],
+      "methods": [
+        "rå",
+        "afslutning"
+      ],
+      "context": "Anispræg og køkkenkontekst kan ændre rettens identitet.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "svamp",
+      "name": "Champignon",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "umami"
+      ],
+      "aroma": [
+        "jordet"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "svampefyld",
+        "umami-base"
+      ],
+      "methods": [
+        "stegning"
+      ],
+      "context": "Vandtab og bruning ændrer tekstur og smagsintensitet.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-portobello",
+      "name": "Portobello",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "umami"
+      ],
+      "aroma": [
+        "jordet"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "svampefyld",
+        "umami-base"
+      ],
+      "methods": [
+        "stegning"
+      ],
+      "context": "Størrelse, snit og vandtab påvirker resultat.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "pasta",
+      "name": "Rigatoni",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Kogt tekstur adskilles fra tør inputform.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "ing-spaghettisquash",
+      "name": "Spaghettisquash",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "grøn"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "bagning"
+      ],
+      "context": "Ikke pasta trods navn eller katalogfamilie; ikke samme stivelsesfunktion.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "tomat",
+      "name": "Cherrytomater",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sur",
+        "sødlig",
+        "umami"
+      ],
+      "aroma": [
+        "tomat",
+        "grøn"
+      ],
+      "texture": [
+        "saftig"
+      ],
+      "roles": [
+        "tomatbase",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "bagning"
+      ],
+      "context": "Frisk frugt og siet sauce har forskellige roller.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "passata",
+      "name": "Passata",
+      "form": "siet",
+      "unit": "g",
+      "taste": [
+        "sur",
+        "sødlig",
+        "umami"
+      ],
+      "aroma": [
+        "tomat"
+      ],
+      "texture": [
+        "glat"
+      ],
+      "roles": [
+        "tomatbase"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Siet form erstatter ikke frisk rå topping.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data"
+    },
+    {
+      "id": "olie",
+      "name": "Olivenolie",
+      "form": "flydende",
+      "unit": "ml",
+      "taste": [],
+      "aroma": [
+        "frugtig"
+      ],
+      "texture": [
+        "flydende"
+      ],
+      "roles": [
+        "fedt",
+        "stegning"
+      ],
+      "methods": [
+        "stegning",
+        "dressing"
+      ],
+      "context": "Aroma afhænger af olietype og produkt; ikke alle olier er sensorisk ens.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 39
+    },
+    {
+      "id": "salt",
+      "name": "Fint salt",
+      "form": "tør",
+      "unit": "g",
+      "taste": [
+        "salt"
+      ],
+      "aroma": [],
+      "texture": [
+        "krystal"
+      ],
+      "roles": [
+        "saltbalance"
+      ],
+      "methods": [
+        "opløsning",
+        "smagstilsætning"
+      ],
+      "context": "Ingen aromaintensitet antaget; mængde og kornstørrelse betyder noget.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 29
+    },
+    {
+      "id": "spidskommen",
+      "name": "Stødt spidskommen",
+      "form": "stødt",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "jordet",
+        "varm-krydret"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "sautering",
+        "simring"
+      ],
+      "context": "Stødt legacyform; ikke automatisk ækvivalent med hele frø.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 10,
+      "formOverride": "legacy src/ingredients.js and accepted 031 ground-form overlay; raw research TSV says tør"
+    },
+    {
+      "id": "ing-ingefaer",
+      "name": "Ingefær",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "citrusagtig",
+        "skarp",
+        "varm-krydret"
+      ],
+      "texture": [
+        "fibret"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "rå",
+        "sautering",
+        "simring"
+      ],
+      "context": "Frisk ingefær har andet udtryk end tørret; mængde og snit afhænger af ret.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 9
+    },
+    {
+      "id": "ing-gulerod",
+      "name": "Gulerod",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "jordet",
+        "grøn"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "grøntsag",
+        "aromatisk-base",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "sautering",
+        "bagning"
+      ],
+      "context": "Blødere ved tilberedning; sødme og vandtab varierer.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 8
+    },
+    {
+      "id": "ing-kartoffel",
+      "name": "Kartoffel",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "jordet"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "stivelsesbase",
+        "grøntsag"
+      ],
+      "methods": [
+        "kogning",
+        "bagning"
+      ],
+      "context": "Tilberedt konsistens afhænger af sort og metode.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 8
+    },
+    {
+      "id": "yoghurt",
+      "name": "Græsk yoghurt",
+      "form": "fermenteret",
+      "unit": "g",
+      "taste": [
+        "sur"
+      ],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "cremet"
+      ],
+      "roles": [
+        "syre",
+        "fedme",
+        "kold-sauce"
+      ],
+      "methods": [
+        "kold-servering"
+      ],
+      "context": "Fedtprocent og tykkelse ukendt; varme kan ændre tekstur.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 8
+    },
+    {
+      "id": "ing-kyllingebryst",
+      "name": "Kyllingebryst",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mild-kød"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Beskriver forventet tilberedt udtryk, ikke sikker rå smagstest; sikkerhedsprocedure separat.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 6
+    },
+    {
+      "id": "ing-sojasauce-lys",
+      "name": "Sojasauce, lys",
+      "form": "flydende",
+      "unit": "ml",
+      "taste": [
+        "salt",
+        "umami"
+      ],
+      "aroma": [
+        "fermenteret"
+      ],
+      "texture": [
+        "flydende"
+      ],
+      "roles": [
+        "saltbalance",
+        "umami-base"
+      ],
+      "methods": [
+        "smagstilsætning",
+        "simring"
+      ],
+      "context": "Salt og styrke afhænger af produkt; ikke automatisk samme ratio som mørk soja.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 6
+    },
+    {
+      "id": "kikaert",
+      "name": "Kikærter, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "nøddeagtig",
+        "bælgfrugt"
+      ],
+      "texture": [
+        "fast",
+        "cremet"
+      ],
+      "roles": [
+        "bælgfrugtfyld",
+        "proteinbase"
+      ],
+      "methods": [
+        "stegning",
+        "simring"
+      ],
+      "context": "Drænet form; konkret produkt skal være egnet til brug.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 6
+    },
+    {
+      "id": "ris",
+      "name": "Ris, tørre",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning",
+        "simring"
+      ],
+      "context": "Kornsort og kogt konsistens varierer; tør inputform.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 6
+    },
+    {
+      "id": "ing-agurk",
+      "name": "Agurk",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn",
+        "frisk"
+      ],
+      "texture": [
+        "sprød",
+        "saftig"
+      ],
+      "roles": [
+        "rå-topping",
+        "grøntsag"
+      ],
+      "methods": [
+        "rå"
+      ],
+      "context": "Højt vandindhold påvirker kolde retter.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 5
+    },
+    {
+      "id": "spinat",
+      "name": "Spinat",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "grøntsag",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "kort-opvarmning"
+      ],
+      "context": "Falder sammen ved opvarmning; frossen form særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 5
+    },
+    {
+      "id": "ing-peberfrugt-roed",
+      "name": "Peberfrugt, rød",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "grøn",
+        "frugtig"
+      ],
+      "texture": [
+        "sprød",
+        "saftig"
+      ],
+      "roles": [
+        "grøntsag",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå",
+        "stegning",
+        "bagning"
+      ],
+      "context": "Sødme og skindtekstur varierer; ikke chili.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 4
+    },
+    {
+      "id": "ing-tofu-fast",
+      "name": "Tofu, fast",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mild-bælgfrugt"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "stegning",
+        "simring"
+      ],
+      "context": "Vandindhold og fasthed varierer; sauceoptagelse og stegning afhænger af produkt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 4
+    },
+    {
+      "id": "linser",
+      "name": "Røde linser, tørre",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "jordet",
+        "bælgfrugt"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "bælgfrugtbase",
+        "jævning"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Tørre røde linser kan give blød konsistens; ikke samme basis som kogte.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 4
+    },
+    {
+      "id": "parmesan",
+      "name": "Parmesan",
+      "form": "lagret",
+      "unit": "g",
+      "taste": [
+        "salt",
+        "umami"
+      ],
+      "aroma": [
+        "lagret",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "umami-base",
+        "topping"
+      ],
+      "methods": [
+        "rivning",
+        "afslutning"
+      ],
+      "context": "Lagret ost; salt, fedt og aroma varierer.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 4
+    },
+    {
+      "id": "boenne",
+      "name": "Hvide bønner, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mild-bælgfrugt"
+      ],
+      "texture": [
+        "cremet"
+      ],
+      "roles": [
+        "bælgfrugtfyld",
+        "proteinbase"
+      ],
+      "methods": [
+        "simring",
+        "opvarmning"
+      ],
+      "context": "Drænet form; konkret egnethed kontrolleres.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 3
+    },
+    {
+      "id": "ing-aubergine",
+      "name": "Aubergine",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn",
+        "jordet"
+      ],
+      "texture": [
+        "svampet"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "stegning",
+        "bagning"
+      ],
+      "context": "Tilberedt blødhed og olieoptagelse afhænger af metode.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 3
+    },
+    {
+      "id": "ing-basmatiris",
+      "name": "Basmatiris",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "aromatisk"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Sortsspecifik aroma og konsistens; ikke universel risratio.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 3
+    },
+    {
+      "id": "ing-riseddike",
+      "name": "Riseddike",
+      "form": "flydende",
+      "unit": "ml",
+      "taste": [
+        "sur"
+      ],
+      "aroma": [
+        "mild-fermenteret"
+      ],
+      "texture": [
+        "flydende"
+      ],
+      "roles": [
+        "syre"
+      ],
+      "methods": [
+        "dressing",
+        "smagstilsætning"
+      ],
+      "context": "Syreindhold og evt. tilsat sukker/salt afhænger af produkt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 3
+    },
+    {
+      "id": "ing-timian-toerret",
+      "name": "Timian, tørret",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "jordet"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring",
+        "bagning"
+      ],
+      "context": "Tørret urt; ikke gram-for-gram frisk urt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 3
+    },
+    {
+      "id": "pita",
+      "name": "Pitabrød",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "bagt"
+      ],
+      "texture": [
+        "blød"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "lun-op"
+      ],
+      "context": "Tykkelse og lommefunktion varierer.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 3
+    },
+    {
+      "id": "sesam",
+      "name": "Sesamfrø",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "nøddeagtig"
+      ],
+      "texture": [
+        "frø"
+      ],
+      "roles": [
+        "topping",
+        "krydder-aromat"
+      ],
+      "methods": [
+        "afslutning",
+        "ristning"
+      ],
+      "context": "Ristning ændrer aromaprofil; allergen- og produktgate separat.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 3
+    },
+    {
+      "id": "squash",
+      "name": "Squash",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn"
+      ],
+      "texture": [
+        "saftig"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "stegning",
+        "bagning"
+      ],
+      "context": "Vandtab og blødhed afhænger af snit og varme.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 3
+    },
+    {
+      "id": "miso",
+      "name": "Lys miso",
+      "form": "pasta",
+      "unit": "g",
+      "taste": [
+        "salt",
+        "umami"
+      ],
+      "aroma": [
+        "fermenteret"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "umami-base",
+        "saltbalance"
+      ],
+      "methods": [
+        "smagstilsætning",
+        "simring"
+      ],
+      "context": "Lys miso; styrke, salt og sødme afhænger af produkt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-broccoli",
+      "name": "Broccoli",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn",
+        "kål"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "kort-opvarmning",
+        "stegning"
+      ],
+      "context": "Stilk og buket har forskellig tekstur.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-dijonsennep",
+      "name": "Dijonsennep",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "skarp",
+        "sennep"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "krydder-aromat",
+        "dressing"
+      ],
+      "methods": [
+        "smagstilsætning",
+        "dressing"
+      ],
+      "context": "Styrke, syre og salt afhænger af produkt; emulsion kræver konkret opskrift.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-feta",
+      "name": "Feta",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [
+        "salt",
+        "sur"
+      ],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "smuldrende"
+      ],
+      "roles": [
+        "topping",
+        "saltbalance"
+      ],
+      "methods": [
+        "kold-servering",
+        "bagning"
+      ],
+      "context": "Fedt, salt og tekstur varierer; ikke automatisk anden ost.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-gochujang",
+      "name": "Gochujang",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [
+        "salt",
+        "sødlig",
+        "umami"
+      ],
+      "aroma": [
+        "fermenteret",
+        "chili"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "krydder-aromat",
+        "umami-base"
+      ],
+      "methods": [
+        "smagstilsætning",
+        "simring"
+      ],
+      "context": "Chilistyrke og salt varierer; ikke ens med tomatpuré.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-asparges-groen",
+      "name": "Asparges, grøn",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn",
+        "vegetal"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "kort-opvarmning",
+        "stegning"
+      ],
+      "context": "Stilkens træede ende og tilberedning ændrer spiselig masse og tekstur.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-dild",
+      "name": "Dild",
+      "form": "frisk",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "anisagtig"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "frisk-urt"
+      ],
+      "methods": [
+        "rå",
+        "afslutning"
+      ],
+      "context": "Fin aroma; varme ændrer udtrykket, ikke automatisk persille.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-garam-masala",
+      "name": "Garam masala",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "varm-krydret"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "smagstilsætning",
+        "simring"
+      ],
+      "context": "Blandingens sammensætning og styrke afhænger af produkt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-hakket-oksekoed-8-12",
+      "name": "Hakket oksekød, 8–12 %",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "kød",
+        "brunet"
+      ],
+      "texture": [
+        "formbar"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Tilberedt udtryk; fedtprocent, bruning og gennemstegning særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-jasminris",
+      "name": "Jasminris",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "aromatisk"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Kogt konsistens og væskebehov varierer fra andre rissorter.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-kokosmaelk-konserves",
+      "name": "Kokosmælk, konserves",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "kokos"
+      ],
+      "texture": [
+        "cremet"
+      ],
+      "roles": [
+        "fedme",
+        "saucebase"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Fedtprocent og emulsion produktspecifik; ikke kokosdrik.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-koriander-frisk",
+      "name": "Koriander, frisk",
+      "form": "frisk",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "citrusagtig"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "frisk-urt"
+      ],
+      "methods": [
+        "rå",
+        "afslutning"
+      ],
+      "context": "Individuel oplevelse varierer; frø har anden aromaprofil.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-majs-frossen",
+      "name": "Majs, frossen",
+      "form": "frossen",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "korn",
+        "grøn"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Frossen form kræver passende tilberedning; ikke rå pynt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-majstortilla",
+      "name": "Majstortilla",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "majs",
+        "bagt"
+      ],
+      "texture": [
+        "bøjelig"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "lun-op"
+      ],
+      "context": "Størrelse og fleksibilitet afgør fyldningsfunktion.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-paprika-roeget",
+      "name": "Paprika, røget",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "røget",
+        "peberfrugt"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "smagstilsætning",
+        "simring"
+      ],
+      "context": "Røg og chilistyrke varierer; sød paprika bevarer ikke røgaroma.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-perlebyg",
+      "name": "Perlebyg",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning",
+        "simring"
+      ],
+      "context": "Tilberedt sejhed og væskeoptagelse afviger fra ris.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-persille-bredbladet",
+      "name": "Persille, bredbladet",
+      "form": "frisk",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "grøn"
+      ],
+      "texture": [
+        "blad"
+      ],
+      "roles": [
+        "frisk-urt"
+      ],
+      "methods": [
+        "rå",
+        "afslutning"
+      ],
+      "context": "Frisk grøn aroma; ikke samme udtryk som koriander.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-sesamolie-ristet",
+      "name": "Sesamolie, ristet",
+      "form": "flydende",
+      "unit": "ml",
+      "taste": [],
+      "aroma": [
+        "ristet",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "flydende"
+      ],
+      "roles": [
+        "krydder-aromat",
+        "fedt"
+      ],
+      "methods": [
+        "afslutning",
+        "smagstilsætning"
+      ],
+      "context": "Intensiv aroma; ikke automatisk neutral stegeolie.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-sorte-boenner-draenet",
+      "name": "Sorte bønner, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "bælgfrugt",
+        "jordet"
+      ],
+      "texture": [
+        "fast",
+        "cremet"
+      ],
+      "roles": [
+        "bælgfrugtfyld",
+        "proteinbase"
+      ],
+      "methods": [
+        "opvarmning",
+        "simring"
+      ],
+      "context": "Drænet masse; produktets egnethed kontrolleres.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-tahini",
+      "name": "Tahini",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "sesam",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "fedme",
+        "saucebase"
+      ],
+      "methods": [
+        "blanding"
+      ],
+      "context": "Kan være bitter; konsistens og fortyndingsbehov varierer.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-torsk-filet",
+      "name": "Torsk, filet",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mild-fisk"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Tilberedt flageform; fisketype og sikkerhed særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 2
+    },
+    {
+      "id": "ing-aegnudler-toerre",
+      "name": "Ægnudler, tørre",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Æg og hvede er produkt-/allergenrelevante; ikke samme som risnudler.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-aerter-frosne",
+      "name": "Ærter, frosne",
+      "form": "frossen",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "grøn"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Frossen form og tilberedning særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-avocado",
+      "name": "Avocado",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "cremet"
+      ],
+      "roles": [
+        "fedme",
+        "rå-topping"
+      ],
+      "methods": [
+        "rå"
+      ],
+      "context": "Modenhed ændrer tekstur og brug; ikke samme som olie.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-berbere",
+      "name": "Berbere",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "varm-krydret",
+        "chili"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Blanding med variabel styrke og sammensætning.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-bulgur",
+      "name": "Bulgur",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Kornstørrelse og forbehandling styrer væskebehov.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-couscous",
+      "name": "Couscous",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Partikelstørrelse og produktanvisning styrer hydrering.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-flanksteak",
+      "name": "Flanksteak",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "kød",
+        "brunet"
+      ],
+      "texture": [
+        "fibret"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Tilberedt udtryk; snitretning og sikkerhed særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-groenkaal",
+      "name": "Grønkål",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "grøn",
+        "kål"
+      ],
+      "texture": [
+        "fibret"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Blad og stilk kræver forskellig håndtering; ikke spinat 1:1.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-gurkemeje-stoedt",
+      "name": "Gurkemeje, stødt",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "jordet",
+        "varm-krydret"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring",
+        "smagstilsætning"
+      ],
+      "context": "Farve og aromastyrke er del af funktionen.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-halloumi",
+      "name": "Halloumi",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [
+        "salt"
+      ],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "proteinbase",
+        "topping"
+      ],
+      "methods": [
+        "stegning"
+      ],
+      "context": "Varmefasthed og salt varierer; ikke generisk ostealternativ.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-havregryn",
+      "name": "Havregryn",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase",
+        "jævning"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Hydrering og grynstørrelse påvirker tekstur.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-karrypasta-groen",
+      "name": "Karrypasta, grøn",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "chili",
+        "varm-krydret"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "krydder-aromat",
+        "saucebase"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Produktets ingredienser, styrke og allergener skal kontrolleres.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-karrypasta-roed",
+      "name": "Karrypasta, rød",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "chili",
+        "varm-krydret"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "krydder-aromat",
+        "saucebase"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Ikke samme aromaprofil eller styrke som grøn karrypasta.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-kidneyboenner-draenet",
+      "name": "Kidneybønner, drænet",
+      "form": "drænet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "bælgfrugt",
+        "jordet"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "bælgfrugtfyld",
+        "proteinbase"
+      ],
+      "methods": [
+        "opvarmning",
+        "simring"
+      ],
+      "context": "Drænet form; klar-til-brug produkt kræves; tørre bønner er anden variant.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-laks-filet",
+      "name": "Laks, filet",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "fisk"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Tilberedt fedme og flager; ikke mager fisk 1:1.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-lavash",
+      "name": "Lavash",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "bagt"
+      ],
+      "texture": [
+        "bøjelig"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "lun-op"
+      ],
+      "context": "Størrelse, fugt og fleksibilitet afgør fyldningsfunktion.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-letmaelk",
+      "name": "Letmælk",
+      "form": "flydende",
+      "unit": "ml",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "flydende"
+      ],
+      "roles": [
+        "væske",
+        "saucebase"
+      ],
+      "methods": [
+        "blanding",
+        "opvarmning"
+      ],
+      "context": "Fedt og protein påvirker sauce; ml-omregning separat.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-madlavningsfloede",
+      "name": "Madlavningsfløde",
+      "form": "flydende",
+      "unit": "ml",
+      "taste": [],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "flydende",
+        "cremet"
+      ],
+      "roles": [
+        "fedme",
+        "saucebase"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Fedtprocent og stabilisatorer afhænger af produkt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-majsstivelse",
+      "name": "Majsstivelse",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mild"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "jævning"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Jævnefunktion afhænger af temperatur, væske og mængde.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-makrel-i-tomat",
+      "name": "Makrel i tomat",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [
+        "sur",
+        "umami"
+      ],
+      "aroma": [
+        "fisk",
+        "tomat"
+      ],
+      "texture": [
+        "blød"
+      ],
+      "roles": [
+        "proteinbase",
+        "topping"
+      ],
+      "methods": [
+        "kold-servering"
+      ],
+      "context": "Produkt er sammensat; sauce, salt og ingredienser skal verificeres.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-naan",
+      "name": "Naan",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "bagt"
+      ],
+      "texture": [
+        "blød"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "lun-op"
+      ],
+      "context": "Tykkelse og ingredienser varierer fra andre fladbrød.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-oregano-toerret",
+      "name": "Oregano, tørret",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "urt",
+        "varm-krydret"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring"
+      ],
+      "context": "Tørret aroma; frisk urt er særskilt form.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-paneer",
+      "name": "Paneer",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "stegning",
+        "simring"
+      ],
+      "context": "Varmefasthed og fugt varierer; ikke halloumi 1:1.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-paprika-soed",
+      "name": "Paprika, sød",
+      "form": "tør",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "peberfrugt"
+      ],
+      "texture": [
+        "pulver"
+      ],
+      "roles": [
+        "krydder-aromat"
+      ],
+      "methods": [
+        "simring",
+        "smagstilsætning"
+      ],
+      "context": "Ikke samme røgprofil som røget paprika; styrke produktspecifik.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-pastinak",
+      "name": "Pastinak",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "jordet",
+        "aromatisk"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "bagning",
+        "kogning"
+      ],
+      "context": "Sødme og tekstur afhænger af tilberedning.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-peanutbutter",
+      "name": "Peanutbutter",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "ristet",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "pasta"
+      ],
+      "roles": [
+        "fedme",
+        "saucebase"
+      ],
+      "methods": [
+        "blanding"
+      ],
+      "context": "Tilsat sukker/salt og konsistens varierer; allergener selvstændig gate.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-penne",
+      "name": "Penne",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Form påvirker saucefastholdelse og kogetid.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-radise",
+      "name": "Radise",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "skarp",
+        "grøn"
+      ],
+      "texture": [
+        "sprød"
+      ],
+      "roles": [
+        "rå-topping",
+        "grøntsag"
+      ],
+      "methods": [
+        "rå"
+      ],
+      "context": "Skarphed og størrelse varierer.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-ricotta",
+      "name": "Ricotta",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "blød",
+        "cremet"
+      ],
+      "roles": [
+        "fedme",
+        "topping"
+      ],
+      "methods": [
+        "kold-servering",
+        "tilberedning"
+      ],
+      "context": "Fugt og fasthed varierer; ikke lagret ost.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-roedbede",
+      "name": "Rødbede",
+      "form": "rå",
+      "unit": "g",
+      "taste": [
+        "sødlig"
+      ],
+      "aroma": [
+        "jordet"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "grøntsag"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Farve, jordet aroma og tekstur ændres ved tilberedning.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-rugbroed",
+      "name": "Rugbrød",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [
+        "sur"
+      ],
+      "aroma": [
+        "korn",
+        "bagt"
+      ],
+      "texture": [
+        "tæt"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "servering"
+      ],
+      "context": "Syrlighed, frø og sammensætning varierer; ikke alle rugbrød er ens.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-smoer-usaltet",
+      "name": "Smør, usaltet",
+      "form": "forarbejdet",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "mælkeagtig"
+      ],
+      "texture": [
+        "fast"
+      ],
+      "roles": [
+        "fedme"
+      ],
+      "methods": [
+        "smeltning",
+        "stegning"
+      ],
+      "context": "Vand og mælkestoffer påvirker opvarmning; ikke olie 1:1.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-soba-toerre",
+      "name": "Soba, tørre",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn",
+        "nøddeagtig"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Boghvedeandel og hvedeindhold afhænger af produkt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-spaghetti",
+      "name": "Spaghetti",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "korn"
+      ],
+      "texture": [
+        "tør"
+      ],
+      "roles": [
+        "stivelsesbase"
+      ],
+      "methods": [
+        "kogning"
+      ],
+      "context": "Lang form ændrer sauce- og portionshåndtering.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-surdejsbroed",
+      "name": "Surdejsbrød",
+      "form": "bagt",
+      "unit": "g",
+      "taste": [
+        "sur"
+      ],
+      "aroma": [
+        "korn",
+        "bagt"
+      ],
+      "texture": [
+        "sprød",
+        "blød"
+      ],
+      "roles": [
+        "brød",
+        "stivelsesbase"
+      ],
+      "methods": [
+        "servering"
+      ],
+      "context": "Skorpe og krumme har forskellig funktion; varierer efter brød.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-svinefars",
+      "name": "Svinefars",
+      "form": "rå",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "kød",
+        "brunet"
+      ],
+      "texture": [
+        "formbar"
+      ],
+      "roles": [
+        "proteinbase"
+      ],
+      "methods": [
+        "tilberedning"
+      ],
+      "context": "Tilberedt udtryk, fedtprocent og gennemstegning særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    },
+    {
+      "id": "ing-valnoedder",
+      "name": "Valnødder",
+      "form": "tør",
+      "unit": "g",
+      "taste": [],
+      "aroma": [
+        "nøddeagtig"
+      ],
+      "texture": [
+        "fast",
+        "sprød"
+      ],
+      "roles": [
+        "topping",
+        "fedme"
+      ],
+      "methods": [
+        "afslutning",
+        "ristning"
+      ],
+      "context": "Bitterhed og aroma kan variere; allergen gate særskilt.",
+      "level": "editorial-hypothesis",
+      "intensity": null,
+      "source": "Madlab original culinary description; conceptual method MADLAB-041, not measured sensory data",
+      "baseRecipeCount": 1
+    }
+  ],
+  "families": {
+    "version": 1,
+    "status": "editorial family model; candidate retrieval, no production approval",
+    "profileRef": "9dec6f906513fe4b95cf8bef04e90b4ff2f33be4",
+    "levels": {
+      "near": "narrow candidate group, not automatic swap",
+      "adapt": "requires contextual recipe adaptation",
+      "role": "shared culinary function only, not similar taste"
+    },
+    "families": [
+      {
+        "id": "bulb-onion",
+        "label": "Løg til aromatisk base",
+        "level": "near",
+        "members": [
+          "loeg",
+          "ing-roedloeg",
+          "ing-skalotteloeg"
+        ],
+        "role": "aromatisk-base",
+        "method": "sautering",
+        "note": "Samme rolle, rå form og spiselig gram; farve og styrke varierer.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "green-allium",
+        "label": "Grønne løg og porre",
+        "level": "adapt",
+        "members": [
+          "ing-foraarsloeg",
+          "ing-porre"
+        ],
+        "role": "aromatisk-base",
+        "method": null,
+        "note": "Snit, grøn/hvid del og varmetid afstemmes.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "garlic",
+        "label": "Hvidløgsaroma",
+        "level": "adapt",
+        "members": [
+          "hvidloeg",
+          "ing-hvidloegspulver"
+        ],
+        "role": "krydder-aromat",
+        "method": null,
+        "note": "Tør/frisk har forskellig styrke og vand; ingen automatisk omregning.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "head-cabbage",
+        "label": "Sprøde hovedkål",
+        "level": "adapt",
+        "members": [
+          "ing-spidskaal",
+          "ing-hvidkaal"
+        ],
+        "role": "rå-topping",
+        "method": "rå",
+        "note": "Snit og fasthed tilpasses.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "leaf-greens",
+        "label": "Bladgrøntsager",
+        "level": "adapt",
+        "members": [
+          "spinat",
+          "ing-groenkaal"
+        ],
+        "role": "grøntsag",
+        "method": null,
+        "note": "Grønkål kræver anden behandling end spinat.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "sweet-roots",
+        "label": "Sødlige rodfrugter",
+        "level": "adapt",
+        "members": [
+          "ing-gulerod",
+          "ing-pastinak",
+          "ing-roedbede"
+        ],
+        "role": "grøntsag",
+        "method": null,
+        "note": "Farve, jordet aroma, sødme og tilberedning ændres.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "mild-vegetables",
+        "label": "Milde grøntsager til varme retter",
+        "level": "adapt",
+        "members": [
+          "squash",
+          "ing-aubergine",
+          "ing-spaghettisquash",
+          "ing-broccoli",
+          "ing-asparges-groen",
+          "ing-peberfrugt-roed"
+        ],
+        "role": "grøntsag",
+        "method": null,
+        "note": "Bred rollegruppe, ikke nær sensorisk lighed.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "raw-crunch",
+        "label": "Sprødt råt tilbehør",
+        "level": "adapt",
+        "members": [
+          "ing-agurk",
+          "ing-radise",
+          "ing-gulerod",
+          "ing-peberfrugt-roed",
+          "ing-spidskaal",
+          "ing-hvidkaal"
+        ],
+        "role": "rå-topping",
+        "method": "rå",
+        "note": "Vand, skarphed og snit afstemmes.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "sweet-green-frozen",
+        "label": "Frosne sødlige grøntsager",
+        "level": "adapt",
+        "members": [
+          "ing-aerter-frosne",
+          "ing-majs-frossen"
+        ],
+        "role": "grøntsag",
+        "method": "tilberedning",
+        "note": "Korn/bælgfrugt, smag og tilberedning varierer.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "mushroom",
+        "label": "Brunede svampe",
+        "level": "near",
+        "members": [
+          "svamp",
+          "ing-portobello"
+        ],
+        "role": "svampefyld",
+        "method": "stegning",
+        "note": "Snit, vandtab og bruningsgrad afstemmes.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "citrus",
+        "label": "Citrussyre",
+        "level": "adapt",
+        "members": [
+          "citron",
+          "ing-lime"
+        ],
+        "role": "syre",
+        "method": "saft",
+        "note": "Brug faktisk saftbasis, ikke hel frugtmasse; aroma varierer.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "acid",
+        "label": "Syregivere",
+        "level": "role",
+        "members": [
+          "citron",
+          "ing-lime",
+          "ing-riseddike",
+          "yoghurt"
+        ],
+        "role": "syre",
+        "method": null,
+        "note": "Ingen 1:1, forskellige enheder, surhedsgrad og tekstur.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "tomato",
+        "label": "Tomatbase",
+        "level": "adapt",
+        "members": [
+          "tomat",
+          "passata"
+        ],
+        "role": "tomatbase",
+        "method": null,
+        "note": "Frisk bagt og siet simret kræver forskellige trin.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "dry-rice",
+        "label": "Tørre ris",
+        "level": "near",
+        "members": [
+          "ris",
+          "ing-basmatiris",
+          "ing-jasminris"
+        ],
+        "role": "stivelsesbase",
+        "method": "kogning",
+        "note": "Sort og væske-/kogeforhold efter pakning.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "dry-pasta",
+        "label": "Tør hvedepasta",
+        "level": "near",
+        "members": [
+          "pasta",
+          "ing-penne",
+          "ing-spaghetti"
+        ],
+        "role": "stivelsesbase",
+        "method": "kogning",
+        "note": "Form og kogetid ændres; deklaration kontrolleres.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "dry-noodles",
+        "label": "Tørre nudler",
+        "level": "adapt",
+        "members": [
+          "ing-aegnudler-toerre",
+          "ing-soba-toerre"
+        ],
+        "role": "stivelsesbase",
+        "method": "kogning",
+        "note": "Korn, æg/allergener og kogning varierer.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "grain",
+        "label": "Kornbaseret mæthedsbase",
+        "level": "role",
+        "members": [
+          "ris",
+          "ing-basmatiris",
+          "ing-jasminris",
+          "ing-bulgur",
+          "ing-couscous",
+          "ing-perlebyg",
+          "ing-havregryn"
+        ],
+        "role": "stivelsesbase",
+        "method": null,
+        "note": "Væske, tekstur, allergener og mængder kræver opskriftsspecifik vurdering.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "potato",
+        "label": "Kartoffelbaseret stivelse",
+        "level": "role",
+        "members": [
+          "ing-kartoffel"
+        ],
+        "role": "stivelsesbase",
+        "method": null,
+        "note": "Enkelt medlem i pilot; ingen erstatning påstået.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "flatbread",
+        "label": "Fladbrød",
+        "level": "adapt",
+        "members": [
+          "pita",
+          "ing-majstortilla",
+          "ing-lavash",
+          "ing-naan"
+        ],
+        "role": "brød",
+        "method": "lun-op",
+        "note": "Lomme, rullefunktion, tykkelse og gluten varierer.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "bread",
+        "label": "Brød til servering",
+        "level": "role",
+        "members": [
+          "ing-rugbroed",
+          "ing-surdejsbroed",
+          "pita",
+          "ing-lavash",
+          "ing-naan",
+          "ing-majstortilla"
+        ],
+        "role": "brød",
+        "method": null,
+        "note": "Ikke samme sandwich-/fyldningsfunktion.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "drained-legumes",
+        "label": "Drænede bælgfrugter",
+        "level": "near",
+        "members": [
+          "kikaert",
+          "boenne",
+          "ing-sorte-boenner-draenet",
+          "ing-kidneyboenner-draenet"
+        ],
+        "role": "bælgfrugtfyld",
+        "method": "simring",
+        "note": "Kun verificeret færdigtilberedte produkter; tekstur og smag afstemmes.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "dry-lentil",
+        "label": "Tør linsebase",
+        "level": "role",
+        "members": [
+          "linser"
+        ],
+        "role": "bælgfrugtbase",
+        "method": "simring",
+        "note": "Tørre linser er ikke drænet bønne; sikkerhedsprocedure særskilt.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "poultry",
+        "label": "Mildt fjerkræ",
+        "level": "role",
+        "members": [
+          "ing-kyllingebryst"
+        ],
+        "role": "proteinbase",
+        "method": "tilberedning",
+        "note": "Enkelt medlem; konkret sikkerhedsgate.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "mince",
+        "label": "Fars til varme retter",
+        "level": "adapt",
+        "members": [
+          "ing-hakket-oksekoed-8-12",
+          "ing-svinefars"
+        ],
+        "role": "proteinbase",
+        "method": "tilberedning",
+        "note": "Fedt, smag, kødmål og procedure skal genvurderes.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "beef-cut",
+        "label": "Oksekødsudskæring",
+        "level": "role",
+        "members": [
+          "ing-flanksteak"
+        ],
+        "role": "proteinbase",
+        "method": "tilberedning",
+        "note": "Ikke samme som fars.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "fish",
+        "label": "Fisk til tilberedning",
+        "level": "adapt",
+        "members": [
+          "ing-torsk-filet",
+          "ing-laks-filet"
+        ],
+        "role": "proteinbase",
+        "method": "tilberedning",
+        "note": "Fedme, flager og sikkerhed forskellig.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "fish-ready",
+        "label": "Forarbejdet fisketopping",
+        "level": "role",
+        "members": [
+          "ing-makrel-i-tomat"
+        ],
+        "role": "topping",
+        "method": "kold-servering",
+        "note": "Produkt med sauce; ingen rå fisk substitution.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "firm-protein",
+        "label": "Faste proteinblokke",
+        "level": "adapt",
+        "members": [
+          "ing-tofu-fast",
+          "ing-paneer",
+          "ing-halloumi"
+        ],
+        "role": "proteinbase",
+        "method": "stegning",
+        "note": "Soja/mælk, salt, varmefasthed og næring varierer.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "creamy-cold",
+        "label": "Kold cremet fedme",
+        "level": "adapt",
+        "members": [
+          "yoghurt",
+          "ing-ricotta",
+          "ing-avocado"
+        ],
+        "role": "fedme",
+        "method": null,
+        "note": "Syre, vand, fedt, allergener og tekstur varierer.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "sauce-rich",
+        "label": "Cremet saucebase",
+        "level": "role",
+        "members": [
+          "ing-kokosmaelk-konserves",
+          "ing-letmaelk",
+          "ing-madlavningsfloede",
+          "ing-tahini",
+          "ing-peanutbutter"
+        ],
+        "role": "saucebase",
+        "method": null,
+        "note": "Forskellig fedt, protein, emulsion og allergener.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "salty-cheese",
+        "label": "Salt ostetopping",
+        "level": "adapt",
+        "members": [
+          "parmesan",
+          "ing-feta",
+          "ing-halloumi"
+        ],
+        "role": "topping",
+        "method": null,
+        "note": "Lagret, smuldrende og stegt ost er forskellige funktioner.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "umami",
+        "label": "Umamibærende ingredienser",
+        "level": "role",
+        "members": [
+          "miso",
+          "ing-sojasauce-lys",
+          "parmesan",
+          "svamp",
+          "ing-portobello",
+          "ing-gochujang"
+        ],
+        "role": "umami-base",
+        "method": null,
+        "note": "Aroma, salt, væske og intensitet er ikke ens; ingen direkte bytte.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "salt",
+        "label": "Saltgivere",
+        "level": "role",
+        "members": [
+          "salt",
+          "miso",
+          "ing-sojasauce-lys",
+          "ing-feta"
+        ],
+        "role": "saltbalance",
+        "method": null,
+        "note": "Kræver produktdata og konkret mængde; salt ikke smagsækvivalent.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "fresh-herbs",
+        "label": "Friske urter",
+        "level": "adapt",
+        "members": [
+          "basilikum",
+          "ing-thai-basilikum",
+          "ing-dild",
+          "ing-koriander-frisk",
+          "ing-persille-bredbladet"
+        ],
+        "role": "frisk-urt",
+        "method": "afslutning",
+        "note": "Aromafamilier og køkkenidentitet varierer.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "dry-herbs",
+        "label": "Tørrede urter",
+        "level": "adapt",
+        "members": [
+          "ing-basilikum-toerret",
+          "ing-timian-toerret",
+          "ing-oregano-toerret"
+        ],
+        "role": "krydder-aromat",
+        "method": "simring",
+        "note": "Dosering og aroma afhænger af ret.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "warm-spices",
+        "label": "Varme krydderier",
+        "level": "role",
+        "members": [
+          "spidskommen",
+          "ing-gurkemeje-stoedt",
+          "ing-garam-masala",
+          "ing-berbere",
+          "ing-ingefaer"
+        ],
+        "role": "krydder-aromat",
+        "method": null,
+        "note": "Ikke identisk smag, farve eller styrke; blandinger særskilt.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "paprika",
+        "label": "Paprika",
+        "level": "adapt",
+        "members": [
+          "ing-paprika-roeget",
+          "ing-paprika-soed"
+        ],
+        "role": "krydder-aromat",
+        "method": "simring",
+        "note": "Røg er særskilt; ikke samme smag.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "chili-pastes",
+        "label": "Krydrede pastaer",
+        "level": "role",
+        "members": [
+          "ing-karrypasta-groen",
+          "ing-karrypasta-roed",
+          "ing-gochujang"
+        ],
+        "role": "krydder-aromat",
+        "method": "simring",
+        "note": "Køkken, styrke og produktallergener; ikke direkte bytte.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "mustard",
+        "label": "Sennepsaroma",
+        "level": "role",
+        "members": [
+          "ing-dijonsennep"
+        ],
+        "role": "krydder-aromat",
+        "method": "dressing",
+        "note": "Enkelt medlem; emulsion og allergen særskilt.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "cooking-fat",
+        "label": "Fedt til madlavning",
+        "level": "adapt",
+        "members": [
+          "olie",
+          "ing-smoer-usaltet"
+        ],
+        "role": "fedt",
+        "method": null,
+        "note": "Smør er ikke samme basis, vand og varmeegenskaber.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "aromatic-oil",
+        "label": "Aromatisk olie",
+        "level": "role",
+        "members": [
+          "ing-sesamolie-ristet",
+          "olie"
+        ],
+        "role": "fedt",
+        "method": null,
+        "note": "Ristet sesamolie er ikke automatisk neutral stegeolie.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "nuts-seeds",
+        "label": "Sprød nødde-/frøtopping",
+        "level": "adapt",
+        "members": [
+          "sesam",
+          "ing-valnoedder"
+        ],
+        "role": "topping",
+        "method": "afslutning",
+        "note": "Allergener og tekstur varierer.",
+        "review": "editorial-candidate"
+      },
+      {
+        "id": "thickening",
+        "label": "Jævning",
+        "level": "role",
+        "members": [
+          "linser",
+          "ing-havregryn",
+          "ing-majsstivelse"
+        ],
+        "role": "jævning",
+        "method": null,
+        "note": "Helt forskellige doser og mekanismer; ingen direkte bytte.",
+        "review": "editorial-candidate"
+      }
+    ],
+    "coverage": {
+      "profiles": 103,
+      "covered": 103,
+      "families": 43,
+      "memberships": 128
+    },
+    "limitations": [
+      "All labels and levels editorial, not measured similarity scores.",
+      "Families overlap; no transitive equivalence, no automatic ratios, safety or production approval.",
+      "Role labels are coarse family descriptors, not proof every member matches a concrete slot. Context validation remains mandatory."
+    ]
+  },
+  "templates": {
+    "version": 1,
+    "status": "editorial generative template pilot; preview only",
+    "familiesRef": "367c2fd8fc2efa6efa25d6457b1e8286ad29ccf6",
+    "templates": [
+      {
+        "id": "family-tomato-legume-rice",
+        "label": "Tomatgryde med bælgfrugter og ris",
+        "cuisine": "Levantinsk inspireret adaptation",
+        "basePortions": 2,
+        "slots": [
+          {
+            "id": "aromatics",
+            "family": "bulb-onion",
+            "role": "aromatisk-base",
+            "method": "sautering",
+            "form": "rå",
+            "unit": "g",
+            "amount": 100
+          },
+          {
+            "id": "protein",
+            "family": "drained-legumes",
+            "role": "bælgfrugtfyld",
+            "method": "simring",
+            "form": "drænet",
+            "unit": "g",
+            "amount": 240
+          },
+          {
+            "id": "starch",
+            "family": "dry-rice",
+            "role": "stivelsesbase",
+            "method": "kogning",
+            "form": "tør",
+            "unit": "g",
+            "amount": 150
+          },
+          {
+            "id": "sauce",
+            "fixed": "passata",
+            "role": "tomatbase",
+            "method": "simring",
+            "form": "siet",
+            "unit": "g",
+            "amount": 250
+          },
+          {
+            "id": "fat",
+            "fixed": "olie",
+            "role": "stegning",
+            "method": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 15
+          },
+          {
+            "id": "salt",
+            "fixed": "salt",
+            "role": "saltbalance",
+            "method": "smagstilsætning",
+            "form": "tør",
+            "unit": "g",
+            "amount": 2
+          },
+          {
+            "id": "spice",
+            "fixed": "spidskommen",
+            "role": "krydder-aromat",
+            "method": "simring",
+            "form": "stødt",
+            "unit": "g",
+            "amount": 3
+          }
+        ],
+        "guards": [
+          "Only verified ready-to-use drained legumes, compatible edible bases, product-specific cooking instructions; safety and allergens separately reviewed.",
+          "Whole-dish and technique review before any actionable suggestion; ratios and quantities are editorial starting points."
+        ]
+      },
+      {
+        "id": "family-mushroom-rice",
+        "label": "Ris med brunede svampe og miso",
+        "cuisine": "Japansk inspireret adaptation",
+        "basePortions": 2,
+        "slots": [
+          {
+            "id": "mushroom",
+            "family": "mushroom",
+            "role": "svampefyld",
+            "method": "stegning",
+            "form": "rå",
+            "unit": "g",
+            "amount": 250
+          },
+          {
+            "id": "starch",
+            "family": "dry-rice",
+            "role": "stivelsesbase",
+            "method": "kogning",
+            "form": "tør",
+            "unit": "g",
+            "amount": 150
+          },
+          {
+            "id": "green",
+            "fixed": "spinat",
+            "role": "grøntsag",
+            "method": "kort-opvarmning",
+            "form": "rå",
+            "unit": "g",
+            "amount": 75
+          },
+          {
+            "id": "umami",
+            "fixed": "miso",
+            "role": "umami-base",
+            "method": "smagstilsætning",
+            "form": "pasta",
+            "unit": "g",
+            "amount": 24
+          },
+          {
+            "id": "fat",
+            "fixed": "olie",
+            "role": "stegning",
+            "method": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 15
+          },
+          {
+            "id": "finish",
+            "fixed": "sesam",
+            "role": "topping",
+            "method": "afslutning",
+            "form": "tør",
+            "unit": "g",
+            "amount": 10
+          }
+        ],
+        "guards": [
+          "Miso and sesame product declarations, rice/leftover safety and whole-dish review required; no cooking procedure inferred from profile."
+        ]
+      }
+    ],
+    "limitations": [
+      "No generated variant is an approved recipe or distinct base identity.",
+      "Candidate enumeration uses only narrow near families with exact form/unit/role/method; broader families require contextual adaptation.",
+      "Quantities are illustrative draft inputs; no basis, cooking procedure, nutrition, allergy, actual stock or price certification."
+    ]
+  },
+  "registry": {
+    "version": 1,
+    "status": "context-specific family candidate registry, not executable recipes",
+    "recipeRef": "9a348bea86a8766536cbdc0bd07477aa081cab51",
+    "contextRef": "9097b619a91034e1c327d3ce7b89ff5088a0e9be",
+    "entries": [
+      {
+        "baseIdentity": "rigatoni",
+        "label": "Rigatoni med bagte tomater",
+        "cuisine": "italian",
+        "context": "Italiensk inspireret",
+        "basePortions": 2,
+        "anchors": [
+          "tomat",
+          "hvidloeg",
+          "parmesan",
+          "basilikum"
+        ],
+        "slots": [
+          {
+            "slotId": "pasta:0",
+            "component": "pasta",
+            "index": 0,
+            "item": "pasta",
+            "role": "stivelse",
+            "form": "tør",
+            "unit": "g",
+            "amount": 180,
+            "optional": false
+          },
+          {
+            "slotId": "sauce:0",
+            "component": "sauce",
+            "index": 0,
+            "item": "olie",
+            "role": "stegning/fedme",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 15,
+            "optional": false
+          },
+          {
+            "slotId": "sauce:1",
+            "component": "sauce",
+            "index": 1,
+            "item": "salt",
+            "role": "saltbalance",
+            "form": "tør",
+            "unit": "g",
+            "amount": 2,
+            "optional": false
+          },
+          {
+            "slotId": "sauce:2",
+            "component": "sauce",
+            "index": 2,
+            "item": "tomat",
+            "role": "tomatbase",
+            "form": "rå",
+            "unit": "g",
+            "amount": 250,
+            "optional": false
+          },
+          {
+            "slotId": "sauce:3",
+            "component": "sauce",
+            "index": 3,
+            "item": "hvidloeg",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 8,
+            "optional": false
+          },
+          {
+            "slotId": "finish:0",
+            "component": "finish",
+            "index": 0,
+            "item": "parmesan",
+            "role": "umami/fedme",
+            "form": "lagret",
+            "unit": "g",
+            "amount": 30,
+            "optional": false
+          },
+          {
+            "slotId": "finish:1",
+            "component": "finish",
+            "index": 1,
+            "item": "basilikum",
+            "role": "frisk aroma",
+            "form": "frisk",
+            "unit": "g",
+            "amount": 8,
+            "optional": false
+          }
+        ],
+        "flexible": [
+          {
+            "slotId": "pasta:0",
+            "family": "dry-pasta",
+            "role": "stivelsesbase",
+            "method": "kogning",
+            "choices": [
+              "pasta",
+              "ing-penne",
+              "ing-spaghetti"
+            ],
+            "note": "Follow the chosen pasta package; title reflects actual shape.",
+            "review": "candidate-only"
+          }
+        ],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret.",
+          "Ordinary cooking; no food-safety claim from season."
+        ],
+        "componentSteps": [
+          {
+            "id": "pasta",
+            "steps": [
+              "Kog pasta efter pakningen; gem eventuelt lidt kogevand."
+            ]
+          },
+          {
+            "id": "sauce",
+            "steps": [
+              "Ovnbag tomater, hvidløg, olie og salt til blød konsistens."
+            ]
+          },
+          {
+            "id": "finish",
+            "steps": [
+              "Vend sauce og pasta; tilsæt parmesan, justér med kogevand og afslut med basilikum."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 3,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "misoris",
+        "label": "Misoris med gyldne svampe",
+        "cuisine": "japanese",
+        "context": "Japansk inspireret",
+        "basePortions": 2,
+        "anchors": [
+          "miso",
+          "sesam"
+        ],
+        "slots": [
+          {
+            "slotId": "rice:0",
+            "component": "rice",
+            "index": 0,
+            "item": "ris",
+            "role": "stivelse",
+            "form": "tør",
+            "unit": "g",
+            "amount": 150,
+            "optional": false
+          },
+          {
+            "slotId": "mushroom:0",
+            "component": "mushroom",
+            "index": 0,
+            "item": "olie",
+            "role": "stegning/fedme",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 15,
+            "optional": false
+          },
+          {
+            "slotId": "mushroom:1",
+            "component": "mushroom",
+            "index": 1,
+            "item": "salt",
+            "role": "saltbalance",
+            "form": "tør",
+            "unit": "g",
+            "amount": 2,
+            "optional": false
+          },
+          {
+            "slotId": "mushroom:2",
+            "component": "mushroom",
+            "index": 2,
+            "item": "svamp",
+            "role": "umami/tekstur",
+            "form": "rå",
+            "unit": "g",
+            "amount": 250,
+            "optional": false
+          },
+          {
+            "slotId": "vegetables:0",
+            "component": "vegetables",
+            "index": 0,
+            "item": "spinat",
+            "role": "grønt",
+            "form": "rå",
+            "unit": "g",
+            "amount": 75,
+            "optional": false
+          },
+          {
+            "slotId": "finish:0",
+            "component": "finish",
+            "index": 0,
+            "item": "miso",
+            "role": "salt/umami",
+            "form": "pasta",
+            "unit": "g",
+            "amount": 24,
+            "optional": false
+          },
+          {
+            "slotId": "finish:1",
+            "component": "finish",
+            "index": 1,
+            "item": "sesam",
+            "role": "tekstur/aroma",
+            "form": "tør",
+            "unit": "g",
+            "amount": 10,
+            "optional": false
+          }
+        ],
+        "flexible": [
+          {
+            "slotId": "rice:0",
+            "family": "dry-rice",
+            "role": "stivelsesbase",
+            "method": "kogning",
+            "choices": [
+              "ris",
+              "ing-basmatiris",
+              "ing-jasminris"
+            ],
+            "note": "Follow chosen rice package.",
+            "review": "candidate-only"
+          },
+          {
+            "slotId": "mushroom:2",
+            "family": "mushroom",
+            "role": "svampefyld",
+            "method": "stegning",
+            "choices": [
+              "svamp",
+              "ing-portobello"
+            ],
+            "note": "Adjust mushroom cut and browning.",
+            "review": "candidate-only"
+          }
+        ],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Ordinary cooking; rice handling and leftovers require separate safety rules."
+        ],
+        "componentSteps": [
+          {
+            "id": "rice",
+            "steps": [
+              "Kog ris efter pakningen."
+            ]
+          },
+          {
+            "id": "mushroom",
+            "steps": [
+              "Brun de skiveskårne svampe."
+            ]
+          },
+          {
+            "id": "vegetables",
+            "steps": [
+              "Vend spinat i mod slutningen."
+            ]
+          },
+          {
+            "id": "finish",
+            "steps": [
+              "Rør miso ud i lidt varmt vand og saml med ris, grønt og svampe; afslut med sesam."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 6,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "draft-gochujang-bowl",
+        "label": "Gochujang-kylling med ris og sommergrønt",
+        "cuisine": "korean",
+        "context": "Koreansk inspireret fusion",
+        "basePortions": 2,
+        "anchors": [
+          "ing-gochujang",
+          "ing-sojasauce-lys",
+          "ing-ingefaer",
+          "hvidloeg"
+        ],
+        "slots": [
+          {
+            "slotId": "rice:0",
+            "component": "rice",
+            "index": 0,
+            "item": "ris",
+            "role": "stivelse",
+            "form": "tør",
+            "unit": "g",
+            "amount": 150,
+            "optional": false
+          },
+          {
+            "slotId": "chicken:0",
+            "component": "chicken",
+            "index": 0,
+            "item": "ing-kyllingebryst",
+            "role": "protein",
+            "form": "rå",
+            "unit": "g",
+            "amount": 300,
+            "optional": false
+          },
+          {
+            "slotId": "chicken:1",
+            "component": "chicken",
+            "index": 1,
+            "item": "olie",
+            "role": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 10,
+            "optional": false
+          },
+          {
+            "slotId": "chicken:2",
+            "component": "chicken",
+            "index": 2,
+            "item": "ing-gochujang",
+            "role": "krydret fermenteret sauce",
+            "form": "forarbejdet",
+            "unit": "g",
+            "amount": 25,
+            "optional": false
+          },
+          {
+            "slotId": "chicken:3",
+            "component": "chicken",
+            "index": 3,
+            "item": "ing-sojasauce-lys",
+            "role": "salt/umami",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 12,
+            "optional": false
+          },
+          {
+            "slotId": "chicken:4",
+            "component": "chicken",
+            "index": 4,
+            "item": "ing-ingefaer",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 8,
+            "optional": false
+          },
+          {
+            "slotId": "chicken:5",
+            "component": "chicken",
+            "index": 5,
+            "item": "hvidloeg",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 6,
+            "optional": false
+          },
+          {
+            "slotId": "chicken:6",
+            "component": "chicken",
+            "index": 6,
+            "item": "ing-lime",
+            "role": "syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 20,
+            "optional": false
+          },
+          {
+            "slotId": "vegetables:0",
+            "component": "vegetables",
+            "index": 0,
+            "item": "ing-agurk",
+            "role": "frisk sprødhed",
+            "form": "rå",
+            "unit": "g",
+            "amount": 120,
+            "optional": false
+          },
+          {
+            "slotId": "vegetables:1",
+            "component": "vegetables",
+            "index": 1,
+            "item": "squash",
+            "role": "varmt grønt",
+            "form": "rå",
+            "unit": "g",
+            "amount": 180,
+            "optional": false
+          },
+          {
+            "slotId": "vegetables:2",
+            "component": "vegetables",
+            "index": 2,
+            "item": "olie",
+            "role": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 5,
+            "optional": false
+          },
+          {
+            "slotId": "finish:0",
+            "component": "finish",
+            "index": 0,
+            "item": "sesam",
+            "role": "topping",
+            "form": "tør",
+            "unit": "g",
+            "amount": 8,
+            "optional": true
+          }
+        ],
+        "flexible": [
+          {
+            "slotId": "rice:0",
+            "family": "dry-rice",
+            "role": "stivelsesbase",
+            "method": "kogning",
+            "choices": [
+              "ris",
+              "ing-basmatiris",
+              "ing-jasminris"
+            ],
+            "note": "Follow chosen rice package; unchanged verified poultry procedure required.",
+            "review": "candidate-only"
+          }
+        ],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Hvis råt kød/fisk indgår: gennemtilbered helt, adskil rå redskaber; hakkebøf mindst 75 °C i kernen. Ingen rå/lavtemperaturvariant. Konkret procedure skal gennemgås før aktivering.",
+          "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret.",
+          "Safety-gated: poultry; no automated instructions or time-temperature schedule until reviewed."
+        ],
+        "componentSteps": [
+          {
+            "id": "rice",
+            "steps": [
+              "Kog ris efter pakningen."
+            ]
+          },
+          {
+            "id": "chicken",
+            "steps": [
+              "Hold rå kylling og serveringskomponenter adskilt. Tilbered kylling efter verificeret, gældende sikker procedure; saml med frisktilberedt glaze. Rå kontaktmarinade genbruges ikke som ubehandlet sauce."
+            ]
+          },
+          {
+            "id": "vegetables",
+            "steps": [
+              "Steg squash separat og servér agurk frisk."
+            ]
+          },
+          {
+            "id": "finish",
+            "steps": [
+              "Servér komponenterne sammen; sesam er valgfrit og kræver allergen-/præferencekontrol."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 3,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "draft-tofu-curry",
+        "label": "Thai-inspireret rød karry med tofu og broccoli",
+        "cuisine": "thai",
+        "context": "Thai-inspireret tilpasning",
+        "basePortions": 2,
+        "anchors": [
+          "ing-karrypasta-roed",
+          "ing-kokosmaelk-konserves",
+          "ing-lime"
+        ],
+        "slots": [
+          {
+            "slotId": "rice:0",
+            "component": "rice",
+            "index": 0,
+            "item": "ing-basmatiris",
+            "role": "stivelse",
+            "form": "tør",
+            "unit": "g",
+            "amount": 150,
+            "optional": false
+          },
+          {
+            "slotId": "curry:0",
+            "component": "curry",
+            "index": 0,
+            "item": "ing-tofu-fast",
+            "role": "protein",
+            "form": "forarbejdet",
+            "unit": "g",
+            "amount": 250,
+            "optional": false
+          },
+          {
+            "slotId": "curry:1",
+            "component": "curry",
+            "index": 1,
+            "item": "ing-kokosmaelk-konserves",
+            "role": "væskebase/fedme",
+            "form": "forarbejdet",
+            "unit": "g",
+            "amount": 300,
+            "optional": false
+          },
+          {
+            "slotId": "curry:2",
+            "component": "curry",
+            "index": 2,
+            "item": "ing-karrypasta-roed",
+            "role": "aroma/styrke",
+            "form": "forarbejdet",
+            "unit": "g",
+            "amount": 25,
+            "optional": false
+          },
+          {
+            "slotId": "curry:3",
+            "component": "curry",
+            "index": 3,
+            "item": "olie",
+            "role": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 8,
+            "optional": false
+          },
+          {
+            "slotId": "curry:4",
+            "component": "curry",
+            "index": 4,
+            "item": "ing-lime",
+            "role": "syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 20,
+            "optional": false
+          },
+          {
+            "slotId": "vegetables:0",
+            "component": "vegetables",
+            "index": 0,
+            "item": "ing-broccoli",
+            "role": "grøntsagskomponent",
+            "form": "rå",
+            "unit": "g",
+            "amount": 200,
+            "optional": false
+          },
+          {
+            "slotId": "finish:0",
+            "component": "finish",
+            "index": 0,
+            "item": "ing-koriander-frisk",
+            "role": "frisk aroma",
+            "form": "frisk",
+            "unit": "g",
+            "amount": 8,
+            "optional": true
+          }
+        ],
+        "flexible": [
+          {
+            "slotId": "rice:0",
+            "family": "dry-rice",
+            "role": "stivelsesbase",
+            "method": "kogning",
+            "choices": [
+              "ris",
+              "ing-basmatiris",
+              "ing-jasminris"
+            ],
+            "note": "Follow chosen rice package; verify curry product.",
+            "review": "candidate-only"
+          }
+        ],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret.",
+          "Review prepared tofu and product composition; no safety claim."
+        ],
+        "componentSteps": [
+          {
+            "id": "rice",
+            "steps": [
+              "Kog ris efter pakningen."
+            ]
+          },
+          {
+            "id": "curry",
+            "steps": [
+              "Rør karrypasta i saucen og tilbered tofu efter pakningen; produktets styrke og allergener skal være kendt. Afslut med lime."
+            ]
+          },
+          {
+            "id": "vegetables",
+            "steps": [
+              "Del broccoli i buketter og lad den blive mør i saucen."
+            ]
+          },
+          {
+            "id": "finish",
+            "steps": [
+              "Servér med ris og eventuelt koriander."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 3,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "ml-dal-carrot",
+        "label": "Rød linsegryde med gulerod og basmatiris",
+        "cuisine": "indian",
+        "context": "Indisk-inspireret dal",
+        "basePortions": 2,
+        "anchors": [
+          "ing-gurkemeje-stoedt",
+          "spidskommen",
+          "ing-ingefaer",
+          "hvidloeg"
+        ],
+        "slots": [
+          {
+            "slotId": "meal:0",
+            "component": "meal",
+            "index": 0,
+            "item": "linser",
+            "role": "bælgfrugt",
+            "form": "tør",
+            "unit": "g",
+            "amount": 150,
+            "optional": false
+          },
+          {
+            "slotId": "meal:1",
+            "component": "meal",
+            "index": 1,
+            "item": "ing-basmatiris",
+            "role": "stivelse",
+            "form": "tør",
+            "unit": "g",
+            "amount": 130,
+            "optional": false
+          },
+          {
+            "slotId": "meal:2",
+            "component": "meal",
+            "index": 2,
+            "item": "ing-gulerod",
+            "role": "grønt",
+            "form": "rå",
+            "unit": "g",
+            "amount": 200,
+            "optional": false
+          },
+          {
+            "slotId": "meal:3",
+            "component": "meal",
+            "index": 3,
+            "item": "loeg",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 100,
+            "optional": false
+          },
+          {
+            "slotId": "meal:4",
+            "component": "meal",
+            "index": 4,
+            "item": "ing-ingefaer",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 10,
+            "optional": false
+          },
+          {
+            "slotId": "meal:5",
+            "component": "meal",
+            "index": 5,
+            "item": "hvidloeg",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 8,
+            "optional": false
+          },
+          {
+            "slotId": "meal:6",
+            "component": "meal",
+            "index": 6,
+            "item": "ing-gurkemeje-stoedt",
+            "role": "aroma",
+            "form": "tør",
+            "unit": "g",
+            "amount": 2,
+            "optional": false
+          },
+          {
+            "slotId": "meal:7",
+            "component": "meal",
+            "index": 7,
+            "item": "spidskommen",
+            "role": "aroma",
+            "form": "stødt",
+            "unit": "g",
+            "amount": 3,
+            "optional": false,
+            "sourceForm": "tør"
+          },
+          {
+            "slotId": "meal:8",
+            "component": "meal",
+            "index": 8,
+            "item": "olie",
+            "role": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 15,
+            "optional": false
+          },
+          {
+            "slotId": "meal:9",
+            "component": "meal",
+            "index": 9,
+            "item": "citron",
+            "role": "syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 30,
+            "optional": false
+          },
+          {
+            "slotId": "meal:10",
+            "component": "meal",
+            "index": 10,
+            "item": "salt",
+            "role": "salt",
+            "form": "tør",
+            "unit": "g",
+            "amount": 2,
+            "optional": false
+          }
+        ],
+        "flexible": [
+          {
+            "slotId": "meal:1",
+            "family": "dry-rice",
+            "role": "stivelsesbase",
+            "method": "kogning",
+            "choices": [
+              "ris",
+              "ing-basmatiris",
+              "ing-jasminris"
+            ],
+            "note": "Rice is a separate side; package instructions.",
+            "review": "candidate-only"
+          },
+          {
+            "slotId": "meal:3",
+            "family": "bulb-onion",
+            "role": "aromatisk-base",
+            "method": "sautering",
+            "choices": [
+              "loeg",
+              "ing-roedloeg",
+              "ing-skalotteloeg"
+            ],
+            "note": "Chop and sauté chosen onion; retain lentil cooking procedure.",
+            "review": "candidate-only"
+          }
+        ],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Kun verificeret færdigkogte drænede dåse-/kartonbælgfrugter; tørre linser koges tilstrækkeligt ved mindst 100 °C efter konkret pakning/myndighedens typebestemte kogetid. Ingen tør-til-drænet substitution."
+        ],
+        "componentSteps": [
+          {
+            "id": "meal",
+            "steps": [
+              "Kog ris.",
+              "Svits aromater og krydderier, tilsæt gulerod, linser og ca. 500 ml vand.",
+              "Kog linserne korrekt til møre og afslut med citron."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 9,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "ml-chana-spinach",
+        "label": "Kikærter med tomat, spinat og naan",
+        "cuisine": "indian",
+        "context": "Nordindisk inspiration",
+        "basePortions": 2,
+        "anchors": [
+          "ing-garam-masala",
+          "ing-ingefaer",
+          "hvidloeg",
+          "passata"
+        ],
+        "slots": [
+          {
+            "slotId": "meal:0",
+            "component": "meal",
+            "index": 0,
+            "item": "kikaert",
+            "role": "protein",
+            "form": "drænet",
+            "unit": "g",
+            "amount": 300,
+            "optional": false
+          },
+          {
+            "slotId": "meal:1",
+            "component": "meal",
+            "index": 1,
+            "item": "passata",
+            "role": "sauce",
+            "form": "siet",
+            "unit": "g",
+            "amount": 300,
+            "optional": false
+          },
+          {
+            "slotId": "meal:2",
+            "component": "meal",
+            "index": 2,
+            "item": "spinat",
+            "role": "grønt",
+            "form": "rå",
+            "unit": "g",
+            "amount": 120,
+            "optional": false
+          },
+          {
+            "slotId": "meal:3",
+            "component": "meal",
+            "index": 3,
+            "item": "loeg",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 100,
+            "optional": false
+          },
+          {
+            "slotId": "meal:4",
+            "component": "meal",
+            "index": 4,
+            "item": "hvidloeg",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 8,
+            "optional": false
+          },
+          {
+            "slotId": "meal:5",
+            "component": "meal",
+            "index": 5,
+            "item": "ing-ingefaer",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 10,
+            "optional": false
+          },
+          {
+            "slotId": "meal:6",
+            "component": "meal",
+            "index": 6,
+            "item": "ing-garam-masala",
+            "role": "aroma",
+            "form": "tør",
+            "unit": "g",
+            "amount": 4,
+            "optional": false
+          },
+          {
+            "slotId": "meal:7",
+            "component": "meal",
+            "index": 7,
+            "item": "olie",
+            "role": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 15,
+            "optional": false
+          },
+          {
+            "slotId": "meal:8",
+            "component": "meal",
+            "index": 8,
+            "item": "ing-naan",
+            "role": "brød",
+            "form": "bagt",
+            "unit": "g",
+            "amount": 200,
+            "optional": false
+          },
+          {
+            "slotId": "meal:9",
+            "component": "meal",
+            "index": 9,
+            "item": "citron",
+            "role": "syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 25,
+            "optional": false
+          },
+          {
+            "slotId": "meal:10",
+            "component": "meal",
+            "index": 10,
+            "item": "salt",
+            "role": "salt",
+            "form": "tør",
+            "unit": "g",
+            "amount": 2,
+            "optional": false
+          }
+        ],
+        "flexible": [
+          {
+            "slotId": "meal:3",
+            "family": "bulb-onion",
+            "role": "aromatisk-base",
+            "method": "sautering",
+            "choices": [
+              "loeg",
+              "ing-roedloeg",
+              "ing-skalotteloeg"
+            ],
+            "note": "Chop and sauté chosen onion.",
+            "review": "candidate-only"
+          },
+          {
+            "slotId": "meal:0",
+            "family": "drained-legumes",
+            "role": "bælgfrugtfyld",
+            "method": "simring",
+            "choices": [
+              "kikaert",
+              "boenne",
+              "ing-sorte-boenner-draenet",
+              "ing-kidneyboenner-draenet"
+            ],
+            "note": "Only verified fully prepared drained products; recheck name and whole-dish identity.",
+            "review": "candidate-only"
+          }
+        ],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Kun verificeret færdigkogte drænede dåse-/kartonbælgfrugter; tørre linser koges tilstrækkeligt ved mindst 100 °C efter konkret pakning/myndighedens typebestemte kogetid. Ingen tør-til-drænet substitution."
+        ],
+        "componentSteps": [
+          {
+            "id": "meal",
+            "steps": [
+              "Svits aromater, tilsæt garam masala og passata.",
+              "Simr saucen, tilsæt kogte kikærter, varm igennem; vend spinat i sent.",
+              "Lun naan og afslut med citron."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 12,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "ml-green-chicken-curry",
+        "label": "Grøn karry med kylling, aubergine og jasminris",
+        "cuisine": "thai",
+        "context": "Thai-inspiration",
+        "basePortions": 2,
+        "anchors": [
+          "ing-karrypasta-groen",
+          "ing-kokosmaelk-konserves",
+          "ing-lime"
+        ],
+        "slots": [
+          {
+            "slotId": "meal:0",
+            "component": "meal",
+            "index": 0,
+            "item": "ing-kyllingebryst",
+            "role": "protein",
+            "form": "rå",
+            "unit": "g",
+            "amount": 300,
+            "optional": false
+          },
+          {
+            "slotId": "meal:1",
+            "component": "meal",
+            "index": 1,
+            "item": "ing-jasminris",
+            "role": "stivelse",
+            "form": "tør",
+            "unit": "g",
+            "amount": 150,
+            "optional": false
+          },
+          {
+            "slotId": "meal:2",
+            "component": "meal",
+            "index": 2,
+            "item": "ing-aubergine",
+            "role": "grønt",
+            "form": "rå",
+            "unit": "g",
+            "amount": 250,
+            "optional": false
+          },
+          {
+            "slotId": "meal:3",
+            "component": "meal",
+            "index": 3,
+            "item": "ing-kokosmaelk-konserves",
+            "role": "sauce",
+            "form": "forarbejdet",
+            "unit": "g",
+            "amount": 350,
+            "optional": false
+          },
+          {
+            "slotId": "meal:4",
+            "component": "meal",
+            "index": 4,
+            "item": "ing-karrypasta-groen",
+            "role": "aroma",
+            "form": "forarbejdet",
+            "unit": "g",
+            "amount": 25,
+            "optional": false
+          },
+          {
+            "slotId": "meal:5",
+            "component": "meal",
+            "index": 5,
+            "item": "ing-lime",
+            "role": "syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 30,
+            "optional": false
+          },
+          {
+            "slotId": "meal:6",
+            "component": "meal",
+            "index": 6,
+            "item": "olie",
+            "role": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 10,
+            "optional": false
+          }
+        ],
+        "flexible": [
+          {
+            "slotId": "meal:1",
+            "family": "dry-rice",
+            "role": "stivelsesbase",
+            "method": "kogning",
+            "choices": [
+              "ris",
+              "ing-basmatiris",
+              "ing-jasminris"
+            ],
+            "note": "Rice prepared separately according to package.",
+            "review": "candidate-only"
+          }
+        ],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Hvis råt kød/fisk indgår: gennemtilbered helt, adskil rå redskaber; hakkebøf mindst 75 °C i kernen. Ingen rå/lavtemperaturvariant. Konkret procedure skal gennemgås før aktivering.",
+          "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret."
+        ],
+        "componentSteps": [
+          {
+            "id": "meal",
+            "steps": [
+              "Kog ris.",
+              "Steg karrypasta kort, tilsæt kokosmælk og aubergine.",
+              "Gennemtilbered kylling i saucen; kontrollér rå håndtering og gennemstegning; afslut med lime."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 3,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "ml-black-bean-tacos",
+        "label": "Tacos med sorte bønner, majs og avocado",
+        "cuisine": "mexican",
+        "context": "Mexicansk inspiration",
+        "basePortions": 2,
+        "anchors": [
+          "ing-majstortilla",
+          "ing-lime",
+          "spidskommen"
+        ],
+        "slots": [
+          {
+            "slotId": "meal:0",
+            "component": "meal",
+            "index": 0,
+            "item": "ing-sorte-boenner-draenet",
+            "role": "protein",
+            "form": "drænet",
+            "unit": "g",
+            "amount": 300,
+            "optional": false
+          },
+          {
+            "slotId": "meal:1",
+            "component": "meal",
+            "index": 1,
+            "item": "ing-majstortilla",
+            "role": "brød",
+            "form": "bagt",
+            "unit": "g",
+            "amount": 180,
+            "optional": false
+          },
+          {
+            "slotId": "meal:2",
+            "component": "meal",
+            "index": 2,
+            "item": "ing-majs-frossen",
+            "role": "grønt",
+            "form": "frossen",
+            "unit": "g",
+            "amount": 150,
+            "optional": false
+          },
+          {
+            "slotId": "meal:3",
+            "component": "meal",
+            "index": 3,
+            "item": "ing-avocado",
+            "role": "fedme",
+            "form": "rå",
+            "unit": "g",
+            "amount": 130,
+            "optional": false
+          },
+          {
+            "slotId": "meal:4",
+            "component": "meal",
+            "index": 4,
+            "item": "ing-roedloeg",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 60,
+            "optional": false
+          },
+          {
+            "slotId": "meal:5",
+            "component": "meal",
+            "index": 5,
+            "item": "ing-lime",
+            "role": "syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 35,
+            "optional": false
+          },
+          {
+            "slotId": "meal:6",
+            "component": "meal",
+            "index": 6,
+            "item": "spidskommen",
+            "role": "aroma",
+            "form": "stødt",
+            "unit": "g",
+            "amount": 3,
+            "optional": false,
+            "sourceForm": "tør"
+          },
+          {
+            "slotId": "meal:7",
+            "component": "meal",
+            "index": 7,
+            "item": "olie",
+            "role": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 10,
+            "optional": false
+          },
+          {
+            "slotId": "meal:8",
+            "component": "meal",
+            "index": 8,
+            "item": "salt",
+            "role": "salt",
+            "form": "tør",
+            "unit": "g",
+            "amount": 2,
+            "optional": false
+          }
+        ],
+        "flexible": [
+          {
+            "slotId": "meal:4",
+            "family": "bulb-onion",
+            "role": "aromatisk-base",
+            "method": "sautering",
+            "choices": [
+              "loeg",
+              "ing-roedloeg",
+              "ing-skalotteloeg"
+            ],
+            "note": "Chop and cook chosen onion; keep beans and maize in filling.",
+            "review": "candidate-only"
+          }
+        ],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Kun verificeret færdigkogte drænede dåse-/kartonbælgfrugter; tørre linser koges tilstrækkeligt ved mindst 100 °C efter konkret pakning/myndighedens typebestemte kogetid. Ingen tør-til-drænet substitution."
+        ],
+        "componentSteps": [
+          {
+            "id": "meal",
+            "steps": [
+              "Steg rødløg og spidskommen, tilsæt kogte sorte bønner og majs til gennemvarmt efter pakning.",
+              "Mos avocado med lime og salt.",
+              "Lun tortillas og fyld med bønne-majsblanding."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 3,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "draft-chickpea-salad",
+        "label": "Græsk inspireret kikærtesalat",
+        "cuisine": "greek",
+        "context": "Græsk inspireret tilpasning",
+        "basePortions": 2,
+        "anchors": [
+          "ing-feta",
+          "citron",
+          "olie"
+        ],
+        "slots": [
+          {
+            "slotId": "protein:0",
+            "component": "protein",
+            "index": 0,
+            "item": "kikaert",
+            "role": "bælgfrugt",
+            "form": "drænet",
+            "unit": "g",
+            "amount": 240,
+            "optional": false
+          },
+          {
+            "slotId": "protein:1",
+            "component": "protein",
+            "index": 1,
+            "item": "ing-feta",
+            "role": "salt/fedme",
+            "form": "forarbejdet",
+            "unit": "g",
+            "amount": 80,
+            "optional": false
+          },
+          {
+            "slotId": "vegetables:0",
+            "component": "vegetables",
+            "index": 0,
+            "item": "ing-agurk",
+            "role": "sprødhed",
+            "form": "rå",
+            "unit": "g",
+            "amount": 180,
+            "optional": false
+          },
+          {
+            "slotId": "vegetables:1",
+            "component": "vegetables",
+            "index": 1,
+            "item": "tomat",
+            "role": "saft/syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 150,
+            "optional": false
+          },
+          {
+            "slotId": "dressing:0",
+            "component": "dressing",
+            "index": 0,
+            "item": "citron",
+            "role": "syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 35,
+            "optional": false
+          },
+          {
+            "slotId": "dressing:1",
+            "component": "dressing",
+            "index": 1,
+            "item": "olie",
+            "role": "fedme",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 15,
+            "optional": false
+          },
+          {
+            "slotId": "finish:0",
+            "component": "finish",
+            "index": 0,
+            "item": "ing-persille-bredbladet",
+            "role": "aroma",
+            "form": "frisk",
+            "unit": "g",
+            "amount": 10,
+            "optional": true
+          }
+        ],
+        "flexible": [],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Kun verificeret færdigkogte drænede dåse-/kartonbælgfrugter; tørre linser koges tilstrækkeligt ved mindst 100 °C efter konkret pakning/myndighedens typebestemte kogetid. Ingen tør-til-drænet substitution.",
+          "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret.",
+          "Ordinary hygiene and prepared product checks required."
+        ],
+        "componentSteps": [
+          {
+            "id": "protein",
+            "steps": [
+              "Brug færdigtilberedte drænede kikærter og feta."
+            ]
+          },
+          {
+            "id": "vegetables",
+            "steps": [
+              "Skær grønt."
+            ]
+          },
+          {
+            "id": "dressing",
+            "steps": [
+              "Vend citron og olie med grøntsager."
+            ]
+          },
+          {
+            "id": "finish",
+            "steps": [
+              "Bland med kikærter og feta; persille er valgfri."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 1,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "ml-beet-barley",
+        "label": "Perlebyg med bagte rødbeder, feta og persille",
+        "cuisine": "nordic",
+        "context": "Nordisk",
+        "basePortions": 2,
+        "anchors": [
+          "ing-roedbede",
+          "ing-perlebyg",
+          "ing-persille-bredbladet"
+        ],
+        "slots": [
+          {
+            "slotId": "meal:0",
+            "component": "meal",
+            "index": 0,
+            "item": "ing-perlebyg",
+            "role": "stivelse",
+            "form": "tør",
+            "unit": "g",
+            "amount": 150,
+            "optional": false
+          },
+          {
+            "slotId": "meal:1",
+            "component": "meal",
+            "index": 1,
+            "item": "ing-roedbede",
+            "role": "grønt",
+            "form": "rå",
+            "unit": "g",
+            "amount": 350,
+            "optional": false
+          },
+          {
+            "slotId": "meal:2",
+            "component": "meal",
+            "index": 2,
+            "item": "ing-feta",
+            "role": "protein",
+            "form": "forarbejdet",
+            "unit": "g",
+            "amount": 100,
+            "optional": false
+          },
+          {
+            "slotId": "meal:3",
+            "component": "meal",
+            "index": 3,
+            "item": "ing-persille-bredbladet",
+            "role": "aroma",
+            "form": "frisk",
+            "unit": "g",
+            "amount": 12,
+            "optional": false
+          },
+          {
+            "slotId": "meal:4",
+            "component": "meal",
+            "index": 4,
+            "item": "ing-valnoedder",
+            "role": "tekstur",
+            "form": "tør",
+            "unit": "g",
+            "amount": 30,
+            "optional": false
+          },
+          {
+            "slotId": "meal:5",
+            "component": "meal",
+            "index": 5,
+            "item": "olie",
+            "role": "fedme",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 20,
+            "optional": false
+          },
+          {
+            "slotId": "meal:6",
+            "component": "meal",
+            "index": 6,
+            "item": "citron",
+            "role": "syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 35,
+            "optional": false
+          },
+          {
+            "slotId": "meal:7",
+            "component": "meal",
+            "index": 7,
+            "item": "salt",
+            "role": "salt",
+            "form": "tør",
+            "unit": "g",
+            "amount": 1,
+            "optional": false
+          }
+        ],
+        "flexible": [],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Kontrollér blandingsprodukter, osteløbe og deklaration; vegetar/allergenfri er ikke garanteret."
+        ],
+        "componentSteps": [
+          {
+            "id": "meal",
+            "steps": [
+              "Kog perlebyg efter pakning.",
+              "Bag små rødbedetern med en del af olien til møre.",
+              "Vend byg og rødbede med citron og resten af olien; top med feta, persille, valnødder."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 1,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "ml-lemon-chicken-bulgur",
+        "label": "Citronkylling med bulgur og bagt peberfrugt",
+        "cuisine": "levantine",
+        "context": "Levantinsk inspiration",
+        "basePortions": 2,
+        "anchors": [
+          "citron",
+          "spidskommen",
+          "yoghurt"
+        ],
+        "slots": [
+          {
+            "slotId": "meal:0",
+            "component": "meal",
+            "index": 0,
+            "item": "ing-kyllingebryst",
+            "role": "protein",
+            "form": "rå",
+            "unit": "g",
+            "amount": 300,
+            "optional": false
+          },
+          {
+            "slotId": "meal:1",
+            "component": "meal",
+            "index": 1,
+            "item": "ing-bulgur",
+            "role": "stivelse",
+            "form": "tør",
+            "unit": "g",
+            "amount": 150,
+            "optional": false
+          },
+          {
+            "slotId": "meal:2",
+            "component": "meal",
+            "index": 2,
+            "item": "ing-peberfrugt-roed",
+            "role": "grønt",
+            "form": "rå",
+            "unit": "g",
+            "amount": 250,
+            "optional": false
+          },
+          {
+            "slotId": "meal:3",
+            "component": "meal",
+            "index": 3,
+            "item": "loeg",
+            "role": "aroma",
+            "form": "rå",
+            "unit": "g",
+            "amount": 80,
+            "optional": false
+          },
+          {
+            "slotId": "meal:4",
+            "component": "meal",
+            "index": 4,
+            "item": "citron",
+            "role": "syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 40,
+            "optional": false
+          },
+          {
+            "slotId": "meal:5",
+            "component": "meal",
+            "index": 5,
+            "item": "olie",
+            "role": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 18,
+            "optional": false
+          },
+          {
+            "slotId": "meal:6",
+            "component": "meal",
+            "index": 6,
+            "item": "spidskommen",
+            "role": "aroma",
+            "form": "stødt",
+            "unit": "g",
+            "amount": 3,
+            "optional": false,
+            "sourceForm": "tør"
+          },
+          {
+            "slotId": "meal:7",
+            "component": "meal",
+            "index": 7,
+            "item": "yoghurt",
+            "role": "sauce",
+            "form": "fermenteret",
+            "unit": "g",
+            "amount": 80,
+            "optional": false
+          },
+          {
+            "slotId": "meal:8",
+            "component": "meal",
+            "index": 8,
+            "item": "salt",
+            "role": "salt",
+            "form": "tør",
+            "unit": "g",
+            "amount": 2,
+            "optional": false
+          }
+        ],
+        "flexible": [],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Hvis råt kød/fisk indgår: gennemtilbered helt, adskil rå redskaber; hakkebøf mindst 75 °C i kernen. Ingen rå/lavtemperaturvariant. Konkret procedure skal gennemgås før aktivering."
+        ],
+        "componentSteps": [
+          {
+            "id": "meal",
+            "steps": [
+              "Bag peberfrugt og løg med en del af olien.",
+              "Kog bulgur; krydr kylling og gennemsteg separat.",
+              "Servér med citron og yoghurt."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 1,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      },
+      {
+        "baseIdentity": "ml-mustard-chicken",
+        "label": "Sennepskylling med porre og kartofler",
+        "cuisine": "french",
+        "context": "Fransk inspiration",
+        "basePortions": 2,
+        "anchors": [
+          "ing-dijonsennep",
+          "ing-madlavningsfloede",
+          "ing-porre"
+        ],
+        "slots": [
+          {
+            "slotId": "meal:0",
+            "component": "meal",
+            "index": 0,
+            "item": "ing-kyllingebryst",
+            "role": "protein",
+            "form": "rå",
+            "unit": "g",
+            "amount": 300,
+            "optional": false
+          },
+          {
+            "slotId": "meal:1",
+            "component": "meal",
+            "index": 1,
+            "item": "ing-kartoffel",
+            "role": "stivelse",
+            "form": "rå",
+            "unit": "g",
+            "amount": 450,
+            "optional": false
+          },
+          {
+            "slotId": "meal:2",
+            "component": "meal",
+            "index": 2,
+            "item": "ing-porre",
+            "role": "grønt",
+            "form": "rå",
+            "unit": "g",
+            "amount": 200,
+            "optional": false
+          },
+          {
+            "slotId": "meal:3",
+            "component": "meal",
+            "index": 3,
+            "item": "ing-dijonsennep",
+            "role": "smag",
+            "form": "forarbejdet",
+            "unit": "g",
+            "amount": 20,
+            "optional": false
+          },
+          {
+            "slotId": "meal:4",
+            "component": "meal",
+            "index": 4,
+            "item": "ing-madlavningsfloede",
+            "role": "sauce",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 120,
+            "optional": false
+          },
+          {
+            "slotId": "meal:5",
+            "component": "meal",
+            "index": 5,
+            "item": "olie",
+            "role": "stegning",
+            "form": "flydende",
+            "unit": "ml",
+            "amount": 15,
+            "optional": false
+          },
+          {
+            "slotId": "meal:6",
+            "component": "meal",
+            "index": 6,
+            "item": "citron",
+            "role": "syre",
+            "form": "rå",
+            "unit": "g",
+            "amount": 20,
+            "optional": false
+          },
+          {
+            "slotId": "meal:7",
+            "component": "meal",
+            "index": 7,
+            "item": "salt",
+            "role": "salt",
+            "form": "tør",
+            "unit": "g",
+            "amount": 2,
+            "optional": false
+          }
+        ],
+        "flexible": [],
+        "safety": [
+          "Skyl grønt. Hold råt og spiseklart adskilt; kontrollér deklaration, allergener og produktanvisninger. Køl rester hurtigt og opbevar højst 5 °C; ingen holdbarhedsgaranti.",
+          "Hvis råt kød/fisk indgår: gennemtilbered helt, adskil rå redskaber; hakkebøf mindst 75 °C i kernen. Ingen rå/lavtemperaturvariant. Konkret procedure skal gennemgås før aktivering."
+        ],
+        "componentSteps": [
+          {
+            "id": "meal",
+            "steps": [
+              "Kog kartofler.",
+              "Gennemsteg kylling separat; sautér porre i ren pande.",
+              "Tilsæt fløde og sennep, lad saucen samle sig, afslut med citron."
+            ]
+          }
+        ],
+        "review": "preview-only",
+        "rawCombinationCount": 1,
+        "sourceVersion": "cuisine-family@6e328c863b544d3337a4a077883fe0f16a1d8814+legacy-ground-cumin-v1"
+      }
+    ],
+    "limitations": [
+      "Existing base recipe identity retained; all fixed slots including quantities and optional flags retained.",
+      "Anchors are editorial choices for these exact recipes, not universal cuisine rules.",
+      "Flexible slots are only candidate pools; step text not rewritten and quantities not approved for replacements. Must validate materialized basis, food safety, allergens, equipment, technique, whole dish and title before activation.",
+      "No new authentic recipes, sensory validation or production approvals."
+    ]
+  }
+}

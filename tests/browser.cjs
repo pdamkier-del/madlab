@@ -16,6 +16,8 @@ await page.getByRole('button',{name:'Se samlet indkøbsbehov'}).click();await pa
 assert.equal(await page.evaluate(()=>localStorage.getItem('madlab.household')),null);
 await page.getByRole('button',{name:'Bekræft ugeplan'}).click();await page.locator('[data-meal]').first().waitFor();
 assert.equal(await page.locator('[data-meal]').count(),4);
+const materialized=await page.evaluate(()=>JSON.parse(localStorage.getItem('madlab.household')).plan.meals);assert.ok(materialized.every(m=>m.materializationVersion===1&&m.baseIdentity===m.id&&Array.isArray(m.inputs)&&m.inputs.length>0));assert.deepEqual(materialized.map(m=>m.portions),[2,3,4,2]);
+
 assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('madlab.household')).lots.length),0);
 // Shortage leaves both inventory and completion unchanged.
 await page.getByRole('link',{name:'Retten er lavet',exact:true}).first().click();await page.getByRole('button',{name:'Bekræft faktisk tilberedning'}).click();await page.getByText(/Der mangler registrerede råvarer/).waitFor();

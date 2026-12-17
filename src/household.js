@@ -1,3 +1,4 @@
+import {applyPriceCommand} from './pricing.js';
 import {additionalNeeds,reserveRoutines,editRoutine,consumeRoutine,undoRoutine,latchTargets} from './recurring.js';
 import {validateCommand,safeId,validateStateIds} from './contracts.js';
 import {applyInventoryEvent,capacityAfter,subtractQuantity} from './inventory.js';
@@ -26,7 +27,8 @@ export function materializePlan(state,slots,id,start=today()) {
   const projection=additionalNeeds(state,meals.filter(m=>m.status==='active'),anchor,7),missing=projection.missing;
   const basket=Object.entries(missing).map(([item,q])=>{
     const pack=packFor(item,state,anchor);
-    // Unknown price remains unknown; exact additional quantity is never fabricated.
+    // Preserve known physical packs independently of cost. Unknown pack basis
+    // remains an explicit unsized demand, not a claimed purchasable package.
     return pack?{...pack,count:Math.ceil(q/pack.pack),missing:q,reasons:projection.reasons[item]}:{item,pack:q,count:1,price:null,store:'',source:'Ukendt pris',missing:q,reasons:projection.reasons[item]};
   });
   return {id,start,demandStart:anchor,meals,basket,locked:[]};
@@ -88,7 +90,7 @@ function undoCooking(state,c) {
   state.events.push({id:c.id,type:'meal-cooking-undone',date:c.date,compensates:entry.id});
   return refreshPlan(state);
 }
-export const commandKinds=['plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','lot-open','container-set','custom-add','settings-set','staple-set','favorite-set','offer-add','journal-set','plan-lock','person-set','habit-set','exception-set','target-set','period-roll','habit-consume','habit-undo'];
+export const commandKinds=['plan-confirm','cook','undo-cook','skip','purchase','stock-status','manual-set','shopping-remove','shopping-check','shopping-undo','lot-set','lot-discard','lot-transfer','lot-open','container-set','custom-add','settings-set','staple-set','favorite-set','offer-add','price-record','price-select','journal-set','plan-lock','person-set','habit-set','exception-set','target-set','period-roll','habit-consume','habit-undo'];
 export function applyCommand(state,command) {
   validateCommand(command);
   const c=clone(command);
@@ -102,8 +104,10 @@ export function applyCommand(state,command) {
   if(state.events.some(e=>e.id===c.id))throw Error('Hændelses-ID er allerede brugt.');
   if (c.expectedRevision!==state.revision) throw Error('Data er ændret i en anden fane. Genindlæs og kontrollér handlingen.');
   let next=clone(state);
-  const anchorChanged=!!next.routines&&c.date>next.routines.anchor;if(anchorChanged)next.routines.anchor=c.date;
-  if(['person-set','habit-set','exception-set','target-set','period-roll'].includes(c.kind))next=refreshPlan(editRoutine(next,c));
+  const priceOnly=['price-record','price-select'].includes(c.kind)||c.kind==='settings-set'&&Object.hasOwn(c.payload.fields,'member');
+  const anchorChanged=!priceOnly&&!!next.routines&&c.date>next.routines.anchor;if(anchorChanged)next.routines.anchor=c.date;
+  if(['price-record','price-select'].includes(c.kind)){const result=applyPriceCommand(next,c,{...catalog,...next.custom});next.priceBook=result.book;next.events.push(result.event);next=refreshPlan(next);}
+  else if(['person-set','habit-set','exception-set','target-set','period-roll'].includes(c.kind))next=refreshPlan(editRoutine(next,c));
   else if(c.kind==='habit-consume')next=refreshPlan(consumeRoutine(next,c));
   else if(c.kind==='habit-undo')next=refreshPlan(undoRoutine(next,c));
   else if (c.kind==='plan-confirm') {
@@ -141,6 +145,7 @@ export function applyCommand(state,command) {
   } else if(c.kind==='settings-set') {
     const fields=c.payload.fields;if(!fields||Object.keys(fields).some(k=>!['portions','notes','member','equipment','capacity'].includes(k)))throw Error('Ugyldige indstillinger.');
     next={...next,...fields};
+    if(Object.hasOwn(fields,'member')&&fields.member!==state.member)next=refreshPlan(next);
   } else if(c.kind==='staple-set') {
     const {item,quantity}=c.payload;if(!Object.hasOwn({...catalog,...next.custom},item)||!(quantity===0||positive(quantity)))throw Error('Ugyldig fast vare.');
     if(quantity)next.staples[item]=quantity;else delete next.staples[item];next=refreshPlan(next);
@@ -182,10 +187,18 @@ export function migrate(state) {
 const snapshotLot = l => l && typeof l.id==='string' && typeof l.item==='string' && positive(l.quantity)
   && ['køl','frys','skab'].includes(l.zone) && (l.acquired===''||validDate(l.acquired)) && (l.useBy===''||validDate(l.useBy))
   && (l.unitPrice==null||Number.isFinite(l.unitPrice)&&l.unitPrice>=0) && (l.litresPerUnit==null||Number.isFinite(l.litresPerUnit)&&l.litresPerUnit>=0);
+function validMaterialization(meal){
+  const keys=['inputs','sourceVersion','materializationVersion','baseIdentity','classification'];
+  if(!keys.some(k=>Object.hasOwn(meal,k)))return true;
+  try{
+    const expected=dish(meal.id,meal.portions,meal.variant??'');
+    return keys.every(k=>canonical(meal[k])===canonical(expected[k]))&&canonical(meal.need)===canonical(expected.need);
+  }catch{return false;}
+}
 function validHistory(e) {
   if (!e || typeof e.id!=='string') return false;
   if(e.legacy===true)return e.type==='cook';
-  if(e.type!=='meal-cooked'||!validDate(e.date)||!e.meal||typeof e.instanceId!=='string'||typeof e.planId!=='string'
+  if(e.type!=='meal-cooked'||!validDate(e.date)||!e.meal||!validMaterialization(e.meal)||typeof e.instanceId!=='string'||typeof e.planId!=='string'
     || !Number.isInteger(e.portions)||e.portions<1||e.portions>20||!(e.undoneBy===null||typeof e.undoneBy==='string')
     || !e.actual || Array.isArray(e.actual) || !Object.values(e.actual).every(q=>Number.isFinite(q)&&q>=0&&q<=1e9)
     || !Array.isArray(e.before)||!e.before.every(snapshotLot)||!Array.isArray(e.after)||!e.after.every(snapshotLot)
@@ -209,7 +222,7 @@ export function validateContract(state) {
     || !validDate(state.plan.start) || new Set(state.plan.meals.map(m=>m.instanceId)).size!==state.plan.meals.length
     || !state.plan.meals.every(m=>typeof m.instanceId==='string' && m.instanceId.length>0 && typeof m.name==='string' && (m.date==null||validDate(m.date)) && ['active','completed','skipped'].includes(m.status)
       && m.need && !Array.isArray(m.need) && Object.entries(m.need).every(([id,q])=>Object.hasOwn(catalog,id)&&positive(q))
-      && (()=>{try {dish(m.id,m.portions,m.variant??'');return true;}catch{return false;}})())
+      && validMaterialization(m) && (()=>{try {dish(m.id,m.portions,m.variant??'');return true;}catch{return false;}})())
     || !state.plan.basket.every(l=>Object.hasOwn({...catalog,...state.custom},l.item)&&positive(l.pack)&&positive(l.count)
       && (l.price===null||Number.isFinite(l.price)&&l.price>=0)))) throw Error('Ugyldig gemt plan.');
 }
