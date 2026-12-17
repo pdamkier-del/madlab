@@ -1,3 +1,11 @@
+# 2026-12-17 — Goma catalog bridge preparation; PR50 exact CI green
+
+PR50 @803969f5 CI50155846448 completed success, test job154665404066 logs explicitly confirm 40 adapter and 33 refresh assertions in Node; build/deploy skipped. PR49 and PR50 have no independent review comments at this checkpoint, not accepted.
+
+Owner requested continuation. [PR51](https://github.com/pdamkier-del/madlab/pull/51) @f406496ac9bd4f61fdabebb031d79958562dd2b1 is an additive offline catalog bridge, separately based on PR49 a861ae82 (not PR50). Revalidates exact reviewed chain/product/item/form/net pack/label against current catalog and produces indicative-only SKU proposals. Preserves source/validity/unknown price, deduplicates identical evidence across tool sections and quarantines conflicting same-identity/overlapping remaining same-fetch-day observations. No manual PriceBook write, local availability, complete basket, freshness or entitlement claim. 37 synthetic JS assertions actually passed; separate Node test connects actual mocked PR49 adapter to bridge and existing validateSku/validateObservation boundary; exact files retrieved. CI checkpoint [{"id":50159380722,"status":"queued","conclusion":null}]. Persistent conflict reconciliation, production mapping review, authorized provider persistence/auth/cache/quotas and integration remain required; known limitation with overlapping observations after exact-identity quarantine documented. No changes to PR49/50, owners, claims, dependencies or acceptance; independent Codex review required. No runtime, real provider calls, private data, expenses or deployment. Test app unchanged; measured Codex time unchanged.
+
+---
+
 # 2026-12-17 — Goma offline refresh control preparation; PR49 exact CI green
 
 PR49 @a861ae82 CI50146489222 completed success, test job154632407101 logs explicitly show 40 synthetic assertions passed in Node; build/deploy skipped. No independent Codex review comment yet, 124 remains in_progress with existing claim.
