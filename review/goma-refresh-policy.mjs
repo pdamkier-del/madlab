@@ -51,4 +51,3 @@ export function createRefreshPolicy(config){
  }
  return Object.freeze({initial,decision,reserve,finish});
 }
-
