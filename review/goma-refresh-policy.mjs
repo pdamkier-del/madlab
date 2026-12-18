@@ -22,8 +22,9 @@ export function createRefreshPolicy(config){
   if(s.pending){if(now>=s.pending.deadline){s.disabledReason="uncertain-call";return deny("uncertain-call")}return deny("in-flight",s.pending.deadline);}
   if(s.disabledReason)return deny(s.disabledReason);
   if(s.blockedUntil!==null&&now<s.blockedUntil)return deny("backoff",s.blockedUntil);
-  if(s.used>=p.maxCallsPerWindow)return deny("quota",(s.window+1)*p.windowSeconds+p.windowAnchor);
-  if(s.lastAttempt!==null&&now<s.lastAttempt+p.minIntervalSeconds)return deny("minimum-interval",s.lastAttempt+p.minIntervalSeconds);
+  const safeNext=t=>nat(t)?t:null;
+  if(s.used>=p.maxCallsPerWindow)return deny("quota",safeNext(now+(p.windowSeconds-(now-p.windowAnchor)%p.windowSeconds)));
+  if(s.lastAttempt!==null&&now-s.lastAttempt<p.minIntervalSeconds)return deny("minimum-interval",safeNext(s.lastAttempt+p.minIntervalSeconds));
   return {allowed:true,reason:"allowed",nextAt:now,state:s};
  }
  function reserve(state,{now,trigger,id}={}){
