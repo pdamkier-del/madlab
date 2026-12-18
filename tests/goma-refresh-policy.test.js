@@ -70,4 +70,3 @@ test('125 R3: no unsafe quota or interval nextAt at extreme epoch time',()=>{
  const finished=f.finish(regular,{now:11,id:'regular',sequence:1,outcome:'success'});
  if(f.decision(finished,20,'scheduled').nextAt!==1000)throw Error('ordinary quota boundary changed');
 });
-
