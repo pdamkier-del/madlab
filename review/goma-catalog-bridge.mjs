@@ -21,12 +21,20 @@ export function projectGomaCatalog({catalog,registry,batches,asOf,shoppingOn}={}
   if(byProduct.has(k)||skuIds.has(r.skuId))fail("bridge-registry-duplicate");
   byProduct.set(k,{...r});skuIds.add(r.skuId);
  }
- const rejected=new Map(),evidence=new Map(),conflicts=new Set();
+ const rejected=new Map(),evidence=new Map(),conflicts=new Set(),taintedDays=new Set();
  function reject(code){rejected.set(code,(rejected.get(code)??0)+1)}
  const rowKeys=["provider","scope","chain","productId","label","reference","fetchedOn","providerUpdatedAt","kind","section","from","to","temporal","currency","priceOre","normalOre","pack","match","freshness","entitlement","multibuy","confirmedLocal","eligibleForConfirmedBasket","reviewReasons"];
  const batchKeys=["provider","mode","fetchedOn","scope","coverage","freshness","confirmedLocal","groups","observations","rejected"];
  for(const b of batches){
   if(!shape(b,batchKeys)||b.provider!=="goma"||!["prices","offers"].includes(b.mode)||b.scope!=="chain"||b.coverage!=="incomplete-or-unknown"||b.freshness!=="unknown"||b.confirmedLocal!==false||!date(b.fetchedOn)||b.fetchedOn>asOf||!Array.isArray(b.observations)||b.observations.length>400)fail("bridge-batch");
+  // PR49 only reports aggregate conflict counts, not affected product IDs.
+  // Never recover apparent certainty from another response on that fetch day.
+  const allowedReasons=["row-schema","row-identity","row-reference","row-date","row-section","row-section-date","row-money","row-unit-price","row-discount","row-pack","conflicting-duplicate"];
+  if(!record(b.rejected)||Object.entries(b.rejected).some(([k,n])=>!allowedReasons.includes(k)||!Number.isSafeInteger(n)||n<=0||n>400)||Object.values(b.rejected).reduce((a,n)=>a+n,0)+b.observations.length>400)fail("bridge-rejection-summary");
+  if(Object.hasOwn(b.rejected,"conflicting-duplicate")){
+   taintedDays.add(b.fetchedOn);
+   rejected.set("upstream-conflicting-duplicate",(rejected.get("upstream-conflicting-duplicate")??0)+b.rejected["conflicting-duplicate"]);
+  }
   for(const v of b.observations){
    if(!shape(v,rowKeys)||v.provider!=="goma"||v.scope!=="chain"||v.confirmedLocal!==false||v.eligibleForConfirmedBasket!==false||v.providerUpdatedAt!==null||v.freshness!=="unknown"||v.entitlement!=="unknown"||v.multibuy!=="unknown"||!chainList.includes(v.chain)||!id(v.productId,200)||!str(v.label,300)||!ref(v.reference,v.productId)||v.fetchedOn!==b.fetchedOn||v.currency!=="DKK"||!money(v.priceOre)||!money(v.normalOre)||!optionalDate(v.from)||!optionalDate(v.to)||v.from!==null&&v.to!==null&&v.from>v.to||!["offer","ordinary"].includes(v.kind)||!["current","upcoming","comparison"].includes(v.section)||b.mode==="prices"&&v.section!=="comparison"||b.mode==="offers"&&v.section==="comparison"||v.section!=="comparison"&&v.kind!=="offer"||v.section==="upcoming"&&(v.from===null||v.from<=v.fetchedOn)||v.section==="current"&&(v.from!==null&&v.from>v.fetchedOn||v.to!==null&&v.to<v.fetchedOn)||v.pack!==null&&!pack(v.pack)||!record(v.match)){reject("invalid-observation");continue}
    const r=byProduct.get(key(v.chain,v.productId));
@@ -46,20 +54,32 @@ export function projectGomaCatalog({catalog,registry,batches,asOf,shoppingOn}={}
    else evidence.set(identity,{value:out,sections:new Set([v.section])});
   }
  }
- for(const k of conflicts){evidence.delete(k);reject("conflicting-evidence")}
- // Overlapping offer windows with conflicting prices or unknown date bounds are not ranked or selected.
- // Quarantine same-date, same-product contradictory observations even when one endpoint omits dates.
+ // Retain every exact-conflict identity until overlap analysis completes.
+ // Its interval is known even if the price is not. Any overlapping observation
+ // in the same product/day/kind group is tainted, regardless of its price.
  const groups=new Map();
  for(const [k,e]of evidence){const v=e.value;const g=JSON.stringify([v.chain,v.productId,v.kind,v.fetchedOn]);if(!groups.has(g))groups.set(g,[]);groups.get(g).push([k,e]);}
  for(const group of groups.values()){
-  const bad=new Set();
+  const bad=new Set(group.filter(([k])=>conflicts.has(k)).map(([k])=>k));
+  const adjacency=group.map(()=>[]);
   for(let i=0;i<group.length;i++)for(let j=i+1;j<group.length;j++){
    const [ka,a]=group[i],[kb,b]=group[j],x=a.value,y=b.value;
    const overlap=(x.to===null||y.from===null||x.to>=y.from)&&(y.to===null||x.from===null||y.to>=x.from);
-   if(overlap&&(x.priceOre!==y.priceOre||x.normalOre!==y.normalOre)){bad.add(ka);bad.add(kb)}
+   if(!overlap)continue;
+   adjacency[i].push(j);adjacency[j].push(i);
+   if(x.priceOre!==y.priceOre||x.normalOre!==y.normalOre){bad.add(ka);bad.add(kb)}
   }
-  for(const k of bad){evidence.delete(k);reject("overlapping-conflict")}
+  // Propagate through connected overlapping windows, including equal-price
+  // neighbours. Disjoint windows remain available as indicative evidence.
+  const queue=group.flatMap(([k],i)=>bad.has(k)?[i]:[]);
+  for(let at=0;at<queue.length;at++)for(const j of adjacency[queue[at]]){
+   const k=group[j][0];if(!bad.has(k)){bad.add(k);queue.push(j)}
+  }
+  for(const k of bad){evidence.delete(k);reject(conflicts.has(k)?"conflicting-evidence":"overlapping-conflict")}
  }
+ // Aggregate upstream conflicts cannot safely be assigned to one SKU.
+ // Block all remaining evidence from the affected fetch day, not just its batch.
+ for(const [k,e]of evidence)if(taintedDays.has(e.value.fetchedOn)){evidence.delete(k);reject("upstream-conflict-day")}
  const candidates=[...evidence.values()].map(e=>({...e.value,sections:[...e.sections].sort()}));
  return {version:1,scope:"chain",asOf,shoppingOn,coverage:"incomplete-or-unknown",confirmedLocal:false,confirmedBasket:null,candidates,rejected:Object.fromEntries(rejected)};
 }
