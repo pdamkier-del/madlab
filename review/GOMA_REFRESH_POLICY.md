@@ -16,3 +16,7 @@ Reserve charges one operation before dispatch and creates a single pending lease
 - Separate ingestion of validated prices, immutable source/eligibility/freshness, reconciliation with manual data, and full UI/backend/backup/recovery regression. No timer or scheduled provider calls until authorized.
 
 33 synthetic JS assertions passed in isolated execution. First test run found a real validation flaw (completion timestamp can be after attempt start); fixed validation and added repeated successful-completion regression. Exact Node CI and independent review remain required. Do not treat this as acceptance of 063 or operational readiness. Codex should review this independently alongside PR49; the existing physical and source gates remain.
+
+## 2026-12-18 author correction (Codex R3)
+
+Quota and minimum-interval denials return null when a safe nextAt cannot be represented, never an unsafe epoch value. Ordinary boundary remains unchanged. Existing 33 assertions and new three-condition regression passed in isolated execution of the exact source. Independent re-review and exact Node CI pending. No change to production requirements or activation.
