@@ -73,3 +73,51 @@ test('Goma mock to catalog proposal matches actual pricing SKU contract without 
  assert.equal(result.confirmedBasket,null);
  assert.equal(JSON.stringify({catalog,registry,b}),before);
 });
+
+
+test('125 R1: exact-conflict taint survives overlap resolution in all input orders',async()=>{
+ const day='2026-03-10';
+ const registry=[{chain:'Netto',productId:'fixture-x',itemId:'x',form:'raw',quantity:500,unit:'g',basis:'net',skuId:'fixture-sku',label:'Syntetisk vare X'}];
+ const {skuId,label,...match}=registry[0];
+ const catalog={x:{id:'x',name:'Synthetic X',unit:'g',form:'raw',food:true}};
+ const row=(extra={})=>({productId:'fixture-x',name:label,storeName:'Netto',amount:0.5,unit:'kg',price:12.95,normalPrice:20,isOnSale:true,url:'https://goma.gg/dagligvarer/fixture-x/netto/fixture-x',validFrom:'2026-03-09',validTo:'2026-03-12',...extra});
+ async function batch(rows,mode='offers',fetchedOn=day){
+  return createGomaPrototype({chains:['Netto'],reviewedMatches:[match],transport:async()=>({results:[mode==='offers'?{query:'fixture',totalCount:rows.length,currentOffers:rows,upcomingOffers:[]}:{query:'fixture',totalCount:rows.length,products:rows}]})}).lookup({mode,queries:['fixture'],fetchedOn});
+ }
+ const project=batches=>projectGomaCatalog({catalog,registry,batches,asOf:day,shoppingOn:day});
+ const a=await batch([row()]),b=await batch([row({price:1})],'prices'),c=await batch([row({price:5,validFrom:'2026-03-08',validTo:'2026-03-14'})],'prices');
+ for(const inputs of [[a,b,c],[a,c,b],[b,a,c],[b,c,a],[c,a,b],[c,b,a]]){
+  const before=JSON.stringify(inputs),result=project(inputs);
+  assert.equal(result.candidates.length,0);
+  assert.equal(result.rejected['conflicting-evidence'],1);
+  assert.equal(result.rejected['overlapping-conflict'],1);
+  assert.equal(JSON.stringify(inputs),before);
+ }
+ const samePrice=await batch([row({validFrom:'2026-03-08',validTo:'2026-03-14'})],'prices');
+ assert.equal(project([a,b,samePrice]).candidates.length,0);
+ const disjoint=await batch([row({price:5,validFrom:'2026-03-15',validTo:'2026-03-17'})],'prices');
+ assert.equal(project([a,b,disjoint]).candidates[0].from,'2026-03-15');
+ const linked=await batch([row({price:5,validFrom:'2026-03-14',validTo:'2026-03-16'})],'prices');
+ assert.equal(project([a,b,c,linked]).candidates.length,0);
+ assert.equal(project([a,a,b,c]).candidates.length,0);
+ const conflicting=await batch([row(),row({price:1})]);
+ assert.equal(conflicting.rejected['conflicting-duplicate'],1);
+ for(const inputs of [[conflicting,a],[a,conflicting],[a,conflicting,a]]){
+  const result=project(inputs);
+  assert.equal(result.candidates.length,0);
+  assert.equal(result.rejected['upstream-conflicting-duplicate'],1);
+  assert.equal(result.rejected['upstream-conflict-day'],1);
+ }
+ const old=await batch([row()],'prices','2026-03-09');
+ const historical=project([old,conflicting,a]);
+ assert.equal(historical.candidates.length,1);
+ assert.equal(historical.candidates[0].fetchedOn,'2026-03-09');
+ assert.equal(historical.candidates[0].eligibleForConfirmedBasket,false);
+ assert.equal(historical.confirmedBasket,null);
+ for(const rejected of [null,[],{'conflicting-duplicate':0},{'conflicting-duplicate':'1'},{'conflicting-duplicate':-1},{'conflicting-duplicate':401},{unknown:1}]){
+  assert.throws(()=>project([{...a,rejected}]),/bridge-rejection-summary/);
+ }
+ const unknown=project([{...a,rejected:{'row-money':1}}]);
+ assert.equal(unknown.candidates.length,1);
+ assert.equal(unknown.coverage,'incomplete-or-unknown');
+});
