@@ -1,3 +1,11 @@
+# 2026-12-18 — owner-approved Goma completion sequence
+
+Owner wants Codex complete Goma, ChatGPT independently QA, personal setup after Christmas. [Completion handoff](https://github.com/pdamkier-del/madlab/blob/cdd5d741c09c6b5a185330bc319cd2d57692fa29/review/GOMA_FINISH_PLAN.md). Corrected PR50 CI50263230203 and PR51 CI50263298089 exact test jobs success, 255/256 Node respectively and 3 Python each, corrected regression labels verified; build/deploy skipped. Independent125 re-review still outstanding, existing Codex claim preserved.
+
+Split existing063 development into new126 synthetic integration after125+061+119+122 (2 estimated sessions, feature default off, complete mock integration and durable state/permissions/optimizer/UI/tests, ChatGPT independent acceptance), then063 remaining actual permitted connection (1 provisional session, retains062 and existing gates, adds126). No live calls, credentials, private data, expenses or deployment in126. 062 still blocked on concrete supplier terms/zero cost/standalone authorized access; unsent follow-up draft. 123 remains independent final integrated QA after063. Owner022 awaits123 in addition to original025+058, personal setup and057 after Christmas, no precise date or guarantee. Existing physical021 and basic M01 release025 remain independent; no release or private onboarding performed. No main push to avoid deployment, no change to measured Codex time or parked scope.
+
+---
+
 # 2026-12-18 — consolidated Goma handoff and independent review queue
 
 Exact CI evidence checked: PR48 @6924196f CI50131155517 success (252/252 Node, but standalone oracle NOT invoked in CI logs; run node review/goma-coverage-oracle.mjs independently); PR49 @a861ae82 CI50146489222 success, 40 adapter assertions in Node; PR50 @803969f5 CI50155846448 success, 40+33 assertions in Node; PR51 @f406496a CI50159380722 success, 255/255 Node and 3 Python, logs confirm 37 catalog bridge assertions and actual mock-adapter-to-SKU validation test. All four formal review lists empty; no independent approval inferred. Build/deploy skipped. 133 isolated assertion checks are not 133 separate Node test cases.
