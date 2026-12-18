@@ -20,4 +20,3 @@ Reserve charges one operation before dispatch and creates a single pending lease
 ## 2026-12-18 author correction (Codex R3)
 
 Quota and minimum-interval denials return null when a safe nextAt cannot be represented, never an unsafe epoch value. Ordinary boundary remains unchanged. Existing 33 assertions and new three-condition regression passed in isolated execution of the exact source. Independent re-review and exact Node CI pending. No change to production requirements or activation.
-
