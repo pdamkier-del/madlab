@@ -72,4 +72,3 @@ const checks=runReferenceChecks();
 console.log(checks.length+" independent synthetic coverage checks passed");
 for(const c of checks) console.log("PASS "+c);
 export {coverageOracle,runReferenceChecks};
-
