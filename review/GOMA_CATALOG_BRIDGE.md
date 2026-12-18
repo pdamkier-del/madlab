@@ -1,0 +1,21 @@
+# Goma catalog bridge — offline preparation for MADLAB-063
+
+2026-12-17. Additive synthetic candidate based on PR49 a861ae8216154eb815d65e58d25546a042af1dbd, independent of PR50. No changes to app runtime or its manual price book, no provider calls, credentials, data import, deployment or expenses. This is not completion of 063 or acceptance of 124.
+
+## Interface and boundary
+
+projectGomaCatalog({catalog,registry,batches,asOf,shoppingOn}) accepts the normalized PR49 mock output, current catalog, an explicitly reviewed mapping and two calendar dates. The registry extends PR49's match with a reviewed exact label and a unique stable skuId. The bridge validates the mapping again against the current item ID, form, dimensional unit and net pack. A changed label/pack, deleted item or changed form/unit goes to review; no fuzzy matches or mass-volume conversions. Drained forms are excluded from this net-only prototype. A future mapping review must also validate edible basis, GTIN/variant evidence and product identity; the registry is not built automatically.
+
+Outputs are separate indicative-review-only candidates, with an SKU proposal compatible with the existing validateSku contract. They are not price observations, cannot be written through price-record, and cannot confirm a local basket. No actual stock, plan, shopping list or manual price is changed. Source labels and prices are synthetic; no stored real supplier records. The candidate retains chain, provider reference, fetch date, validity, price in øre and tool sections. Provider freshness/entitlement/multibuy remain unknown; a date-window match is not proof of those facts. Ordinary observed prices are never assumed valid on a later shopping day.
+
+The bridge collapses identical evidence across tool sections and retains exact-identity conflict markers through overlap analysis. Within the same product/chain/kind/fetch-day group, contradictory overlapping windows and any windows connected to them by overlap (even equal-price neighbours) are quarantined. Compatible disjoint periods remain. Because PR49 reports upstream conflict counts without product identity, any positive conflicting-duplicate count conservatively quarantines all remaining candidates from that fetch day across the supplied batches. Rejection summaries are strictly checked against the unchanged PR49 schema. Other fetch days remain indicative historical evidence, not proof of current price; no source-of-truth ranking or persistent cross-day conflict ledger is implemented. Production integration must resolve that limitation before publishing actual prices. No complete price total or stock claim. Empty results mean missing coverage, not zero or no stock.
+
+## Test and handoff
+
+Run `node --test tests/goma-catalog-bridge.test.js`. 37 synthetic assertions of the authored bridge functions passed in isolated JavaScript execution. A separate Node integration test runs the actual PR49 mocked adapter through this bridge and validates the SKU proposal with the actual application pricing validator; it also checks that the result cannot be passed as a manual observation. That test and full exact CI require confirmation. Codex independent review remains required.
+
+063 still awaits source terms/permission and real standalone authentication, quota/cache/retention, authorized persistence with atomic writes, safe freshness/local/eligibility semantics, and actual application integration. PR50 contains independent offline refresh policy. 123 remains independent end-to-end QA after integration; physical021 remains unchanged. No operational readiness or deployment implied.
+
+## 2026-12-18 author correction (Codex R1/R2)
+
+Existing 37 bridge assertions and 51 regression assertions passed in isolated execution of the exact fetched adapter and patched bridge/test functions, including six input orders, equal-price overlap, disjoint periods, transitive overlap, duplicate batches, actual upstream conflict, different fetch date, no mutation and malformed rejection summaries. PR49 and PR48 remain unchanged, no adapter schema change. New regression is part of the ordinary Node test suite; exact CI and independent Codex re-review required. The same-day whole-fetch quarantine deliberately sacrifices coverage when the conflicted product is unidentifiable. No runtime, deployment or provider calls.
