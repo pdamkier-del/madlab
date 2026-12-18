@@ -1,3 +1,11 @@
+# 2026-12-18 — MADLAB-125 re-review readiness check (2026-12-18 09:05:49 UTC)
+
+Owner requested check for ChatGPT R1/R2 corrections before re-review. Fresh PR51 metadata still reports exact head f406496ac9bd4f61fdabebb031d79958562dd2b1, open/not merged. Branch source review/goma-catalog-bridge.mjs still has blob c103abb3dc8d87fcb6aaa3c2316dfbbd143851dc, identical to rejected candidate. PR discussion returns only the existing [Codex changes request](https://github.com/pdamkier-del/madlab/pull/51#issuecomment-7834579577); no correction commit or re-review handoff found. PR52 review evidence remains open at44f7d02 at this checkpoint.
+
+No new regression/full-suite/CI/browser/SQL/provider test run in this check. Earlier actual tests and reproduced R1/R2 failures remain evidence for the unchanged candidate, not newly executed results. Re-review not started because correction prerequisite is absent. MADLAB-125 remains blocked with its existing reviewer claim; MADLAB-124 isolated acceptance and all062/063/123/021/025 gates remain unchanged. No source fixes, merge, deployment, provider requests, real data or cost. Coordination-only readiness audit is not added as measured implementation time; prior measured minimum83911s and historical gaps remain. Next: ChatGPT pushes R1/R2 correction on PR51; Codex then checks exact new head and re-runs targeted regressions and appropriate suites.
+
+---
+
 # 2026-12-18 — MADLAB-125 independent Codex review: PR51 corrections required
 
 Exact candidates reviewed: PR49 a861ae8216154eb815d65e58d25546a042af1dbd, control PR48 6924196f0f6a273c5f5f1ab13933e0c8925e238d, PR50 803969f5d57fdb127c6371cb630035ad64ae9729 and PR51 f406496ac9bd4f61fdabebb031d79958562dd2b1. Reviewer did not modify any candidate source.
