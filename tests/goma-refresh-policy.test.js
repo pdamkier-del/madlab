@@ -51,3 +51,22 @@ function checks(create){
  return test;
 }
 test('synthetic refresh policy: quota, lease and retry gates',()=>{const result=checks(createRefreshPolicy);console.log(result.length+' synthetic refresh assertions passed');for(const c of result)console.log('PASS '+c);});
+
+
+test('125 R3: no unsafe quota or interval nextAt at extreme epoch time',()=>{
+ const base={enabled:true,scheduledAllowed:true,onDemandAllowed:true,maxCallsPerWindow:1,windowSeconds:1000,windowAnchor:0,minIntervalSeconds:10,maxTransientRetries:2,retryBaseSeconds:20,retryMaxSeconds:100,leaseSeconds:60};
+ const now=Number.MAX_SAFE_INTEGER-100;
+ const f=createRefreshPolicy(base);
+ let state=f.reserve(f.initial(now),{now,trigger:'scheduled',id:'edge'}).state;
+ state=f.finish(state,{now:now+1,id:'edge',sequence:1,outcome:'success'});
+ const q=f.decision(state,now+10,'scheduled');
+ if(q.reason!=='quota'||q.allowed||q.nextAt!==null)throw Error('unsafe quota nextAt');
+ const g=createRefreshPolicy({...base,maxCallsPerWindow:2,minIntervalSeconds:200});
+ let s=g.reserve(g.initial(now),{now,trigger:'scheduled',id:'interval'}).state;
+ s=g.finish(s,{now:now+1,id:'interval',sequence:1,outcome:'success'});
+ const i=g.decision(s,now+10,'scheduled');
+ if(i.reason!=='minimum-interval'||i.allowed||i.nextAt!==null)throw Error('unsafe minimum-interval nextAt');
+ const regular=f.reserve(f.initial(10),{now:10,trigger:'scheduled',id:'regular'}).state;
+ const finished=f.finish(regular,{now:11,id:'regular',sequence:1,outcome:'success'});
+ if(f.decision(finished,20,'scheduled').nextAt!==1000)throw Error('ordinary quota boundary changed');
+});
