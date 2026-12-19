@@ -1,3 +1,37 @@
+# 2026-12-19 — MADLAB-125 genreview bestået; syntetisk samling med grøn CI
+
+PR51 rettetafa372953702fb364a85f88c44f1d356d81a5b12 uafhængigt accepteret: R1/R2 lukket (kommentar7851172730). PR50 rettetd68e9b10583e3e465b81d6ae74f814ce7cc797d6 accepteret, R3 lukket (7851174250). Oprindelige3Codex-regressioner og210nye grænsecases består. Hele lokale suites:50=255Node+3Python,51=256Node+3Python, begge fingerprintchecks består.
+
+[PR53](https://github.com/pdamkier-del/madlab/pull/53) er en separat offline samling på eksakt93e21fe5d2b4709ebbffe9cd54a192732f1e4321 med uændrede reviewede49/48/50/51-blobs og4test-only samlingscases.262Node+3Python+23selvstændige oracle-assertions lokalt. [CI50371872280](https://github.com/pdamkier-del/madlab/actions/runs/50371872280) success; job155400662763 logs verificerer262Node/0fejl,3Python,compilere/fingerprint og hele browser/PWA-trin success inkl390/1440+pinned upgrade. Build/deploy skipped. Ingen lokal browser-/SQL-/hostedAuth-/telefon-test påstås.
+
+[Genreviewrapport](review/GOMA_CODEX_REREVIEW_125.md) og [210grænsecases](review/goma-review-125-boundaries.mjs). Historisk negative testbeviser er bevaret.125 er afsluttet for review/offline-samling alene;062/063/123/021/025 gates uændrede. Ingen providerkald, secrets, private data, produktionswiring, mainmerge, deployment eller nye udgifter. Testappen er uændret. Status foreslås i PR52 uden main-push.
+
+Tidsmåling har store ur-/sessionshuller mellem18/12 10:42:11,19:27:17 og19/12 09:11:58UTC. Ingen af disse intervaller påstås som aktiv arbejdstid; nyt målehul dokumenteret, kumulativt minimum83911s uændret. Testeksekveringstider holdes særskilt fra agenttid. Resterende125=0; videre integration/QA og leverandørgates er separate.
+
+---
+
+# 2026-12-18 — MADLAB-125 re-review readiness check (2026-12-18 09:05:49 UTC)
+
+Owner requested check for ChatGPT R1/R2 corrections before re-review. Fresh PR51 metadata still reports exact head f406496ac9bd4f61fdabebb031d79958562dd2b1, open/not merged. Branch source review/goma-catalog-bridge.mjs still has blob c103abb3dc8d87fcb6aaa3c2316dfbbd143851dc, identical to rejected candidate. PR discussion returns only the existing [Codex changes request](https://github.com/pdamkier-del/madlab/pull/51#issuecomment-7834579577); no correction commit or re-review handoff found. PR52 review evidence remains open at44f7d02 at this checkpoint.
+
+No new regression/full-suite/CI/browser/SQL/provider test run in this check. Earlier actual tests and reproduced R1/R2 failures remain evidence for the unchanged candidate, not newly executed results. Re-review not started because correction prerequisite is absent. MADLAB-125 remains blocked with its existing reviewer claim; MADLAB-124 isolated acceptance and all062/063/123/021/025 gates remain unchanged. No source fixes, merge, deployment, provider requests, real data or cost. Coordination-only readiness audit is not added as measured implementation time; prior measured minimum83911s and historical gaps remain. Next: ChatGPT pushes R1/R2 correction on PR51; Codex then checks exact new head and re-runs targeted regressions and appropriate suites.
+
+---
+
+# 2026-12-18 — MADLAB-125 independent Codex review: PR51 corrections required
+
+Exact candidates reviewed: PR49 a861ae8216154eb815d65e58d25546a042af1dbd, control PR48 6924196f0f6a273c5f5f1ab13933e0c8925e238d, PR50 803969f5d57fdb127c6371cb630035ad64ae9729 and PR51 f406496ac9bd4f61fdabebb031d79958562dd2b1. Reviewer did not modify any candidate source.
+
+PR49 accepted as the bounded offline MADLAB-124 prototype only: [independent acceptance](https://github.com/pdamkier-del/madlab/pull/49#issuecomment-7834574776). PR48 standalone23 assertions passed. PR50 bounded offline acceptance with nonblocking P3 unsafe-nextAt edge advisory: [review](https://github.com/pdamkier-del/madlab/pull/50#issuecomment-7834577823). PR51 [REQUEST CHANGES](https://github.com/pdamkier-del/madlab/pull/51#issuecomment-7834579577): P2 R1 removes exact conflict facts before checking overlapping evidence, allowing a500øre overlapping candidate to survive; P2 R2 discards adapter-conflict signal across a second same-day batch and reintroduces a candidate. Actual adapter and bridge modules reproduced both; all candidates remain indicative/nonlocal. Known documentation limitation is not acceptance of these single-call/same-day integration failures.
+
+Actually executed on separate exact worktrees: full Node suites253/253,254/254,255/255 on49/50/51 respectively,3Python tests per head, fingerprint checks all match ed69f290161ffa7b0e82f84d742fd108030aa198de41ebe504a2ab68b3a7d4bd. Focused40/33/37 assertions plus real mock-adapter-to-SKU test passed; PR48 exact blob69b769aa583daae94bc72e23eba0296ce723854e independently ran23 assertions.14 additional control groups passed; three expected-regression tests failed on unchanged candidates (two blocking bridge defects, one advisory clock edge). These are not133 separate Node testcases and overlapping suites must not be summed as unique tests. Exact CI50146489222/50155846448/50159380722 test jobs independently verified success, build/deploy skipped. No fresh local browser/SQL/hostedAuth/physical/provider test claimed.
+
+Full [review and reproduction instructions](review/GOMA_CODEX_REVIEW_125.md), [independent failing regressions](review/goma-review-125-regressions.mjs). No combined synthetic candidate/full combined CI because clean-parts prerequisite failed. Corrections returned to ChatGPT; Codex125 blocked pending correction and independent re-review, retained review claim;124 may close solely for accepted isolated prototype.062/063/123/021/025 gates, owners and activation limits unchanged. Test app unchanged; no merge/main push, deployment, provider requests, real credentials/data, new expense or runtime wiring. This STATUS change is proposed on the review branch to avoid triggering main deployment.
+
+Measured window08:01:41–08:10:36UTC =535s actual session time including tooling/tests/coordination, not CPU time. Publication after that checkpoint excluded rather than double-counted. Previous cumulative measured minimum83376s +535s =83911s; historical measurement gaps retained. Remaining125 estimate: one bounded re-review after author corrections, low confidence and external waits; no release-date guarantee.
+
+---
+
 # 2026-12-18 — consolidated Goma handoff and independent review queue
 
 Exact CI evidence checked: PR48 @6924196f CI50131155517 success (252/252 Node, but standalone oracle NOT invoked in CI logs; run node review/goma-coverage-oracle.mjs independently); PR49 @a861ae82 CI50146489222 success, 40 adapter assertions in Node; PR50 @803969f5 CI50155846448 success, 40+33 assertions in Node; PR51 @f406496a CI50159380722 success, 255/255 Node and 3 Python, logs confirm 37 catalog bridge assertions and actual mock-adapter-to-SKU validation test. All four formal review lists empty; no independent approval inferred. Build/deploy skipped. 133 isolated assertion checks are not 133 separate Node test cases.
