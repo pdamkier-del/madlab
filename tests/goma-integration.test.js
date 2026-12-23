@@ -4,7 +4,7 @@ import {gomaFixture,memoryService,start,config} from './fixtures/goma-integratio
 import {applyCommand} from '../src/household.js';
 import {gomaView,localGomaOffers,validateGoma} from '../src/goma-evidence.js';
 import {createGomaRunner} from '../src/goma-runner.js';
-import {planJointWeek,validateJointPlan} from '../src/joint-basket.js';
+import {planJointWeek,validateJointPlan,localOffers} from '../src/joint-basket.js';
 import {indicativeGomaWeek} from '../src/goma-planning.js';
 import {parseBackup,serializeBackup,blank} from '../src/storage.js';
 import {mockGomaTransport} from '../src/goma-ui.js';
@@ -155,6 +155,16 @@ test('126 failed or unfinished newer refresh does not silently reuse the earlier
  const f=gomaFixture(),s=memoryService(f.state);await refresh(s);assert.ok(localGomaOffers(s.state,start,f.context.products).length);
  s.setNow(110);await s.runner({mode:'synthetic-only',async call(){return {malformed:true};}}).refresh({mode:'prices',queries:['synthetic'],date:start});
  assert.equal(s.state.goma.batches.length,1);assert.equal(gomaView(s.state,start,f.context.products).status,'review-required');assert.equal(localGomaOffers(s.state,start,f.context.products).length,0);
+});
+
+test('126 provider observation IDs cannot shadow a pre-existing manual observation',async()=>{
+ const f=gomaFixture(),sku={id:'manual-collision',item:'x',label:'Synthetic manual',form:'synthetic',unit:'g',net:{quantity:200,unit:'g'},drained:null,basis:'net'};
+ const observation={id:'goma:local-0',skuId:sku.id,store:'Synthetic A',priceCents:0,currency:'DKK',observedOn:start,from:start,to:'2027-01-01',member:false,reference:'Synthetic manual only',sourceType:'manual',local:{storeId:'a',zone:'køl',useBy:'2027-01-01',litresPerPack:0.1}};
+ const state=applyCommand(f.state,{id:'manual-before-provider',date:start,kind:'price-record',expectedRevision:f.state.revision,payload:{sku,observation,select:false}}),s=memoryService(state);
+ await refresh(s);const offers=localOffers(s.state,start,f.context.products);
+ assert.equal(offers.filter(o=>o.observation.id===observation.id).length,1);
+ assert.equal(offers.find(o=>o.observation.id===observation.id).observation.sourceType,'manual');
+ assert.deepEqual(s.state.priceBook,state.priceBook);
 });
 
 test('126 capacity/budget, reservations and two distinct individually portioned dishes use existing validator',async()=>{

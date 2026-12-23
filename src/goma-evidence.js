@@ -89,5 +89,6 @@ export function localGomaOffers(state,date,products){
   }
  }
  // Conflicting physical attestations never become two selectable price options.
- return out.filter(o=>!out.some(other=>other!==o&&other.sku.id===o.sku.id&&other.observation.local.storeId===o.observation.local.storeId&&JSON.stringify({...other.observation,id:null})!==JSON.stringify({...o.observation,id:null})));
+ const manualIds=new Set((state.priceBook?.observations??[]).map(o=>o.id));
+ return out.filter(o=>!manualIds.has(o.observation.id)&&!out.some(other=>other!==o&&other.sku.id===o.sku.id&&other.observation.local.storeId===o.observation.local.storeId&&JSON.stringify({...other.observation,id:null})!==JSON.stringify({...o.observation,id:null})));
 }

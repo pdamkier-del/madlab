@@ -20,7 +20,7 @@ Ingen mainændring, merge, hosted migration eller deployment er udført.
 
 ## Faktisk lokale testbeviser
 
-- 285/285 Node-tests, heraf23 nye integrationstests. Hele suiten og focused
+- 286/286 Node-tests, heraf24 nye integrationstests. Hele suiten og focused
   kørsler i `evidence-126/node.log` og `evidence-126/focused.log`.
 - 3 Python-tests, alle kildekompilere og backendfingerprintcheck bestod.
 - PR48-reference:23 separate oraclechecks bestod, ikke et globalt optimumbevis.
@@ -28,24 +28,35 @@ Ingen mainændring, merge, hosted migration eller deployment er udført.
   RPC'er og roller. A/B-medlemmer, stale-CAS, receipt replay, fremmed husstand,
   private tabeller/servicegrænse, database dump/genåbning, tilbagekaldt adgang
   efter dispatch og krypteret eksport/separat gendannelse. `sql.log`/`sql.json`.
-- Alle15 browserpakker bestod ved390/1440. Inkluderer eksisterende
+- Alle15 browserpakker bestod ved390/1440 på første kandidat d345232. Inkluderer eksisterende
   opskrift/lager/indkøb/sikkerhed/matrix/joint flow og ny syntetisk refresh,
   eksplicit planbekræftelse, grupperet indkøb, særskilt nonconfirmable
   kædevisning, offline, ingen eksterne requests og stadig tre faner.
-  `browser.log`; final targeted rerun i `goma-browser-final.log`.
+  `browser.log`; final targeted rerun efter ID-guard i `goma-browser-final.log`.
 - PWA cache/offline, privat-cache-eksklusion, fejlet installation,
   to-fane-bevarelse og pinned a91617e-kodeopgradering bestod (`pwa.log`).
 - Mobil/desktop Goma-screenshots blev faktisk visuelt inspiceret, ikke blot
   genereret. Ingen vandret overflow observeret/målt. Lokale billeder bevares
   sammen med testbeviserne; kun de to Goma-billeder er del af PR.
 
-Runtimefingerprint: `sha256:1d3b22a11f85dec5f35de810cba6aa32d6323fbd484eda367aab7468ae2fac5f`.
+Runtimefingerprint: `sha256:62cd9c8f2a3643d0ae8fcad1c9ed603f0b8431c43fb387f365ea38b25f75c9c2`.
 Første browserforsøg nåede ikke separat lokal server; den reproducerbare
 samme-proces testserver løste det. Prøvefixture havde fremtidig initialtid
 (middag) og standsede korrekt ved clock-regression; ændret til midnat.
 En forkert nav-selector blev rettet til eksisterende Hovedmenu. De grønne
 endelige kørsler ovenfor er kørt efter disse testrettelser; intet produktguard
 blev svækket. Historiske testlogs før rettelser påstås ikke som bestået.
+
+## Sidste ID-regression
+
+Første kandidat d345232 bestod CI51282891104. En efterfølgende adversarial
+kontrol fandt en reel observation-ID-kollision mellem manuel prisbog og
+providerens namespace. To rækker kunne dele lookup-ID og skygge for manuel
+pris. Den nye guard ekskluderer kun den kolliderende providerrække og
+bevarer manuel historik/pris. Testen fejlede før (2 != 1), består efter;
+se id-collision-before.log og id-collision-after.log. Hele286Node,11SQL og
+Goma-browser390/1440 blev derefter genkørt. Den endelige CI skal vurderes
+på ny head; den tidligere grønne kørsel er ikke bevis for den nye commit.
 
 ## Særlige reviewer-kontroller
 
