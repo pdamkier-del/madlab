@@ -1,3 +1,4 @@
+import {localGomaOffers} from './goma-evidence.js';
 import {shape,safeId,calendarDate} from './contracts.js';
 import {priceBook,validatePriceHistory,usablePack,observationStatus} from './pricing.js';
 import {walkingRoute,walkingRoutes,validateWalking} from './walking.js';
@@ -15,7 +16,7 @@ export function localOffers(state,date,products){
  for(const o of book.observations){if(!o.local||!state.walking?.stores.some(s=>s.id===o.local.storeId)||!['current','unknown-price'].includes(observationStatus(o,date,state.member)))continue;
   const key=canonical([o.skuId,o.local.storeId]),old=map.get(key);if(!old||o.observedOn>=old.observedOn)map.set(key,o);
  }
- return [...map.values()].flatMap(o=>{const sku=book.skus[o.skuId],pack=usablePack(sku);return pack?[{observation:o,sku,quantity:pack.quantity}]:[];}).sort((a,b)=>cmp(a.observation.id,b.observation.id));
+ return [...localGomaOffers(state,date,products),...[...map.values()].flatMap(o=>{const sku=book.skus[o.skuId],pack=usablePack(sku);return pack?[{observation:o,sku,quantity:pack.quantity}]:[];})].sort((a,b)=>cmp(a.observation.id,b.observation.id));
 }
 export function offerCash(o,count){if(o.priceCents===null)return null;const m=o.local?.multibuy,n=m?Math.floor(count/m.count)*Math.min(m.priceCents,m.count*o.priceCents)+(count%m.count)*o.priceCents:count*o.priceCents;if(!Number.isSafeInteger(n))fail();return n;}
 // Independently reconstruct aggregate virtual packs from immutable source references.

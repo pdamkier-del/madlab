@@ -1,0 +1,45 @@
+RUN tests/nutrition-browser.cjs
+Nutrition browser passed 390
+Nutrition browser passed 1440
+RUN tests/eligibility-browser.cjs
+Reviewed base selection/purchase/cook/undo/scaling/preset passed 390
+Reviewed base selection/purchase/cook/undo/scaling/preset passed 1440
+RUN tests/browser.cjs
+M01 three-page, independent servings, shortage, purchase/cook/undo/skip, backup, two-tab conflict and offline flow passed at 1440
+M01 three-page, independent servings, shortage, purchase/cook/undo/skip, backup, two-tab conflict and offline flow passed at 390
+RUN tests/shopping-browser.cjs
+Shopping and quick-stock flow passed at 1440×1000
+Shopping and quick-stock flow passed at 390×844
+RUN tests/inventory-browser.cjs
+Inventory capacity peak, shared container, bulk freeze, persistent empty packaging and opening passed at 1440
+Inventory capacity peak, shared container, bulk freeze, persistent empty packaging and opening passed at 390
+RUN tests/recurring-browser.cjs
+Daily profile, dated reservation, actual partial consumption, undo, away day and target stock passed at 1440
+Daily profile, dated reservation, actual partial consumption, undo, away day and target stock passed at 390
+RUN tests/security-browser.cjs
+R01 inert text and R02 legacy thaw form passed at 390
+R01 inert text and R02 legacy thaw form passed at 1440
+RUN tests/catalog-browser.cjs
+Catalog aliases, limited choices, category/custom filter, explicit storage, partial purchase and versioned backup passed at 390
+Catalog aliases, limited choices, category/custom filter, explicit storage, partial purchase and versioned backup passed at 1440
+RUN tests/pricing-browser.cjs
+Manual SKU/drained price/history/unknown/selection/inert text/backup/offline passed at 390
+Manual SKU/drained price/history/unknown/selection/inert text/backup/offline passed at 1440
+RUN tests/recipe-batch-browser.cjs
+Batch40/80 detail, quantity, held plan, favorite/filter, three tabs and offline passed at 390
+Batch40/80 detail, quantity, held plan, favorite/filter, three tabs and offline passed at 1440
+RUN tests/private-recipes-browser.cjs
+055 private CRUD/approval/scaling/pinned history and weekly choices/lock/preview/confirmation/stale-input passed at 390
+055 private CRUD/approval/scaling/pinned history and weekly choices/lock/preview/confirmation/stale-input passed at 1440
+RUN tests/controlled-shopping-browser.cjs
+058 real preview/confirmed/default shopping quantities, manual intent and partial purchase passed 390
+058 real preview/confirmed/default shopping quantities, manual intent and partial purchase passed 1440
+RUN tests/walking-browser.cjs
+121 real forms draft/save directed unknown/asymmetric routes backup two-tab stale protection inert text and offline zero external requests passed 390
+121 real forms draft/save directed unknown/asymmetric routes backup two-tab stale protection inert text and offline zero external requests passed 1440
+RUN tests/joint-basket-browser.cjs
+122 actual joint choice/preview/confirmation grouped shopping backup state offline no external request passed 390
+122 actual joint choice/preview/confirmation grouped shopping backup state offline no external request passed 1440
+RUN tests/goma-browser.cjs
+126 mock refresh, actual joint confirmation/shopping, indicative boundary, 3 tabs, offline/PWA, no external request passed 390
+126 mock refresh, actual joint confirmation/shopping, indicative boundary, 3 tabs, offline/PWA, no external request passed 1440

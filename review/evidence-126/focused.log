@@ -1,0 +1,32 @@
+✔ 126 default off, explicit setup is synthetic-only and cannot reset quotas (11.2884ms)
+✔ 126 end-to-end committed mock reservation, adapter, history, catalog, local joint plan (57.9462ms)
+✔ 126 offers change actual approved recipe selection, locks and individual portions remain (32.2363ms)
+✔ 126 exhaustive two-store pack enumeration matches independent arithmetic including multibuy (34.9931ms)
+✔ 126 grants shared scope: concurrent reservation CAS and replay cannot double dispatch (4.6615ms)
+✔ 126 uncertain expired lease remains charged after backup/restart and quota window rollover (2.5718ms)
+✔ 126 durable ACK required; optimistic/offline reservation never invokes transport (1.4602ms)
+✔ 126 revocation after dispatch rejects result; re-enable does not resurrect pending lease (4.4937ms)
+✔ 126 Retry-After, retry bounds, unauthorized and schema failures are persisted without payload logs (11.022ms)
+✔ 126 unknown quota, invalid clock and grant replay fail closed (3.7666ms)
+✔ 126 chain-only evidence cannot become local/manual/confirmed even when prices are zero (9.2036ms)
+✔ 126 freshness, entitlement, multibuy and changed catalog stay unknown or quarantined (5.8022ms)
+✔ 126 reviewed adapter, bridge and refresh policy promoted without algorithm changes (35.5869ms)
+✔ 126 cross-batch conflict is durable and never resurrected by later clean updates (13.4861ms)
+✔ 126 versioned backup migration preserves absence, history, manual prices and rejects foreign schema (5.4311ms)
+✔ 126 zero is a genuine mock price while unknown never becomes a free basket (15.3285ms)
+✔ 126 a later rejected row cannot recover an older known price on the same day (6.3751ms)
+✔ 126 failed or unfinished newer refresh does not silently reuse the earlier successful evidence (5.3468ms)
+✔ 126 provider observation IDs cannot shadow a pre-existing manual observation (5.2467ms)
+✔ 126 capacity/budget, reservations and two distinct individually portioned dishes use existing validator (39.8382ms)
+✔ 126 four-batch retention bound stops dispatch instead of deleting evidence or resetting quota (9.9602ms)
+✔ 126 mock timeout halts uncertain call without retry or ingestion (1027.9141ms)
+✔ 126 wrong completion sequence is atomic; lease and quota survive rejection (1.9916ms)
+✔ 126 refresh preserves a previously confirmed real runtime meal and manual shopping (51.4942ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1855.6468
