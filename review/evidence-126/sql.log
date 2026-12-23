@@ -1,0 +1,11 @@
+PASS all existing SQL migrations and additive provider schema: default off
+PASS two member sessions based on one revision: exactly one SQL CAS reservation
+PASS cross-session receipt replay preserves charged lease and sequence
+PASS other household cannot read evidence, reserve or replay
+PASS authenticated role cannot read private tables or bypass service-only commit
+PASS actual database dump/reopen retains in-flight quota state
+PASS restarted worker does not dispatch pending lease again
+PASS second member completes normalized evidence without stock, plan or manual-history mutation
+PASS independent household scope never shares provider quota or evidence
+PASS membership revoked after dispatch: no finish or receipt replay, attempt remains charged
+PASS encrypted backup and isolated restore preserve schema, conflicts/history, quota and uncertain call

@@ -1,0 +1,19 @@
+{
+  "sourceFingerprint": "sha256:1d3b22a11f85dec5f35de810cba6aa32d6323fbd484eda367aab7468ae2fac5f",
+  "checks": [
+    "all existing SQL migrations and additive provider schema: default off",
+    "two member sessions based on one revision: exactly one SQL CAS reservation",
+    "cross-session receipt replay preserves charged lease and sequence",
+    "other household cannot read evidence, reserve or replay",
+    "authenticated role cannot read private tables or bypass service-only commit",
+    "actual database dump/reopen retains in-flight quota state",
+    "restarted worker does not dispatch pending lease again",
+    "second member completes normalized evidence without stock, plan or manual-history mutation",
+    "independent household scope never shares provider quota or evidence",
+    "membership revoked after dispatch: no finish or receipt replay, attempt remains charged",
+    "encrypted backup and isolated restore preserve schema, conflicts/history, quota and uncertain call"
+  ],
+  "passed": 11,
+  "scope": "In-process PostgreSQL/PGlite 0.6.3, actual migrations/RPC/roles, synthetic auth.uid identities. No hosted Auth/provider/deployment.",
+  "privateDataUsed": false
+}

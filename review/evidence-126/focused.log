@@ -1,0 +1,31 @@
+✔ 126 default off, explicit setup is synthetic-only and cannot reset quotas (9.5615ms)
+✔ 126 end-to-end committed mock reservation, adapter, history, catalog, local joint plan (32.4412ms)
+✔ 126 offers change actual approved recipe selection, locks and individual portions remain (26.3649ms)
+✔ 126 exhaustive two-store pack enumeration matches independent arithmetic including multibuy (36.193ms)
+✔ 126 grants shared scope: concurrent reservation CAS and replay cannot double dispatch (4.9061ms)
+✔ 126 uncertain expired lease remains charged after backup/restart and quota window rollover (2.533ms)
+✔ 126 durable ACK required; optimistic/offline reservation never invokes transport (1.0666ms)
+✔ 126 revocation after dispatch rejects result; re-enable does not resurrect pending lease (3.5229ms)
+✔ 126 Retry-After, retry bounds, unauthorized and schema failures are persisted without payload logs (9.6508ms)
+✔ 126 unknown quota, invalid clock and grant replay fail closed (3.0631ms)
+✔ 126 chain-only evidence cannot become local/manual/confirmed even when prices are zero (7.6968ms)
+✔ 126 freshness, entitlement, multibuy and changed catalog stay unknown or quarantined (5.0226ms)
+✔ 126 reviewed adapter, bridge and refresh policy promoted without algorithm changes (15.873ms)
+✔ 126 cross-batch conflict is durable and never resurrected by later clean updates (8.252ms)
+✔ 126 versioned backup migration preserves absence, history, manual prices and rejects foreign schema (7.3294ms)
+✔ 126 zero is a genuine mock price while unknown never becomes a free basket (11.8978ms)
+✔ 126 a later rejected row cannot recover an older known price on the same day (6.3235ms)
+✔ 126 failed or unfinished newer refresh does not silently reuse the earlier successful evidence (4.844ms)
+✔ 126 capacity/budget, reservations and two distinct individually portioned dishes use existing validator (31.0912ms)
+✔ 126 four-batch retention bound stops dispatch instead of deleting evidence or resetting quota (10.3608ms)
+✔ 126 mock timeout halts uncertain call without retry or ingestion (1010.0208ms)
+✔ 126 wrong completion sequence is atomic; lease and quota survive rejection (1.8625ms)
+✔ 126 refresh preserves a previously confirmed real runtime meal and manual shopping (43.207ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1632.3945
