@@ -1,0 +1,8 @@
+// Local equivalent of the existing CI browser stage; no provider endpoints.
+const http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),{spawn}=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+const files=process.argv.slice(2);
+if(!files.length||files.some(f=>!/^tests\/[a-z-]+\.cjs$/.test(f)))throw Error('Pass exact tests/*-browser.cjs paths');
+const types={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.html':'text/html'};
+const server=http.createServer(async(req,res)=>{try{let file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(file===root)file=path.join(root,'index.html');if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}const body=await fs.readFile(file);res.setHeader('content-type',types[path.extname(file)]??'application/octet-stream');res.end(body);}catch{res.writeHead(404);res.end();}});
+(async()=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));try{for(const file of files){console.log('RUN '+file);await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[file],{cwd:root,env:{...process.env,MADLAB_URL:'http://127.0.0.1:'+server.address().port+'/'},stdio:'inherit'});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error(file+' failed '+code)));});}}finally{await new Promise(resolve=>server.close(resolve));}})().catch(error=>{console.error(error);process.exitCode=1;});

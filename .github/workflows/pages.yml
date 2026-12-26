@@ -28,6 +28,9 @@ jobs:
       - run: node tools/build_recipe_batch.mjs --check
       - run: node tools/build_nutrition_reference.mjs --check
       - run: npm test
+      - run: node review/goma-coverage-oracle.mjs
+      - run: npm install --prefix /tmp/madlab-sql --no-audit --no-fund @electric-sql/pglite@0.6.3
+      - run: MADLAB_TEST_PGLITE=/tmp/madlab-sql/node_modules/@electric-sql/pglite node tests/backend/goma-sql.mjs
       - run: npm install --prefix /tmp/madlab-browser --no-audit --no-fund playwright@1.58.2
       - run: |
           npm start &
@@ -56,6 +59,7 @@ jobs:
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/controlled-shopping-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/walking-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/joint-basket-browser.cjs
+          MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/goma-browser.cjs
   build:
     if: github.ref == 'refs/heads/main'
     needs: test

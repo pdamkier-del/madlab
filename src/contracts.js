@@ -11,6 +11,10 @@ const boolean=v=>{if(typeof v!=='boolean')fail();};
 const zone=v=>{if(!['køl','frys','skab'].includes(v))fail();};
 const list=(v,validate,max=1024)=>{if(!Array.isArray(v)||v.length>max)fail();v.forEach(validate);};
 export const payloadKeys={
+ 'goma-setup':['grantId','configuration','registry','localEvidence','now'],
+ 'goma-enable':['enabled'],
+ 'goma-reserve':['now','trigger','requestId','epoch'],
+ 'goma-finish':['now','requestId','sequence','epoch','outcome','retryAfterSeconds','batch'],
  'walking-set':['profile'],
  'joint-week-confirm':['request','plan'],
  'week-confirm':['request','plan'],

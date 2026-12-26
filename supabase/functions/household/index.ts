@@ -1,4 +1,5 @@
-const runtimeFingerprint='sha256:ed69f290161ffa7b0e82f84d742fd108030aa198de41ebe504a2ab68b3a7d4bd';
+const runtimeFingerprint='sha256:314c95307dd307cb0d59843f7d743c03ae6bc62c9fd296b2e9f6dacc26be6a9d';
+import {stampGomaCommand} from '../../../src/goma-clock.js';
 import {shape} from '../../../src/contracts.js';
 import {applyCommand,commandKinds} from '../../../src/household.js';
 import {parseBackup} from '../../../src/storage.js';
@@ -50,7 +51,8 @@ Deno.serve(async req=>{
    case 'command':{
     const current=await rpc('madlab_read',{p_household:hid},token);
     const state=parseBackup(JSON.stringify(current.state));
-    const command=body.command;
+    const command=structuredClone(body.command);
+    stampGomaCommand(state,command,Math.floor(Date.now()/1000));
     if(!commandKinds.includes(command?.kind))throw new ApiError(400,'Unknown command');
     const next=applyCommand(state,command);
     parseBackup(JSON.stringify(next));

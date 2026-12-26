@@ -1,3 +1,4 @@
+import {renderGoma,bindGoma} from './goma-ui.js';
 import {mountWalkingSettings} from './walking-ui.js';
 import {mountRecipeWorkspace,renderRecipeApproval} from './recipe-editor-ui.js';
 import {privateRecipes,householdApprovals,recipeDraftInput,isPrivateRecipe,privateDish} from './private-recipes.js';
@@ -188,7 +189,7 @@ function kitchen() {
     ${Object.entries(containers).map(([id,c])=>'<div class="item"><strong>'+esc(c.label??id)+'</strong><p>'+esc(zones[c.zone])+' · '+(c.litres===null?'ukendt plads':fmt.format(c.litres)+' liter')+' · '+esc(c.source)+'</p>'+action('edit-container','Ret eller flyt beholder',id,'secondary')+(state.lots.some(l=>l.containerId===id)?'':action('remove-container','Fjern tom beholder',id,'secondary'))+'</div>').join('')}</details>
     <details class="panel"><summary>Opret egen råvare</summary><form id="custom" class="row"><label>Navn<input name="name" maxlength="80" required></label><label>Enhed<select name="unit"><option>g</option><option>ml</option><option>stk</option></select></label><label>Type<select name="food"><option value="">Ukendt</option><option value="true">Madvare</option><option value="false">Husholdningsvare uden næring</option></select></label><button>Opret</button></form></details></div>`);
 }
-function jointShopping(){const w=state.plan?.weekly;if(!w?.joint)return '';if(w.changed)return '<p>Butiksfordelingen fra ugeforslaget er historisk. Beregn en ny butikskurv til den aktuelle liste.</p>';return '<details class="panel" data-joint-shopping open><summary>Indkøb fordelt på butikker</summary><p>'+w.joint.route.totalMetres+' m samlet gang · manuelle lokale pakningspriser. Afkrydsning ændrer ikke lager.</p>'+w.joint.route.storeIds.map(id=>'<h3>'+esc(state.walking?.stores.find(s=>s.id===id)?.label??id)+'</h3><ul>'+w.joint.details.filter(d=>d.storeId===id).map(d=>'<li>'+d.count+' × '+esc(d.label)+' · '+d.pack+' '+esc(product(d.item)?.unit)+' · '+(d.cashOre===null?'ukendt pris':(d.cashOre/100).toLocaleString('da-DK')+' kr.')+'</li>').join('')+'</ul>').join('')+'</details>';}
+function jointShopping(){const w=state.plan?.weekly;if(!w?.joint)return '';if(w.changed)return '<p>Butiksfordelingen fra ugeforslaget er historisk. Beregn en ny butikskurv til den aktuelle liste.</p>';return '<details class="panel" data-joint-shopping open><summary>Indkøb fordelt på butikker</summary><p>'+w.joint.route.totalMetres+' m samlet gang · '+(w.joint.details.some(d=>d.source.startsWith('synthetic:'))?'syntetisk Goma-prøve, ikke live':'manuelle lokale pakningspriser')+'. Afkrydsning ændrer ikke lager.</p>'+w.joint.route.storeIds.map(id=>'<h3>'+esc(state.walking?.stores.find(s=>s.id===id)?.label??id)+'</h3><ul>'+w.joint.details.filter(d=>d.storeId===id).map(d=>'<li>'+d.count+' × '+esc(d.label)+' · '+d.pack+' '+esc(product(d.item)?.unit)+' · '+(d.cashOre===null?'ukendt pris':(d.cashOre/100).toLocaleString('da-DK')+' kr.')+'</li>').join('')+'</ul>').join('')+'</details>';}
 function shopping() {
   const rows = shoppingRows(state);
   return page('Indkøb',rows.length?rows.length+' varer på listen':'Indkøbslisten er tom.',
@@ -301,7 +302,15 @@ function render() {
   renderAccountPanel();formDirty=false;paintSync();
   if(state&&document.querySelector('#private-workspace'))mountPrivateEditor(route==='rediger-opskrift'?id:null);
   if(state&&document.querySelector('#walking-settings'))disposeWorkspace=mountWalkingSettings(document.querySelector('#walking-settings'),{getState:()=>state,save:async profile=>{await command('walking-set',{profile});notify('Gangindstillinger gemt.');paintSync();}});
-  if(state&&document.querySelector('#weekly-planner'))disposeWorkspace=mountWeeklyPlanner(document.querySelector('#weekly-planner'),{getState:()=>state,confirm:async(request,plan)=>{await runCommand({id:crypto.randomUUID(),date:request.start,kind:plan.storeBasket?'joint-week-confirm':'week-confirm',expectedRevision:request.revision,payload:{request,plan}});notify('Ugeplanen er gemt. Lageret er uændret.');location.hash='#madplan';}});
+  if(state&&document.querySelector('#weekly-planner')){
+   const root=document.querySelector('#weekly-planner');
+   const panel=document.createElement('section');panel.dataset.gomaPanel='';panel.innerHTML=renderGoma(state);root.before(panel);
+   const readCommitted=async()=>{if(shared){await shared.refresh();if(shared.snapshot.status!=='synced'||shared.snapshot.access!=='verified')throw Error('Kræver bekræftet forbindelse til husstanden.');return shared.snapshot.state;}return load();};
+   const commit=async c=>{const before=await readCommitted(),replayed=before.receipts.some(r=>r.id===c.id);await runCommand(c);const authoritative=await readCommitted();return {state:authoritative,committed:true,replayed};};
+   const disposeGoma=bindGoma(panel,{getState:()=>state,readCommitted,commit,onChanged:()=>render()});
+   const disposeWeekly=mountWeeklyPlanner(document.querySelector('#weekly-planner'),{getState:()=>state,confirm:async(request,plan)=>{await runCommand({id:crypto.randomUUID(),date:request.start,kind:plan.storeBasket?'joint-week-confirm':'week-confirm',expectedRevision:request.revision,payload:{request,plan}});notify('Ugeplanen er gemt. Lageret er uændret.');location.hash='#madplan';}});
+   disposeWorkspace=()=>{disposeGoma();disposeWeekly();};
+  }
 }
 
 async function commit(next) {
