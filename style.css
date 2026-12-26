@@ -69,3 +69,10 @@ fieldset{border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-width
 /* Native file controls also have platform-specific intrinsic widths. */
 #import label{min-width:0;max-width:100%}
 #import input[type=file]{width:100%;min-width:0;max-width:100%}
+
+.recipe-choices .card {padding:1rem;scroll-margin-bottom:calc(6rem + env(safe-area-inset-bottom))}
+.recipe-choices h3 a {display:flex;align-items:center;min-height:44px}
+.recipe-choices button,.recipe-choices .button,#manual-week summary {min-height:44px}
+.recipe-choices .row {gap:.5rem;flex-wrap:wrap}
+.recipe-choices [tabindex] {scroll-margin-block:7rem}
+.recipe-choices .row + .button {margin-top:.6rem}
