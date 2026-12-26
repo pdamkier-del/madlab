@@ -8,7 +8,7 @@ const http=require('node:http'),fs=require('node:fs/promises'),path=require('nod
  try{for(const width of[390,1440]){
   const context=await browser.newContext({viewport:{width,height:950}}),page=await context.newPage(),errors=[],outside=[],url=localURL;
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(new URL(r.url()).origin!==new URL(url).origin)outside.push(r.url());});
-  await page.goto(url+'#ugeforslag');await page.locator('#weekly-request').waitFor();
+  await page.goto(url+'#ugeforslag');await page.locator('a[href="#kogebog"]').waitFor();
   assert.equal(await page.locator('[data-goma-refresh]').count(),0);
   await page.evaluate(async()=>{const {runtimeGomaFixture}=await import('./tests/fixtures/runtime-goma.js');const today=new Date().toISOString().slice(0,10);localStorage.setItem('madlab.household',JSON.stringify(runtimeGomaFixture(today).state));});
   await page.reload();await page.locator('[data-goma] summary').click();

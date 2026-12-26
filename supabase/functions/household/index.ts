@@ -1,4 +1,4 @@
-const runtimeFingerprint='sha256:314c95307dd307cb0d59843f7d743c03ae6bc62c9fd296b2e9f6dacc26be6a9d';
+const runtimeFingerprint='sha256:489b492a75ee78623a6bac614e124dc29b2d4833b8031d968becd37326b4a74e';
 import {stampGomaCommand} from '../../../src/goma-clock.js';
 import {shape} from '../../../src/contracts.js';
 import {applyCommand,commandKinds} from '../../../src/household.js';
