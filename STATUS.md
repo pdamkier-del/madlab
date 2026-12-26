@@ -1,3 +1,9 @@
+# MADLAB-126 · independent technical ACCEPT · 2026-12-26
+
+**Done for the isolated synthetic scope only.** Independent Dot [ACCEPT review](https://github.com/pdamkier-del/madlab/pull/54#pullrequestreview-6517072739) binds code revision `a383d28ebfe30680af37c68d600cd0cc71da7526`. Fresh exact checkout: 6 midnight regressions, all 292 Node tests (zero failures, historical refs fetched), 3 Python, 23 oracle controls, backend fingerprint passed. Additional independent real runner/reducer/server-stamp synthetic controls: spring/fall DST transitions, winter local midnight with skewed client clock/date, and lease expiry with current server seconds and original reservation date; all passed. Exact [CI job 160802973645](https://github.com/pdamkier-del/madlab/actions/runs/52007850296/job/160802973645) logs verify SQL and full 390/1440 browser/PWA, plus Node/Python/oracle; build and deploy skipped. Prior review finding resolved; no blocking synthetic-scope findings.
+
+Provider feed remains default off. No live Goma, credentials, hosted writes, real Auth/device proof, merge, deployment, release or spending. MADLAB-062 supplier authorization, 063 activation, 123 independent price/route QA, 021 physical household test and 025 release are separate untouched gates. This status entry changes documentation on the existing candidate branch only.
+
 # MADLAB-126 · PR 54 midnight rework · 2026-12-26
 
 In progress, awaiting independent QA on [PR 54](https://github.com/pdamkier-del/madlab/pull/54). Reproduced [the review finding](https://github.com/pdamkier-del/madlab/pull/54#pullrequestreview-6516857771) on 6b7376040c637ab94f6bb0c10d452c7e013ba145 with the runner, reducer, mock and mirrored UTC stamping at 2026-12-12T23:30Z. Finish rejected with used=1, pending sequence 1, batches=0.
