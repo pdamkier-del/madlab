@@ -1,0 +1,14 @@
+viewport 390
+version/cache/worker 8de3888a5e9de8e3f887f84ecfeebdca58c1d31c 1d94009a0bc18c608001799ffaeadeb9fb92ccfb81a9f2ca05e4495504f4d6bb
+seed 18 lots 1 history 23 revision
+version/cache/worker 2f805d54867b8d4c1491bd62ba1a2b0c8375eb17 bbe04ce2dd67362b3bcacbcd70e87f6bdbabf339c47506397ad32b12a6650c75
+old decoder accepted candidate edit without loss
+version/cache/worker 8de3888a5e9de8e3f887f84ecfeebdca58c1d31c 1d94009a0bc18c608001799ffaeadeb9fb92ccfb81a9f2ca05e4495504f4d6bb
+PASS offline upgrade, default-off, rollback, v2 restore, v3 rejected unchanged
+viewport 1440
+version/cache/worker 8de3888a5e9de8e3f887f84ecfeebdca58c1d31c 1d94009a0bc18c608001799ffaeadeb9fb92ccfb81a9f2ca05e4495504f4d6bb
+seed 18 lots 1 history 23 revision
+version/cache/worker 2f805d54867b8d4c1491bd62ba1a2b0c8375eb17 bbe04ce2dd67362b3bcacbcd70e87f6bdbabf339c47506397ad32b12a6650c75
+old decoder accepted candidate edit without loss
+version/cache/worker 8de3888a5e9de8e3f887f84ecfeebdca58c1d31c 1d94009a0bc18c608001799ffaeadeb9fb92ccfb81a9f2ca05e4495504f4d6bb
+PASS offline upgrade, default-off, rollback, v2 restore, v3 rejected unchanged
