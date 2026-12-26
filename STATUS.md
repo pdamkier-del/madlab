@@ -1,3 +1,11 @@
+# MADLAB-126 · PR 54 midnight rework · 2026-12-26
+
+In progress, awaiting independent QA on [PR 54](https://github.com/pdamkier-del/madlab/pull/54). Reproduced [the review finding](https://github.com/pdamkier-del/madlab/pull/54#pullrequestreview-6516857771) on 6b7376040c637ab94f6bb0c10d452c7e013ba145 with the runner, reducer, mock and mirrored UTC stamping at 2026-12-12T23:30Z. Finish rejected with used=1, pending sequence 1, batches=0.
+
+Decision: Edge stamps a fresh reservation with Europe/Copenhagen from one server second. The runner takes fetchedOn from that committed event. Edge derives finish date from the durable lease start and checks expiry using current server seconds. Receipt replay restores both original fields. No schema change. Existing authorization, CAS, epoch and quota windows remain in force.
+
+Local checks passed: `node --test tests/goma-midnight.test.js` (6 including CET/CEST, UTC rollover, restart/replay, changed payload and 503 retry), `npm test` (292), `python3 -m unittest discover -s tests -p '*_test.py'` (3), `node review/goma-coverage-oracle.mjs` (23), three source compiler checks and `node scripts/fingerprint-backend.mjs --check` (314c95307dd307cb0d59843f7d743c03ae6bc62c9fd296b2e9f6dacc26be6a9d). The new tests run the shared Edge stamping function locally. Check exact PR head CI including SQL and browser/PWA, then independently repeat midnight QA before acceptance. No hosted Edge/Auth, provider or physical devices verified. Synthetic only, default off, no release or spend.
+
 # MADLAB-126 · syntetisk integreret kandidat til uafhængigt review · 2026-12-23
 
 Follow-up before handoff: initial d345232 CI51282891104 completed/success. An adversarial exact manual/provider observation-ID collision was then reproduced (2 matching IDs instead of1). Provider qualification now yields to the preserved manual ID instead of shadowing it. Regression failed before and passes after; evidence-126/id-collision-before.log and after.log retain the proof. Final source requires its own CI and independent review, not acceptance inherited from the earlier green run.

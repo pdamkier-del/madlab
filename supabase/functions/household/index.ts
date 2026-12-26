@@ -1,4 +1,5 @@
-const runtimeFingerprint='sha256:62cd9c8f2a3643d0ae8fcad1c9ed603f0b8431c43fb387f365ea38b25f75c9c2';
+const runtimeFingerprint='sha256:314c95307dd307cb0d59843f7d743c03ae6bc62c9fd296b2e9f6dacc26be6a9d';
+import {stampGomaCommand} from '../../../src/goma-clock.js';
 import {shape} from '../../../src/contracts.js';
 import {applyCommand,commandKinds} from '../../../src/household.js';
 import {parseBackup} from '../../../src/storage.js';
@@ -51,14 +52,7 @@ Deno.serve(async req=>{
     const current=await rpc('madlab_read',{p_household:hid},token);
     const state=parseBackup(JSON.stringify(current.state));
     const command=structuredClone(body.command);
-    // Synthetic provider clocks are server-owned. Replays use the stored clock,
-    // while all other fields still pass the existing immutable receipt check.
-    if(['goma-setup','goma-reserve','goma-finish'].includes(command?.kind)){
-     const receipt=state.receipts.find(r=>r.id===command.id);
-     const original=receipt?JSON.parse(receipt.fingerprint):null;
-     command.payload.now=original?.payload.now??Math.floor(Date.now()/1000);
-     command.date=original?.date??new Date().toISOString().slice(0,10);
-    }
+    stampGomaCommand(state,command,Math.floor(Date.now()/1000));
     if(!commandKinds.includes(command?.kind))throw new ApiError(400,'Unknown command');
     const next=applyCommand(state,command);
     parseBackup(JSON.stringify(next));
