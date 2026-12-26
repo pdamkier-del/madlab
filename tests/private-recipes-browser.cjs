@@ -17,7 +17,7 @@ async function firstPlan(browser,width,url){
  const approve=id=>page.locator(`[data-choice=approved][data-id="${id}"]`);
  const held='draft-gochujang-bowl',ready='ml-ratatouille-beans';
  await approve(held).click();
- await page.locator('#choice-'+held).getByText('Ikke frigivet').waitFor();
+ await page.locator('#choice-'+held).filter({hasText:'Ikke frigivet · Godkendt'}).waitFor();
  assert.equal((await state()).recipeBook.approvals[held].status,'approved');
  await page.goto(url+'#ugeforslag');
  await first.waitFor();
