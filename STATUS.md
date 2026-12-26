@@ -1,3 +1,15 @@
+# MADLAB-127 · Mobil første ugeplan · 2026-12-26
+
+[PR 55](https://github.com/pdamkier-del/madlab/pull/55) fra PR 54 `d57561b` til `codex/madlab-126-synthetic-goma`. Kandidat `3ddf946f5f264ec3485405924e4700cca3dbbbae` inkl. rettet ventebetingelse i browsertest. Afventer uafhængig Dot QA.
+
+Ugeplan → Vælg jeres første retter → Vores kogebog. Ingen beregningsformular ved nul frigivne og fælles godkendte retter, heller ikke på #ugeforslag. Manuel plan er stadig tilgængelig. Kort viser frigivelse og husstandsvalg separat. Godkend, Fravælg og Nulstil bruger eksisterende recipe-approval. Udkast frigives ikke ved godkendelse. Ingen ændring i lagring, algoritmer eller backendlogik. Eneste ændring under supabase er obligatorisk genereret runtimeFingerprint, som inkluderer alle src-filer.
+
+Lokal syntetisk test via npm start, Playwright 1.58.2 og Chromium ved 390 og 1440. tests/private-recipes-browser.cjs starter på /, kontrollerer tre faner, manuel adgang, mindst 44 px høje primære trykflader, godkendt udkast uden adgang til beregning, Enter på frigivet ret, forhåndsvisning uden gem og bekræftelse med uændrede lagerpartier. Begge bredder bestod. M01 inkl. 4 retter, 11 portioner, køb, tilberedning, fortryd, historik, konflikt og offline bestod. Begge PWA-forløb inkl. opgradering fra a91617e bestod. CI-kommandoer i .github/workflows/pages.yml gav 292 Node, 3 Python, 23 oracle og 11 SQL-kontroller bestået samt grønne fixture- og fingerprintchecks.
+
+[GitHub CI for 3ddf946](https://github.com/pdamkier-del/madlab/actions/runs/52011717177/job/160815805973) bestod hele testjobbet inkl. browserregressioner. Loggen viser første plan kl. 21:34:48 UTC (390) og 21:34:52 (1440). Build og deploy sprunget over.
+
+Ingen fysisk mobil, hosted husstand, produktion eller live leverandør testet. Ingen merge/deploy. 021 og 025 uændrede, integration kræver særskilt aftale.
+
 # MADLAB-126 · independent technical ACCEPT · 2026-12-26
 
 **Done for the isolated synthetic scope only.** Independent Dot [ACCEPT review](https://github.com/pdamkier-del/madlab/pull/54#pullrequestreview-6517072739) binds code revision `a383d28ebfe30680af37c68d600cd0cc71da7526`. Fresh exact checkout: 6 midnight regressions, all 292 Node tests (zero failures, historical refs fetched), 3 Python, 23 oracle controls, backend fingerprint passed. Additional independent real runner/reducer/server-stamp synthetic controls: spring/fall DST transitions, winter local midnight with skewed client clock/date, and lease expiry with current server seconds and original reservation date; all passed. Exact [CI job 160802973645](https://github.com/pdamkier-del/madlab/actions/runs/52007850296/job/160802973645) logs verify SQL and full 390/1440 browser/PWA, plus Node/Python/oracle; build and deploy skipped. Prior review finding resolved; no blocking synthetic-scope findings.
