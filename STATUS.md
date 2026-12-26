@@ -1,3 +1,7 @@
+# MADLAB-127 · independent technical ACCEPT · 2026-12-26
+
+[Dot ACCEPT](https://github.com/pdamkier-del/madlab/pull/55#pullrequestreview-6517223358) on exact tested code `3ddf946f5f264ec3485405924e4700cca3dbbbae`; predecessor `1867fa410771556e023995b911d25a4ff41e2913` differs only in STATUS. Independently fresh-cloned, fetched pinned historical refs, reran 292 Node (zero failures), 3 Python, 23 oracle and backend fingerprint `489b492a75ee78623a6bac614e124dc29b2d4833b8031d968becd37326b4a74e`. Extra independent reducer test: hold draft explicitly approved remains ineligible; approve/reject/reset all technically released recipes, matching planning context and leaving lots, plan and history unchanged. Exact CI job [160815805973](https://github.com/pdamkier-del/madlab/actions/runs/52011717177/job/160815805973) logs verify first-plan/approval/confirmation on 390 and 1440, full browser/PWA/SQL and unit suite; build/deploy skipped. Independent browser rerun unavailable in Dot cloud, actual CI browser logs checked; no physical/hosted proof. Isolated mobile UX scope accepted. No merge/deploy, credentials, actual data or expense. 021 and 025 still independently gated; release integration explicitly separate. Only documentation changed after code QA.
+
 # MADLAB-127 · Mobil første ugeplan · 2026-12-26
 
 [PR 55](https://github.com/pdamkier-del/madlab/pull/55) fra PR 54 `d57561b` til `codex/madlab-126-synthetic-goma`. Kandidat `3ddf946f5f264ec3485405924e4700cca3dbbbae` inkl. rettet ventebetingelse i browsertest. Afventer uafhængig Dot QA.
