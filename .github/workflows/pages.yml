@@ -51,6 +51,7 @@ jobs:
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/shopping-browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/inventory-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/start-stock-browser.cjs
+          MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/start-stock-shared-browser.cjs
           NODE_PATH=/tmp/madlab-browser/node_modules node tests/recurring-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/security-browser.cjs
           MADLAB_URL=http://localhost:3000/ NODE_PATH=/tmp/madlab-browser/node_modules node tests/catalog-browser.cjs

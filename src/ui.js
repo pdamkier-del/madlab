@@ -175,10 +175,39 @@ function startStock(){
  <p role="alert"></p><div class="actions"><button id="commit-stock" hidden>Godkend samlet</button><button class="secondary" id="stop-stock">Annuller</button></div>`;
  const find=s=>dialog.querySelector(s),list=find('#review-list'),alert=find('[role=alert]'),save=find('#commit-stock'),stop=find('#stop-stock');
  const report=text=>{alert.textContent=text;alert.scrollIntoView({block:'nearest'});};
+ // Keep this draft mounted independently of the manual forms' dirty flag.
+ const count=()=>batch?batch.done+' af '+batch.commands.length+' gemt på enheden. ':'';
+ function syncNotice(){
+  if(!engine)return false;
+  const snap=engine.snapshot;
+  const conflict=snap.status==='conflict';
+  const stale=remoteWaiting||snap.state?.revision!==initial.revision+(batch?.done??0);
+  if(conflict||stale){
+   save.disabled=true;
+   report(count()+(conflict?'Konflikt i synkroniseringskøen. ':'Fælles lager er ændret. ')+
+    'Luk listen og kontrollér fælles ændringer og køen, før du registrerer resten.');
+   return true;
+  }
+  if(snap.pending||snap.status==='pending'){
+   save.disabled=true;
+   report(count()+'Afventer fælles bekræftelse. Køen sender automatisk igen.');
+   return true;
+  }
+  if(save.disabled){
+   save.disabled=false;
+   report(count()+'Synkroniseret. Du kan fortsætte.');
+  }
+  return false;
+ }
+ dialog.addEventListener('stock-sync',syncNotice);
  function close(){
   if(busy)return;
+  dialog.removeEventListener('stock-sync',syncNotice);
+  if(engine&&shared===engine&&(remoteWaiting||engine.snapshot.status==='conflict')){
+   state=engine.snapshot.state;remoteWaiting=false;lastUndo=null;
+  }
   dialog.close();dialog.replaceChildren();formDirty=false;
-  if(batch)render();
+  if(batch||engine)render();
  }
  stop.onclick=close;
  dialog.oncancel=e=>{e.preventDefault();close();};
@@ -222,14 +251,15 @@ function startStock(){
    progress();
    await submitStock(batch,async c=>{
     if(!dialog.isConnected||shared!==engine||remoteWaiting||state?.revision!==c.expectedRevision||
-      shared&&(shared.snapshot.pending||['locked','conflict'].includes(shared.snapshot.status)))
+      shared&&(shared.snapshot.pending||['pending','locked','conflict'].includes(shared.snapshot.status)))
       throw Error('Kontrollér fælles ændringer og afvent synkronisering.');
     await runCommand(c);
    },progress);
+   if(syncNotice())return;
    notify(batch.done+' varer registreret.');busy=false;close();
   }catch(e){
    if(batch)save.textContent='Prøv igen';
-   report((batch?batch.done+' af '+batch.commands.length+' bekræftet. ':'')+e.message);
+   if(!syncNotice())report(count()+e.message);
   }finally{busy=false;}
  };
  dialog.showModal();
@@ -704,6 +734,12 @@ function onSharedChange(snap){
  if(!shared)return;
  if(!snap.state){state=null;render();return;}
  if(mutating){paintSync();return;}
+ const stock=main.querySelector('#start-stock[open]');
+ if(stock){
+  if(snap.state.revision!==state?.revision)remoteWaiting=true;
+  stock.dispatchEvent(new Event('stock-sync'));
+  paintSync();return;
+ }
  if(snap.state.revision!==state?.revision){
   if(formDirty){remoteWaiting=true;paintSync();return;}
   state=snap.state;lastUndo=null;render();
