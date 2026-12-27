@@ -52,7 +52,7 @@ const {chromium}=require('playwright');
    assert.equal(saved.lots[1].acquired,'');assert.equal(saved.shopping.statuses['ing-radise'],'På lager');
    await open('Majroe');await select(0,'ing-majroe');
    await page.evaluate(()=>localStorage.removeItem('madlab.household'));
-   await commit();assert.match(await page.innerText('#start-stock [role=alert]'),/anden fane/);
+   await commit();await page.locator('#start-stock [role=alert]').filter({hasText:/anden fane/}).waitFor();
    assert.equal(await stock(),null);
    await page.close();console.log('start stock OK',width);
   }
