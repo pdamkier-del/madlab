@@ -1,3 +1,4 @@
+import {parseStock,prepareStock,submitStock} from './start-stock.js';
 import {renderGoma,bindGoma} from './goma-ui.js';
 import {mountWalkingSettings} from './walking-ui.js';
 import {mountRecipeWorkspace} from './recipe-editor-ui.js';
@@ -160,12 +161,116 @@ function cookingPage(instanceId) {
       ${m.inputBasisPolicy||isPrivateRecipe(m.id)?'<label class="check"><input type="checkbox" name="basisConfirmed" required> Jeg har afstemt faktisk lagertræk på opskriftens rå/drænede grundlag. Ingen brutto-/saft-/udbytteomregning er antaget.</label>':''}
       <button>Bekræft faktisk tilberedning</button></form>`);
 }
+function startStock(){
+ const dialog=main.querySelector('#start-stock');
+ const initial=state,engine=shared;
+ let batch,busy=false;
+ dialog.innerHTML=`<h2>Registrér startlager</h2>
+ <div id="paste"><label>Én vare pr. linje · højst 50
+ <textarea rows="6" placeholder="Indsæt din afskrift her"></textarea></label>
+ <p>Brug navn alene eller adskil felterne med tabulator i denne rækkefølge.</p>
+ <small>Navn · mængde · enhed · køl/frys/skab · købsdato · sidste anvendelsesdato · bedst før. Brug ÅÅÅÅ-MM-DD og tomme felter for ukendte værdier.</small>
+ <button type="button" id="review">Gennemgå listen</button></div>
+ <div id="review-list"></div>
+ <p role="alert"></p><div class="actions"><button id="commit-stock" hidden>Godkend samlet</button><button class="secondary" id="stop-stock">Annuller</button></div>`;
+ const find=s=>dialog.querySelector(s),list=find('#review-list'),alert=find('[role=alert]'),save=find('#commit-stock'),stop=find('#stop-stock');
+ const report=text=>{alert.textContent=text;alert.scrollIntoView({block:'nearest'});};
+ // Keep this draft mounted independently of the manual forms' dirty flag.
+ const count=()=>batch?batch.done+' af '+batch.commands.length+' gemt på enheden. ':'';
+ function syncNotice(){
+  if(!engine)return false;
+  const snap=engine.snapshot;
+  const conflict=snap.status==='conflict';
+  const stale=remoteWaiting||snap.state?.revision!==initial.revision+(batch?.done??0);
+  if(conflict||stale){
+   save.disabled=true;
+   report(count()+(conflict?'Konflikt i synkroniseringskøen. ':'Fælles lager er ændret. ')+
+    'Luk listen og kontrollér fælles ændringer og køen, før du registrerer resten.');
+   return true;
+  }
+  if(snap.pending||snap.status==='pending'){
+   save.disabled=true;
+   report(count()+'Afventer fælles bekræftelse. Køen sender automatisk igen.');
+   return true;
+  }
+  if(save.disabled){
+   save.disabled=false;
+   report(count()+'Synkroniseret. Du kan fortsætte.');
+  }
+  return false;
+ }
+ dialog.addEventListener('stock-sync',syncNotice);
+ function close(){
+  if(busy)return;
+  dialog.removeEventListener('stock-sync',syncNotice);
+  if(engine&&shared===engine&&(remoteWaiting||engine.snapshot.status==='conflict')){
+   state=engine.snapshot.state;remoteWaiting=false;lastUndo=null;
+  }
+  dialog.close();dialog.replaceChildren();formDirty=false;
+  if(batch||engine)render();
+ }
+ stop.onclick=close;
+ dialog.oncancel=e=>{e.preventDefault();close();};
+ find('#review').onclick=()=>{
+  try{
+   const lines=parseStock(find('textarea').value);
+   list.innerHTML=`<p>Vælg varen på hver linje. Tom mængde giver kun “På lager” uden enhed, placering eller datoer. Ukendte datoer kan stå tomme.</p>
+   <p>Gemmes én ad gangen. Ved stop forbliver gemte varer på lager. Prøv igen her, før du lukker. Efter lukning skal du kontrollere lageret og eventuelle ventende ændringer.</p>`;
+   for(const [i,fields] of lines.entries()){
+    const [name,q,unit,zone,bought,use,best]=fields;
+    const field=(label,key,value='',mode='text')=>`<label>${label}<input name="${key}" inputmode="${mode}" value="${esc(value)}"></label>`;
+    const box=document.createElement('fieldset');
+    box.className='stack';
+    box.innerHTML=`<legend>${i+1} · ${esc(name)}</legend>${itemPicker('Vælg vare')}
+     <div class="stock-fields">${field('Mængde','quantity',q,'decimal')}${field('Enhed','unit',unit)}
+     <label>Opbevaring<select name="zone">${option('','Vælg')}${Object.entries(zones).map(([id,label])=>option(id,label,id===zone)).join('')}${zone&&!Object.hasOwn(zones,zone)?option(zone,'Ukendt · '+zone,true):''}</select></label>
+     ${field('Købsdato','acquired',bought)}${field('Sidste anvendelsesdato','useBy',use)}${field('Bedst før','bestBefore',best)}</div>
+     <label><input type="checkbox" name="checked"> Jeg har vurderet varen til brug i planen. Ellers holdes partiet uden for planen.</label>
+     <button type="button" class="secondary">Fjern linje</button>`;
+    list.append(box);
+    box.querySelector('[data-catalog-query]').value=name;
+    box.querySelector('select[name=item]').value='';
+    filterPicker(box);
+    box.querySelector('button').onclick=()=>{box.remove();save.hidden=!list.querySelector('fieldset');};
+   }
+   find('#paste').hidden=true;save.hidden=false;alert.textContent='';dialog.scrollTop=0;
+  }catch(e){report(e.message);}
+ };
+ save.onclick=async()=>{
+  if(busy)return;
+  busy=true;
+  const progress=()=>report(batch.done+' af '+batch.commands.length+' gemt på enheden.');
+  try{
+   if(!batch){
+    const rows=[...list.querySelectorAll('fieldset')].map(box=>Object.fromEntries([...box.querySelectorAll('[name]')].map(x=>[x.name,x.type==='checkbox'?x.checked:x.value.trim()])));
+    const commands=prepareStock(rows,initial,products(),today());
+    batch={commands,done:0};
+    for(const box of list.querySelectorAll('fieldset'))box.disabled=true;
+    stop.textContent='Luk uden flere ændringer';
+   }
+   progress();
+   await submitStock(batch,async c=>{
+    if(!dialog.isConnected||shared!==engine||remoteWaiting||state?.revision!==c.expectedRevision||
+      shared&&(shared.snapshot.pending||['pending','locked','conflict'].includes(shared.snapshot.status)))
+      throw Error('Kontrollér fælles ændringer og afvent synkronisering.');
+    await runCommand(c);
+   },progress);
+   if(syncNotice())return;
+   notify(batch.done+' varer registreret.');busy=false;close();
+  }catch(e){
+   if(batch)save.textContent='Prøv igen';
+   if(!syncNotice())report(count()+e.message);
+  }finally{busy=false;}
+ };
+ dialog.showModal();
+}
+
 function kitchen() {
   const volume=volumeAt(state.lots,state.capacity,state.containers);
   const containers=state.containers??{};
   const matches = lot => (!kitchenZone||lot.zone===kitchenZone) && (!kitchenStatus||(state.shopping.statuses[lot.item]??'På lager')===kitchenStatus) && matchesCatalog(product(lot.item),kitchenQuery);
   return page('Mit køkken','Dine råvarer fordelt på opbevaring.',
-    `<div class="everyday-page"><form id="kitchen-search" class="stack"><div class="row"><label class="grow">Søg i dit lager<input name="query" type="search" value="${esc(kitchenQuery)}" placeholder="Fx mælk eller ris"></label><button>Find</button></div><div class="row"><label>Vis opbevaring<select name="zone">${option('','Alle')}${Object.entries(zones).map(([id,n])=>option(id,n,kitchenZone===id)).join('')}</select></label><details ${kitchenStatus?'open':''}><summary>Flere filtre</summary><label>Vis status<select name="status">${option('','Alle')}${stockStatuses.map(n=>option(n,n,kitchenStatus===n)).join('')}</select></label></details></div></form>
+    `<div class="everyday-page"><button data-action="start-stock">Registrér startlager fra liste</button><dialog id="start-stock" aria-label="Registrér startlager"></dialog><form id="kitchen-search" class="stack"><div class="row"><label class="grow">Søg i dit lager<input name="query" type="search" value="${esc(kitchenQuery)}" placeholder="Fx mælk eller ris"></label><button>Find</button></div><div class="row"><label>Vis opbevaring<select name="zone">${option('','Alle')}${Object.entries(zones).map(([id,n])=>option(id,n,kitchenZone===id)).join('')}</select></label><details ${kitchenStatus?'open':''}><summary>Flere filtre</summary><label>Vis status<select name="status">${option('','Alle')}${stockStatuses.map(n=>option(n,n,kitchenStatus===n)).join('')}</select></label></details></div></form>
     <details class="panel" id="lot-panel" ${state.lots.length?'':'open'}><summary id="lot-heading">＋ Tilføj råvare</summary><form id="lot" class="stack"><input type="hidden" name="lotId">
     <div class="row">${itemPicker('Råvare')}
     <label>Mængde<input name="quantity" type="number" min=".01" step="any" required></label>
@@ -519,6 +624,7 @@ main.addEventListener('click',async e=>{
   const {action:name,id} = button.dataset;
   notify('');
   try {
+    if(name==='start-stock')return startStock();
     if(name==='choose-recipe'){
       await command('recipe-approval',{id,status:button.dataset.choice});
       notify('Fælles opskriftsvalg er gemt.');
@@ -628,6 +734,12 @@ function onSharedChange(snap){
  if(!shared)return;
  if(!snap.state){state=null;render();return;}
  if(mutating){paintSync();return;}
+ const stock=main.querySelector('#start-stock[open]');
+ if(stock){
+  if(snap.state.revision!==state?.revision)remoteWaiting=true;
+  stock.dispatchEvent(new Event('stock-sync'));
+  paintSync();return;
+ }
  if(snap.state.revision!==state?.revision){
   if(formDirty){remoteWaiting=true;paintSync();return;}
   state=snap.state;lastUndo=null;render();
