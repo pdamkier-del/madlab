@@ -1,3 +1,9 @@
+# MADLAB-128 · fælles lager efter Dot QA · 2026-12-27
+
+[PR 57](https://github.com/pdamkier-del/madlab/pull/57), kilde og test fef19b9ae10df78c2f20acc8230fa61444a8433b. På 71a1e0e forsvandt fremdriften efter et tabt svar og en fremmed revision ved 390 px. Den åbne dialog modtager nu synkroniseringsstatus direkte. Den viser lokalt gemte rækker og venter på bekræftelse fra køen. Ved ændret revision eller konflikt blokeres fortsættelse indtil listen lukkes og lager og kø afstemmes. Mistet adgang låser fortsat data. Kladder overlever ikke lukning.
+
+Lokalt bestod 20 fokuserede Node-tests, fingerprint, lokal browser og tests/start-stock-shared-browser.cjs ved 390 og 1440. Simuleret klient med rigtig synkroniseringsmotor, IndexedDB og Web Locks afprøvede tabt svar med samme kommando og parti, fortsættelse efter kvittering, fremmed revision og 409 efter første række. Ingen konti eller hosted data. Afventer fuld CI på STATUS-revisionen og fornyet uafhængig QA. Øvrige gates uændrede.
+
 # MADLAB-128 · kandidat til uafhængig Dot QA · 2026-12-27
 
 [PR 57](https://github.com/pdamkier-del/madlab/pull/57) fra cee94f7b65190d81abcfa9202fc87cd250f3032a til kilde 459719b4ce0c0edfcd30cd3ae43ad20a6c27b9af. Målgren codex/madlab-025a-release-rehearsal.
